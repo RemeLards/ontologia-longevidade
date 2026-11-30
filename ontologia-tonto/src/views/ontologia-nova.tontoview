@@ -42,47 +42,47 @@
       "x": 592,
       "y": 168
     },
-    "longevidadehumana::Variante": {
+    "longevidadehumana::Variant": {
       "x": 888,
       "y": 96
     },
-    "longevidadehumana::ProcessoBiologico": {
+    "longevidadehumana::BiologicalProcess": {
       "x": 880,
       "y": 976
     },
-    "longevidadehumana::Celula": {
+    "longevidadehumana::Cell": {
       "x": 592,
       "y": 1024
     },
-    "longevidadehumana::Organizacao": {
+    "longevidadehumana::Organization": {
       "x": 40,
       "y": 1280
     },
-    "longevidadehumana::RecursoInformacional": {
+    "longevidadehumana::InformationResource": {
       "x": 16,
       "y": 1160
     },
-    "longevidadehumana::ConjuntoDeDados": {
+    "longevidadehumana::Dataset": {
       "x": -128,
       "y": 640
     },
-    "longevidadehumana::Ontologia": {
+    "longevidadehumana::Ontology": {
       "x": 312,
       "y": 888
     },
-    "longevidadehumana::Populacao": {
+    "longevidadehumana::Population": {
       "x": 424,
       "y": 304
     },
-    "longevidadehumana::Estudo": {
+    "longevidadehumana::Study": {
       "x": 184,
       "y": 328
     },
-    "longevidadehumana::Significancia": {
+    "longevidadehumana::Significance": {
       "x": -88,
       "y": -88
     },
-    "longevidadehumana::AssociacaoLongevidade": {
+    "longevidadehumana::LongevityAssociation": {
       "x": 144,
       "y": -32
     },
@@ -94,23 +94,23 @@
       "x": 960,
       "y": -136
     },
-    "longevidadehumana::MotivoGenAge": {
+    "longevidadehumana::GenAgeReason": {
       "x": -88,
       "y": 32
     },
-    "longevidadehumana::EvidenciaEnvelhecimento": {
+    "longevidadehumana::AgeingEvidence": {
       "x": 208,
       "y": 528
     },
-    "longevidadehumana::AnotacaoFuncional": {
+    "longevidadehumana::FunctionalAnnotation": {
       "x": 848,
       "y": 592
     },
-    "longevidadehumana::ExpressaoGenica": {
+    "longevidadehumana::GeneExpression": {
       "x": 592,
       "y": 832
     },
-    "longevidadehumana::ElementoGenomico": {
+    "longevidadehumana::GenomicElement": {
       "x": 712,
       "y": -16
     }

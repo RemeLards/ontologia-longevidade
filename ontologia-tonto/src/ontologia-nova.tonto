@@ -14,13 +14,13 @@
 //     base se resolve no script (normaliza, deriva ou descarta), não no modelo.
 //
 // Caminhos das questões de competência:
-//   QC1  Gene/Variante <- avaliaElemento <- AssociacaoLongevidade (significancia)
-//   QC2  Gene avaliado numa AssociacaoLongevidade E com EvidenciaEnvelhecimento
+//   QC1  Gene/Variant <- evaluatesElement <- LongevityAssociation (significancia)
+//   QC2  Gene avaliado numa LongevityAssociation E com AgeingEvidence
 //        (gene fora da GenAge simplesmente não tem evidência: FILTER EXISTS no SPARQL)
-//   QC3  Gene <- AnotacaoFuncional -> ProcessoBiologico
-//   QC4  (a) ProcessoBiologico <- AnotacaoFuncional -> ocorreEm -> Celula      (GO + CL)
-//        (b) ProcessoBiologico <- AnotacaoFuncional -> Gene <- ExpressaoGenica -> Celula (HPA)
-//   QC5  qualquer relator -> registradaEm/curadaPor/anotadaEm/medidaEm -> ConjuntoDeDados
+//   QC3  Gene <- FunctionalAnnotation -> BiologicalProcess
+//   QC4  (a) BiologicalProcess <- FunctionalAnnotation -> occursIn -> Cell      (GO + CL)
+//        (b) BiologicalProcess <- FunctionalAnnotation -> Gene <- GeneExpression -> Cell (HPA)
+//   QC5  qualquer relator -> recordedIn/curatedBy/annotatedIn/measuredIn -> Dataset
 //        (LongevityMap x GWAS: 29 rsIDs, 61 genes e 7 PMIDs em comum)
 //
 // Documentação: AVALIACAO_MODELO.md (estado geral)
@@ -28,8 +28,10 @@
 //               modulos/pesquisa/src/PROBLEMAS.md
 //               ontologia-tonto/src/PROBLEMAS_JUNCAO.md (modelagem e implementação)
 
-/// Ontologia de Referência para a Longevidade Humana
-/// @label Longevidade Humana
+/// @pt-br Ontologia de Referência para a Longevidade Humana
+/// @en Reference Ontology for Human Longevity
+/// @label:pt-br Longevidade Humana
+/// @label:en Human Longevity
 /// @namespace https://remelards.github.io/ontologia-longevidade/longevidadehumana#
 /// @version 0.2.0
 /// @license https://opensource.org/licenses/MIT
@@ -42,100 +44,153 @@ ontology longevidadehumana
 // ===========================================================================
 
 // Category (não-sortal rígido): agrupa dois kinds com identidades diferentes,
-// Gene e Variante, só para o relator poder apontar para "gene ou variante".
+// Gene e Variant, só para o relator poder apontar para "gene ou variante".
 // Não é mixin: mixin é semirrígido; gene e variante são sempre o que são.
-category ElementoGenomico of functional-complexes
+/// @label:pt-br ElementoGenomico
+/// @label:en GenomicElement
+category GenomicElement of functional-complexes
 
+/// @label:pt-br Gene
+/// @label:en Gene
 kind Gene {
-    simbolo: string [1]          // ex.: APOE (nome oficial da HGNC)
+    /// @label:pt-br simbolo
+    /// @label:en symbol
+    symbol: string [1]          // ex.: APOE (nome oficial da HGNC)
+    /// @label:pt-br hgncId
+    /// @label:en hgncId
     hgncId: const string [1]           // ex.: HGNC:613. Todo gene é normalizado na HGNC antes de
                                  // entrar; nome sem solução vai para o log, não vira Gene
 }
 
-kind Variante {
+/// @label:pt-br Variante
+/// @label:en Variant
+kind Variant {
+    /// @label:pt-br rsId
+    /// @label:en rsId
     rsId: const string [0..1]          // ex.: rs7412 (falta em parte da LongevityMap)
                                  // haplótipo (E2/E3/E4 = rs429358+rs7412) fica sem rsId,
                                  // só com descricao (PROBLEMAS_JUNCAO.md, seção 1)
-    descricao: string [1]        // rótulo da fonte (ex.: -308G/A, E2/E3/E4)
-    tipoSO: string [0..*]        // termo(s) da Sequence Ontology, ex.: SO:0001583 missense_variant
+    /// @label:pt-br descricao
+    /// @label:en sourceLabel
+    sourceLabel: string [1]        // rótulo da fonte (ex.: -308G/A, E2/E3/E4)
+    /// @label:pt-br tipoSO
+    /// @label:en soType
+    soType: string [0..*]        // termo(s) da Sequence Ontology, ex.: SO:0001583 missense_variant
 }
 
 // Incompleto: outros elementos (promotores, enhancers) podem entrar depois.
-disjoint genset TiposDeElemento {
-    general ElementoGenomico
-    specifics Gene, Variante
+disjoint genset GenomicElementTypes {
+    general GenomicElement
+    specifics Gene, Variant
 }
 
 // Relação comum: decorre só da posição. 0..* (variantes intergênicas, genes sobrepostos).
-relation Variante [0..*] -- localizadaEm -- [0..*] Gene
+/// @label:pt-br localizadaEm
+/// @label:en locatedIn
+relation Variant [0..*] -- locatedIn -- [0..*] Gene
 
 // ===========================================================================
 // 2. PROCESSOS BIOLÓGICOS (GO)                                [mód. biologia]
 // Cada termo GO (ex.: GO:0006281 "DNA repair") é uma instância.
 // ===========================================================================
 
-kind ProcessoBiologico {
+/// @label:pt-br ProcessoBiologico
+/// @label:en BiologicalProcess
+kind BiologicalProcess {
+    /// @label:pt-br goId
+    /// @label:en goId
     goId: const string [1]             // ID do termo GO (não do gene)
 }
 
 // Hierarquia da GO entre os termos (is_a e part_of do go-basic). Auto-relação:
 // cada termo aponta para o(s) pai(s); a GO é acíclica (DAG, pode ter vários pais).
 // Sem ela, "DNA repair" acha 217 genes em vez de 475 (anotações vão no termo mais
-// específico). No SPARQL: ?p :subprocessoDe* go:GO_0006281
-relation ProcessoBiologico [0..*] -- subprocessoDe -- [0..*] ProcessoBiologico
+// específico). No SPARQL: ?p :subprocessOf* go:GO_0006281
+/// @label:pt-br subprocessoDe
+/// @label:en subprocessOf
+relation BiologicalProcess [0..*] -- subprocessOf -- [0..*] BiologicalProcess
 
 // ===========================================================================
 // 3. CÉLULAS (CL)                                             [mód. biologia]
 // ===========================================================================
 
-kind Celula {
-    tipoCelular_idCL: const string [1]     // ex.: CL:0000182 (hepatocyte)
+/// @label:pt-br Celula
+/// @label:en Cell
+kind Cell {
+    /// @label:pt-br tipoCelular_idCL
+    /// @label:en clId
+    clId: const string [1]     // ex.: CL:0000182 (hepatocyte)
                                      // tipo do HPA sem termo exato -> termo CL mais geral
                                      // (ex.: "other brain neurons" -> CL:0000540 neuron)
 }
 
 // Contexto celular da própria anotação GO (coluna 16 do GAF: occurs_in(CL:...)).
-// Caminho da QC4 só com GO + CL; convive com o HPA (ExpressaoGenica).
+// Caminho da QC4 só com GO + CL; convive com o HPA (GeneExpression).
 // Parcial: 46 dos 125 genes da QC2 têm esse contexto (124 tipos CL).
 // Relação comum (hint implied-relation-stereotype aceito): não é @mediation (opcional,
 // mínimo 0) nem dependência histórica; é só o contexto em que o processo ocorre.
-// EM ABERTO (M4): pode virar @mediation [1..*] depois de medir o recorte do GAF.
-relation AnotacaoFuncional [0..*] -- ocorreEm -- [0..*] Celula
+// M4 decidido (2026-11-30): continua relação comum. Só 4% das anotações do recorte têm
+// célula; exigir célula derrubaria a QC3 de 124 para 45 genes (instancias/relatorio.md).
+/// @label:pt-br ocorreEm
+/// @label:en occursIn
+relation FunctionalAnnotation [0..*] -- occursIn -- [0..*] Cell
 
 // ===========================================================================
 // 4. ORGANIZAÇÕES E RECURSOS                                  [mód. pesquisa]
 // ===========================================================================
 
-kind Organizacao {
-    nome: string [1]             // ex.: HAGR, NHGRI-EBI, HGNC, GO Consortium
+/// @label:pt-br Organizacao
+/// @label:en Organization
+kind Organization {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]             // ex.: HAGR, NHGRI-EBI, HGNC, GO Consortium
 }
 
-// Category: base de dados e ontologia têm identidades diferentes (como Gene e Variante).
-// Kinds, não subkinds: o relator media ConjuntoDeDados, e um subkind mediado vira
+// Category: base de dados e ontologia têm identidades diferentes (como Gene e Variant).
+// Kinds, não subkinds: o relator media Dataset, e um subkind mediado vira
 // "role" para o Tonto (subkind-founded-on-relator). Ser base de dados é rígido.
-category RecursoInformacional of functional-complexes
+/// @label:pt-br RecursoInformacional
+/// @label:en InformationResource
+category InformationResource of functional-complexes
 
 // Instâncias: LongevityMap, GenAge-Human, GWAS Catalog, HGNC, GO Annotations (GAF), HPA
-kind ConjuntoDeDados specializes RecursoInformacional {
-    nome: string [1]
+/// @label:pt-br ConjuntoDeDados
+/// @label:en Dataset
+kind Dataset specializes InformationResource {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]
+    /// @label:pt-br url
+    /// @label:en url
     url: string [1]
 }
 
 // Instâncias: GO, CL, SO
-kind Ontologia specializes RecursoInformacional {
-    nome: string [1]
+/// @label:pt-br Ontologia
+/// @label:en Ontology
+kind Ontology specializes InformationResource {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]
+    /// @label:pt-br url
+    /// @label:en url
     url: string [1]
 }
 
-disjoint genset TiposDeRecurso {
-    general RecursoInformacional
-    specifics ConjuntoDeDados, Ontologia
+disjoint genset InformationResourceTypes {
+    general InformationResource
+    specifics Dataset, Ontology
 }
 
-relation RecursoInformacional [0..*] -- mantidoPor -- [1..*] Organizacao
+/// @label:pt-br mantidoPor
+/// @label:en maintainedBy
+relation InformationResource [0..*] -- maintainedBy -- [1..*] Organization
 
 // Ex.: GAF -> GO. O HPA NÃO usa a CL (o mapeamento é nosso).
-relation ConjuntoDeDados [0..*] -- usaVocabulario -- [0..*] Ontologia
+/// @label:pt-br usaVocabulario
+/// @label:en usesVocabulary
+relation Dataset [0..*] -- usesVocabulary -- [0..*] Ontology
 
 // ===========================================================================
 // 5. ESTUDOS E POPULAÇÕES                                     [mód. pesquisa]
@@ -145,20 +200,34 @@ relation ConjuntoDeDados [0..*] -- usaVocabulario -- [0..*] Ontologia
 // GWAS: ancestralidade + país de recrutamento (gwas-catalog-ancestry.tsv).
 // kind (não collective): sem Pessoa no escopo, um collective ficaria sem membros.
 // A população é identificada pelo rótulo do estudo.
-kind Populacao {
-    nome: string [1]
+/// @label:pt-br Populacao
+/// @label:en Population
+kind Population {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]
 }
 
 // Um estudo = um artigo (PMID). No GWAS, as análises (GCST) do mesmo artigo viram um
-// Estudo só; o que as diferencia (população, traço) já fica na AssociacaoLongevidade.
-kind Estudo {
-    nome: string [1]             // título do artigo (via PubMed)
+// Study só; o que as diferencia (população, traço) já fica na LongevityAssociation.
+/// @label:pt-br Estudo
+/// @label:en Study
+kind Study {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]             // título do artigo (via PubMed)
+    /// @label:pt-br pubmedId
+    /// @label:en pubmedId
     pubmedId: const string [1]         // LongevityMap: 550/550; GWAS: 708/708; GAF: só quando PMID
 }
 
-relation Estudo [0..*] -- observa -- [0..*] Populacao
+/// @label:pt-br observa
+/// @label:en observes
+relation Study [0..*] -- observes -- [0..*] Population
 
-relation ConjuntoDeDados [0..*] -- relata -- [0..*] Estudo
+/// @label:pt-br relata
+/// @label:en reports
+relation Dataset [0..*] -- reports -- [0..*] Study
 
 // ===========================================================================
 // 6. JUNÇÃO: OS FATOS (relatores que ligam biologia e pesquisa)       [novo]
@@ -167,66 +236,132 @@ relation ConjuntoDeDados [0..*] -- relata -- [0..*] Estudo
 // --- 6.1 LongevityMap: associação com longevidade -------------------------
 
 // Os 2 registros da LongevityMap sem significância não entram (vão para o log).
-enum Significancia {
-    Significativa,
-    NaoSignificativa
+/// @label:pt-br Significancia
+/// @label:en Significance
+enum Significance {
+    /// @label:pt-br Significativa
+    /// @label:en Significant
+    Significant,
+    /// @label:pt-br NaoSignificativa
+    /// @label:en NotSignificant
+    NotSignificant
 }
 
 // Um registro da LongevityMap ou do GWAS Catalog (filtrado para longevidade):
 // resultado de um estudo, em uma ou mais populações, sobre um ou mais genes/variantes.
-// Media a category ElementoGenomico: cada registro avalia ao menos um elemento, mas
+// Media a category GenomicElement: cada registro avalia ao menos um elemento, mas
 // não necessariamente um gene nem uma variante. Se é gene ou variante, diz o kind.
 //   LongevityMap (550): 432 gene + variante | 116 só gene | 2 só variante
-//   GWAS (708): avalia a variante; o gene vem pela posição (localizadaEm)
-relator AssociacaoLongevidade {
-    idNaFonte: const string [1]                // LongevityMap: coluna id (ex.: G481);
+//   GWAS (708): avalia a variante; o gene vem pela posição (locatedIn)
+/// @label:pt-br AssociacaoLongevidade
+/// @label:en LongevityAssociation
+relator LongevityAssociation {
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]                // LongevityMap: coluna id (ex.: G481);
                                          // GWAS: código GCST + rsID (ex.: GCST005467:rs429358)
-    significancia: const Significancia [1]     // GWAS: sempre Significativa
+    /// @label:pt-br significancia
+    /// @label:en significance
+    significance: const Significance [1]     // GWAS: sempre Significant
+    /// @label:pt-br trait
+    /// @label:en trait
     trait: const string [1]                    // termo do traço medido. GWAS: EFO de MAPPED_TRAIT_URI
                                          // (442 de 708 são EFO_0007796 parental longevity);
                                          // LongevityMap: sempre OBA_VT0005372 (life span)
-    pValor: const number [0..1]                // GWAS: p-valor (todas <= 1e-5). A LongevityMap não
+    /// @label:pt-br pValor
+    /// @label:en pValue
+    pValue: const number [0..1]                // GWAS: p-valor (todas <= 1e-5). A LongevityMap não
                                          // publica o valor (só a significância)
-    @mediation [0..*] -- avaliaElemento -- [1..*] (const) ElementoGenomico
-    @mediation [0..*] -- obtidaEm -- [1] (const) Estudo
-    @mediation [0..*] -- observadaEm -- [1..*] (const) Populacao   // GWAS: 4 estudos multiancestrais
-    @mediation [0..*] -- registradaEm -- [1] (const) ConjuntoDeDados
+    /// @label:pt-br avaliaElemento
+    /// @label:en evaluatesElement
+    @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement
+    /// @label:pt-br obtidaEm
+    /// @label:en obtainedIn
+    @mediation [0..*] -- obtainedIn -- [1] (const) Study
+    /// @label:pt-br observadaEm
+    /// @label:en observedIn
+    @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
+    /// @label:pt-br registradaEm
+    /// @label:en recordedIn
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
 }
 
 // --- 6.2 GenAge: evidência de envelhecimento -------------------------------
 
 // Coluna "why" da GenAge (um gene pode ter vários motivos).
-enum MotivoGenAge {
+/// @label:pt-br MotivoGenAge
+/// @label:en GenAgeReason
+enum GenAgeReason {
+    /// @label:pt-br Funcional
+    /// @label:en Functional
     Functional,
+    /// @label:pt-br Putativo
+    /// @label:en Putative
     Putative,
+    /// @label:pt-br Mamifero
+    /// @label:en Mammal
     Mammal,
+    /// @label:pt-br Downstream
+    /// @label:en Downstream
     Downstream,
+    /// @label:pt-br Upstream
+    /// @label:en Upstream
     Upstream,
+    /// @label:pt-br Modelo
+    /// @label:en Model
     Model,
+    /// @label:pt-br Celula
+    /// @label:en Cell
     Cell,
+    /// @label:pt-br LigacaoHumana
+    /// @label:en HumanLink
     HumanLink,
+    /// @label:pt-br Humano
+    /// @label:en Human
     Human
 }
 
 // Curadoria: "este gene tem relação com envelhecimento, por estes motivos".
-// Sem Estudo: a fonte citada é a própria GenAge.
+// Sem Study: a fonte citada é a própria GenAge.
 // Só os 307 genes da GenAge têm evidência; gene ausente da GenAge não tem nenhuma.
-relator EvidenciaEnvelhecimento {
-    idNaFonte: const string [1]                // coluna GenAge ID
-    motivo: MotivoGenAge [1..*]
-    @mediation [0..*] -- sobreGene -- [1] (const) Gene
-    @mediation [0..*] -- curadaPor -- [1] (const) ConjuntoDeDados
+/// @label:pt-br EvidenciaEnvelhecimento
+/// @label:en AgeingEvidence
+relator AgeingEvidence {
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]                // coluna GenAge ID
+    /// @label:pt-br motivo
+    /// @label:en reason
+    reason: GenAgeReason [1..*]
+    /// @label:pt-br sobreGene
+    /// @label:en aboutGene
+    @mediation [0..*] -- aboutGene -- [1] (const) Gene
+    /// @label:pt-br curadaPor
+    /// @label:en curatedBy
+    @mediation [0..*] -- curatedBy -- [1] (const) Dataset
 }
 
 // --- 6.3 GAF: anotação funcional (gene participa de processo) --------------
 
 // Uma linha do goa_human.gaf (aspecto P, sem qualificador NOT).
-relator AnotacaoFuncional {
-    codigoEvidencia: const string [1]  // GO Evidence Code: IDA, IMP ... IEA (talvez ECO)
-    referencia: const string [1]       // PMID:... ou GO_REF:... (método)
-    @mediation [0..*] -- anotaGene -- [1] (const) Gene
-    @mediation [0..*] -- emProcesso -- [1] (const) ProcessoBiologico
-    @mediation [0..*] -- anotadaEm -- [1] (const) ConjuntoDeDados
+/// @label:pt-br AnotacaoFuncional
+/// @label:en FunctionalAnnotation
+relator FunctionalAnnotation {
+    /// @label:pt-br codigoEvidencia
+    /// @label:en evidenceCode
+    evidenceCode: const string [1]  // GO Evidence Code: IDA, IMP ... IEA (talvez ECO)
+    /// @label:pt-br referencia
+    /// @label:en reference
+    reference: const string [1]       // PMID:... ou GO_REF:... (método)
+    /// @label:pt-br anotaGene
+    /// @label:en annotatesGene
+    @mediation [0..*] -- annotatesGene -- [1] (const) Gene
+    /// @label:pt-br emProcesso
+    /// @label:en inProcess
+    @mediation [0..*] -- inProcess -- [1] (const) BiologicalProcess
+    /// @label:pt-br anotadaEm
+    /// @label:en annotatedIn
+    @mediation [0..*] -- annotatedIn -- [1] (const) Dataset
 }
 
 // Quando a referência é um PMID, a anotação se apoia num estudo.
@@ -234,14 +369,26 @@ relator AnotacaoFuncional {
 // (const); um estudo só acumula anotações (addOnly).
 // [0..1]: uma referência por linha; anotações IEA/GO_REF não vêm de estudo.
 // (Não é @mediation: mediation exige mínimo 1.)
-@historicalDependence relation AnotacaoFuncional (addOnly) [0..*] -- baseadaEm -- [0..1] (const) Estudo
+/// @label:pt-br baseadaEm
+/// @label:en basedOn
+@historicalDependence relation FunctionalAnnotation (addOnly) [0..*] -- basedOn -- [0..1] (const) Study
 
 // --- 6.4 HPA: expressão do gene por tipo celular ---------------------------
 // Recorte: só genes da LongevityMap/GenAge e nCPM >= 1 (o HPA tem 3,1 mi linhas).
 
-relator ExpressaoGenica {
+/// @label:pt-br ExpressaoGenica
+/// @label:en GeneExpression
+relator GeneExpression {
+    /// @label:pt-br nCPM
+    /// @label:en nCPM
     nCPM: const number [1]             // nível de expressão (unidade do HPA: normalized counts per million)
-    @mediation [0..*] -- expressaGene -- [1] (const) Gene
-    @mediation [0..*] -- emCelula -- [1] (const) Celula
-    @mediation [0..*] -- medidaEm -- [1] (const) ConjuntoDeDados
+    /// @label:pt-br expressaGene
+    /// @label:en expressesGene
+    @mediation [0..*] -- expressesGene -- [1] (const) Gene
+    /// @label:pt-br emCelula
+    /// @label:en inCell
+    @mediation [0..*] -- inCell -- [1] (const) Cell
+    /// @label:pt-br medidaEm
+    /// @label:en measuredIn
+    @mediation [0..*] -- measuredIn -- [1] (const) Dataset
 }
