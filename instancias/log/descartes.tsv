@@ -1,0 +1,89 @@
+fonte	id	motivo	detalhe
+LongevityMap	245	gene sem hgncId	LOC105375494
+LongevityMap	279	gene sem hgncId	LOC107987209
+LongevityMap	315	gene sem hgncId	LOC100631378
+LongevityMap	340	sem significância	
+LongevityMap	361	gene sem hgncId	LOC105378102
+LongevityMap	G435	gene sem hgncId	LOC107984390
+LongevityMap	G435	gene sem hgncId	LOC107984897
+LongevityMap	G435	gene sem hgncId	LOC105376823
+LongevityMap	G435	gene sem hgncId	LOC105374430
+LongevityMap	G435	gene sem hgncId	LOC105377356
+LongevityMap	G435	gene sem hgncId	LOC105377519
+LongevityMap	G435	gene sem hgncId	LOC643542
+LongevityMap	G435	gene sem hgncId	LOC100506929
+LongevityMap	G435	gene sem hgncId	LOC105375670
+LongevityMap	G435	gene sem hgncId	LOC107987056
+LongevityMap	G435	gene sem hgncId	LOC102724929
+LongevityMap	G435	gene sem hgncId	LOC105376360
+LongevityMap	G435	gene sem hgncId	LOC107986150
+LongevityMap	G449	gene sem hgncId	LOC107985064
+LongevityMap	G451	gene sem hgncId	LOC105378963
+LongevityMap	G451	gene sem hgncId	LOC107987427
+LongevityMap	G453	gene sem hgncId	LOC101928226
+LongevityMap	G453	gene sem hgncId	LOC105373938
+LongevityMap	G453	gene sem hgncId	LOC105375856
+LongevityMap	G453	gene sem hgncId	LOC105372507
+LongevityMap	G459	gene sem hgncId	LOC101927245
+LongevityMap	G463	gene sem hgncId	LOC107987043
+LongevityMap	G469	gene sem hgncId	LOC105378178
+LongevityMap	G469	gene sem hgncId	LOC105370656
+LongevityMap	G469	gene sem hgncId	LOC107986178
+LongevityMap	G469	gene sem hgncId	LOC105378852
+LongevityMap	G469	gene sem hgncId	LOC107985988
+LongevityMap	G469	gene sem hgncId	LOC102723834
+LongevityMap	G469	gene sem hgncId	LOC341056
+LongevityMap	G469	gene sem hgncId	LOC107985305
+LongevityMap	G469	gene sem hgncId	LOC105373220
+LongevityMap	G469	gene sem hgncId	LOC400655
+LongevityMap	G469	gene sem hgncId	LOC102723654
+LongevityMap	G469	gene sem hgncId	LOC105370031
+LongevityMap	G469	gene sem hgncId	LOC107984303
+LongevityMap	G469	gene sem hgncId	LOC387770
+LongevityMap	G469	gene sem hgncId	LOC105377865
+LongevityMap	G469	gene sem hgncId	LOC105377739
+LongevityMap	G469	gene sem hgncId	LOC105372161
+LongevityMap	G469	gene sem hgncId	LOC101927668
+LongevityMap	G469	gene sem hgncId	LOC105373714
+LongevityMap	G469	gene sem hgncId	LOC105373215
+LongevityMap	G469	gene sem hgncId	LOC105375731
+LongevityMap	G470	gene sem hgncId	LOC105377329
+LongevityMap	G481	sem significância	
+LongevityMap	G482	gene sem hgncId	LOC105374956
+LongevityMap	G483	gene sem hgncId	LOC105370194
+LongevityMap	G491	gene sem hgncId	LOC101928977
+LongevityMap	G491	gene sem hgncId	LOC101929628
+LongevityMap	G491	gene sem hgncId	LOC107984215
+LongevityMap	G507	gene sem hgncId	LOC105378093
+LongevityMap	G507	gene sem hgncId	LOC107986820
+LongevityMap	G508	gene sem hgncId	LOC101059906
+LongevityMap	G508	gene sem hgncId	LOC107987209
+LongevityMap	G508	gene sem hgncId	LOC105375091
+LongevityMap	G541	gene sem hgncId	LOC400627
+LongevityMap	G546	gene sem hgncId	LOC105371093
+LongevityMap	G547	gene sem hgncId	LOC105378228
+LongevityMap	G547	gene sem hgncId	LOC105372352
+LongevityMap	G547	gene sem hgncId	LOC105376622
+LongevityMap	G547	rsIDs colados, separados	rs3918188rs3918226 -> rs3918188 rs3918226
+GWAS	GCST006697:rs1510224	gene sobreposto sem hgncId (locatedIn)	ENSG00000290613
+GWAS	GCST009450:rs11250076	gene sobreposto sem hgncId (locatedIn)	ENSG00000258724
+GWAS	GCST009448:rs6063377	rsID fundido, usado o atual	rs1130146
+GWAS	GCST000785:rs16975963	gene sobreposto sem hgncId (locatedIn)	ENSG00000290722
+GWAS	GCST003395:rs41269672	gene sobreposto sem hgncId (locatedIn)	ENSG00000290604
+GWAS	GCST003395:rs138847126	gene sobreposto sem hgncId (locatedIn)	ENSG00000293508
+GWAS	GCST003395:rs372514161	rsID fundido, usado o atual	rs67609274
+GWAS	GCST003395:rs2346160	gene sobreposto sem hgncId (locatedIn)	ENSG00000280707
+GWAS	GCST003395:rs528161076	rsID fundido, usado o atual	rs371933919
+GWAS	GCST003393:rs10919022	gene sobreposto sem hgncId (locatedIn)	ENSG00000293597
+GWAS	GCST003393:rs371025208	rsID fundido, usado o atual	rs59470418
+LongevityMap	rs10498263	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs138174682	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs147010831	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs148296241	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs148405845	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs149158541	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs28940479	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs3087784	rsID desconhecido no VEP (sem soType nem locatedIn)	
+LongevityMap	rs37926683	rsID desconhecido no VEP (sem soType nem locatedIn)	
+GAF	Q6VVX0 GO:0036378	termo GO ausente/obsoleto no go-basic	
+GAF	Q6VVX0 GO:0036378	termo GO ausente/obsoleto no go-basic	

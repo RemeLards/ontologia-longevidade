@@ -1,0 +1,26 @@
+# QC3 com a hierarquia da GO: para cada processo, quantos genes da QC2 estão
+# anotados nele OU em algum subprocesso (subprocessOf*, is_a + part_of).
+# Mesma evidência da qc3.rq. Mostra só processos com pelo menos 10 genes.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?goId ?process (COUNT(DISTINCT ?g) AS ?cq2Genes)
+WHERE {
+  {
+    SELECT DISTINCT ?g WHERE {
+      ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?e lh:AgeingEvidence.aboutGene ?g .
+    }
+  }
+  ?an lh:FunctionalAnnotation.annotatesGene ?g ;
+      lh:FunctionalAnnotation.inProcess ?p0 ;
+      lh:FunctionalAnnotation.evidenceCode ?ev .
+  FILTER(?ev IN ("EXP","IDA","IPI","IMP","IGI","IEP","HTP","HDA","HMP","HGI","HEP","IBA"))
+  ?p0 lh:BiologicalProcess.subprocessOf* ?p .
+  ?p lh:BiologicalProcess.goId ?goId ; rdfs:label ?process .
+}
+GROUP BY ?goId ?process
+HAVING (COUNT(DISTINCT ?g) >= 10)
+ORDER BY DESC(?cq2Genes) ?goId

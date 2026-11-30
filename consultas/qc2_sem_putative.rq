@@ -1,0 +1,14 @@
+# QC2, versão filtrada (PROBLEMAS_JUNCAO.md 3.3): tira os genes cuja ÚNICA razão de
+# estar na GenAge é "putative" (evidência fraca).
+PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+
+SELECT DISTINCT ?symbol ?hgncId
+WHERE {
+  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+     lh:LongevityAssociation.evaluatesElement ?g .
+  ?g a lh:Gene ; lh:Gene.symbol ?symbol ; lh:Gene.hgncId ?hgncId .
+  ?e lh:AgeingEvidence.aboutGene ?g ; lh:AgeingEvidence.reason ?m .
+  FILTER(?m != lh:GenAgeReason.Putative)
+}
+ORDER BY ?symbol

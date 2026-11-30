@@ -1,0 +1,151 @@
+clId	cell	genesExpressed	genesNCPM100	meanNCPM
+CL:0000557	granulocyte monocyte progenitor cell	36	14	119
+CL:0000038	erythroid progenitor cell	36	13	165
+CL:0000553	megakaryocyte progenitor cell	36	12	138
+CL:0000656	primary spermatocyte	36	11	83
+CL:1000447	epithelial cell of stratum germinativum of esophagus	34	10	132
+CL:0000523	mononuclear cytotrophoblast cell	34	10	126
+CL:0000050	megakaryocyte-erythroid progenitor cell	36	10	105
+CL:0008036	extravillous trophoblast	34	9	118
+CL:0002623	acinar cell of salivary gland	33	9	102
+CL:0000236	B cell	34	9	84
+CL:0000037	hematopoietic stem cell	36	9	81
+CL:0000990	conventional dendritic cell	35	9	80
+CL:0008002	skeletal muscle fiber	32	9	75
+CL:0002097	cortical cell of adrenal gland	31	9	70
+CL:0002187	basal cell of epidermis	34	8	101
+CL:0000786	plasma cell	36	8	99
+CL:0001065	innate lymphoid cell	34	8	94
+CL:0011026	progenitor cell	34	8	89
+CL:0002063	pulmonary alveolar type 2 cell	34	8	88
+CL:0002255	stromal cell of endometrium	34	8	87
+CL:0000893	thymocyte	33	8	85
+CL:0000784	plasmacytoid dendritic cell	35	8	85
+CL:0000084	T cell	34	8	84
+CL:3000001	Hofbauer cell	34	8	81
+CL:0000576	monocyte	34	8	75
+CL:0000645	pituicyte	31	8	73
+CL:0002540	mesenchymal stem cell of the bone marrow	31	8	73
+CL:4033044	deuterosomal cell	34	8	69
+CL:0009099	fibro/adipogenic progenitor cell	32	8	66
+CL:0002064	pancreatic acinar cell	31	8	63
+CL:0000097	mast cell	34	7	142
+CL:0009010	transit amplifying cell	35	7	97
+CL:0020060	basal duct cell of salivary gland	33	7	94
+CL:4030006	fallopian tube secretory epithelial cell	34	7	93
+CL:0000731	urothelial cell	33	7	91
+CL:0002062	pulmonary alveolar type 1 cell	31	7	83
+CL:0000623	natural killer cell	34	7	82
+CL:0002633	respiratory basal cell	34	7	82
+CL:0000235	macrophage	35	7	81
+CL:0000077	mesothelial cell	34	7	80
+CL:0002324	basal-myoepithelial cell of mammary gland	33	7	75
+CL:0000594	skeletal muscle satellite cell	33	7	71
+CL:0000178	Leydig cell	33	7	69
+CL:0008055	respiratory tract secretory epithelial cell	35	7	68
+CL:0002341	basal cell of prostate epithelium	32	7	67
+CL:0002325	lactocyte	34	7	65
+CL:0000746	cardiac muscle cell	33	7	61
+CL:0000706	choroid plexus epithelial cell	32	7	61
+CL:4030036	early spermatid	35	7	60
+CL:4030034	respiratory tract multiciliated cell	33	7	60
+CL:0000216	Sertoli cell	33	7	59
+CL:0000136	adipocyte	33	7	59
+CL:0000573	retinal cone cell	32	7	59
+CL:0000065	ependymal cell	34	7	58
+CL:0000622	acinar cell	34	7	57
+CL:0020066	myoepithelial cell of salivary gland	32	6	120
+CL:0000556	megakaryocyte	36	6	108
+CL:2000002	decidual cell	32	6	105
+CL:0000023	oocyte	32	6	99
+CL:0000775	neutrophil	32	6	99
+CL:0000192	smooth muscle cell	32	6	95
+CL:0000834	neutrophil progenitor cell	35	6	87
+CL:0002250	intestinal crypt stem cell	35	6	86
+CL:4033057	luminal adaptive secretory precursor cell of mammary gland	35	6	85
+CL:0002079	pancreatic ductal cell	31	6	83
+CL:4033013	suprabasal keratinocyte	33	6	82
+CL:0000322	pulmonary alveolar epithelial cell	33	6	81
+CL:0002132	stromal cell of ovary	33	6	80
+CL:0000359	vascular associated smooth muscle cell	33	6	79
+CL:0002311	mammotroph	32	6	79
+CL:0000646	basal cell	32	6	79
+CL:0000020	spermatogonium	36	6	77
+CL:0000057	fibroblast	34	6	76
+CL:0020065	ionocyte of salivary gland	33	6	74
+CL:4033058	luminal hormone-sensing cell of mammary gland	34	6	73
+CL:0000476	thyrotroph	34	6	72
+CL:4052050	luminal epithelial cell of endometrium	34	6	71
+CL:0002149	epithelial cell of uterus	34	6	70
+CL:0000669	pericyte	35	6	70
+CL:0002138	endothelial cell of lymphatic vessel	33	6	68
+CL:0002309	corticotroph	34	6	68
+CL:0017011	hillock cell of prostatic urethral epithelium	34	6	68
+CL:0002365	medullary thymic epithelial cell	32	6	67
+CL:4033037	mucus secreting cell of tracheobronchial tree submucosal gland	35	6	67
+CL:0000066	epithelial cell	34	6	67
+CL:0009084	glandular epithelial cell of endometrium	34	6	67
+CL:0000158	club cell	34	6	67
+CL:0002312	somatotroph	33	6	67
+CL:0017000	pulmonary ionocyte	31	6	64
+CL:0000604	retinal rod cell	33	6	64
+CL:0000737	striated muscle cell	34	6	63
+CL:0009005	salivary gland cell	34	6	62
+CL:2000084	conjunctiva goblet cell	33	6	62
+CL:0002252	epithelial cell of esophagus	33	6	62
+CL:0002340	luminal cell of prostate epithelium	34	6	59
+CL:0000437	gonadtroph	32	6	57
+CL:0000653	podocyte	31	6	50
+CL:1001432	kidney collecting duct intercalated cell	33	6	44
+CL:0002573	Schwann cell	35	5	89
+CL:0000148	melanocyte	33	5	89
+CL:0000233	platelet	33	5	86
+CL:0000525	syncytiotrophoblast cell	34	5	82
+CL:0000129	microglial cell	33	5	74
+CL:4030007	fallopian tube multiciliated epithelial cell	33	5	74
+CL:0002139	endothelial cell of vascular tree	34	5	68
+CL:0000501	granulosa cell	33	5	68
+CL:0000767	basophil	33	5	68
+CL:0019036	colonocyte	35	5	68
+CL:0000510	paneth cell	34	5	64
+CL:0002481	peritubular myoid cell	33	5	64
+CL:0000068	duct epithelial cell	32	5	63
+CL:0000636	Mueller cell	33	5	63
+CL:1000488	cholangiocyte	31	5	59
+CL:0000128	oligodendrocyte	34	5	57
+CL:0000034	stem cell	31	5	56
+CL:0008024	pancreatic endocrine cell	33	5	56
+CL:0002453	oligodendrocyte precursor cell	33	5	52
+CL:0000748	retinal bipolar neuron	34	5	52
+CL:1000849	kidney distal convoluted tubule epithelial cell	31	5	50
+CL:0019033	enterocyte	33	5	50
+CL:0000617	GABAergic neuron	35	5	47
+CL:0000679	glutamatergic neuron	35	5	47
+CL:1000909	kidney loop of Henle epithelial cell	32	5	47
+CL:1000768	kidney connecting tubule epithelial cell	32	5	45
+CL:0000540	neuron	34	5	44
+CL:0002306	epithelial cell of proximal tubule	32	5	44
+CL:1001431	kidney collecting duct principal cell	33	5	42
+CL:0000160	goblet cell	35	4	67
+CL:0000091	Kupffer cell	33	4	63
+CL:0000166	chromaffin cell	22	4	62
+CL:0000644	Bergmann glial cell	34	4	58
+CL:4030040	endometrial multiciliated epithelial cell	34	4	56
+CL:0005012	multiciliated epithelial cell	33	4	54
+CL:0000162	parietal cell	33	4	49
+CL:1000597	papillary tips cell	32	4	48
+CL:0000740	retinal ganglion cell	31	4	47
+CL:0000745	retina horizontal cell	33	4	47
+CL:0000127	astrocyte	34	4	46
+CL:0000561	amacrine cell	33	4	41
+CL:0000182	hepatocyte	32	3	68
+CL:0002586	retinal pigment epithelial cell	27	3	62
+CL:0000632	hepatic stellate cell	29	3	60
+CL:0002204	tuft cell	25	3	58
+CL:0000164	enteroendocrine cell	33	3	55
+CL:0000155	peptic cell	34	3	49
+CL:1001590	epididymis secretory cell	35	3	49
+CL:0002179	foveolar cell of stomach	35	3	47
+CL:0002181	mucous neck cell of gastric gland	35	3	43
+CL:4030037	late spermatid	29	0	14
+CL:0000232	erythrocyte	18	0	5

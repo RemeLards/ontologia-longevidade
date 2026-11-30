@@ -1,0 +1,126 @@
+symbol	hgncId	associationsLM	significantLM	genAgeReasons
+ADCY5	HGNC:236	1	0	Mammal
+AGTR1	HGNC:336	2	1	Mammal
+AKT1	HGNC:391	6	4	Cell, Model
+APEX1	HGNC:587	2	0	Functional
+APOC3	HGNC:610	6	4	Putative
+APOE	HGNC:613	26	20	HumanLink
+APTX	HGNC:15984	1	0	Functional
+ATM	HGNC:795	4	2	Mammal
+ATR	HGNC:882	2	0	Mammal
+BAX	HGNC:959	1	0	Putative, Downstream
+BLM	HGNC:1058	1	0	Functional
+BMAL1	HGNC:701	1	0	Mammal
+BRCA1	HGNC:1100	1	0	Mammal
+CAT	HGNC:1516	3	0	Model
+CDKN1A	HGNC:1784	2	1	Cell
+CDKN2A	HGNC:1787	1	0	Cell, Mammal
+CDKN2B	HGNC:1788	1	1	Cell
+CETP	HGNC:1869	9	4	HumanLink
+CLOCK	HGNC:2082	1	0	Downstream, Functional
+CLU	HGNC:2095	1	0	Putative, Model
+CNR1	HGNC:2159	1	0	Putative
+COQ7	HGNC:2244	1	0	Model
+EGF	HGNC:3229	1	0	Upstream
+EGFR	HGNC:3236	1	1	Downstream
+ERBB2	HGNC:3430	1	0	Downstream
+ERCC1	HGNC:3433	2	0	Functional, Mammal
+ERCC2	HGNC:3434	3	1	Mammal
+ERCC3	HGNC:3435	1	0	Functional
+ERCC4	HGNC:3436	1	0	Putative, Functional
+ERCC5	HGNC:3437	2	0	Functional
+ERCC6	HGNC:3438	1	0	Functional
+ERCC8	HGNC:3439	1	0	Human
+ESR1	HGNC:3467	1	1	Upstream
+FAS	HGNC:11920	2	1	Putative
+FEN1	HGNC:3650	1	0	Downstream
+FGFR1	HGNC:3688	1	1	Putative
+FOXO1	HGNC:3819	9	3	Model
+FOXO3	HGNC:3821	13	8	HumanLink, Model
+FOXO4	HGNC:7139	3	1	Model
+GCLC	HGNC:4311	1	0	Functional
+GH1	HGNC:4261	2	1	Downstream, Functional, Mammal
+GHR	HGNC:4263	2	0	Mammal
+GHRHR	HGNC:4266	3	1	Putative, Upstream
+GPX1	HGNC:4553	2	1	Functional
+GPX4	HGNC:4556	1	0	Putative
+GRB2	HGNC:4566	1	0	Downstream
+GSR	HGNC:4623	2	1	Functional
+GSS	HGNC:4624	1	0	Functional
+GSTA4	HGNC:4629	1	0	Functional
+GSTP1	HGNC:4638	2	0	Functional
+H2AX	HGNC:4739	2	1	Functional
+HIF1A	HGNC:4910	1	1	Downstream, Functional
+HMGB1	HGNC:4983	1	0	Downstream
+HRAS	HGNC:5173	4	1	Cell, Model
+HSPA1A	HGNC:5232	8	5	Putative, Functional, Model, Mammal
+HSPA1B	HGNC:5233	5	3	Putative, Functional
+IGF1	HGNC:5464	5	0	Functional
+IGF1R	HGNC:5465	6	4	Model
+IGF2	HGNC:5466	5	2	Functional
+IGFBP3	HGNC:5472	2	0	Upstream
+IL2	HGNC:6001	3	0	Putative
+IL6	HGNC:6018	17	5	Putative
+IL7	HGNC:6023	1	0	Putative
+INS	HGNC:6081	6	2	Functional
+INSR	HGNC:6091	2	1	Model
+IRS1	HGNC:6125	4	0	Model
+IRS2	HGNC:6126	2	2	Putative, Model
+JAK2	HGNC:6192	2	0	Downstream
+KL	HGNC:6344	5	4	Mammal
+LEP	HGNC:6553	1	0	Putative
+LEPR	HGNC:6554	2	0	Putative
+LMNA	HGNC:6636	3	2	Human
+MAPK3	HGNC:6877	1	0	Downstream
+MDM2	HGNC:6973	1	0	Upstream
+MLH1	HGNC:7127	3	2	Putative, Functional
+MTOR	HGNC:3942	3	1	Cell, Model, Mammal
+NBN	HGNC:7652	2	0	Putative, Functional
+NFKB1	HGNC:7794	2	1	Functional
+NR3C1	HGNC:7978	3	2	Downstream
+PARP1	HGNC:270	5	0	Putative, Functional
+PCNA	HGNC:8729	1	0	Functional
+PDPK1	HGNC:8816	1	0	Downstream
+PIK3CA	HGNC:8975	2	1	Upstream
+PIK3CB	HGNC:8976	2	0	Downstream, Model
+PIK3R1	HGNC:8979	1	0	Downstream
+POLB	HGNC:9174	2	1	Functional
+POLD1	HGNC:9175	1	0	Downstream
+POLG	HGNC:9179	1	0	Mammal
+PON1	HGNC:9204	7	5	Putative
+PPARA	HGNC:9232	1	0	Putative
+PPARG	HGNC:9236	4	3	Functional
+PPARGC1A	HGNC:9237	5	1	Downstream, Upstream, Mammal
+PRKCA	HGNC:9393	3	1	Downstream
+PRKDC	HGNC:9413	1	0	Functional
+PSEN1	HGNC:9508	1	0	Putative
+PTPN11	HGNC:9644	1	0	Downstream
+RAD51	HGNC:9817	1	0	Functional, Cell
+RAD52	HGNC:9824	2	1	Functional, Cell
+RECQL4	HGNC:9949	1	0	Functional
+RICTOR	HGNC:28611	2	1	Putative, Functional
+RPA1	HGNC:10289	1	0	Upstream
+SERPINE1	HGNC:8583	7	2	Upstream
+SHC1	HGNC:10840	3	0	Mammal
+SIRT1	HGNC:14929	8	3	Cell, Model, Mammal
+SIRT3	HGNC:14931	7	3	Functional
+SIRT6	HGNC:14934	1	1	Mammal
+SOCS2	HGNC:19382	1	1	Upstream, Functional
+SOD1	HGNC:11179	3	0	Model
+SOD2	HGNC:11180	9	3	Model, Mammal
+SSTR3	HGNC:11332	1	1	Downstream
+TERC	HGNC:11727	2	1	Cell, Mammal
+TERF1	HGNC:11728	1	0	Functional
+TERF2	HGNC:11729	1	0	Functional
+TERT	HGNC:11730	4	2	Functional, Cell
+TGFB1	HGNC:11766	5	1	Putative
+TNF	HGNC:11892	11	3	Putative
+TP53	HGNC:11998	37	22	Cell, Model, Mammal
+UCP1	HGNC:12517	2	1	Putative
+UCP2	HGNC:12518	4	2	Model
+UCP3	HGNC:12519	4	3	Functional
+VEGFA	HGNC:12680	1	1	Putative
+WRN	HGNC:12791	6	2	Cell, Mammal, Human
+XPA	HGNC:12814	1	0	Putative, Functional
+XRCC5	HGNC:12833	3	1	Mammal
+XRCC6	HGNC:4055	1	0	Functional

@@ -1,0 +1,22 @@
+# QC2. Quais genes estão presentes tanto na LongevityMap quanto na GenAge-Human?
+# Gene avaliado em alguma associação da LongevityMap (significativa ou não) E com
+# AgeingEvidence da GenAge. Gene fora da GenAge não tem evidência
+# (PROBLEMAS_JUNCAO.md 3.3), daí o FILTER EXISTS.
+PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+
+SELECT ?symbol ?hgncId
+       (COUNT(DISTINCT ?a) AS ?associationsLM)
+       (COUNT(DISTINCT ?sig) AS ?significantLM)
+       (GROUP_CONCAT(DISTINCT ?reason; separator=", ") AS ?genAgeReasons)
+WHERE {
+  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+     lh:LongevityAssociation.evaluatesElement ?g .
+  ?g a lh:Gene ; lh:Gene.symbol ?symbol ; lh:Gene.hgncId ?hgncId .
+  FILTER EXISTS { ?e lh:AgeingEvidence.aboutGene ?g }
+  ?e lh:AgeingEvidence.aboutGene ?g ; lh:AgeingEvidence.reason ?m .
+  BIND(STRAFTER(STR(?m), "GenAgeReason.") AS ?reason)
+  OPTIONAL { ?a lh:LongevityAssociation.significance lh:Significance.Significant . BIND(?a AS ?sig) }
+}
+GROUP BY ?symbol ?hgncId
+ORDER BY ?symbol

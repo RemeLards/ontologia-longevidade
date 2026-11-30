@@ -1,0 +1,74 @@
+# QC5. Quais resultados e associações são compartilhados entre as diferentes fontes?
+# Resumo: para cada par de bases, quantos genes, variantes e estudos as duas citam.
+# Um gene "está" numa base quando algum relator dela o media (associação, evidência,
+# anotação ou expressão); nas associações do GWAS, também pela variante localizada
+# no gene. Variant: avaliada por associações das duas bases. Study: relatado pelas
+# duas (Dataset relata Study). Detalhe em qc5_variantes.rq e qc5_estudos.rq.
+PREFIX lh: <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+
+SELECT ?sourceA ?sourceB ?type (COUNT(DISTINCT ?x) AS ?shared)
+WHERE {
+  {
+    SELECT DISTINCT ?f ?x ?type WHERE {
+      {
+        ?r lh:LongevityAssociation.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
+        ?x a lh:Gene .
+      } UNION {
+        ?r lh:LongevityAssociation.recordedIn ?f ;
+           lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?x .
+      } UNION {
+        ?r lh:AgeingEvidence.curatedBy ?f ; lh:AgeingEvidence.aboutGene ?x .
+      } UNION {
+        ?r lh:FunctionalAnnotation.annotatedIn ?f ; lh:FunctionalAnnotation.annotatesGene ?x .
+      } UNION {
+        ?r lh:GeneExpression.measuredIn ?f ; lh:GeneExpression.expressesGene ?x .
+      }
+      BIND("Gene" AS ?type)
+    }
+  } UNION {
+    SELECT DISTINCT ?f ?x ?type WHERE {
+      ?r lh:LongevityAssociation.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
+      ?x a lh:Variant .
+      BIND("Variant" AS ?type)
+    }
+  } UNION {
+    SELECT DISTINCT ?f ?x ?type WHERE {
+      ?f lh:Dataset.reports ?x .
+      BIND("Study" AS ?type)
+    }
+  }
+  ?f lh:Dataset.name ?sourceA .
+  {
+    SELECT DISTINCT ?f2 ?x ?type WHERE {
+      {
+        ?r lh:LongevityAssociation.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
+        ?x a lh:Gene .
+      } UNION {
+        ?r lh:LongevityAssociation.recordedIn ?f2 ;
+           lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?x .
+      } UNION {
+        ?r lh:AgeingEvidence.curatedBy ?f2 ; lh:AgeingEvidence.aboutGene ?x .
+      } UNION {
+        ?r lh:FunctionalAnnotation.annotatedIn ?f2 ; lh:FunctionalAnnotation.annotatesGene ?x .
+      } UNION {
+        ?r lh:GeneExpression.measuredIn ?f2 ; lh:GeneExpression.expressesGene ?x .
+      }
+      BIND("Gene" AS ?type)
+    }
+  } UNION {
+    SELECT DISTINCT ?f2 ?x ?type WHERE {
+      ?r lh:LongevityAssociation.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
+      ?x a lh:Variant .
+      BIND("Variant" AS ?type)
+    }
+  } UNION {
+    SELECT DISTINCT ?f2 ?x ?type WHERE {
+      ?f2 lh:Dataset.reports ?x .
+      BIND("Study" AS ?type)
+    }
+  }
+  ?f2 lh:Dataset.name ?sourceB .
+  FILTER(STR(?sourceA) < STR(?sourceB))
+}
+GROUP BY ?sourceA ?sourceB ?type
+ORDER BY ?type ?sourceA ?sourceB

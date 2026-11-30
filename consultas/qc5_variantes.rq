@@ -1,0 +1,26 @@
+# QC5, detalhe: variantes (rsID) avaliadas tanto na LongevityMap quanto no GWAS
+# Catalog, com o resultado de cada base.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?rsId
+       (GROUP_CONCAT(DISTINCT ?gene; separator=", ") AS ?genes)
+       (GROUP_CONCAT(DISTINCT ?sigLM; separator=", ") AS ?significanceLM)
+       (GROUP_CONCAT(DISTINCT ?idLM; separator=", ") AS ?recordsLM)
+       (MIN(?p) AS ?minPValueGWAS)
+       (COUNT(DISTINCT ?aG) AS ?associationsGWAS)
+WHERE {
+  ?v a lh:Variant ; lh:Variant.rsId ?rsId .
+  ?aL lh:LongevityAssociation.recordedIn res:LongevityMap ;
+      lh:LongevityAssociation.evaluatesElement ?v ;
+      lh:LongevityAssociation.sourceId ?idLM ;
+      lh:LongevityAssociation.significance ?s .
+  BIND(STRAFTER(STR(?s), "Significance.") AS ?sigLM)
+  ?aG lh:LongevityAssociation.recordedIn res:GWAS ;
+      lh:LongevityAssociation.evaluatesElement ?v .
+  OPTIONAL { ?aG lh:LongevityAssociation.pValue ?p }
+  OPTIONAL { ?v lh:Variant.locatedIn/rdfs:label ?gene }
+}
+GROUP BY ?rsId
+ORDER BY ?rsId

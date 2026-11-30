@@ -1,0 +1,30 @@
+# QC4. Quais tipos celulares da CL podem ser relacionados aos processos biológicos
+# associados à longevidade, considerando os dados disponíveis?
+# Caminho (a), curado, só GO + CL: a anotação GO do gene da QC2 diz em que tipo
+# celular o processo ocorre (coluna 16 do GAF, occurs_in(CL:...)).
+# Parcial: só uma parte das anotações tem esse contexto (instancias/relatorio.md, M4).
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?clId ?cell
+       (COUNT(DISTINCT ?g) AS ?cq2Genes)
+       (COUNT(DISTINCT ?p) AS ?processes)
+       (GROUP_CONCAT(DISTINCT ?symbol; separator=", ") AS ?genes)
+WHERE {
+  {
+    SELECT DISTINCT ?g WHERE {
+      ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?e lh:AgeingEvidence.aboutGene ?g .
+    }
+  }
+  ?g lh:Gene.symbol ?symbol .
+  ?an lh:FunctionalAnnotation.annotatesGene ?g ;
+      lh:FunctionalAnnotation.inProcess ?p ;
+      lh:FunctionalAnnotation.occursIn ?c .
+  ?c lh:Cell.clId ?clId .
+  OPTIONAL { ?c rdfs:label ?cell }
+}
+GROUP BY ?clId ?cell
+ORDER BY DESC(?cq2Genes) ?clId

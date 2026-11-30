@@ -1,2 +1,12 @@
 dados/
 ontologias-geneticas/
+.venv/
+__pycache__/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.xmpi
+paper/*.xmpdata
+paper/*.abs

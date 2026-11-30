@@ -1,0 +1,14 @@
+# QC5, detalhe: estudos (artigos, por PMID) relatados por mais de uma base.
+# Dataset relata Study é derivado dos relatores (obtainedIn, basedOn).
+PREFIX lh: <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+
+SELECT ?pubmedId ?title
+       (GROUP_CONCAT(DISTINCT ?source; separator=", ") AS ?sources)
+       (COUNT(DISTINCT ?source) AS ?nSources)
+WHERE {
+  ?f lh:Dataset.reports ?e ; lh:Dataset.name ?source .
+  ?e lh:Study.pubmedId ?pubmedId ; lh:Study.name ?title .
+}
+GROUP BY ?pubmedId ?title
+HAVING (COUNT(DISTINCT ?source) > 1)
+ORDER BY DESC(?nSources) ?pubmedId

@@ -1,0 +1,34 @@
+# QC1. Quais genes e variantes aparecem associados à longevidade humana nas bases
+# selecionadas?
+# Elementos avaliados por pelo menos uma LongevityAssociation significativa.
+# Genes do GWAS entram pelo caminho variante -> locatedIn -> gene (o GWAS avalia
+# só a variante; PROBLEMAS_JUNCAO.md 3.2b). A coluna ?path diz qual foi.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?type ?label ?path
+       (COUNT(DISTINCT ?a) AS ?associations)
+       (GROUP_CONCAT(DISTINCT ?source; separator=", ") AS ?sources)
+       (MIN(?p) AS ?minPValue)
+       (GROUP_CONCAT(DISTINCT ?so; separator=" ") AS ?soTypes)
+WHERE {
+  ?a a lh:LongevityAssociation ;
+     lh:LongevityAssociation.significance lh:Significance.Significant ;
+     lh:LongevityAssociation.evaluatesElement ?evaluated ;
+     lh:LongevityAssociation.recordedIn/lh:Dataset.name ?source .
+  OPTIONAL { ?a lh:LongevityAssociation.pValue ?p }
+  {
+    ?evaluated a lh:Gene .
+    BIND(?evaluated AS ?el) BIND("Gene" AS ?type) BIND("direct" AS ?path)
+  } UNION {
+    ?evaluated a lh:Variant .
+    BIND(?evaluated AS ?el) BIND("Variant" AS ?type) BIND("direct" AS ?path)
+    OPTIONAL { ?evaluated lh:Variant.soType ?so }
+  } UNION {
+    ?evaluated a lh:Variant ; lh:Variant.locatedIn ?el .
+    BIND("Gene" AS ?type) BIND("via variant" AS ?path)
+  }
+  ?el rdfs:label ?label .
+}
+GROUP BY ?type ?el ?label ?path
+ORDER BY ?type DESC(?associations) ?label

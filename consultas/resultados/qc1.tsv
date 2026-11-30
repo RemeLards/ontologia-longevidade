@@ -1,0 +1,2162 @@
+type	label	path	associations	sources	minPValue	soTypes
+Gene	APOE	via variant	42	GWAS Catalog, LongevityMap		
+Gene	TP53	direct	22	LongevityMap		
+Gene	APOE	direct	20	LongevityMap		
+Gene	CDKN2B-AS1	via variant	16	GWAS Catalog, LongevityMap		
+Gene	ACE	via variant	12	LongevityMap		
+Gene	ACE	direct	12	LongevityMap		
+Gene	LPA	via variant	11	GWAS Catalog	0.000000000000000000000000000004	
+Gene	TOMM40	via variant	9	LongevityMap, GWAS Catalog		
+Gene	ATXN2	via variant	8	GWAS Catalog	0.00000000000003	
+Gene	FOXO3	direct	8	LongevityMap		
+Gene	IL6	via variant	8	GWAS Catalog, LongevityMap		
+Gene	APOC1	via variant	7	GWAS Catalog, LongevityMap		
+Gene	FOXO3	via variant	7	LongevityMap		
+Gene	TOMM40	direct	7	LongevityMap		
+Gene	FURIN	via variant	5	GWAS Catalog	0.0000000001	
+Gene	HSPA1A	direct	5	LongevityMap		
+Gene	IL6	direct	5	LongevityMap		
+Gene	PON1	via variant	5	LongevityMap		
+Gene	PON1	direct	5	LongevityMap		
+Gene	TP53	via variant	5	LongevityMap		
+Gene	AKT1	direct	4	LongevityMap		
+Gene	APOC1	direct	4	LongevityMap		
+Gene	APOC3	direct	4	LongevityMap		
+Gene	CETP	direct	4	LongevityMap		
+Gene	GULOP	via variant	4	GWAS Catalog	0.0000000006	
+Gene	HLA-DRB1	direct	4	LongevityMap		
+Gene	HSPA1L	direct	4	LongevityMap		
+Gene	HYKK	via variant	4	GWAS Catalog	0.00000000000000000000000002	
+Gene	IGF1R	via variant	4	LongevityMap		
+Gene	IGF1R	direct	4	LongevityMap		
+Gene	IL10	via variant	4	LongevityMap		
+Gene	IL10	direct	4	LongevityMap		
+Gene	KL	direct	4	LongevityMap		
+Gene	KL	via variant	4	LongevityMap		
+Gene	SEMA6D	via variant	4	GWAS Catalog	0.00000001	
+Gene	UBE4B	via variant	4	LongevityMap		
+Gene	UBE4B	direct	4	LongevityMap		
+Gene	WRN	via variant	4	GWAS Catalog, LongevityMap		
+Gene	YLPM1	via variant	4	GWAS Catalog	0.00000002	
+Gene	ADIPOQ	via variant	3	LongevityMap		
+Gene	ADIPOQ	direct	3	LongevityMap		
+Gene	APOC3	via variant	3	LongevityMap		
+Gene	CDH4	via variant	3	GWAS Catalog, LongevityMap		
+Gene	CETP	via variant	3	LongevityMap		
+Gene	CHRNA3	via variant	3	GWAS Catalog	0.0000000000000000000000000000002	
+Gene	CHRNA5	via variant	3	GWAS Catalog	0.00000000000006	
+Gene	FOXO1	direct	3	LongevityMap		
+Gene	GSTT1	direct	3	LongevityMap		
+Gene	HSPA1A	via variant	3	LongevityMap		
+Gene	HSPA1B	direct	3	LongevityMap		
+Gene	HSPA1L	via variant	3	LongevityMap		
+Gene	HTT	via variant	3	GWAS Catalog	0.000000006	
+Gene	IGF2R	via variant	3	GWAS Catalog, LongevityMap		
+Gene	KCNK3	via variant	3	GWAS Catalog	0.000000006	
+Gene	LDLR	via variant	3	GWAS Catalog	0.000000003	
+Gene	LINC01470	via variant	3	GWAS Catalog	0.000005	
+Gene	LINC02227	via variant	3	GWAS Catalog, LongevityMap		
+Gene	LRP1B	via variant	3	GWAS Catalog, LongevityMap		
+Gene	PPARG	direct	3	LongevityMap		
+Gene	PROX2	via variant	3	GWAS Catalog	0.00000002	
+Gene	SIRT1	direct	3	LongevityMap		
+Gene	SIRT3	direct	3	LongevityMap		
+Gene	SIRT3	via variant	3	LongevityMap		
+Gene	SOD2	via variant	3	LongevityMap		
+Gene	SOD2	direct	3	LongevityMap		
+Gene	TNF	direct	3	LongevityMap		
+Gene	TOX	via variant	3	GWAS Catalog, LongevityMap		
+Gene	UCP3	via variant	3	LongevityMap		
+Gene	UCP3	direct	3	LongevityMap		
+Gene	ABCC4	via variant	2	GWAS Catalog, LongevityMap		
+Gene	ADA	via variant	2	LongevityMap		
+Gene	ADA	direct	2	LongevityMap		
+Gene	ADIPOQ-AS1	via variant	2	LongevityMap		
+Gene	ADRB2	via variant	2	LongevityMap		
+Gene	ADRB2	direct	2	LongevityMap		
+Gene	AKT1	via variant	2	LongevityMap		
+Gene	APOB	direct	2	LongevityMap		
+Gene	ASIC2	via variant	2	GWAS Catalog, LongevityMap		
+Gene	ATM	via variant	2	LongevityMap		
+Gene	ATM	direct	2	LongevityMap		
+Gene	ATXN2-AS	via variant	2	GWAS Catalog	0.000000000001	
+Gene	BEND3	via variant	2	GWAS Catalog	0.00000004	
+Gene	BET1L	via variant	2	GWAS Catalog	0.000000006	
+Gene	CAMK4	via variant	2	GWAS Catalog, LongevityMap		
+Gene	CARS1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	CCDC171	via variant	2	GWAS Catalog	0.000003	
+Gene	CEP89	via variant	2	GWAS Catalog	0.0000004	
+Gene	CHLSN	via variant	2	GWAS Catalog, LongevityMap		
+Gene	CHRNA4	via variant	2	GWAS Catalog	0.00000002	
+Gene	CHRNB4	via variant	2	GWAS Catalog	0.000000002	
+Gene	CSMD1	via variant	2	GWAS Catalog	0.000003	
+Gene	DBT	direct	2	LongevityMap		
+Gene	DFFB	via variant	2	GWAS Catalog	0.000002	
+Gene	DLD	direct	2	LongevityMap		
+Gene	FOXO1	via variant	2	LongevityMap		
+Gene	HFE	via variant	2	LongevityMap		
+Gene	HFE	direct	2	LongevityMap		
+Gene	HLA-DQA1	direct	2	LongevityMap		
+Gene	HLA-DRB1	via variant	2	LongevityMap		
+Gene	IFNG	via variant	2	LongevityMap		
+Gene	IFNG	direct	2	LongevityMap		
+Gene	IGF2	direct	2	LongevityMap		
+Gene	IL6-AS1	via variant	2	LongevityMap		
+Gene	INS	direct	2	LongevityMap		
+Gene	IREB2	via variant	2	GWAS Catalog	0.00000000000000000000001	
+Gene	IRS2	via variant	2	LongevityMap		
+Gene	IRS2	direct	2	LongevityMap		
+Gene	LINC00299	via variant	2	GWAS Catalog, LongevityMap		
+Gene	LMNA	via variant	2	LongevityMap		
+Gene	LMNA	direct	2	LongevityMap		
+Gene	MAD1L1	via variant	2	GWAS Catalog	0.000001	
+Gene	MAGI3	via variant	2	GWAS Catalog	0.000000002	
+Gene	MARK4	via variant	2	GWAS Catalog	0.000000009	
+Gene	MC2R	via variant	2	GWAS Catalog	0.00000002	
+Gene	MLH1	direct	2	LongevityMap		
+Gene	MLH1	via variant	2	LongevityMap		
+Gene	MSANTD1	via variant	2	GWAS Catalog	0.0000006	
+Gene	MYL2	via variant	2	GWAS Catalog	0.00000000002	
+Gene	MYT1L	via variant	2	GWAS Catalog, LongevityMap		
+Gene	NCAM2	via variant	2	GWAS Catalog, LongevityMap		
+Gene	NR3C1	direct	2	LongevityMap		
+Gene	NR3C1	via variant	2	LongevityMap		
+Gene	NRDE2	via variant	2	GWAS Catalog	0.000000002	
+Gene	NRP1	via variant	2	GWAS Catalog	0.0000007	
+Gene	NRXN1	via variant	2	GWAS Catalog	0.000001	
+Gene	PGPEP1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	POU5F1	via variant	2	GWAS Catalog	0.0000000002	
+Gene	PSORS1C3	via variant	2	GWAS Catalog	0.0000000002	
+Gene	RABGAP1L	via variant	2	GWAS Catalog	0.00000002	
+Gene	RARB	via variant	2	GWAS Catalog, LongevityMap		
+Gene	RYR3	via variant	2	GWAS Catalog, LongevityMap		
+Gene	SERPINE1	direct	2	LongevityMap		
+Gene	SGK1	direct	2	LongevityMap		
+Gene	SIRT1	via variant	2	LongevityMap		
+Gene	SLC22A3	via variant	2	GWAS Catalog	0.000000000004	
+Gene	SNX29	via variant	2	GWAS Catalog	0.000006	
+Gene	SORCS1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	STEAP1B	via variant	2	LongevityMap		
+Gene	STK24	via variant	2	GWAS Catalog, LongevityMap		
+Gene	SVEP1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	TCF7L2	via variant	2	GWAS Catalog	0.000000000000000000000000000004	
+Gene	TERT	direct	2	LongevityMap		
+Gene	TGFA	via variant	2	GWAS Catalog, LongevityMap		
+Gene	TH	direct	2	LongevityMap		
+Gene	TNF	via variant	2	LongevityMap		
+Gene	TXNRD1	direct	2	LongevityMap		
+Gene	TXNRD1	via variant	2	LongevityMap		
+Gene	UBE2H-DT	via variant	2	GWAS Catalog	0.0000004	
+Gene	UCP2	direct	2	LongevityMap		
+Gene	UCP2	via variant	2	LongevityMap		
+Gene	WDR87BP	via variant	2	GWAS Catalog, LongevityMap		
+Gene	WRN	direct	2	LongevityMap		
+Gene	XDH	via variant	2	LongevityMap		
+Gene	XDH	direct	2	LongevityMap		
+Gene	ZBTB22	via variant	2	GWAS Catalog	0.000002	
+Gene	ZC3HC1	via variant	2	GWAS Catalog	0.0000004	
+Gene	ZW10	via variant	2	GWAS Catalog	0.0000000004	
+Gene	ABCC4	direct	1	LongevityMap		
+Gene	ABCC8	via variant	1	GWAS Catalog	0.000007	
+Gene	ABI2	via variant	1	GWAS Catalog	0.000002	
+Gene	ADA2	via variant	1	LongevityMap		
+Gene	ADA2	direct	1	LongevityMap		
+Gene	ADAMTSL1	via variant	1	LongevityMap		
+Gene	ADAMTSL1	direct	1	LongevityMap		
+Gene	ADARB1	via variant	1	LongevityMap		
+Gene	ADARB1	direct	1	LongevityMap		
+Gene	ADARB2	via variant	1	LongevityMap		
+Gene	ADARB2	direct	1	LongevityMap		
+Gene	ADGRB2	via variant	1	GWAS Catalog	0.000005	
+Gene	ADGRD1	via variant	1	GWAS Catalog	0.000001	
+Gene	ADGRL3	via variant	1	GWAS Catalog	0.000005	
+Gene	AFG1L	via variant	1	LongevityMap		
+Gene	AFG1L	direct	1	LongevityMap		
+Gene	AGER	direct	1	LongevityMap		
+Gene	AGER	via variant	1	LongevityMap		
+Gene	AGT	via variant	1	LongevityMap		
+Gene	AGT	direct	1	LongevityMap		
+Gene	AGTR1	direct	1	LongevityMap		
+Gene	AIF1	via variant	1	LongevityMap		
+Gene	AIF1	direct	1	LongevityMap		
+Gene	AKAP10	direct	1	LongevityMap		
+Gene	AKAP19	via variant	1	LongevityMap		
+Gene	AKR1B15	via variant	1	GWAS Catalog	0.000001	
+Gene	AKR1C3	via variant	1	GWAS Catalog	0.0000002	
+Gene	AKT1S1	direct	1	LongevityMap		
+Gene	AKT3	direct	1	LongevityMap		
+Gene	ALKBH8	via variant	1	GWAS Catalog	0.000007	
+Gene	AMACR	via variant	1	GWAS Catalog	0.0000001	
+Gene	ANGEL1	via variant	1	LongevityMap		
+Gene	ANGEL1	direct	1	LongevityMap		
+Gene	ANGPTL5	via variant	1	LongevityMap		
+Gene	ANK2	via variant	1	GWAS Catalog	0.000008	
+Gene	ANKRD20A9P	via variant	1	GWAS Catalog	0.00000004	
+Gene	ANKRD28	via variant	1	GWAS Catalog	0.000002	
+Gene	AOPEP	via variant	1	LongevityMap		
+Gene	AOPEP	direct	1	LongevityMap		
+Gene	AP5Z1	via variant	1	GWAS Catalog	0.00000003	
+Gene	APBA2	via variant	1	GWAS Catalog	0.00000001	
+Gene	APBB2	direct	1	LongevityMap		
+Gene	APBB2	via variant	1	LongevityMap		
+Gene	APOA1	direct	1	LongevityMap		
+Gene	APOA1	via variant	1	LongevityMap		
+Gene	APOA4	direct	1	LongevityMap		
+Gene	APOA4	via variant	1	LongevityMap		
+Gene	ARHGAP42	via variant	1	GWAS Catalog	0.000009	
+Gene	ARPP21	via variant	1	GWAS Catalog	0.000004	
+Gene	ASIC2	direct	1	LongevityMap		
+Gene	ASIC2-AS2	via variant	1	LongevityMap		
+Gene	ASMER1	via variant	1	LongevityMap		
+Gene	ATG101	direct	1	LongevityMap		
+Gene	ATG13	direct	1	LongevityMap		
+Gene	ATP2B1-AS1	via variant	1	LongevityMap		
+Gene	ATRIP	direct	1	LongevityMap		
+Gene	ATXN7L1	via variant	1	GWAS Catalog	0.000008	
+Gene	ATXN7L3B	via variant	1	LongevityMap		
+Gene	ATXN7L3B	direct	1	LongevityMap		
+Gene	B3GALT1	via variant	1	GWAS Catalog	0.000003	
+Gene	BABAM2	via variant	1	LongevityMap		
+Gene	BABAM2	direct	1	LongevityMap		
+Gene	BCL11A	via variant	1	GWAS Catalog	0.000001	
+Gene	BHLHE41	direct	1	LongevityMap		
+Gene	BICRA	via variant	1	GWAS Catalog	0.0000006	
+Gene	BIN2	via variant	1	GWAS Catalog	0.000002	
+Gene	BMPER	via variant	1	GWAS Catalog	0.000000000000008	
+Gene	BRAF	via variant	1	GWAS Catalog	0.000001	
+Gene	BRINP1	via variant	1	GWAS Catalog	0.000006	
+Gene	BSN	via variant	1	GWAS Catalog	0.0000006	
+Gene	BSN-AS1	via variant	1	GWAS Catalog	0.0000006	
+Gene	BTBD19	via variant	1	LongevityMap		
+Gene	BTBD19	direct	1	LongevityMap		
+Gene	BTBD9	via variant	1	LongevityMap		
+Gene	BTBD9	direct	1	LongevityMap		
+Gene	BTG3	via variant	1	LongevityMap		
+Gene	BTG3	direct	1	LongevityMap		
+Gene	BTNL2	direct	1	LongevityMap		
+Gene	C1QTNF3-AMACR	via variant	1	GWAS Catalog	0.0000001	
+Gene	C1QTNF7-AS1	via variant	1	GWAS Catalog	0.0000004	
+Gene	C2	direct	1	LongevityMap		
+Gene	C2	via variant	1	LongevityMap		
+Gene	C4B-AS1	via variant	1	LongevityMap		
+Gene	CACNA1C	direct	1	LongevityMap		
+Gene	CACNA1C	via variant	1	LongevityMap		
+Gene	CADM1	via variant	1	LongevityMap		
+Gene	CADM1	direct	1	LongevityMap		
+Gene	CADM2	via variant	1	GWAS Catalog	0.0000009	
+Gene	CAMK4	direct	1	LongevityMap		
+Gene	CAMTA1	direct	1	LongevityMap		
+Gene	CAMTA1	via variant	1	LongevityMap		
+Gene	CARD14	via variant	1	LongevityMap		
+Gene	CARS1	direct	1	LongevityMap		
+Gene	CASC15	via variant	1	GWAS Catalog	0.0000003	
+Gene	CASP5	direct	1	LongevityMap		
+Gene	CASP5	via variant	1	LongevityMap		
+Gene	CASP8	via variant	1	GWAS Catalog	0.00000002	
+Gene	CAST	via variant	1	LongevityMap		
+Gene	CCDC85A	via variant	1	LongevityMap		
+Gene	CCDC85A	direct	1	LongevityMap		
+Gene	CCDC88C	direct	1	LongevityMap		
+Gene	CCDC88C	via variant	1	LongevityMap		
+Gene	CCL5	direct	1	LongevityMap		
+Gene	CCL5	via variant	1	LongevityMap		
+Gene	CD226	via variant	1	GWAS Catalog	0.000005	
+Gene	CD46	via variant	1	GWAS Catalog	0.000002	
+Gene	CDH1	via variant	1	GWAS Catalog	0.000007	
+Gene	CDH4	direct	1	LongevityMap		
+Gene	CDK14	via variant	1	LongevityMap		
+Gene	CDK14	direct	1	LongevityMap		
+Gene	CDK6	via variant	1	LongevityMap		
+Gene	CDK6	direct	1	LongevityMap		
+Gene	CDKN1A	via variant	1	LongevityMap		
+Gene	CDKN1A	direct	1	LongevityMap		
+Gene	CDKN2B	direct	1	LongevityMap		
+Gene	CDKN2B	via variant	1	LongevityMap		
+Gene	CDKN2B-AS1	direct	1	LongevityMap		
+Gene	CDKN2C	direct	1	LongevityMap		
+Gene	CEACAM16-AS1	via variant	1	LongevityMap		
+Gene	CELF2	via variant	1	GWAS Catalog	0.00000003	
+Gene	CEMIP	via variant	1	GWAS Catalog	0.000007	
+Gene	CEMIP2	direct	1	LongevityMap		
+Gene	CEMIP2	via variant	1	LongevityMap		
+Gene	CEP128	direct	1	LongevityMap		
+Gene	CEP128	via variant	1	LongevityMap		
+Gene	CEP350	via variant	1	GWAS Catalog	0.000002	
+Gene	CERS1	direct	1	LongevityMap		
+Gene	CGNL1	via variant	1	LongevityMap		
+Gene	CGNL1	direct	1	LongevityMap		
+Gene	CHIT1	direct	1	LongevityMap		
+Gene	CHLSN	direct	1	LongevityMap		
+Gene	CHN2	via variant	1	GWAS Catalog	0.00001	
+Gene	CHST11	via variant	1	LongevityMap		
+Gene	CHST11	direct	1	LongevityMap		
+Gene	CLSTN2	via variant	1	LongevityMap		
+Gene	CLSTN2	direct	1	LongevityMap		
+Gene	CLYBL	direct	1	LongevityMap		
+Gene	CLYBL	via variant	1	LongevityMap		
+Gene	CMAHP	via variant	1	LongevityMap		
+Gene	CMAHP	direct	1	LongevityMap		
+Gene	CNKSR2	via variant	1	GWAS Catalog	0.000001	
+Gene	COL26A1	via variant	1	GWAS Catalog	0.000005	
+Gene	COL4A1	via variant	1	GWAS Catalog	0.00000008	
+Gene	COL5A1	via variant	1	GWAS Catalog	0.000001	
+Gene	CPB2	direct	1	LongevityMap		
+Gene	CPB2	via variant	1	LongevityMap		
+Gene	CRYBG1	via variant	1	GWAS Catalog	0.000001	
+Gene	CSE1L	via variant	1	GWAS Catalog	0.0000002	
+Gene	CSF1R	via variant	1	LongevityMap		
+Gene	CSF1R	direct	1	LongevityMap		
+Gene	CSMD3	direct	1	LongevityMap		
+Gene	CSMD3	via variant	1	LongevityMap		
+Gene	CSRNP3	via variant	1	GWAS Catalog	0.000009	
+Gene	CSRP3-AS1	via variant	1	GWAS Catalog	0.000001	
+Gene	CTNNA2	direct	1	LongevityMap		
+Gene	CTNNA2	via variant	1	LongevityMap		
+Gene	CTNNA3	direct	1	LongevityMap		
+Gene	CTNNA3	via variant	1	LongevityMap		
+Gene	CTNND2	via variant	1	LongevityMap		
+Gene	CTNND2	direct	1	LongevityMap		
+Gene	CUX2	via variant	1	GWAS Catalog	0.000000006	
+Gene	CXADR	via variant	1	LongevityMap		
+Gene	CYP19A1	via variant	1	LongevityMap		
+Gene	CYP19A1	direct	1	LongevityMap		
+Gene	CYP1B1	via variant	1	LongevityMap		
+Gene	CYP1B1	direct	1	LongevityMap		
+Gene	CYP51A1	via variant	1	GWAS Catalog	0.00000002	
+Gene	DCC	via variant	1	GWAS Catalog	0.000009	
+Gene	DCLRE1B	via variant	1	GWAS Catalog	0.000006	
+Gene	DCPS	direct	1	LongevityMap		
+Gene	DCPS	via variant	1	LongevityMap		
+Gene	DDX27	via variant	1	GWAS Catalog	0.0000004	
+Gene	DEF8	via variant	1	GWAS Catalog	0.000000000007	
+Gene	DELEC1	via variant	1	LongevityMap		
+Gene	DENND1B	via variant	1	GWAS Catalog	0.000002	
+Gene	DEPTOR	direct	1	LongevityMap		
+Gene	DHX8	via variant	1	LongevityMap		
+Gene	DLGAP5	direct	1	LongevityMap		
+Gene	DLGAP5	via variant	1	LongevityMap		
+Gene	DNAAF9	via variant	1	LongevityMap		
+Gene	DNAAF9	direct	1	LongevityMap		
+Gene	DOCK2	via variant	1	LongevityMap		
+Gene	DOCK2	direct	1	LongevityMap		
+Gene	DOCK8	direct	1	LongevityMap		
+Gene	DOCK8	via variant	1	LongevityMap		
+Gene	DPEP1	via variant	1	GWAS Catalog	0.0000002	
+Gene	DRD4	direct	1	LongevityMap		
+Gene	DRD4	via variant	1	LongevityMap		
+Gene	DSG1-AS1	via variant	1	LongevityMap		
+Gene	DSG1-AS1	direct	1	LongevityMap		
+Gene	DYRK1A	via variant	1	GWAS Catalog	0.000005	
+Gene	DZIP3	direct	1	LongevityMap		
+Gene	DZIP3	via variant	1	LongevityMap		
+Gene	EBF3	direct	1	LongevityMap		
+Gene	EBF3	via variant	1	LongevityMap		
+Gene	EBF3-AS1	via variant	1	LongevityMap		
+Gene	ECHS1	via variant	1	GWAS Catalog	0.0000000003	
+Gene	EEF1AKMT3	direct	1	LongevityMap		
+Gene	EEF1AKMT3	via variant	1	LongevityMap		
+Gene	EGFR	via variant	1	LongevityMap		
+Gene	EGFR	direct	1	LongevityMap		
+Gene	EGFR-AS1	via variant	1	LongevityMap		
+Gene	EIF4B	direct	1	LongevityMap		
+Gene	EIF4E	direct	1	LongevityMap		
+Gene	EIF4E3	direct	1	LongevityMap		
+Gene	EIF4E3	via variant	1	LongevityMap		
+Gene	EIF4EBP1	direct	1	LongevityMap		
+Gene	ENOX1	via variant	1	LongevityMap		
+Gene	ENOX1	direct	1	LongevityMap		
+Gene	EOGT-DT	via variant	1	GWAS Catalog	0.000004	
+Gene	EPB41L4B	direct	1	LongevityMap		
+Gene	EPB41L4B	via variant	1	LongevityMap		
+Gene	EPHB2	via variant	1	GWAS Catalog	0.000006	
+Gene	EQTN	direct	1	LongevityMap		
+Gene	EQTN	via variant	1	LongevityMap		
+Gene	ERC2	via variant	1	GWAS Catalog	0.000009	
+Gene	ERCC2	via variant	1	LongevityMap		
+Gene	ERCC2	direct	1	LongevityMap		
+Gene	ERGIC1	via variant	1	LongevityMap		
+Gene	ERGIC1	direct	1	LongevityMap		
+Gene	ESR1	direct	1	LongevityMap		
+Gene	ESRRG	via variant	1	LongevityMap		
+Gene	ESRRG	direct	1	LongevityMap		
+Gene	EXO1	via variant	1	LongevityMap		
+Gene	EXO1	direct	1	LongevityMap		
+Gene	EXOC3L2	via variant	1	GWAS Catalog	0.000000009	
+Gene	EYA1	via variant	1	GWAS Catalog	0.000001	
+Gene	F7	via variant	1	LongevityMap		
+Gene	F7	direct	1	LongevityMap		
+Gene	FAM13A	via variant	1	GWAS Catalog	0.0000002	
+Gene	FAM186B	via variant	1	GWAS Catalog	0.000007	
+Gene	FANK1	via variant	1	GWAS Catalog	0.000007	
+Gene	FAS	direct	1	LongevityMap		
+Gene	FAS	via variant	1	LongevityMap		
+Gene	FASTKD2	via variant	1	GWAS Catalog	0.000002	
+Gene	FBRSL1	via variant	1	GWAS Catalog	0.000006	
+Gene	FGD6	via variant	1	GWAS Catalog	0.000000008	
+Gene	FGF13	via variant	1	GWAS Catalog	0.0000005	
+Gene	FGFR1	direct	1	LongevityMap		
+Gene	FHIT	via variant	1	LongevityMap		
+Gene	FHIT	direct	1	LongevityMap		
+Gene	FLACC1	via variant	1	GWAS Catalog	0.00000002	
+Gene	FMO9P	via variant	1	GWAS Catalog	0.000008	
+Gene	FOXO4	direct	1	LongevityMap		
+Gene	FPGT-TNNI3K	via variant	1	GWAS Catalog	0.00000005	
+Gene	FTO	via variant	1	GWAS Catalog	0.000004	
+Gene	GABRB1	via variant	1	GWAS Catalog	0.000009	
+Gene	GABRB3	via variant	1	GWAS Catalog	0.000001	
+Gene	GATA4	via variant	1	LongevityMap		
+Gene	GATA4	direct	1	LongevityMap		
+Gene	GBA3	via variant	1	LongevityMap		
+Gene	GBA3	direct	1	LongevityMap		
+Gene	GBP6	via variant	1	GWAS Catalog	0.000009	
+Gene	GH1	direct	1	LongevityMap		
+Gene	GHRHR	direct	1	LongevityMap		
+Gene	GHRHR	via variant	1	LongevityMap		
+Gene	GHRL	via variant	1	LongevityMap		
+Gene	GHRL	direct	1	LongevityMap		
+Gene	GHRLOS	via variant	1	LongevityMap		
+Gene	GHSR	direct	1	LongevityMap		
+Gene	GHSR	via variant	1	LongevityMap		
+Gene	GPATCH1	via variant	1	GWAS Catalog	0.0000009	
+Gene	GPC6	direct	1	LongevityMap		
+Gene	GPR78	via variant	1	GWAS Catalog	0.0000002	
+Gene	GPX1	direct	1	LongevityMap		
+Gene	GPX1	via variant	1	LongevityMap		
+Gene	GRHL2	via variant	1	GWAS Catalog	0.000009	
+Gene	GSG1L	via variant	1	LongevityMap		
+Gene	GSG1L	direct	1	LongevityMap		
+Gene	GSR	direct	1	LongevityMap		
+Gene	GSTZ1	via variant	1	LongevityMap		
+Gene	GSTZ1	direct	1	LongevityMap		
+Gene	GUCY1A2	via variant	1	GWAS Catalog	0.000006	
+Gene	H2AX	direct	1	LongevityMap		
+Gene	H2BC5	via variant	1	GWAS Catalog	0.0000007	
+Gene	HAPLN1	via variant	1	GWAS Catalog	0.000008	
+Gene	HIF1A	direct	1	LongevityMap		
+Gene	HLA-A	via variant	1	GWAS Catalog	0.000007	
+Gene	HLA-B	via variant	1	GWAS Catalog	0.000006	
+Gene	HLA-DQA1	via variant	1	LongevityMap		
+Gene	HLA-DQB1	direct	1	LongevityMap		
+Gene	HLA-DQB1	via variant	1	LongevityMap		
+Gene	HMOX1	direct	1	LongevityMap		
+Gene	HMOX1	via variant	1	LongevityMap		
+Gene	HORMAD2	via variant	1	GWAS Catalog	0.000002	
+Gene	HP	direct	1	LongevityMap		
+Gene	HPCAL1	via variant	1	LongevityMap		
+Gene	HPCAL1	direct	1	LongevityMap		
+Gene	HRAS	direct	1	LongevityMap		
+Gene	HS3ST3B1	direct	1	LongevityMap		
+Gene	HS3ST3B1	via variant	1	LongevityMap		
+Gene	HS6ST3	via variant	1	GWAS Catalog	0.0000004	
+Gene	HSD17B12	via variant	1	GWAS Catalog	0.000000004	
+Gene	HSPA14	via variant	1	LongevityMap		
+Gene	HSPA14	direct	1	LongevityMap		
+Gene	HSPA1B	via variant	1	LongevityMap		
+Gene	HTR1F	direct	1	LongevityMap		
+Gene	HTR1F	via variant	1	LongevityMap		
+Gene	IGF2	via variant	1	LongevityMap		
+Gene	IGF2BP1	via variant	1	GWAS Catalog	0.000006	
+Gene	IGF2R	direct	1	LongevityMap		
+Gene	IL12A	direct	1	LongevityMap		
+Gene	IL12A-AS1	via variant	1	LongevityMap		
+Gene	IL18	via variant	1	LongevityMap		
+Gene	IL18	direct	1	LongevityMap		
+Gene	IL6R	via variant	1	GWAS Catalog	0.000002	
+Gene	IMMP2L	via variant	1	GWAS Catalog	0.000006	
+Gene	ING2-DT	via variant	1	LongevityMap		
+Gene	INKA2	via variant	1	GWAS Catalog	0.0000004	
+Gene	INSR	direct	1	LongevityMap		
+Gene	IP6K1	via variant	1	GWAS Catalog	0.0000000007	
+Gene	IQCE	via variant	1	GWAS Catalog	0.000009	
+Gene	IRF4	via variant	1	GWAS Catalog	0.00000000000000000000000008	
+Gene	ITGA1	via variant	1	LongevityMap		
+Gene	ITGA1	direct	1	LongevityMap		
+Gene	ITGB3	via variant	1	LongevityMap		
+Gene	ITGB3	direct	1	LongevityMap		
+Gene	JAZF1	via variant	1	GWAS Catalog	0.000004	
+Gene	JCAD	via variant	1	GWAS Catalog	0.000004	
+Gene	KALRN	via variant	1	GWAS Catalog	0.0000008	
+Gene	KAZN	via variant	1	GWAS Catalog	0.000004	
+Gene	KCTD1	via variant	1	LongevityMap		
+Gene	KCTD1	direct	1	LongevityMap		
+Gene	KIF13B	direct	1	LongevityMap		
+Gene	KIF13B	via variant	1	LongevityMap		
+Gene	KIF21B	via variant	1	GWAS Catalog	0.000003	
+Gene	KLRF1	direct	1	LongevityMap		
+Gene	KLRF1	via variant	1	LongevityMap		
+Gene	KSR2	via variant	1	GWAS Catalog	0.000008	
+Gene	LAMB2	via variant	1	GWAS Catalog	0.000007	
+Gene	LAMTOR2	direct	1	LongevityMap		
+Gene	LAMTOR3	direct	1	LongevityMap		
+Gene	LARGE1	direct	1	LongevityMap		
+Gene	LARGE1	via variant	1	LongevityMap		
+Gene	LDLRAD4	via variant	1	GWAS Catalog	0.0000009	
+Gene	LEFTY1	via variant	1	GWAS Catalog	0.000003	
+Gene	LGI2	via variant	1	GWAS Catalog	0.000008	
+Gene	LIMCH1	via variant	1	GWAS Catalog	0.000009	
+Gene	LINC00222	via variant	1	LongevityMap		
+Gene	LINC00276	via variant	1	LongevityMap		
+Gene	LINC00378	via variant	1	GWAS Catalog	0.000001	
+Gene	LINC00379	via variant	1	GWAS Catalog	0.000006	
+Gene	LINC00520	via variant	1	GWAS Catalog	0.000009	
+Gene	LINC00865	via variant	1	GWAS Catalog	0.00000003	
+Gene	LINC00881	via variant	1	GWAS Catalog	0.000007	
+Gene	LINC00970	via variant	1	GWAS Catalog	0.000007	
+Gene	LINC01091	via variant	1	LongevityMap		
+Gene	LINC01182	via variant	1	LongevityMap		
+Gene	LINC01182	direct	1	LongevityMap		
+Gene	LINC01234	direct	1	LongevityMap		
+Gene	LINC01234	via variant	1	LongevityMap		
+Gene	LINC01237	direct	1	LongevityMap		
+Gene	LINC01250	direct	1	LongevityMap		
+Gene	LINC01250	via variant	1	LongevityMap		
+Gene	LINC01258	via variant	1	LongevityMap		
+Gene	LINC01258	direct	1	LongevityMap		
+Gene	LINC01331	via variant	1	LongevityMap		
+Gene	LINC01418	via variant	1	GWAS Catalog	0.000009	
+Gene	LINC01524	via variant	1	GWAS Catalog	0.000005	
+Gene	LINC01600	via variant	1	GWAS Catalog	0.000003	
+Gene	LINC01638	via variant	1	GWAS Catalog	0.000007	
+Gene	LINC01755	via variant	1	GWAS Catalog	0.000004	
+Gene	LINC01833	via variant	1	GWAS Catalog	0.000006	
+Gene	LINC02008	via variant	1	GWAS Catalog	0.00000009	
+Gene	LINC02032	via variant	1	LongevityMap		
+Gene	LINC02032	direct	1	LongevityMap		
+Gene	LINC02045	direct	1	LongevityMap		
+Gene	LINC02045	via variant	1	LongevityMap		
+Gene	LINC02226	via variant	1	LongevityMap		
+Gene	LINC02227	direct	1	LongevityMap		
+Gene	LINC02296	via variant	1	GWAS Catalog	0.000004	
+Gene	LINC02300	via variant	1	GWAS Catalog	0.000001	
+Gene	LINC02360	via variant	1	LongevityMap		
+Gene	LINC02391	direct	1	LongevityMap		
+Gene	LINC02391	via variant	1	LongevityMap		
+Gene	LINC02463	direct	1	LongevityMap		
+Gene	LINC02463	via variant	1	LongevityMap		
+Gene	LINC02511	via variant	1	GWAS Catalog	0.000005	
+Gene	LINC02513	via variant	1	GWAS Catalog	0.00000004	
+Gene	LINC02516	via variant	1	GWAS Catalog	0.000009	
+Gene	LINC02520	via variant	1	GWAS Catalog	0.00000007	
+Gene	LINC02521	via variant	1	GWAS Catalog	0.000003	
+Gene	LINC02540	via variant	1	GWAS Catalog	0.000004	
+Gene	LINC02616	via variant	1	LongevityMap		
+Gene	LINC02694	via variant	1	GWAS Catalog	0.000002	
+Gene	LINC02715	via variant	1	LongevityMap		
+Gene	LINC02755	via variant	1	GWAS Catalog	0.000005	
+Gene	LINC02787	via variant	1	LongevityMap		
+Gene	LINC02864	via variant	1	LongevityMap		
+Gene	LINC03082	via variant	1	GWAS Catalog	0.000004	
+Gene	LINC03121	via variant	1	GWAS Catalog	0.0000003	
+Gene	LINGO2	direct	1	LongevityMap		
+Gene	LINGO2	via variant	1	LongevityMap		
+Gene	LITAF	via variant	1	GWAS Catalog	0.000009	
+Gene	LLGL2	via variant	1	GWAS Catalog	0.000003	
+Gene	LMCD1-AS1	via variant	1	GWAS Catalog	0.000003	
+Gene	LMX1B	direct	1	LongevityMap		
+Gene	LPAL2	via variant	1	GWAS Catalog	0.00000000004	
+Gene	LPL	via variant	1	GWAS Catalog	0.0000000008	
+Gene	LPP	via variant	1	GWAS Catalog	0.0000007	
+Gene	LRP1B	direct	1	LongevityMap		
+Gene	LRRC4C	via variant	1	GWAS Catalog	0.000001	
+Gene	LRRFIP1	via variant	1	GWAS Catalog	0.0000002	
+Gene	LSM3	via variant	1	GWAS Catalog	0.000003	
+Gene	LY6G6F	direct	1	LongevityMap		
+Gene	LY6G6F	via variant	1	LongevityMap		
+Gene	LY86	via variant	1	LongevityMap		
+Gene	LY86	direct	1	LongevityMap		
+Gene	LY86-AS1	via variant	1	LongevityMap		
+Gene	LYN	via variant	1	LongevityMap		
+Gene	LYN	direct	1	LongevityMap		
+Gene	LYPLAL1	direct	1	LongevityMap		
+Gene	LYPLAL1	via variant	1	LongevityMap		
+Gene	MACC1-OT1	via variant	1	LongevityMap		
+Gene	MAP3K20	via variant	1	GWAS Catalog	0.000001	
+Gene	MAP3K20-AS1	via variant	1	GWAS Catalog	0.000001	
+Gene	MAP3K7	direct	1	LongevityMap		
+Gene	MAP3K7	via variant	1	LongevityMap		
+Gene	MAPKAP1	direct	1	LongevityMap		
+Gene	MAPKAP1	via variant	1	GWAS Catalog	0.000003	
+Gene	MATN4	via variant	1	GWAS Catalog	0.000006	
+Gene	MEF2C	via variant	1	GWAS Catalog	0.000008	
+Gene	MEF2C-AS2	via variant	1	GWAS Catalog	0.000008	
+Gene	MEFV	via variant	1	LongevityMap		
+Gene	MEFV	direct	1	LongevityMap		
+Gene	METTL1	direct	1	LongevityMap		
+Gene	METTL1	via variant	1	LongevityMap		
+Gene	MFRP	via variant	1	GWAS Catalog	0.0000000000000002	
+Gene	MGST3	via variant	1	GWAS Catalog	0.000004	
+Gene	MINDY2-DT	via variant	1	GWAS Catalog	0.000002	
+Gene	MIR1915HG	via variant	1	GWAS Catalog	0.000005	
+Gene	MIR4432HG	via variant	1	GWAS Catalog	0.000003	
+Gene	MIR4500HG	direct	1	LongevityMap		
+Gene	MIR4500HG	via variant	1	LongevityMap		
+Gene	MIR4713HG	via variant	1	LongevityMap		
+Gene	MIR670HG	via variant	1	GWAS Catalog	0.00000002	
+Gene	MLST8	direct	1	LongevityMap		
+Gene	MRPS14	via variant	1	GWAS Catalog	0.0000003	
+Gene	MRTFA	via variant	1	LongevityMap		
+Gene	MRTFA	direct	1	LongevityMap		
+Gene	MSANTD7	via variant	1	LongevityMap		
+Gene	MST1R	via variant	1	GWAS Catalog	0.0000002	
+Gene	MSTN	via variant	1	LongevityMap		
+Gene	MSTN	direct	1	LongevityMap		
+Gene	MT-ATP8	via variant	1	LongevityMap		
+Gene	MT-ATP8	direct	1	LongevityMap		
+Gene	MT-ND2	via variant	1	LongevityMap		
+Gene	MT-ND2	direct	1	LongevityMap		
+Gene	MT-ND5	direct	1	LongevityMap		
+Gene	MT-ND5	via variant	1	LongevityMap		
+Gene	MT1A	via variant	1	LongevityMap		
+Gene	MT1A	direct	1	LongevityMap		
+Gene	MT2A	via variant	1	LongevityMap		
+Gene	MT2A	direct	1	LongevityMap		
+Gene	MTHFD1	via variant	1	GWAS Catalog	0.0000001	
+Gene	MTOR	direct	1	LongevityMap		
+Gene	MTR	direct	1	LongevityMap		
+Gene	MTR	via variant	1	LongevityMap		
+Gene	MTTP	via variant	1	LongevityMap		
+Gene	MTTP	direct	1	LongevityMap		
+Gene	MUC22	via variant	1	GWAS Catalog	0.000006	
+Gene	MYO5B	via variant	1	GWAS Catalog	0.00000005	
+Gene	MYO9B	via variant	1	LongevityMap		
+Gene	MYO9B	direct	1	LongevityMap		
+Gene	MYT1L	direct	1	LongevityMap		
+Gene	NAA25	via variant	1	GWAS Catalog	0.0000000001	
+Gene	NAV2	via variant	1	LongevityMap		
+Gene	NAV2	direct	1	LongevityMap		
+Gene	NBEA	via variant	1	LongevityMap		
+Gene	NBEA	direct	1	LongevityMap		
+Gene	NCAM2	direct	1	LongevityMap		
+Gene	NDUFS1	direct	1	LongevityMap		
+Gene	NDUFS1	via variant	1	LongevityMap		
+Gene	NEK5	via variant	1	GWAS Catalog	0.000007	
+Gene	NFIA	via variant	1	GWAS Catalog	0.000007	
+Gene	NFIA-AS2	via variant	1	GWAS Catalog	0.000007	
+Gene	NFKB1	direct	1	LongevityMap		
+Gene	NFKB1	via variant	1	LongevityMap		
+Gene	NHERF2	direct	1	LongevityMap		
+Gene	NLGN1	via variant	1	GWAS Catalog	0.000007	
+Gene	NLRC5	direct	1	LongevityMap		
+Gene	NLRC5	via variant	1	LongevityMap		
+Gene	NNMT	via variant	1	LongevityMap		
+Gene	NOL4L	via variant	1	GWAS Catalog	0.00000004	
+Gene	NOS1	via variant	1	LongevityMap		
+Gene	NOS1	direct	1	LongevityMap		
+Gene	NR2F2-AS1	via variant	1	LongevityMap		
+Gene	NR2F2-AS1	direct	1	LongevityMap		
+Gene	NRXN1-DT	via variant	1	GWAS Catalog	0.000003	
+Gene	NT5DC1	direct	1	LongevityMap		
+Gene	NT5DC1	via variant	1	LongevityMap		
+Gene	NTHL1	via variant	1	GWAS Catalog	0.000001	
+Gene	NXPE3	via variant	1	GWAS Catalog	0.000008	
+Gene	OBI1-AS1	direct	1	LongevityMap		
+Gene	OBI1-AS1	via variant	1	LongevityMap		
+Gene	OGDH	direct	1	LongevityMap		
+Gene	OGDH	via variant	1	LongevityMap		
+Gene	OR56A1	via variant	1	LongevityMap		
+Gene	OTUD7A	via variant	1	GWAS Catalog	0.000007	
+Gene	PAMR1	via variant	1	GWAS Catalog	0.000001	
+Gene	PARVB	via variant	1	GWAS Catalog	0.00000003	
+Gene	PARVG	via variant	1	LongevityMap		
+Gene	PARVG	direct	1	LongevityMap		
+Gene	PAX4	via variant	1	LongevityMap		
+Gene	PAX4	direct	1	LongevityMap		
+Gene	PCNX2	direct	1	LongevityMap		
+Gene	PCNX2	via variant	1	LongevityMap		
+Gene	PCSK1	via variant	1	LongevityMap		
+Gene	PCSK1	direct	1	LongevityMap		
+Gene	PDE10A	via variant	1	GWAS Catalog	0.000006	
+Gene	PDE3A	via variant	1	GWAS Catalog	0.000001	
+Gene	PDE4B	via variant	1	GWAS Catalog	0.000008	
+Gene	PELI2	via variant	1	GWAS Catalog	0.0000009	
+Gene	PFKM	via variant	1	GWAS Catalog	0.000008	
+Gene	PGGT1B	via variant	1	GWAS Catalog	0.000009	
+Gene	PGPEP1	direct	1	LongevityMap		
+Gene	PHIP	via variant	1	GWAS Catalog	0.000009	
+Gene	PHYHIP	via variant	1	LongevityMap		
+Gene	PHYHIP	direct	1	LongevityMap		
+Gene	PICALM	direct	1	LongevityMap		
+Gene	PIK3AP1	via variant	1	GWAS Catalog	0.000006	
+Gene	PIK3CA	direct	1	LongevityMap		
+Gene	PINX1	via variant	1	GWAS Catalog	0.000001	
+Gene	PITPNM3	via variant	1	LongevityMap		
+Gene	PITPNM3	direct	1	LongevityMap		
+Gene	PKD1L2	via variant	1	GWAS Catalog	0.0000005	
+Gene	PKD2L1	via variant	1	GWAS Catalog	0.000002	
+Gene	PKHD1	via variant	1	GWAS Catalog	0.000004	
+Gene	PKNOX2	direct	1	LongevityMap		
+Gene	PKNOX2	via variant	1	LongevityMap		
+Gene	PLB1	via variant	1	LongevityMap		
+Gene	PLEKHA7	via variant	1	LongevityMap		
+Gene	PLEKHA7	direct	1	LongevityMap		
+Gene	PLXNA4	via variant	1	LongevityMap		
+Gene	PLXNA4	direct	1	LongevityMap		
+Gene	PLXNB2	via variant	1	GWAS Catalog	0.000005	
+Gene	PMF1	via variant	1	GWAS Catalog	0.000001	
+Gene	PMF1-BGLAP	via variant	1	GWAS Catalog	0.000001	
+Gene	POGZ	via variant	1	GWAS Catalog	0.000003	
+Gene	POLB	direct	1	LongevityMap		
+Gene	POLB	via variant	1	LongevityMap		
+Gene	POLDIP3	direct	1	LongevityMap		
+Gene	POLR2KP1	via variant	1	GWAS Catalog	0.000007	
+Gene	POM121C	via variant	1	GWAS Catalog	0.000001	
+Gene	POR	via variant	1	GWAS Catalog	0.00000005	
+Gene	POT1	direct	1	LongevityMap		
+Gene	PPARG	via variant	1	LongevityMap		
+Gene	PPARGC1A	direct	1	LongevityMap		
+Gene	PPP1R14C	via variant	1	GWAS Catalog	0.000002	
+Gene	PPP1R26-AS1	via variant	1	LongevityMap		
+Gene	PPP1R26-AS1	direct	1	LongevityMap		
+Gene	PPP2R2B	via variant	1	LongevityMap		
+Gene	PPP2R2B	direct	1	LongevityMap		
+Gene	PPP2R2C	via variant	1	LongevityMap		
+Gene	PPP2R2C	direct	1	LongevityMap		
+Gene	PRANCR	via variant	1	LongevityMap		
+Gene	PRDM16	via variant	1	GWAS Catalog	0.0000004	
+Gene	PREX1	via variant	1	LongevityMap		
+Gene	PREX1	direct	1	LongevityMap		
+Gene	PRICKLE2	via variant	1	GWAS Catalog	0.000007	
+Gene	PRIM2	via variant	1	GWAS Catalog	0.000004	
+Gene	PRKCA	direct	1	LongevityMap		
+Gene	PRKD3	via variant	1	GWAS Catalog	0.00000003	
+Gene	PRKN	direct	1	LongevityMap		
+Gene	PRKN	via variant	1	LongevityMap		
+Gene	PROM1	direct	1	LongevityMap		
+Gene	PROM1	via variant	1	LongevityMap		
+Gene	PRPF40B	via variant	1	GWAS Catalog	0.000007	
+Gene	PRR27	via variant	1	GWAS Catalog	0.000008	
+Gene	PRR5	direct	1	LongevityMap		
+Gene	PRR5L	direct	1	LongevityMap		
+Gene	PRSS51	via variant	1	GWAS Catalog	0.000008	
+Gene	PSD3	via variant	1	GWAS Catalog	0.000004	
+Gene	PSORS1C1	via variant	1	GWAS Catalog	0.000005	
+Gene	PTAR1	direct	1	LongevityMap		
+Gene	PTAR1	via variant	1	LongevityMap		
+Gene	PTPN11	via variant	1	GWAS Catalog	0.0000000001	
+Gene	PTPRD	via variant	1	GWAS Catalog	0.000005	
+Gene	RAD23B	direct	1	LongevityMap		
+Gene	RAD23B	via variant	1	LongevityMap		
+Gene	RAD51B	via variant	1	LongevityMap		
+Gene	RAD51B	direct	1	LongevityMap		
+Gene	RAD51D	direct	1	LongevityMap		
+Gene	RAD51D	via variant	1	LongevityMap		
+Gene	RAD52	direct	1	LongevityMap		
+Gene	RAD52	via variant	1	LongevityMap		
+Gene	RAMP1	via variant	1	GWAS Catalog	0.000007	
+Gene	RAPH1	via variant	1	GWAS Catalog	0.000002	
+Gene	RARB	direct	1	LongevityMap		
+Gene	RB1CC1	direct	1	LongevityMap		
+Gene	RBFOX1	via variant	1	GWAS Catalog	0.0000008	
+Gene	RBFOX2	via variant	1	GWAS Catalog	0.000007	
+Gene	RBM47	via variant	1	GWAS Catalog	0.000006	
+Gene	RC3H1	via variant	1	GWAS Catalog	0.00000002	
+Gene	REEP5	via variant	1	GWAS Catalog	0.000007	
+Gene	RETREG1	via variant	1	GWAS Catalog	0.000007	
+Gene	REXO6P	direct	1	LongevityMap		
+Gene	REXO6P	via variant	1	LongevityMap		
+Gene	RFX3	via variant	1	GWAS Catalog	0.0000001	
+Gene	RGS12	via variant	1	GWAS Catalog	0.0000007	
+Gene	RHEB	direct	1	LongevityMap		
+Gene	RHOA	direct	1	LongevityMap		
+Gene	RICTOR	direct	1	LongevityMap		
+Gene	RIMBP2	via variant	1	GWAS Catalog	0.00000001	
+Gene	RNF145	direct	1	LongevityMap		
+Gene	RNF145	via variant	1	LongevityMap		
+Gene	RNR2	direct	1	LongevityMap		
+Gene	RNR2	via variant	1	LongevityMap		
+Gene	ROBO2	via variant	1	GWAS Catalog	0.000008	
+Gene	ROCR	via variant	1	LongevityMap		
+Gene	ROCR	direct	1	LongevityMap		
+Gene	ROPN1L	via variant	1	GWAS Catalog	0.000008	
+Gene	RP1	via variant	1	GWAS Catalog	0.0000006	
+Gene	RPA3	via variant	1	GWAS Catalog	0.000003	
+Gene	RPS2P36	via variant	1	GWAS Catalog	0.000006	
+Gene	RPS6	direct	1	LongevityMap		
+Gene	RPS6KB1	direct	1	LongevityMap		
+Gene	RPTOR	direct	1	LongevityMap		
+Gene	RRAGA	direct	1	LongevityMap		
+Gene	RRAGB	direct	1	LongevityMap		
+Gene	RRAGC	direct	1	LongevityMap		
+Gene	RRAGD	direct	1	LongevityMap		
+Gene	RRS1-DT	via variant	1	GWAS Catalog	0.000006	
+Gene	RUFY3	via variant	1	GWAS Catalog	0.000002	
+Gene	RUNX3	direct	1	LongevityMap		
+Gene	RUNX3	via variant	1	LongevityMap		
+Gene	RYR3	direct	1	LongevityMap		
+Gene	SAMD4A	via variant	1	GWAS Catalog	0.000004	
+Gene	SARNP	via variant	1	GWAS Catalog	0.000002	
+Gene	SAXO1	via variant	1	LongevityMap		
+Gene	SCN2B	via variant	1	GWAS Catalog	0.000006	
+Gene	SCP2D1-AS1	via variant	1	LongevityMap		
+Gene	SCP2D1-AS1	direct	1	LongevityMap		
+Gene	SDAD1	via variant	1	GWAS Catalog	0.000001	
+Gene	SDC4	via variant	1	LongevityMap		
+Gene	SDC4	direct	1	LongevityMap		
+Gene	SEMA3F	via variant	1	GWAS Catalog	0.000004	
+Gene	SEMA4A	direct	1	LongevityMap		
+Gene	SEMA6A	via variant	1	LongevityMap		
+Gene	SEMA6A	direct	1	LongevityMap		
+Gene	SERPINB9P1	via variant	1	GWAS Catalog	0.000001	
+Gene	SERPINC1	via variant	1	GWAS Catalog	0.0000001	
+Gene	SERPINE1	via variant	1	LongevityMap		
+Gene	SFI1	via variant	1	GWAS Catalog	0.000004	
+Gene	SGK3	direct	1	LongevityMap		
+Gene	SGSH	via variant	1	LongevityMap		
+Gene	SGSH	direct	1	LongevityMap		
+Gene	SH2B3	via variant	1	GWAS Catalog	0.00000004	
+Gene	SH2D4A	via variant	1	LongevityMap		
+Gene	SH2D4A	direct	1	LongevityMap		
+Gene	SH3BP5	via variant	1	GWAS Catalog	0.000007	
+Gene	SHROOM3	via variant	1	GWAS Catalog	0.000007	
+Gene	SIRT6	direct	1	LongevityMap		
+Gene	SIRT6	via variant	1	LongevityMap		
+Gene	SIVA1	via variant	1	LongevityMap		
+Gene	SLC12A1	via variant	1	GWAS Catalog	0.000005	
+Gene	SLC14A2	via variant	1	GWAS Catalog	0.000001	
+Gene	SLC22A1	via variant	1	GWAS Catalog	0.0000009	
+Gene	SLC22A2	via variant	1	GWAS Catalog	0.00000004	
+Gene	SLC25A21	via variant	1	LongevityMap		
+Gene	SLC25A21	direct	1	LongevityMap		
+Gene	SLC25A27	direct	1	LongevityMap		
+Gene	SLC25A27	via variant	1	LongevityMap		
+Gene	SLC38A10	via variant	1	GWAS Catalog	0.000001	
+Gene	SLC39A11	via variant	1	GWAS Catalog	0.000008	
+Gene	SLC4A4	via variant	1	LongevityMap		
+Gene	SLC4A4	direct	1	LongevityMap		
+Gene	SLC6A4	direct	1	LongevityMap		
+Gene	SLC6A7	via variant	1	LongevityMap		
+Gene	SLC6A7	direct	1	LongevityMap		
+Gene	SMAD7	via variant	1	GWAS Catalog	0.0000002	
+Gene	SNAP25-AS1	via variant	1	LongevityMap		
+Gene	SNAP25-AS1	direct	1	LongevityMap		
+Gene	SNPH	via variant	1	GWAS Catalog	0.000008	
+Gene	SOCS2	via variant	1	LongevityMap		
+Gene	SOCS2	direct	1	LongevityMap		
+Gene	SORCS1	direct	1	LongevityMap		
+Gene	SORCS2	via variant	1	LongevityMap		
+Gene	SORCS2	direct	1	LongevityMap		
+Gene	SOX6	via variant	1	GWAS Catalog	0.000003	
+Gene	SP110	via variant	1	GWAS Catalog	0.000002	
+Gene	SPINT1	via variant	1	GWAS Catalog	0.000002	
+Gene	SPOCK1	via variant	1	GWAS Catalog	0.000005	
+Gene	SREBF1	direct	1	LongevityMap		
+Gene	SRP19	via variant	1	GWAS Catalog	0.000007	
+Gene	SSPN	via variant	1	LongevityMap		
+Gene	SSPN-AS1	via variant	1	LongevityMap		
+Gene	SSTR3	direct	1	LongevityMap		
+Gene	STAU1	via variant	1	GWAS Catalog	0.00000007	
+Gene	STK10	via variant	1	GWAS Catalog	0.000009	
+Gene	STK24	direct	1	LongevityMap		
+Gene	STON1-GTF2A1L	via variant	1	GWAS Catalog	0.000001	
+Gene	SULT1A1	direct	1	LongevityMap		
+Gene	SULT1A1	via variant	1	LongevityMap		
+Gene	SUMF1	via variant	1	LongevityMap		
+Gene	SUMF1	direct	1	LongevityMap		
+Gene	SUSD1	via variant	1	GWAS Catalog	0.000008	
+Gene	SUV39H2-DT	via variant	1	LongevityMap		
+Gene	SVEP1	direct	1	LongevityMap		
+Gene	SYNE1	direct	1	LongevityMap		
+Gene	SYNE1	via variant	1	LongevityMap		
+Gene	SYT13	direct	1	LongevityMap		
+Gene	SYT13	via variant	1	LongevityMap		
+Gene	SYT16	via variant	1	GWAS Catalog	0.000009	
+Gene	TAFA1	via variant	1	GWAS Catalog	0.000003	
+Gene	TAFA5	direct	1	LongevityMap		
+Gene	TAFA5	via variant	1	LongevityMap		
+Gene	TANGO6	via variant	1	GWAS Catalog	0.000003	
+Gene	TAP2	via variant	1	GWAS Catalog	0.000007	
+Gene	TAS2R16	direct	1	LongevityMap		
+Gene	TBC1D22A	via variant	1	GWAS Catalog	0.000001	
+Gene	TBL1XR1	direct	1	LongevityMap		
+Gene	TBL1XR1	via variant	1	LongevityMap		
+Gene	TBXAS1	direct	1	LongevityMap		
+Gene	TBXAS1	via variant	1	LongevityMap		
+Gene	TCERG1L	via variant	1	GWAS Catalog	0.000002	
+Gene	TCP11L2	via variant	1	GWAS Catalog	0.000004	
+Gene	TDRD6-AS1	via variant	1	LongevityMap		
+Gene	TENM4	direct	1	LongevityMap		
+Gene	TENM4	via variant	1	LongevityMap		
+Gene	TENT4B	direct	1	LongevityMap		
+Gene	TENT4B	via variant	1	LongevityMap		
+Gene	TERC	direct	1	LongevityMap		
+Gene	TERT	via variant	1	LongevityMap		
+Gene	TGFA	direct	1	LongevityMap		
+Gene	TGFB1	via variant	1	LongevityMap		
+Gene	TGFB1	direct	1	LongevityMap		
+Gene	THSD7B	direct	1	LongevityMap		
+Gene	THSD7B	via variant	1	LongevityMap		
+Gene	TLK2	via variant	1	GWAS Catalog	0.00000000000000000005	
+Gene	TLR4	direct	1	LongevityMap		
+Gene	TLR4	via variant	1	LongevityMap		
+Gene	TMC3-AS1	via variant	1	GWAS Catalog	0.000009	
+Gene	TMED10	via variant	1	GWAS Catalog	0.000007	
+Gene	TMED8	via variant	1	GWAS Catalog	0.000003	
+Gene	TMEM151B	direct	1	LongevityMap		
+Gene	TMEM151B	via variant	1	LongevityMap		
+Gene	TMEM220-AS1	via variant	1	LongevityMap		
+Gene	TMEM43	via variant	1	GWAS Catalog	0.00000004	
+Gene	TMF1	via variant	1	GWAS Catalog	0.000004	
+Gene	TMTC1	via variant	1	GWAS Catalog	0.000008	
+Gene	TNFRSF11A	direct	1	LongevityMap		
+Gene	TNFRSF11A	via variant	1	LongevityMap		
+Gene	TNFSF8	via variant	1	LongevityMap		
+Gene	TNFSF8	direct	1	LongevityMap		
+Gene	TNNI3K	via variant	1	GWAS Catalog	0.00000005	
+Gene	TOP3A	via variant	1	GWAS Catalog	0.000008	
+Gene	TOX	direct	1	LongevityMap		
+Gene	TOX3	via variant	1	GWAS Catalog	0.00000001	
+Gene	TPM4	via variant	1	GWAS Catalog	0.000001	
+Gene	TRIM25	via variant	1	LongevityMap		
+Gene	TRIM25	direct	1	LongevityMap		
+Gene	TRIM71	via variant	1	GWAS Catalog	0.000002	
+Gene	TRPC6	via variant	1	LongevityMap		
+Gene	TRPM3	via variant	1	GWAS Catalog	0.000001	
+Gene	TSC1	direct	1	LongevityMap		
+Gene	TSC2	direct	1	LongevityMap		
+Gene	TSFM	via variant	1	LongevityMap		
+Gene	TSFM	direct	1	LongevityMap		
+Gene	TSPAN8	via variant	1	GWAS Catalog	0.000008	
+Gene	TTC27	via variant	1	LongevityMap		
+Gene	TTC27	direct	1	LongevityMap		
+Gene	TTC6	direct	1	LongevityMap		
+Gene	TTC6	via variant	1	LongevityMap		
+Gene	TTR	direct	1	LongevityMap		
+Gene	TTR	via variant	1	LongevityMap		
+Gene	TUSC3	direct	1	LongevityMap		
+Gene	TUSC3	via variant	1	LongevityMap		
+Gene	TWSG1	via variant	1	GWAS Catalog	0.000007	
+Gene	TXNRD1-AS1	via variant	1	LongevityMap		
+Gene	TYR	via variant	1	GWAS Catalog	0.0000000000008	
+Gene	UBE2H	via variant	1	LongevityMap		
+Gene	UBE2H	direct	1	LongevityMap		
+Gene	UCP1	via variant	1	LongevityMap		
+Gene	UCP1	direct	1	LongevityMap		
+Gene	ULK1	direct	1	LongevityMap		
+Gene	UMAD1	via variant	1	GWAS Catalog	0.000003	
+Gene	UPP2	via variant	1	LongevityMap		
+Gene	USP2-AS1	via variant	1	GWAS Catalog	0.00000003	
+Gene	UVSSA	via variant	1	GWAS Catalog	0.000001	
+Gene	VAMP5	via variant	1	GWAS Catalog	0.000002	
+Gene	VASH1-DT	via variant	1	LongevityMap		
+Gene	VEGFA	direct	1	LongevityMap		
+Gene	VHRT	via variant	1	GWAS Catalog	0.00000000002	
+Gene	VPS33B	via variant	1	GWAS Catalog	0.000006	
+Gene	VPS33B-DT	via variant	1	GWAS Catalog	0.000006	
+Gene	VWA5A	via variant	1	GWAS Catalog	0.000002	
+Gene	WDR72	direct	1	LongevityMap		
+Gene	WDR72	via variant	1	LongevityMap		
+Gene	WFS1	via variant	1	GWAS Catalog	0.0000002	
+Gene	WNT3	via variant	1	LongevityMap		
+Gene	WWOX	direct	1	LongevityMap		
+Gene	WWOX	via variant	1	LongevityMap		
+Gene	XKR6	via variant	1	LongevityMap		
+Gene	XKR6	direct	1	LongevityMap		
+Gene	XRCC5	direct	1	LongevityMap		
+Gene	XRCC5	via variant	1	LongevityMap		
+Gene	YTHDF2	direct	1	LongevityMap		
+Gene	YWHAG	direct	1	LongevityMap		
+Gene	YY1	direct	1	LongevityMap		
+Gene	ZBTB20	direct	1	LongevityMap		
+Gene	ZBTB20	via variant	1	LongevityMap		
+Gene	ZCCHC4	via variant	1	GWAS Catalog	0.0000003	
+Gene	ZFP69B	via variant	1	GWAS Catalog	0.000003	
+Gene	ZFYVE28	via variant	1	GWAS Catalog	0.000002	
+Gene	ZNF277	via variant	1	GWAS Catalog	0.000007	
+Gene	ZNF385D	via variant	1	GWAS Catalog	0.000002	
+Gene	ZNF516	via variant	1	GWAS Catalog	0.000001	
+Gene	ZNFX1	via variant	1	GWAS Catalog	0.0000004	
+Gene	ZPLD1	via variant	1	LongevityMap		
+Gene	ZWINT	direct	1	LongevityMap		
+Gene	ZWINT	via variant	1	LongevityMap		
+Variant	rs429358	direct	21	GWAS Catalog, LongevityMap		SO:0001583
+Variant	E2/E3/E4	direct	13	LongevityMap		
+Variant	I/D	direct	11	LongevityMap		
+Variant	rs2075650	direct	8	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs4420638	direct	7	GWAS Catalog, LongevityMap		SO:0001628 SO:0001624
+Variant	rs7412	direct	7	GWAS Catalog, LongevityMap		SO:0001583
+Variant	rs7137828	direct	6	GWAS Catalog	0.00000000000003	SO:0001627
+Variant	rs10455872	direct	5	GWAS Catalog	0.000000000000000000000000000004	SO:0001627
+Variant	rs1556516	direct	5	GWAS Catalog	0.00000000000000000001	SO:0001627
+Variant	rs55730499	direct	5	GWAS Catalog	0.000000000000000002	SO:0001627
+Variant	E4	direct	4	LongevityMap		
+Variant	Q192R	direct	4	LongevityMap		
+Variant	rs2802292	direct	4	LongevityMap		SO:0001627
+Variant	rs769449	direct	4	GWAS Catalog, LongevityMap		SO:0001792 SO:0001627
+Variant	rs7844965	direct	4	GWAS Catalog	0.0000000006	SO:0001627
+Variant	-1082G/A	direct	3	LongevityMap		
+Variant	-110A/C	direct	3	LongevityMap		
+Variant	-174C/G	direct	3	LongevityMap		
+Variant	T2437C	direct	3	LongevityMap		
+Variant	rs1317286	direct	3	GWAS Catalog	0.0000000000000000000000000000002	SO:0001627
+Variant	rs13217795	direct	3	LongevityMap		SO:0001627
+Variant	rs1333042	direct	3	GWAS Catalog	0.000000000000007	SO:0001627
+Variant	rs1333049	direct	3	LongevityMap		SO:0001627
+Variant	rs17514846	direct	3	GWAS Catalog	0.0000000007	SO:0001627
+Variant	rs2069837	direct	3	GWAS Catalog	0.000000002	SO:0001627
+Variant	rs2149954	direct	3	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs2764264	direct	3	LongevityMap		SO:0001627
+Variant	rs3131621	direct	3	GWAS Catalog	0.000000009	SO:0001627
+Variant	rs602633	direct	3	GWAS Catalog	0.000000004	SO:0001628
+Variant	rs61978928	direct	3	GWAS Catalog	0.00000002	SO:0001624
+Variant	rs6511720	direct	3	GWAS Catalog	0.000000003	SO:0001627
+Variant	rs8042849	direct	3	GWAS Catalog	0.00000000000000000000000002	SO:0001627
+Variant	rs951266	direct	3	GWAS Catalog	0.00000000000006	SO:0001627
+Variant	-308G/A	direct	2	LongevityMap		
+Variant	874T/A	direct	2	LongevityMap		
+Variant	C282Y	direct	2	LongevityMap		
+Variant	E2	direct	2	LongevityMap		
+Variant	E3	direct	2	LongevityMap		
+Variant	KL-VS	direct	2	LongevityMap		
+Variant	rs10047589	direct	2	LongevityMap		SO:0001624
+Variant	rs10256972	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs1042522	direct	2	LongevityMap		SO:0001583
+Variant	rs10491334	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs1061801	direct	2	GWAS Catalog	0.000002	SO:0001624
+Variant	rs11065979	direct	2	GWAS Catalog	0.000000000001	SO:0001627
+Variant	rs11143626	direct	2	GWAS Catalog	0.0000003	SO:0001627
+Variant	rs1123415	direct	2	GWAS Catalog	0.000001	SO:0001792
+Variant	rs11235972	direct	2	LongevityMap		SO:0001627
+Variant	rs1230666	direct	2	GWAS Catalog	0.000000002	SO:0001627
+Variant	rs1275922	direct	2	GWAS Catalog	0.000000006	SO:0001627
+Variant	rs13008689	direct	2	GWAS Catalog, LongevityMap		SO:0001628 SO:0001627
+Variant	rs13053175	direct	2	GWAS Catalog, LongevityMap		SO:0001631 SO:0001628
+Variant	rs13220810	direct	2	LongevityMap		SO:0001627
+Variant	rs1327533	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs1627804	direct	2	GWAS Catalog	0.00000004	SO:0001627
+Variant	rs16975963	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs1800629	direct	2	LongevityMap		SO:0001631
+Variant	rs1800795	direct	2	LongevityMap		SO:0001623
+Variant	rs186696265	direct	2	GWAS Catalog	0.000000000000000008	SO:0001628
+Variant	rs189037	direct	2	LongevityMap		SO:0001623
+Variant	rs2024714	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs2229765	direct	2	LongevityMap		SO:0001583
+Variant	rs2253310	direct	2	LongevityMap		SO:0001792
+Variant	rs2273500	direct	2	GWAS Catalog	0.00000002	SO:0001627
+Variant	rs2542052	direct	2	LongevityMap		SO:0001623
+Variant	rs2755209	direct	2	LongevityMap		SO:0001627
+Variant	rs2755213	direct	2	LongevityMap		SO:0001627
+Variant	rs2758331	direct	2	LongevityMap		SO:0001627
+Variant	rs2802288	direct	2	LongevityMap		SO:0001627
+Variant	rs2826891	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs28383322	direct	2	GWAS Catalog	0.00000000005	SO:0001628
+Variant	rs28926173	direct	2	GWAS Catalog	0.00000002	SO:0001627
+Variant	rs3130507	direct	2	GWAS Catalog	0.0000000002	SO:0001627
+Variant	rs3205087	direct	2	GWAS Catalog	0.000002	SO:0001819
+Variant	rs34831921	direct	2	GWAS Catalog	0.0000000000006	SO:0001566
+Variant	rs3781907	direct	2	LongevityMap		SO:0001627
+Variant	rs3803304	direct	2	LongevityMap		SO:0001627
+Variant	rs432203	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs479744	direct	2	LongevityMap		SO:0001628
+Variant	rs4946936	direct	2	LongevityMap		SO:0001624
+Variant	rs5882	direct	2	LongevityMap		SO:0001583
+Variant	rs61348208	direct	2	GWAS Catalog	0.000000006	SO:0001627
+Variant	rs61905747	direct	2	GWAS Catalog	0.0000000004	SO:0001627
+Variant	rs6224	direct	2	GWAS Catalog	0.0000000001	SO:0001627
+Variant	rs660339	direct	2	LongevityMap		SO:0001583
+Variant	rs6911407	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs73598374	direct	2	LongevityMap		SO:0001583
+Variant	rs739401	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs74011415	direct	2	GWAS Catalog	0.00000001	SO:0001627
+Variant	rs74705824	direct	2	GWAS Catalog	0.000002	SO:0001628
+Variant	rs75737809	direct	2	GWAS Catalog	0.000003	SO:0001628
+Variant	rs76612380	direct	2	GWAS Catalog	0.000000006	SO:0001628
+Variant	rs7762395	direct	2	LongevityMap		SO:0001627
+Variant	rs7859727	direct	2	GWAS Catalog	0.000000000000000004	SO:0001627
+Variant	rs7964228	direct	2	GWAS Catalog	0.0000003	SO:0001627
+Variant	rs915179	direct	2	LongevityMap		SO:0001627
+Variant	rs9400239	direct	2	LongevityMap		SO:0001623
+Variant	rs9457827	direct	2	GWAS Catalog	0.000000000007	SO:0001627
+Variant	rs9457925	direct	2	GWAS Catalog	0.000000000004	SO:0001627
+Variant	rs9517320	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs9616906	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs9876781	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	(GT)n repeat	direct	1	LongevityMap		
+Variant	-107T/C	direct	1	LongevityMap		
+Variant	-110A>C	direct	1	LongevityMap		
+Variant	-11391G > A	direct	1	LongevityMap		
+Variant	-374T/A	direct	1	LongevityMap		
+Variant	-438A/G	direct	1	LongevityMap		
+Variant	-509C/T	direct	1	LongevityMap		
+Variant	-800G/A	direct	1	LongevityMap		
+Variant	-819C/T	direct	1	LongevityMap		
+Variant	1-bp guanine deletion/insertion (4G/5G)	direct	1	LongevityMap		
+Variant	1267A/G	direct	1	LongevityMap		
+Variant	1267A>G	direct	1	LongevityMap		
+Variant	14979C	direct	1	LongevityMap		
+Variant	1545G>A	direct	1	LongevityMap		
+Variant	16000g	direct	1	LongevityMap		
+Variant	16389g	direct	1	LongevityMap		
+Variant	2437T>C	direct	1	LongevityMap		
+Variant	4103C>T	direct	1	LongevityMap		
+Variant	638G/A	direct	1	LongevityMap		
+Variant	647A/C	direct	1	LongevityMap		
+Variant	869T/C	direct	1	LongevityMap		
+Variant	915G/C	direct	1	LongevityMap		
+Variant	A-3826G	direct	1	LongevityMap		
+Variant	A/G ApaI site	direct	1	LongevityMap		
+Variant	A1267G	direct	1	LongevityMap		
+Variant	A676	direct	1	LongevityMap		
+Variant	ADA*2	direct	1	LongevityMap		
+Variant	APOA1-MspI-RFLP	direct	1	LongevityMap		
+Variant	Asp299Gly	direct	1	LongevityMap		
+Variant	C-3740A	direct	1	LongevityMap		
+Variant	C12orf44	direct	1	LongevityMap		
+Variant	C370S	direct	1	LongevityMap		
+Variant	C670	direct	1	LongevityMap		
+Variant	D4S1564	direct	1	LongevityMap		
+Variant	D919G	direct	1	LongevityMap		
+Variant	DQA10101=0104	direct	1	LongevityMap		
+Variant	DQA105	direct	1	LongevityMap		
+Variant	DQB103	direct	1	LongevityMap		
+Variant	DQB105	direct	1	LongevityMap		
+Variant	DRB1*0101	direct	1	LongevityMap		
+Variant	DRB1*1201	direct	1	LongevityMap		
+Variant	DRB1*1401	direct	1	LongevityMap		
+Variant	DRB1*18	direct	1	LongevityMap		
+Variant	DRD4 7R	direct	1	LongevityMap		
+Variant	ER22/23EK	direct	1	LongevityMap		
+Variant	F352V	direct	1	LongevityMap		
+Variant	FVII-323ins10	direct	1	LongevityMap		
+Variant	G/A	direct	1	LongevityMap		
+Variant	G190C	direct	1	LongevityMap		
+Variant	G477T	direct	1	LongevityMap		
+Variant	Gly1057Asp-IRS2	direct	1	LongevityMap		
+Variant	Hinf347	direct	1	LongevityMap		
+Variant	I405V	direct	1	LongevityMap		
+Variant	Lys751Gln	direct	1	LongevityMap		
+Variant	M/T235	direct	1	LongevityMap		
+Variant	M694V	direct	1	LongevityMap		
+Variant	MNS16A	direct	1	LongevityMap		
+Variant	Mt3010G/A	direct	1	LongevityMap		
+Variant	Mt5178A/C	direct	1	LongevityMap		
+Variant	Mt8414C/T	direct	1	LongevityMap		
+Variant	Pro12Ala	direct	1	LongevityMap		
+Variant	R/Q353	direct	1	LongevityMap		
+Variant	T-455C	direct	1	LongevityMap		
+Variant	T1172	direct	1	LongevityMap		
+Variant	T1565C	direct	1	LongevityMap		
+Variant	V432L	direct	1	LongevityMap		
+Variant	VNTR	direct	1	LongevityMap		
+Variant	chr13:31871514	direct	1	GWAS Catalog	0.00000005	
+Variant	chr1:106735127	direct	1	GWAS Catalog	0.0000007	
+Variant	chr1:9361593	direct	1	GWAS Catalog	0.0000009	
+Variant	chr3:185383797	direct	1	GWAS Catalog	0.000008	
+Variant	chr3:81524690	direct	1	GWAS Catalog	0.0000004	
+Variant	chr6:119996196	direct	1	GWAS Catalog	0.000001	
+Variant	chr9:83163200	direct	1	GWAS Catalog	0.000003	
+Variant	chr9:83308288	direct	1	GWAS Catalog	0.000009	
+Variant	codon 1013	direct	1	LongevityMap		
+Variant	haplogroup F	direct	1	LongevityMap		
+Variant	im:160816409	direct	1	GWAS Catalog	0.0000000000000000005	
+Variant	im:160985526	direct	1	GWAS Catalog	0.00000001	
+Variant	im:161013013	direct	1	GWAS Catalog	0.000000000000000000000001	
+Variant	im:22100176	direct	1	GWAS Catalog	0.0000000000000000000000000002	
+Variant	im:45232161	direct	1	GWAS Catalog	0.00000007	
+Variant	im:78802869	direct	1	GWAS Catalog	0.0000000000000000000000000000001	
+Variant	im:82666648	direct	1	GWAS Catalog	0.000006	
+Variant	mt146C	direct	1	LongevityMap		
+Variant	mt146T	direct	1	LongevityMap		
+Variant	rs10007810	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs1000947	direct	1	GWAS Catalog	0.0000004	SO:0001627
+Variant	rs1002098	direct	1	LongevityMap		SO:0001628
+Variant	rs1002149	direct	1	LongevityMap		SO:0001631
+Variant	rs1004787	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs10049467	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs1005321	direct	1	LongevityMap		SO:0001627
+Variant	rs10055012	direct	1	LongevityMap		SO:0001627
+Variant	rs1005678	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs1007147	direct	1	LongevityMap		SO:0001627
+Variant	rs10084768	direct	1	LongevityMap		SO:0001627
+Variant	rs10106995	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs10117734	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs10125755	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs10140519	direct	1	LongevityMap		SO:0001627
+Variant	rs10149689	direct	1	LongevityMap		SO:0001627
+Variant	rs1016013	direct	1	LongevityMap		SO:0001627
+Variant	rs1016339	direct	1	LongevityMap		SO:0001627
+Variant	rs10163989	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs10190125	direct	1	LongevityMap		SO:0001627
+Variant	rs10198124	direct	1	GWAS Catalog	0.00000002	SO:0001628
+Variant	rs10206961	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs10210870	direct	1	LongevityMap		SO:0001627
+Variant	rs10229977	direct	1	LongevityMap		SO:0001628
+Variant	rs10254160	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs10263457	direct	1	LongevityMap		SO:0001628
+Variant	rs1027238	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs10279833	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs1027989	direct	1	LongevityMap		SO:0001627
+Variant	rs1033686	direct	1	LongevityMap		SO:0001627
+Variant	rs10410232	direct	1	GWAS Catalog	0.0000009	SO:0001627
+Variant	rs10415720	direct	1	GWAS Catalog	0.000002	SO:0001624
+Variant	rs10421328	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs1042663	direct	1	LongevityMap		SO:0001819
+Variant	rs1042714	direct	1	LongevityMap		SO:0001587
+Variant	rs1042718	direct	1	LongevityMap		SO:0001583
+Variant	rs1042719	direct	1	LongevityMap		SO:0001819
+Variant	rs1043943	direct	1	GWAS Catalog	0.00000004	SO:0001624
+Variant	rs10445407	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs10483493	direct	1	LongevityMap		SO:0001627
+Variant	rs10489436	direct	1	LongevityMap		SO:0001628
+Variant	rs10498342	direct	1	LongevityMap		SO:0001627
+Variant	rs1050450	direct	1	LongevityMap		SO:0001583
+Variant	rs10505391	direct	1	LongevityMap		SO:0001631
+Variant	rs10505561	direct	1	LongevityMap		SO:0001628
+Variant	rs10509271	direct	1	LongevityMap		SO:0001627
+Variant	rs10510828	direct	1	LongevityMap		SO:0001627
+Variant	rs10511330	direct	1	LongevityMap		SO:0001627
+Variant	rs10512392	direct	1	LongevityMap		SO:0001627
+Variant	rs10518725	direct	1	LongevityMap		SO:0001627
+Variant	rs10524523	direct	1	LongevityMap		SO:0001627
+Variant	rs1059234	direct	1	LongevityMap		SO:0001624
+Variant	rs1063192	direct	1	LongevityMap		SO:0001624
+Variant	rs107251	direct	1	LongevityMap		SO:0001627
+Variant	rs10756730	direct	1	GWAS Catalog	0.000004	SO:0001624
+Variant	rs1076584	direct	1	LongevityMap		SO:0001624
+Variant	rs10774625	direct	1	GWAS Catalog	0.00000001	SO:0001627
+Variant	rs10778318	direct	1	LongevityMap		SO:0001627
+Variant	rs10784033	direct	1	LongevityMap		SO:0001627
+Variant	rs10798302	direct	1	GWAS Catalog	0.00000002	SO:0001627
+Variant	rs10801727	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs10819510	direct	1	LongevityMap		SO:0001628
+Variant	rs10852521	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs10861169	direct	1	LongevityMap		SO:0001627
+Variant	rs10861171	direct	1	LongevityMap		SO:0001627
+Variant	rs10861197	direct	1	LongevityMap		SO:0001627
+Variant	rs10861203	direct	1	LongevityMap		SO:0001627
+Variant	rs10863373	direct	1	LongevityMap		SO:0001628
+Variant	rs10870464	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs10875746	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs10877013	direct	1	LongevityMap		SO:0001624
+Variant	rs10877015	direct	1	LongevityMap		SO:0001627
+Variant	rs10877403	direct	1	LongevityMap		SO:0001627
+Variant	rs10887623	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs10890985	direct	1	LongevityMap		SO:0001627
+Variant	rs10903420	direct	1	LongevityMap		SO:0001627
+Variant	rs10919022	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs10923673	direct	1	LongevityMap		SO:0001628
+Variant	rs10934524	direct	1	GWAS Catalog	0.0000005	SO:0001628
+Variant	rs10937739	direct	1	LongevityMap		SO:0001627
+Variant	rs10943608	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs10951191	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs10957071	direct	1	LongevityMap		SO:0001627
+Variant	rs10957550	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs10960561	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs10973748	direct	1	GWAS Catalog	0.000000002	SO:0001628
+Variant	rs11005328	direct	1	LongevityMap		SO:0001583
+Variant	rs11023737	direct	1	GWAS Catalog	0.000004	SO:0001792
+Variant	rs11063009	direct	1	LongevityMap		SO:0001627
+Variant	rs11066309	direct	1	GWAS Catalog	0.0000000001	SO:0001627
+Variant	rs11077897	direct	1	GWAS Catalog	0.000007	SO:0001566
+Variant	rs11081417	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs11083232	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs11086106	direct	1	LongevityMap		SO:0001627
+Variant	rs11088872	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs1109334	direct	1	GWAS Catalog	0.000009	SO:0001566
+Variant	rs11123169	direct	1	GWAS Catalog	0.000002	SO:0001566
+Variant	rs11126666	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs111281919	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs11136774	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs11153598	direct	1	LongevityMap		SO:0001627
+Variant	rs11158017	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs11171681	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs111859823	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs11186068	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs11189119	direct	1	LongevityMap		SO:0001627
+Variant	rs112044143	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs112059289	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs11206803	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs11211037	direct	1	LongevityMap		SO:0001627
+Variant	rs11216843	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs11218921	direct	1	LongevityMap		SO:0001632
+Variant	rs11250076	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs1126809	direct	1	GWAS Catalog	0.0000000000008	SO:0001583
+Variant	rs112783853	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs1130146	direct	1	GWAS Catalog	0.0000004	SO:0001583
+Variant	rs113082832	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs113181552	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs113290458	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs113568918	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs113690530	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs113690667	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs114461222	direct	1	GWAS Catalog	0.000007	SO:0001624
+Variant	rs114658003	direct	1	GWAS Catalog	0.00000004	SO:0001566
+Variant	rs115024289	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs11513729	direct	1	GWAS Catalog	0.00000000004	SO:0001628
+Variant	rs115257454	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs11535739	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs11548670	direct	1	LongevityMap		SO:0001819
+Variant	rs11552449	direct	1	GWAS Catalog	0.000006	SO:0001583
+Variant	rs11555236	direct	1	LongevityMap		SO:0001583
+Variant	rs11556924	direct	1	GWAS Catalog	0.0000004	SO:0001583
+Variant	rs115613582	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs11571461	direct	1	LongevityMap		SO:0001627
+Variant	rs11574358	direct	1	GWAS Catalog	0.00000006	SO:0001583
+Variant	rs1157755	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs11578888	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs11584527	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs1158746	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs115970442	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs1159806	direct	1	GWAS Catalog	0.00000001	SO:0001628
+Variant	rs11601702	direct	1	LongevityMap		SO:0001627
+Variant	rs11610554	direct	1	LongevityMap		SO:0001627
+Variant	rs11624961	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs11633223	direct	1	GWAS Catalog	0.00000004	SO:0001628
+Variant	rs116489739	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs11654903	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs11662617	direct	1	GWAS Catalog	0.0000009	SO:0001627
+Variant	rs11687681	direct	1	LongevityMap		SO:0001628
+Variant	rs11688838	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs116924021	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs11695633	direct	1	LongevityMap		SO:0001627
+Variant	rs11697370	direct	1	GWAS Catalog	0.00000007	SO:0001627
+Variant	rs11713193	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs117184543	direct	1	GWAS Catalog	0.000002	SO:0001792
+Variant	rs117260820	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs11753077	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs11764590	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs11783247	direct	1	LongevityMap		SO:0001627
+Variant	rs11783562	direct	1	GWAS Catalog	0.000000008	SO:0001628
+Variant	rs11784121	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs118113034	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs118142265	direct	1	GWAS Catalog	0.0000009	SO:0001792
+Variant	rs118154613	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs11850771	direct	1	GWAS Catalog	0.000003	SO:0001624
+Variant	rs1189843	direct	1	LongevityMap		SO:0001627
+Variant	rs11925757	direct	1	GWAS Catalog	0.000003	SO:0001624
+Variant	rs11929834	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs11943045	direct	1	LongevityMap		SO:0001627
+Variant	rs11944781	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs11947612	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs11954180	direct	1	LongevityMap		SO:0001627
+Variant	rs11978878	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs12043001	direct	1	LongevityMap		SO:0001627
+Variant	rs12044217	direct	1	LongevityMap		SO:0001627
+Variant	rs12050077	direct	1	LongevityMap		SO:0001627
+Variant	rs1205035	direct	1	LongevityMap		SO:0001628
+Variant	rs1207362	direct	1	LongevityMap		SO:0001627
+Variant	rs12088073	direct	1	GWAS Catalog	0.00000005	SO:0001627
+Variant	rs12121466	direct	1	LongevityMap		SO:0001627
+Variant	rs12129750	direct	1	LongevityMap		SO:0001632
+Variant	rs12143832	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs12155014	direct	1	LongevityMap		SO:0001627
+Variant	rs12184772	direct	1	GWAS Catalog	0.00000008	SO:0001627
+Variant	rs121918095	direct	1	LongevityMap		SO:0001583
+Variant	rs12199884	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs12200646	direct	1	LongevityMap		SO:0001627
+Variant	rs12203592	direct	1	GWAS Catalog	0.00000000000000000000000008	SO:0001627
+Variant	rs12206094	direct	1	LongevityMap		SO:0001627
+Variant	rs1230155	direct	1	LongevityMap		SO:0001792
+Variant	rs12341685	direct	1	LongevityMap		SO:0001627
+Variant	rs12345013	direct	1	GWAS Catalog	0.0000003	SO:0001628
+Variant	rs12353067	direct	1	LongevityMap		SO:0001627
+Variant	rs12369443	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs12420856	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs12421301	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs12446827	direct	1	LongevityMap		SO:0001628
+Variant	rs12461964	direct	1	GWAS Catalog	0.000000008	SO:0001627
+Variant	rs12472681	direct	1	GWAS Catalog	0.000006	SO:0001628
+Variant	rs12489296	direct	1	LongevityMap		SO:0001627
+Variant	rs12526097	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs12562988	direct	1	GWAS Catalog	0.0000004	SO:0001627
+Variant	rs12568089	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs12585627	direct	1	LongevityMap		SO:0001627
+Variant	rs12592111	direct	1	GWAS Catalog	0.000005	SO:0001624
+Variant	rs12606250	direct	1	LongevityMap		SO:0001628
+Variant	rs12621193	direct	1	LongevityMap		SO:0001628
+Variant	rs12623542	direct	1	LongevityMap		SO:0001632
+Variant	rs1262476	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs12629971	direct	1	LongevityMap		SO:0001627
+Variant	rs12634249	direct	1	LongevityMap		SO:0001627
+Variant	rs12643325	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs1265564	direct	1	GWAS Catalog	0.000000006	SO:0001627
+Variant	rs1267601	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs1268170	direct	1	LongevityMap		SO:0001632
+Variant	rs12711357	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs12734405	direct	1	GWAS Catalog	0.0000003	SO:0001792
+Variant	rs12737127	direct	1	LongevityMap		SO:0001627
+Variant	rs12768811	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs12770228	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs12770830	direct	1	LongevityMap		SO:0001583
+Variant	rs12778366	direct	1	LongevityMap		SO:0001631
+Variant	rs12802656	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs1280396	direct	1	LongevityMap		SO:0001583
+Variant	rs12828640	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs12830425	direct	1	GWAS Catalog	0.000000008	SO:0001627
+Variant	rs12898084	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs12901998	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs12924886	direct	1	GWAS Catalog	0.00000001	SO:0001627
+Variant	rs12929740	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs12949468	direct	1	GWAS Catalog	0.00000000000000000005	SO:0001792
+Variant	rs12960908	direct	1	LongevityMap		SO:0001627
+Variant	rs13033350	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs13070407	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs13094224	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs13099	direct	1	GWAS Catalog	0.000007	SO:0001624
+Variant	rs13118159	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs13125710	direct	1	LongevityMap		SO:0001627
+Variant	rs13190655	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs1322048	direct	1	LongevityMap		SO:0001632
+Variant	rs13251813	direct	1	LongevityMap		SO:0001627
+Variant	rs13262617	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs13320360	direct	1	LongevityMap		SO:0001627
+Variant	rs1333045	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs1340573	direct	1	LongevityMap		SO:0001628
+Variant	rs13439915	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs1356888	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs1368774	direct	1	LongevityMap		SO:0001628
+Variant	rs137115	direct	1	GWAS Catalog	0.000008	SO:0001792
+Variant	rs1377843	direct	1	LongevityMap		SO:0001627
+Variant	rs138436261	direct	1	GWAS Catalog	0.0000003	SO:0001627
+Variant	rs138762279	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs138847126	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs1389488	direct	1	LongevityMap		SO:0001624
+Variant	rs139137459	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs139170	direct	1	LongevityMap		SO:0001627
+Variant	rs1395451	direct	1	LongevityMap		SO:0001627
+Variant	rs139672165	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs1403050	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs140324455	direct	1	GWAS Catalog	0.0000004	
+Variant	rs1406549	direct	1	GWAS Catalog	0.00000009	SO:0001627
+Variant	rs1411552	direct	1	LongevityMap		SO:0001627
+Variant	rs1412832	direct	1	LongevityMap		SO:0001627
+Variant	rs141603042	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs1416280	direct	1	GWAS Catalog	0.00000005	SO:0001628
+Variant	rs142158911	direct	1	GWAS Catalog	0.000000008	SO:0001628
+Variant	rs1425609	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs1428373	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs1429842	direct	1	LongevityMap		SO:0001627
+Variant	rs143688775	direct	1	GWAS Catalog	0.0000007	SO:0001628
+Variant	rs143772911	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs143843429	direct	1	GWAS Catalog	0.000000004	SO:0001627
+Variant	rs144081173	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs1443844	direct	1	GWAS Catalog	0.0000009	SO:0001627
+Variant	rs144431416	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs144790747	direct	1	GWAS Catalog	0.0000005	SO:0001628
+Variant	rs1450740	direct	1	LongevityMap		SO:0001631
+Variant	rs1450741	direct	1	LongevityMap		SO:0001631
+Variant	rs145455367	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs1455213	direct	1	GWAS Catalog	0.0000004	SO:0001627
+Variant	rs145583025	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs1456669	direct	1	LongevityMap		SO:0001627
+Variant	rs145672791	direct	1	GWAS Catalog	0.00000009	SO:0001628
+Variant	rs146254978	direct	1	GWAS Catalog	0.00000005	SO:0001627
+Variant	rs146267024	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs1463990	direct	1	LongevityMap		SO:0001627
+Variant	rs1464890	direct	1	GWAS Catalog	0.0000007	SO:0001583
+Variant	rs1468772	direct	1	LongevityMap		SO:0001631
+Variant	rs1470196	direct	1	LongevityMap		SO:0001627
+Variant	rs147295	direct	1	LongevityMap		SO:0001627
+Variant	rs148369819	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs1487614	direct	1	GWAS Catalog	0.0000003	SO:0001792
+Variant	rs148909372	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs1490813	direct	1	LongevityMap		SO:0001627
+Variant	rs149291579	direct	1	GWAS Catalog	0.000005	SO:0001628
+Variant	rs149693590	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs149794440	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs149930776	direct	1	GWAS Catalog	0.000006	SO:0001628
+Variant	rs1501299	direct	1	LongevityMap		SO:0001627
+Variant	rs1503434	direct	1	LongevityMap		SO:0001627
+Variant	rs150416243	direct	1	GWAS Catalog	0.000005	SO:0001566
+Variant	rs150432060	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs1505696	direct	1	LongevityMap		SO:0001628
+Variant	rs1510224	direct	1	GWAS Catalog	0.00000000004	SO:0001627
+Variant	rs1513895	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs1517598	direct	1	LongevityMap		SO:0001627
+Variant	rs1525501	direct	1	LongevityMap		SO:0001627
+Variant	rs15285	direct	1	GWAS Catalog	0.0000000008	SO:0001624
+Variant	rs1528753	direct	1	GWAS Catalog	0.00000008	SO:0001631 SO:0001628
+Variant	rs1533484	direct	1	LongevityMap		SO:0001627
+Variant	rs1546518	direct	1	LongevityMap		SO:0001627
+Variant	rs1550765	direct	1	LongevityMap		SO:0001628
+Variant	rs1557967	direct	1	LongevityMap		SO:0001627
+Variant	rs155979	direct	1	LongevityMap		SO:0001627
+Variant	rs15606	direct	1	LongevityMap		SO:0001792
+Variant	rs1562818	direct	1	LongevityMap		SO:0001627
+Variant	rs1568282	direct	1	LongevityMap		SO:0001627
+Variant	rs1571631	direct	1	LongevityMap		SO:0001627
+Variant	rs15763	direct	1	LongevityMap		SO:0001624
+Variant	rs1579834	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs1581035	direct	1	LongevityMap		SO:0001627
+Variant	rs158807	direct	1	LongevityMap		SO:0001627
+Variant	rs159428	direct	1	GWAS Catalog	0.00000004	SO:0001627
+Variant	rs1634726	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs1674159	direct	1	LongevityMap		SO:0001632
+Variant	rs16840288	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs16847402	direct	1	GWAS Catalog	0.00000002	SO:0001627
+Variant	rs16847706	direct	1	GWAS Catalog	0.0000003	SO:0001624
+Variant	rs16850288	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs1685354	direct	1	LongevityMap		SO:0001627
+Variant	rs16860198	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs16875255	direct	1	GWAS Catalog	0.000006	SO:0001628
+Variant	rs16891080	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs16981095	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs17044026	direct	1	LongevityMap		SO:0001627
+Variant	rs17109505	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs17113092	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs17169634	direct	1	GWAS Catalog	0.000000000000008	SO:0001627
+Variant	rs17184291	direct	1	GWAS Catalog	0.0000005	SO:0001627
+Variant	rs17202060	direct	1	LongevityMap		SO:0001627
+Variant	rs17268499	direct	1	LongevityMap		SO:0001627
+Variant	rs17269439	direct	1	GWAS Catalog	0.000002	SO:0001566
+Variant	rs17294019	direct	1	LongevityMap		SO:0001627
+Variant	rs1733676	direct	1	LongevityMap		SO:0001628
+Variant	rs17411921	direct	1	GWAS Catalog	0.0000003	SO:0001628
+Variant	rs17451403	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs17477137	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs17499404	direct	1	GWAS Catalog	0.00000004	SO:0001627
+Variant	rs17513684	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs1757188	direct	1	GWAS Catalog	0.00000007	SO:0001628
+Variant	rs17574479	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs17630235	direct	1	GWAS Catalog	0.00000000008	SO:0001628
+Variant	rs17642632	direct	1	GWAS Catalog	0.0000003	SO:0001628
+Variant	rs17685	direct	1	GWAS Catalog	0.00000005	SO:0001624
+Variant	rs17696736	direct	1	GWAS Catalog	0.0000000001	SO:0001627
+Variant	rs17702471	direct	1	LongevityMap		SO:0001627
+Variant	rs17724992	direct	1	GWAS Catalog	0.0000009	SO:0001627
+Variant	rs1776180	direct	1	LongevityMap		SO:0001623
+Variant	rs1796412	direct	1	LongevityMap		SO:0001627
+Variant	rs1799752	direct	1	LongevityMap		SO:0001627
+Variant	rs1800392	direct	1	LongevityMap		SO:0001819
+Variant	rs1800774	direct	1	LongevityMap		SO:0002169
+Variant	rs1800777	direct	1	LongevityMap		SO:0001583
+Variant	rs1800797	direct	1	LongevityMap		SO:0001792
+Variant	rs1800849	direct	1	LongevityMap		SO:0001623
+Variant	rs1800851	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs1801214	direct	1	GWAS Catalog	0.0000002	SO:0001583
+Variant	rs1801270	direct	1	LongevityMap		SO:0001583
+Variant	rs1805086	direct	1	LongevityMap		SO:0001583
+Variant	rs1805097	direct	1	LongevityMap		SO:0001583
+Variant	rs1805329	direct	1	LongevityMap		SO:0001583
+Variant	rs1812736	direct	1	LongevityMap		SO:0001628
+Variant	rs181525252	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs1822590	direct	1	LongevityMap		SO:0001628
+Variant	rs1834461	direct	1	LongevityMap		SO:0001628
+Variant	rs1834497	direct	1	LongevityMap		SO:0001627
+Variant	rs1858897	direct	1	LongevityMap		SO:0001628
+Variant	rs1860242	direct	1	LongevityMap		SO:0001627
+Variant	rs1867102	direct	1	LongevityMap		SO:0001627
+Variant	rs1868778	direct	1	LongevityMap		SO:0001627
+Variant	rs1870145	direct	1	GWAS Catalog	0.0000004	SO:0001628
+Variant	rs1874088	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs1879417	direct	1	LongevityMap		SO:0001627
+Variant	rs1891910	direct	1	GWAS Catalog	0.000005	SO:0001792
+Variant	rs1898110	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs1898422	direct	1	LongevityMap		SO:0001627
+Variant	rs190999252	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs1922263	direct	1	LongevityMap		SO:0001627
+Variant	rs1935949	direct	1	LongevityMap		SO:0001627
+Variant	rs193968	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs1950031	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs1950902	direct	1	GWAS Catalog	0.0000001	SO:0001583
+Variant	rs1974676	direct	1	LongevityMap		SO:0001624
+Variant	rs1979128	direct	1	LongevityMap		SO:0001627
+Variant	rs1980042	direct	1	LongevityMap		SO:0001627
+Variant	rs1981429	direct	1	LongevityMap		SO:0001627
+Variant	rs1986734	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs1991289	direct	1	LongevityMap		SO:0001627
+Variant	rs1995650	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs199710891	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs1997850	direct	1	GWAS Catalog	0.0000001	SO:0001792
+Variant	rs1998536	direct	1	LongevityMap		SO:0001627
+Variant	rs200224959	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs200536623	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs201250103	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs2013140	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs2014547	direct	1	LongevityMap		SO:0001628
+Variant	rs2029084	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs2031577	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs2032563	direct	1	LongevityMap		SO:0001627
+Variant	rs2033794	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs2043270	direct	1	LongevityMap		SO:0001627
+Variant	rs205499	direct	1	LongevityMap		SO:0001627
+Variant	rs205990	direct	1	LongevityMap		SO:0001627
+Variant	rs2061450	direct	1	LongevityMap		SO:0001627
+Variant	rs2072454	direct	1	LongevityMap		SO:0001583
+Variant	rs207444	direct	1	LongevityMap		SO:0001627
+Variant	rs2075679	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs2075773	direct	1	LongevityMap		SO:0001583
+Variant	rs2107538	direct	1	LongevityMap		SO:0001623
+Variant	rs2111699	direct	1	LongevityMap		SO:0001624
+Variant	rs2116538	direct	1	LongevityMap		SO:0001627
+Variant	rs2158860	direct	1	LongevityMap		SO:0001627
+Variant	rs216148	direct	1	LongevityMap		SO:0001627
+Variant	rs2161877	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs216493	direct	1	LongevityMap		SO:0001627
+Variant	rs2176101	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs2183947	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs2201186	direct	1	LongevityMap		SO:0001627
+Variant	rs2219507	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs2229188	direct	1	GWAS Catalog	0.00000002	SO:0001583
+Variant	rs2232063	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs2232548	direct	1	LongevityMap		SO:0001583
+Variant	rs2242653	direct	1	LongevityMap		SO:0001583
+Variant	rs2243115	direct	1	LongevityMap		SO:0001627
+Variant	rs2246849	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs2247326	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs2247549	direct	1	LongevityMap		SO:0001628
+Variant	rs2249407	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs2251252	direct	1	LongevityMap		SO:0001627
+Variant	rs2252024	direct	1	LongevityMap		SO:0001627
+Variant	rs2252480	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs2253363	direct	1	LongevityMap		SO:0001627
+Variant	rs225439	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs2267723	direct	1	LongevityMap		SO:0001627
+Variant	rs2269475	direct	1	LongevityMap		SO:0001792
+Variant	rs2273	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs2274776	direct	1	LongevityMap		SO:0001627
+Variant	rs2277509	direct	1	LongevityMap		SO:0001627
+Variant	rs2280789	direct	1	LongevityMap		SO:0001627
+Variant	rs2282032	direct	1	GWAS Catalog	0.000001	SO:0001792
+Variant	rs2292664	direct	1	GWAS Catalog	0.00000001	SO:0001583
+Variant	rs2293347	direct	1	LongevityMap		SO:0001583
+Variant	rs2304965	direct	1	LongevityMap		SO:0001792
+Variant	rs2312243	direct	1	LongevityMap		SO:0001628
+Variant	rs2315065	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs2331101	direct	1	LongevityMap		SO:0001627
+Variant	rs2334207	direct	1	LongevityMap		SO:0001628
+Variant	rs2346160	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs2370413	direct	1	LongevityMap		SO:0001627
+Variant	rs2371208	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs2383722	direct	1	LongevityMap		SO:0001627
+Variant	rs2387653	direct	1	LongevityMap		SO:0001627
+Variant	rs2387952	direct	1	LongevityMap		SO:0001627
+Variant	rs2411416	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs242402	direct	1	GWAS Catalog	0.0000009	SO:0001627
+Variant	rs2432143	direct	1	LongevityMap		SO:0001627
+Variant	rs2440012	direct	1	GWAS Catalog	0.00000004	SO:0001627
+Variant	rs2478839	direct	1	GWAS Catalog	0.000004	SO:0001624
+Variant	rs247975	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs2485662	direct	1	LongevityMap		SO:0001627
+Variant	rs2489676	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs2498804	direct	1	LongevityMap		SO:0001792
+Variant	rs249904	direct	1	LongevityMap		SO:0001627
+Variant	rs2509049	direct	1	LongevityMap		SO:0001631
+Variant	rs2516739	direct	1	GWAS Catalog	0.000001	SO:0001792 SO:0001627
+Variant	rs2540914	direct	1	GWAS Catalog	0.000003	SO:0001792
+Variant	rs2543356	direct	1	LongevityMap		SO:0001628
+Variant	rs2553377	direct	1	LongevityMap		SO:0001627
+Variant	rs2590504	direct	1	LongevityMap		SO:0001627
+Variant	rs2596230	direct	1	LongevityMap		SO:0001627
+Variant	rs2596487	direct	1	GWAS Catalog	0.000006	SO:0001623
+Variant	rs2604294	direct	1	LongevityMap		SO:0001627
+Variant	rs2615453	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs262883	direct	1	LongevityMap		SO:0001627
+Variant	rs2643826	direct	1	GWAS Catalog	0.00000004	SO:0001566
+Variant	rs2660342	direct	1	LongevityMap		SO:0001628
+Variant	rs2660885	direct	1	LongevityMap		SO:0001631
+Variant	rs2660888	direct	1	LongevityMap		SO:0001632
+Variant	rs2676192	direct	1	LongevityMap		SO:0001627
+Variant	rs2677737	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs2679234	direct	1	LongevityMap		SO:0001627
+Variant	rs26802	direct	1	LongevityMap		SO:0001627
+Variant	rs2692464	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs269985	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs2704588	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs2722222	direct	1	LongevityMap		SO:0001627
+Variant	rs2724387	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs2738173	direct	1	LongevityMap		SO:0001627
+Variant	rs2738679	direct	1	LongevityMap		SO:0001792
+Variant	rs2745252	direct	1	LongevityMap		SO:0001628
+Variant	rs275653	direct	1	LongevityMap		SO:0001631
+Variant	rs2758603	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs277432	direct	1	LongevityMap		SO:0001628
+Variant	rs2784505	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs2802290	direct	1	LongevityMap		SO:0001627
+Variant	rs2804497	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs2805533	direct	1	LongevityMap		SO:0001627
+Variant	rs2805535	direct	1	LongevityMap		SO:0001627
+Variant	rs2805543	direct	1	LongevityMap		SO:0001627
+Variant	rs2805562	direct	1	LongevityMap		SO:0001627
+Variant	rs282070	direct	1	LongevityMap		SO:0001819
+Variant	rs28366003	direct	1	LongevityMap		SO:0001623
+Variant	rs2838809	direct	1	LongevityMap		SO:0001627
+Variant	rs2838810	direct	1	LongevityMap		SO:0001627
+Variant	rs2838816	direct	1	LongevityMap		SO:0001627
+Variant	rs2842980	direct	1	LongevityMap		SO:0001624
+Variant	rs2866164	direct	1	LongevityMap		SO:0001627
+Variant	rs2866705	direct	1	LongevityMap		SO:0001627
+Variant	rs287532	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs2880540	direct	1	LongevityMap		SO:0001792
+Variant	rs2882281	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs2883881	direct	1	LongevityMap		SO:0001627
+Variant	rs28933981	direct	1	LongevityMap		SO:0001583
+Variant	rs289714	direct	1	LongevityMap		SO:0001627
+Variant	rs2897250	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs2901840	direct	1	LongevityMap		SO:0001631
+Variant	rs2904155	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs2927261	direct	1	LongevityMap		SO:0001628
+Variant	rs2953983	direct	1	LongevityMap		SO:0001627
+Variant	rs2963154	direct	1	LongevityMap		SO:0001627
+Variant	rs2973139	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs2974238	direct	1	GWAS Catalog	0.0000006	SO:0001627
+Variant	rs3012708	direct	1	GWAS Catalog	0.0000001	SO:0001627
+Variant	rs3019435	direct	1	LongevityMap		SO:0001627
+Variant	rs3024239	direct	1	LongevityMap		SO:0002170
+Variant	rs303006	direct	1	LongevityMap		SO:0001792
+Variant	rs303542	direct	1	LongevityMap		SO:0001627
+Variant	rs3097415	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs3106598	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs3120819	direct	1	LongevityMap		SO:0001631
+Variant	rs3130467	direct	1	GWAS Catalog	0.0000003	SO:0001628
+Variant	rs3132541	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs3135174	direct	1	GWAS Catalog	0.0000006	SO:0001627
+Variant	rs3181360	direct	1	LongevityMap		SO:0001627
+Variant	rs3184504	direct	1	GWAS Catalog	0.00000004	SO:0001583
+Variant	rs3211994	direct	1	LongevityMap		SO:0001632
+Variant	rs3212335	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs327517	direct	1	LongevityMap		SO:0001819
+Variant	rs327519	direct	1	LongevityMap		SO:0001624
+Variant	rs336264	direct	1	LongevityMap		SO:0001627
+Variant	rs337656	direct	1	LongevityMap		SO:0001627
+Variant	rs34602589	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs346119	direct	1	LongevityMap		SO:0001628
+Variant	rs34614969	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs34682	direct	1	GWAS Catalog	0.0000001	SO:0001627
+Variant	rs34759087	direct	1	GWAS Catalog	0.000007	SO:0001583
+Variant	rs348480	direct	1	GWAS Catalog	0.00000007	SO:0001628
+Variant	rs34872471	direct	1	GWAS Catalog	0.000000000000000000000000000004	SO:0001627
+Variant	rs34967069	direct	1	GWAS Catalog	0.000000004	SO:0001628
+Variant	rs34968724	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs350245	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs35026592	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs350281	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs35198068	direct	1	GWAS Catalog	0.0000000000000000000000000004	SO:0001627
+Variant	rs35262860	direct	1	GWAS Catalog	0.0000006	SO:0001627
+Variant	rs35623800	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs35705950	direct	1	GWAS Catalog	0.00000007	SO:0001630
+Variant	rs35715456	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs35750876	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs35806161	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs358256	direct	1	LongevityMap		SO:0001627
+Variant	rs361525	direct	1	LongevityMap		SO:0001631
+Variant	rs362296	direct	1	GWAS Catalog	0.000004	SO:0001623
+Variant	rs370422495	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs371933919	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs374343949	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs375820810	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs3758391	direct	1	LongevityMap		SO:0001631
+Variant	rs3762985	direct	1	LongevityMap		SO:0001627
+Variant	rs3763305	direct	1	LongevityMap		SO:0001628
+Variant	rs3763326	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs3766823	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs3769583	direct	1	LongevityMap		SO:0001627
+Variant	rs377310910	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs3780223	direct	1	LongevityMap		SO:0001627
+Variant	rs3782415	direct	1	LongevityMap		SO:0001624
+Variant	rs3788157	direct	1	LongevityMap		SO:0001627
+Variant	rs3796036	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs3800007	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs3800231	direct	1	LongevityMap		SO:0001627
+Variant	rs3800358	direct	1	LongevityMap		SO:0001624
+Variant	rs3803833	direct	1	LongevityMap		SO:0001627
+Variant	rs3804474	direct	1	LongevityMap		SO:0001792
+Variant	rs3805586	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs3807362	direct	1	LongevityMap		SO:0001624
+Variant	rs3811952	direct	1	LongevityMap		SO:0001627
+Variant	rs3816754	direct	1	LongevityMap		SO:0001627
+Variant	rs3817530	direct	1	LongevityMap		SO:0001627
+Variant	rs3819715	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs3830412	direct	1	GWAS Catalog	0.0000008	SO:0001627
+Variant	rs3842755	direct	1	LongevityMap		SO:0001627
+Variant	rs3847663	direct	1	LongevityMap		SO:0001627
+Variant	rs3847687	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs3851179	direct	1	LongevityMap		SO:0001632
+Variant	rs3886917	direct	1	LongevityMap		SO:0001628
+Variant	rs3898610	direct	1	LongevityMap		SO:0001627
+Variant	rs3904864	direct	1	LongevityMap		SO:0001628
+Variant	rs3906146	direct	1	LongevityMap		SO:0001792
+Variant	rs39102	direct	1	GWAS Catalog	0.00001	SO:0001627
+Variant	rs3912613	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs3968371	direct	1	LongevityMap		SO:0001627
+Variant	rs4014195	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs401974	direct	1	LongevityMap		SO:0001627
+Variant	rs405509	direct	1	LongevityMap		SO:0001623
+Variant	rs4073968	direct	1	LongevityMap		SO:0001627
+Variant	rs4121744	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs412458	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs41269672	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs41383	direct	1	LongevityMap		SO:0001627
+Variant	rs4141153	direct	1	LongevityMap		SO:0001627
+Variant	rs414743	direct	1	LongevityMap		SO:0001627
+Variant	rs4147719	direct	1	LongevityMap		SO:0001583
+Variant	rs4148544	direct	1	LongevityMap		SO:0001627
+Variant	rs4148546	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4149965	direct	1	LongevityMap		SO:0001583
+Variant	rs416352	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs422858	direct	1	LongevityMap		SO:0001631
+Variant	rs4237774	direct	1	LongevityMap		SO:0001624
+Variant	rs4240673	direct	1	LongevityMap		SO:0001627
+Variant	rs4244883	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs4245543	direct	1	LongevityMap		SO:0001628
+Variant	rs4268748	direct	1	GWAS Catalog	0.000000000007	SO:0001627
+Variant	rs4283605	direct	1	GWAS Catalog	0.0000006	SO:0001627
+Variant	rs4285687	direct	1	LongevityMap		SO:0001566
+Variant	rs4363980	direct	1	LongevityMap		SO:0001627
+Variant	rs440446	direct	1	LongevityMap		SO:0001583
+Variant	rs4412193	direct	1	GWAS Catalog	0.0000001	SO:0001627
+Variant	rs4426183	direct	1	GWAS Catalog	0.00000000002	SO:0001627
+Variant	rs4445711	direct	1	LongevityMap		SO:0001627
+Variant	rs4446368	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs445537	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs4461634	direct	1	LongevityMap		SO:0001627
+Variant	rs4468878	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4478239	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4497194	direct	1	LongevityMap		SO:0001628
+Variant	rs452707	direct	1	LongevityMap		SO:0001631
+Variant	rs4541274	direct	1	LongevityMap		SO:0001627
+Variant	rs4570560	direct	1	LongevityMap		SO:0001627
+Variant	rs4573339	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs4596036	direct	1	LongevityMap		SO:0001627
+Variant	rs4611001	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs4639950	direct	1	GWAS Catalog	0.0000000000000002	SO:0001583
+Variant	rs4641	direct	1	LongevityMap		SO:0001630
+Variant	rs4646	direct	1	LongevityMap		SO:0001624
+Variant	rs4647992	direct	1	LongevityMap		SO:0001792
+Variant	rs4648884	direct	1	LongevityMap		SO:0001627
+Variant	rs4697527	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs4709783	direct	1	GWAS Catalog	0.00000005	SO:0001628
+Variant	rs4721135	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4722094	direct	1	LongevityMap		SO:0001628
+Variant	rs4729049	direct	1	LongevityMap		SO:0001627
+Variant	rs4731367	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs4732038	direct	1	GWAS Catalog	0.000001	SO:0001792
+Variant	rs473268	direct	1	LongevityMap		SO:0001628
+Variant	rs4741545	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs4745062	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4746720	direct	1	LongevityMap		SO:0001624
+Variant	rs4750377	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs4751140	direct	1	LongevityMap		SO:0001627
+Variant	rs4755202	direct	1	GWAS Catalog	0.00000002	SO:0001627
+Variant	rs4755737	direct	1	GWAS Catalog	0.000000004	SO:0001627
+Variant	rs4755936	direct	1	LongevityMap		SO:0001627
+Variant	rs4771711	direct	1	LongevityMap		SO:0001628
+Variant	rs4774495	direct	1	GWAS Catalog	0.00000005	SO:0001627
+Variant	rs4783689	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs4783780	direct	1	GWAS Catalog	0.00000001	SO:0001627
+Variant	rs4784744	direct	1	LongevityMap		SO:0001792
+Variant	rs4785393	direct	1	LongevityMap		SO:0001627
+Variant	rs4802234	direct	1	LongevityMap		SO:0001627
+Variant	rs4871976	direct	1	LongevityMap		SO:0001623
+Variant	rs4880	direct	1	LongevityMap		SO:0001583
+Variant	rs4887072	direct	1	GWAS Catalog	0.000000002	SO:0001627
+Variant	rs4891159	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4902538	direct	1	LongevityMap		SO:0001627
+Variant	rs4904670	direct	1	GWAS Catalog	0.000000002	SO:0001627
+Variant	rs4917743	direct	1	GWAS Catalog	0.000006	SO:0001792
+Variant	rs4918255	direct	1	LongevityMap		SO:0001627
+Variant	rs4933309	direct	1	LongevityMap		SO:0001628
+Variant	rs4936894	direct	1	GWAS Catalog	0.000002	SO:0001624
+Variant	rs4946935	direct	1	LongevityMap		SO:0001627
+Variant	rs4952085	direct	1	LongevityMap		SO:0001627
+Variant	rs4964460	direct	1	GWAS Catalog	0.000004	SO:0001583
+Variant	rs4964728	direct	1	LongevityMap		SO:0001627
+Variant	rs4964735	direct	1	LongevityMap		SO:0001792
+Variant	rs4964778	direct	1	LongevityMap		SO:0001627
+Variant	rs4970836	direct	1	GWAS Catalog	0.00000003	SO:0001628
+Variant	rs4972539	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs4972778	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs4977756	direct	1	LongevityMap		SO:0001627
+Variant	rs4980329	direct	1	LongevityMap		SO:0001627
+Variant	rs507879	direct	1	LongevityMap		SO:0001583
+Variant	rs514217	direct	1	LongevityMap		SO:0001627
+Variant	rs519007	direct	1	LongevityMap		SO:0001628
+Variant	rs524126	direct	1	GWAS Catalog	0.0000003	SO:0001627
+Variant	rs524533	direct	1	LongevityMap		SO:0001627
+Variant	rs547541271	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs553626126	direct	1	GWAS Catalog	0.000009	SO:0001566
+Variant	rs55841186	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs55922727	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs55962025	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs55966621	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs56213767	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs56291226	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs563384	direct	1	LongevityMap		SO:0001627
+Variant	rs56354395	direct	1	LongevityMap		SO:0001624
+Variant	rs56392732	direct	1	GWAS Catalog	0.0000007	SO:0001628
+Variant	rs564698311	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs564752	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs564885564	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs567971	direct	1	LongevityMap		SO:0001632
+Variant	rs570662154	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs572169	direct	1	LongevityMap		SO:0001819
+Variant	rs5744256	direct	1	LongevityMap		SO:0001624
+Variant	rs5746136	direct	1	LongevityMap		SO:0001624
+Variant	rs5746151	direct	1	LongevityMap		SO:0001624
+Variant	rs5754682	direct	1	LongevityMap		SO:0001627
+Variant	rs5758008	direct	1	LongevityMap		SO:0001627
+Variant	rs5766691	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs57681851	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs577106756	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs5771675	direct	1	LongevityMap		SO:0001627
+Variant	rs5809679	direct	1	GWAS Catalog	0.000006	SO:0002169
+Variant	rs58241453	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs5878	direct	1	GWAS Catalog	0.0000001	SO:0001583
+Variant	rs5883	direct	1	LongevityMap		SO:0002169
+Variant	rs590211	direct	1	LongevityMap		SO:0001627
+Variant	rs59169624	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs59470418	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs595230	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs599839	direct	1	GWAS Catalog	0.000000004	SO:0001628
+Variant	rs60461555	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs60525454	direct	1	GWAS Catalog	0.000009	SO:0001624
+Variant	rs60589809	direct	1	GWAS Catalog	0.0000006	SO:0001628
+Variant	rs60771529	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs6078493	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs6104550	direct	1	LongevityMap		SO:0001627
+Variant	rs6105966	direct	1	LongevityMap		SO:0001627
+Variant	rs6108784	direct	1	GWAS Catalog	0.0000000001	SO:0001627
+Variant	rs6115865	direct	1	LongevityMap		SO:0001627
+Variant	rs61854888	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs61856137	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs61949650	direct	1	GWAS Catalog	0.00000003	SO:0001628
+Variant	rs62127362	direct	1	GWAS Catalog	0.0000004	SO:0001627
+Variant	rs62227724	direct	1	GWAS Catalog	0.00000003	SO:0001627
+Variant	rs62448936	direct	1	GWAS Catalog	0.0000004	SO:0001628
+Variant	rs633185	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs6432832	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs6435324	direct	1	LongevityMap		SO:0001627
+Variant	rs6435326	direct	1	LongevityMap		SO:0001627
+Variant	rs6443429	direct	1	LongevityMap		SO:0001627
+Variant	rs6445782	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs6453914	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs6485361	direct	1	GWAS Catalog	0.000008	SO:0001628
+Variant	rs6489785	direct	1	GWAS Catalog	0.000001	SO:0001566
+Variant	rs649357	direct	1	GWAS Catalog	0.00000004	SO:0001628
+Variant	rs651922	direct	1	LongevityMap		SO:0002169
+Variant	rs6530093	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs6568433	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs6580511	direct	1	LongevityMap		SO:0001628
+Variant	rs6581155	direct	1	LongevityMap		SO:0001627
+Variant	rs659366	direct	1	LongevityMap		SO:0001792
+Variant	rs659722	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs6633421	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs6657655	direct	1	LongevityMap		SO:0001627
+Variant	rs6688903	direct	1	GWAS Catalog	0.000005	SO:0001628
+Variant	rs6689306	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs6702421	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs6707813	direct	1	GWAS Catalog	0.0000003	SO:0001566
+Variant	rs67163261	direct	1	GWAS Catalog	0.000001	
+Variant	rs6732163	direct	1	LongevityMap		SO:0001627
+Variant	rs6739137	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs6739633	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs6740430	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs6740706	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs6744653	direct	1	GWAS Catalog	0.00000006	SO:0001628
+Variant	rs67609274	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs6782422	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs67940422	direct	1	GWAS Catalog	0.000007	
+Variant	rs67947502	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs6801173	direct	1	LongevityMap		SO:0001627
+Variant	rs6809394	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs6812745	direct	1	LongevityMap		SO:0001627
+Variant	rs6813479	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs6824673	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs6837085	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs690136	direct	1	GWAS Catalog	0.000002	SO:0001819
+Variant	rs6902687	direct	1	GWAS Catalog	0.00000003	SO:0001628
+Variant	rs6904674	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs6915183	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs6935921	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs6944634	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs6946852	direct	1	LongevityMap		SO:0001628
+Variant	rs697887	direct	1	LongevityMap		SO:0001627
+Variant	rs6984496	direct	1	LongevityMap		SO:0001627
+Variant	rs6991271	direct	1	LongevityMap		SO:0001627
+Variant	rs6997589	direct	1	LongevityMap		SO:0001627
+Variant	rs700635	direct	1	GWAS Catalog	0.00000002	SO:0001624
+Variant	rs701176	direct	1	LongevityMap		SO:0001627
+Variant	rs7013313	direct	1	LongevityMap		SO:0001627
+Variant	rs7039467	direct	1	GWAS Catalog	0.0000002	SO:0001627
+Variant	rs705649	direct	1	LongevityMap		SO:0001627
+Variant	rs7060413	direct	1	GWAS Catalog	0.0000005	SO:0001627
+Variant	rs712700	direct	1	LongevityMap		SO:0001578
+Variant	rs7127390	direct	1	LongevityMap		SO:0001627
+Variant	rs71331230	direct	1	GWAS Catalog	0.000005	SO:0001566
+Variant	rs7133474	direct	1	LongevityMap		SO:0001628
+Variant	rs7149754	direct	1	LongevityMap		SO:0001627
+Variant	rs7155817	direct	1	LongevityMap		SO:0001627
+Variant	rs7168365	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs7207422	direct	1	LongevityMap		SO:0001627
+Variant	rs7213812	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs72261809	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs723525	direct	1	LongevityMap		SO:0001627
+Variant	rs7246865	direct	1	LongevityMap		SO:0001627
+Variant	rs72493327	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs72698044	direct	1	GWAS Catalog	0.000004	SO:0001628
+Variant	rs72698726	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs72738736	direct	1	GWAS Catalog	0.00000000000000000000001	SO:0001627
+Variant	rs7285459	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs7301631	direct	1	LongevityMap		SO:0001627
+Variant	rs7301866	direct	1	LongevityMap		SO:0001628
+Variant	rs73030679	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs73070152	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs7310505	direct	1	LongevityMap		SO:0001627
+Variant	rs7310815	direct	1	LongevityMap		SO:0001627
+Variant	rs7315621	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs73185805	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs7318601	direct	1	LongevityMap		SO:0001627
+Variant	rs7319813	direct	1	LongevityMap		SO:0001627
+Variant	rs73199941	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs73231764	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs73329622	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs7337788	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs7349694	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs735943	direct	1	LongevityMap		SO:0001583
+Variant	rs74444983	direct	1	GWAS Catalog	0.000000009	SO:0001627
+Variant	rs74469597	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs74617384	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs7466280	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs7468898	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs7493138	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs7505612	direct	1	LongevityMap		SO:0001627
+Variant	rs750586	direct	1	LongevityMap		SO:0001627
+Variant	rs751481	direct	1	LongevityMap		SO:0001566
+Variant	rs75169866	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs7524519	direct	1	LongevityMap		SO:0001627
+Variant	rs7540856	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs7554936	direct	1	GWAS Catalog	0.000006	SO:0001792
+Variant	rs75672964	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs75694218	direct	1	GWAS Catalog	0.0000008	SO:0001628
+Variant	rs75824829	direct	1	GWAS Catalog	0.00000004	SO:0001628
+Variant	rs75901608	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs7593947	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs7599272	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs76108901	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs7628583	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs7656234	direct	1	LongevityMap		SO:0001627
+Variant	rs765850	direct	1	LongevityMap		SO:0001627
+Variant	rs7668784	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs766903	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs767478	direct	1	LongevityMap		SO:0001628
+Variant	rs7676745	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs7677714	direct	1	LongevityMap		SO:0001627
+Variant	rs768023	direct	1	LongevityMap		SO:0001627
+Variant	rs77184423	direct	1	GWAS Catalog	0.00000001	SO:0001627
+Variant	rs77350958	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs77546126	direct	1	GWAS Catalog	0.000000003	SO:0001627
+Variant	rs7766328	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs7776258	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs7795011	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs7799039	direct	1	LongevityMap		SO:0001627
+Variant	rs7800926	direct	1	LongevityMap		SO:0001627
+Variant	rs78043944	direct	1	GWAS Catalog	0.000000004	SO:0001628
+Variant	rs7825208	direct	1	LongevityMap		SO:0001627
+Variant	rs78441534	direct	1	GWAS Catalog	0.00000005	SO:0001627
+Variant	rs7844919	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs7845800	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs7853840	direct	1	LongevityMap		SO:0001627
+Variant	rs78539969	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs7857137	direct	1	LongevityMap		SO:0001624
+Variant	rs7859091	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs7861963	direct	1	GWAS Catalog	0.0000004	SO:0001627
+Variant	rs7874142	direct	1	GWAS Catalog	0.000001	SO:0001627
+Variant	rs7894051	direct	1	GWAS Catalog	0.0000000003	SO:0001627
+Variant	rs7896005	direct	1	LongevityMap		SO:0001627
+Variant	rs7905174	direct	1	LongevityMap		SO:0001627
+Variant	rs79072042	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs7919051	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs79194774	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs793017	direct	1	LongevityMap		SO:0001627
+Variant	rs7959761	direct	1	LongevityMap		SO:0001627
+Variant	rs7962759	direct	1	LongevityMap		SO:0001627
+Variant	rs7965658	direct	1	GWAS Catalog	0.000007	SO:0001792
+Variant	rs79698955	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs79941005	direct	1	GWAS Catalog	0.000003	SO:0001627
+Variant	rs79953201	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs79959541	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs799605	direct	1	GWAS Catalog	0.000002	SO:0001628
+Variant	rs7997881	direct	1	GWAS Catalog	0.0000005	SO:0001627
+Variant	rs8003056	direct	1	LongevityMap		SO:0001627
+Variant	rs8003961	direct	1	LongevityMap		SO:0001627
+Variant	rs80124926	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs80126911	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs8018467	direct	1	LongevityMap		SO:0001631
+Variant	rs8035809	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs804283	direct	1	LongevityMap		SO:0001627
+Variant	rs8044082	direct	1	GWAS Catalog	0.0000008	SO:0001627
+Variant	rs805262	direct	1	GWAS Catalog	0.0000007	SO:0001566
+Variant	rs8062260	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs806794	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs8069437	direct	1	LongevityMap		SO:0001627
+Variant	rs806977	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs8073559	direct	1	LongevityMap		SO:0001628
+Variant	rs8076336	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs8079585	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs8080728	direct	1	LongevityMap		SO:0001628
+Variant	rs8083511	direct	1	LongevityMap		SO:0001627
+Variant	rs8084351	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs8092234	direct	1	GWAS Catalog	0.000007	SO:0001627
+Variant	rs809367	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs8098316	direct	1	LongevityMap		SO:0001628
+Variant	rs814585	direct	1	GWAS Catalog	0.000008	SO:0001566
+Variant	rs828154	direct	1	LongevityMap		SO:0001627
+Variant	rs829751	direct	1	LongevityMap		SO:0001628
+Variant	rs855137	direct	1	LongevityMap		SO:0001628
+Variant	rs871257	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs882696	direct	1	LongevityMap		SO:0001627
+Variant	rs884225	direct	1	LongevityMap		SO:0001624
+Variant	rs884949	direct	1	LongevityMap		SO:0001627
+Variant	rs886224	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs892024	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs894558	direct	1	LongevityMap		SO:0001627
+Variant	rs899430	direct	1	LongevityMap		SO:0001628
+Variant	rs911847	direct	1	LongevityMap		SO:0001627
+Variant	rs922943	direct	1	LongevityMap		SO:0001627
+Variant	rs923520	direct	1	LongevityMap		SO:0001628
+Variant	rs923829	direct	1	LongevityMap		SO:0001583
+Variant	rs923994	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs924584	direct	1	LongevityMap		SO:0001628
+Variant	rs9275245	direct	1	GWAS Catalog	0.000003	SO:0001628
+Variant	rs9295128	direct	1	GWAS Catalog	0.00000000002	SO:0001628
+Variant	rs9304496	direct	1	LongevityMap		SO:0001627
+Variant	rs9308765	direct	1	LongevityMap		SO:0001627
+Variant	rs931794	direct	1	GWAS Catalog	0.000000003	SO:0001624
+Variant	rs9324976	direct	1	LongevityMap		SO:0001627
+Variant	rs933664	direct	1	LongevityMap		SO:0001627
+Variant	rs9343798	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs9357004	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs9368368	direct	1	GWAS Catalog	0.0000003	SO:0001627
+Variant	rs9378384	direct	1	LongevityMap		SO:0001566
+Variant	rs9397084	direct	1	LongevityMap		SO:0001627
+Variant	rs9456497	direct	1	LongevityMap		SO:0001627
+Variant	rs9456508	direct	1	GWAS Catalog	0.00000004	SO:0001627
+Variant	rs9472817	direct	1	LongevityMap		SO:0001627
+Variant	rs9486902	direct	1	LongevityMap		SO:0001792
+Variant	rs9513142	direct	1	GWAS Catalog	0.0000004	SO:0001627
+Variant	rs9513192	direct	1	LongevityMap		SO:0001628
+Variant	rs9528753	direct	1	GWAS Catalog	0.0000002	SO:0001628
+Variant	rs9530108	direct	1	LongevityMap		SO:0001792
+Variant	rs954472	direct	1	LongevityMap		SO:0001627
+Variant	rs9554632	direct	1	LongevityMap		SO:0001792
+Variant	rs9557276	direct	1	LongevityMap		SO:0001627
+Variant	rs9592783	direct	1	GWAS Catalog	0.000001	SO:0001628
+Variant	rs964714	direct	1	GWAS Catalog	0.000005	SO:0001628
+Variant	rs9651063	direct	1	GWAS Catalog	0.000007	SO:0001628
+Variant	rs9652250	direct	1	LongevityMap		SO:0001628
+Variant	rs9664222	direct	1	GWAS Catalog	0.0000007	SO:0001627
+Variant	rs967006	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs9691174	direct	1	GWAS Catalog	0.0000003	SO:0001628
+Variant	rs969124	direct	1	GWAS Catalog	0.000009	SO:0001628
+Variant	rs9691522	direct	1	GWAS Catalog	0.00000006	SO:0001628
+Variant	rs975072	direct	1	LongevityMap		SO:0001628
+Variant	rs978739	direct	1	LongevityMap		SO:0001631
+Variant	rs9787671	direct	1	LongevityMap		SO:0001627
+Variant	rs9809889	direct	1	GWAS Catalog	0.000004	SO:0001627
+Variant	rs982764	direct	1	LongevityMap		SO:0001624
+Variant	rs9832642	direct	1	GWAS Catalog	0.000002	SO:0001627
+Variant	rs9841144	direct	1	GWAS Catalog	0.0000009	SO:0001627
+Variant	rs9872864	direct	1	GWAS Catalog	0.0000000007	SO:0001627
+Variant	rs9894254	direct	1	LongevityMap		SO:0001583
+Variant	rs9894443	direct	1	GWAS Catalog	0.000008	SO:0001627
+Variant	rs9899404	direct	1	LongevityMap		SO:0001628
+Variant	rs9899580	direct	1	GWAS Catalog	0.000006	SO:0001627
+Variant	rs9916344	direct	1	LongevityMap		SO:0001627
+Variant	rs9920281	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs9923255	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs9923854	direct	1	LongevityMap		SO:0001627
+Variant	rs9930761	direct	1	LongevityMap		SO:0001627
+Variant	rs9974713	direct	1	GWAS Catalog	0.000005	SO:0001627
+Variant	rs9976694	direct	1	GWAS Catalog	0.000009	SO:0001627
+Variant	rs997675	direct	1	LongevityMap		SO:0001627
+Variant	rs9977638	direct	1	LongevityMap		SO:0001624
+Variant	s647126	direct	1	LongevityMap		

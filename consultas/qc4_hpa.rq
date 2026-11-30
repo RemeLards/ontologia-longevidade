@@ -1,0 +1,36 @@
+# QC4, caminho (b), por expressão (HPA):
+#   Cell <- GeneExpression -> Gene <- FunctionalAnnotation -> BiologicalProcess
+# Para um processo (VALUES; padrão GO:0006281 DNA repair, com subprocessos), em que
+# tipos celulares os genes da QC2 anotados nele são mais expressos.
+# Só há GeneExpression com nCPM >= 1 (recorte da instanciação). ?meanNCPM é a média
+# entre os genes expressos naquele tipo; ?genesNCPM100 conta os de expressão alta.
+# Vários tipos do HPA caem no mesmo termo CL (tabelas/hpa_cl.tsv): aqui eles se somam.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX proc: <https://remelards.github.io/ontologia-longevidade/instancias/process/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?clId ?cell
+       (COUNT(DISTINCT ?g) AS ?genesExpressed)
+       (COUNT(DISTINCT ?gHigh) AS ?genesNCPM100)
+       (ROUND(AVG(?ncpm)) AS ?meanNCPM)
+WHERE {
+  {
+    SELECT DISTINCT ?g WHERE {
+      VALUES ?target { proc:GO_0006281 }
+      ?p lh:BiologicalProcess.subprocessOf* ?target .
+      ?an lh:FunctionalAnnotation.inProcess ?p ; lh:FunctionalAnnotation.annotatesGene ?g .
+      ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?e lh:AgeingEvidence.aboutGene ?g .
+    }
+  }
+  ?x lh:GeneExpression.expressesGene ?g ;
+     lh:GeneExpression.inCell ?c ;
+     lh:GeneExpression.nCPM ?ncpm .
+  BIND(IF(?ncpm >= 100, ?g, ?unbound) AS ?gHigh)
+  ?c lh:Cell.clId ?clId .
+  OPTIONAL { ?c rdfs:label ?cell }
+}
+GROUP BY ?clId ?cell
+ORDER BY DESC(?genesNCPM100) DESC(?meanNCPM)
