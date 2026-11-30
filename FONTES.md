@@ -14,22 +14,22 @@ As versões baixadas ficam registradas em `VERSOES.txt`. O modelo é
 
 | Fonte | Página | Arquivo | Tamanho | Na proposta? | Elemento do modelo | QC |
 |---|---|---|---|---|---|---|
-| LongevityMap (HAGR) | https://genomics.senescence.info/longevity/ | `longevity_genes.zip` | 25 KB | sim | `AssociacaoLongevidade`, `Estudo`, `Populacao` | QC1, QC2, QC5 |
-| GenAge-Human (HAGR) | https://genomics.senescence.info/genes/ | `human_genes.zip` | 9 KB | sim | `EvidenciaEnvelhecimento` | QC2 |
-| GO Annotations (GAF) | https://current.geneontology.org/products/pages/downloads.html | `goa_human.gaf.gz` | 15 MB | como parte da GO | `AnotacaoFuncional`, `ocorreEm` | QC3, QC4 |
-| HGNC | https://www.genenames.org/download/ | `hgnc_complete_set.txt` | 17 MB | sim | `Gene.simbolo/hgncId` (normalização) | todas |
-| Human Protein Atlas (single cell) | https://www.proteinatlas.org/about/download | `rna_single_cell_type.tsv.zip` | 16 MB (150 MB descompactado) | **não** | `ExpressaoGenica` | QC4 |
-| Gene Ontology | https://geneontology.org/docs/download-ontology/ | `go-basic.obo` | 32 MB | sim | `ProcessoBiologico`, `subprocessoDe` | QC3, QC4 |
-| Cell Ontology | https://obofoundry.org/ontology/cl.html | `cl-basic.obo` | 4 MB | sim | `Celula.tipoCelular_idCL` | QC4 |
-| Sequence Ontology | https://obofoundry.org/ontology/so.html | `so.obo` | 1 MB | sim | `Variante.tipoSO` | QC1 |
+| LongevityMap (HAGR) | https://genomics.senescence.info/longevity/ | `longevity_genes.zip` | 25 KB | sim | `LongevityAssociation`, `Study`, `Population` | QC1, QC2, QC5 |
+| GenAge-Human (HAGR) | https://genomics.senescence.info/genes/ | `human_genes.zip` | 9 KB | sim | `AgeingEvidence` | QC2 |
+| GO Annotations (GAF) | https://current.geneontology.org/products/pages/downloads.html | `goa_human.gaf.gz` | 15 MB | como parte da GO | `FunctionalAnnotation`, `occursIn` | QC3, QC4 |
+| HGNC | https://www.genenames.org/download/ | `hgnc_complete_set.txt` | 17 MB | sim | `Gene.symbol/hgncId` (normalização) | todas |
+| Human Protein Atlas (single cell) | https://www.proteinatlas.org/about/download | `rna_single_cell_type.tsv.zip` | 16 MB (150 MB descompactado) | **não** | `GeneExpression` | QC4 |
+| Gene Ontology | https://geneontology.org/docs/download-ontology/ | `go-basic.obo` | 32 MB | sim | `BiologicalProcess`, `subprocessOf` | QC3, QC4 |
+| Cell Ontology | https://obofoundry.org/ontology/cl.html | `cl-basic.obo` | 4 MB | sim | `Cell.clId` | QC4 |
+| Sequence Ontology | https://obofoundry.org/ontology/so.html | `so.obo` | 1 MB | sim | `Variant.soType` | QC1 |
 
 ## GWAS Catalog (proposta [3]; filtrado para traços de longevidade)
 
 | Arquivo | Tamanho | Uso |
 |---|---|---|
-| `gwas-catalog-associations_ontology-annotated-full.zip` | 73 MB (750 MB descompactado) | associações (QC1, QC5). Filtro por `MAPPED_TRAIT_URI`: EFO_0007796 *parental longevity*, OBA_VT0005372 *life span*, EFO_0009762 *healthspan*, EFO_0005056 *age at death*, EFO_0022597 *aging* → **708 associações, 49 estudos, 28 PMIDs** |
-| `gwas-catalog-studies.tsv` | 82 MB | dados do estudo (`Estudo`) |
-| `gwas-catalog-ancestry.tsv` | 54 MB | ancestralidade e país de cada estudo (`Populacao`) |
+| `gwas-catalog-associations_ontology-annotated-full.zip` | 73 MB (750 MB descompactado) | associações (QC1, QC5). Filtro por `MAPPED_TRAIT_URI`: EFO_0007796 *parental longevity*, OBA_VT0005372 *life span*, EFO_0009762 *healthspan*, EFO_0005056 *age at death* (EFO_0022597 *aging* sozinho não entra: ver `PROBLEMAS_JUNCAO.md` 3.2b) → **708 associações, 49 estudos, 28 PMIDs** |
+| `gwas-catalog-studies.tsv` | 82 MB | dados do estudo (`Study`) |
+| `gwas-catalog-ancestry.tsv` | 54 MB | ancestralidade e país de cada estudo (`Population`) |
 | `gwas-efo-trait-mappings.tsv` | 19 MB | traço → EFO (conferir o filtro) |
 
 Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser lento
@@ -47,8 +47,8 @@ Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser
 
 | Serviço | Endpoint | Para quê | Limite |
 |---|---|---|---|
-| NCBI E-utilities | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=...` | título do artigo → `Estudo.nome` | 3 requisições/s sem chave |
-| Ensembl VEP REST | `https://rest.ensembl.org/vep/human/id/{rsID}` | tipo SO da variante → `Variante.tipoSO` | 15 requisições/s; existe POST em lote |
+| NCBI E-utilities | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=...` | título do artigo → `Study.name` | 3 requisições/s sem chave |
+| Ensembl VEP REST | `https://rest.ensembl.org/vep/human/id/{rsID}` | tipo SO da variante → `Variant.soType` | 15 requisições/s; existe POST em lote |
 
 ## Removidas
 
@@ -79,11 +79,11 @@ As referências [8] a [11] entraram depois e foram aceitas.
 | [3] | NHGRI–EBI. *GWAS Catalog* | proposta; filtrado para longevidade | QC1, QC5 |
 | [4] | Gene Ontology Consortium. *Gene Ontology (GO)* | proposta | QC3, QC4 |
 | [5] | OBO Foundry. *Cell Ontology (CL)* | proposta | QC4 |
-| [6] | Sequence Ontology. *Sequence Ontology (SO)* | proposta | QC1 (`tipoSO`) |
+| [6] | Sequence Ontology. *Sequence Ontology (SO)* | proposta | QC1 (`soType`) |
 | [7] | HUGO Gene Nomenclature Committee. *HGNC Database* | proposta | todas (normalização de genes) |
 | [8] | GO Consortium / UniProt-GOA. *GO Annotations (goa_human.gaf)* | **nova**, aceita; produto da [4] | QC3, QC4 |
 | [9] | *Human Protein Atlas*, single cell type. Artigo: Karlsson et al. 2021, *Science Advances* 7(31):eabh2169 | **nova**, aceita | QC4 (por expressão) |
-| [10] | Ensembl. *Variant Effect Predictor (VEP)*. Artigo: McLaren et al. 2016, *Genome Biology* 17:122 | **nova**, necessária para a [6]: a LongevityMap não traz o tipo SO | QC1 (`tipoSO`) |
-| [11] | NCBI. *PubMed / E-utilities* | **nova**, só para o título do estudo | `Estudo.nome` |
+| [10] | Ensembl. *Variant Effect Predictor (VEP)*. Artigo: McLaren et al. 2016, *Genome Biology* 17:122 | **nova**, necessária para a [6]: a LongevityMap não traz o tipo SO | QC1 (`soType`) |
+| [11] | NCBI. *PubMed / E-utilities* | **nova**, só para o título do estudo | `Study.name` |
 
 As opcionais (ECO, HANCESTRO) **não entram** nas referências enquanto não forem usadas.
