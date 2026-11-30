@@ -1,0 +1,576 @@
+%% Ontologia de Referência para a Longevidade Humana — artigo no formato CEUR-WS
+%% (ceurart, coluna simples). Compilar: ver paper/README.md
+\documentclass{ceurart}
+
+\sloppy
+
+\usepackage{listings}
+
+\lstdefinelanguage{sparql}{
+  morekeywords={PREFIX,SELECT,DISTINCT,WHERE,FILTER,EXISTS,NOT,OPTIONAL,UNION,GROUP,BY,ORDER,DESC,ASC,HAVING,COUNT,BIND,AS,VALUES,IN,IF,LIMIT},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{gray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=lines,
+  framesep=2pt,
+  aboveskip=6pt,
+  belowskip=4pt,
+}
+
+\begin{document}
+
+\copyrightyear{2026}
+\copyrightclause{Copyright for this paper by its authors.
+  Use permitted under Creative Commons License Attribution 4.0
+  International (CC BY 4.0).}
+
+%% TODO(autores): substituir pelo evento real, se houver submissão.
+\conference{Course project, Ontologies (graduate course), Universidade Federal do
+  Espírito Santo, Vitória, Brazil, 2026}
+
+\title{A Reference Ontology for the Genetics of Human Longevity, Grounded in UFO}
+
+\author[1]{Rafael Fracalossi Freitas}[%
+]
+\author[1]{Breno Uliana De Angelo}[%
+]
+\address[1]{Universidade Federal do Espírito Santo (UFES), Vitória, ES, Brazil}
+
+\begin{abstract}
+  Evidence on the genetics of human longevity is spread over resources that use
+  different gene identifiers, different granularities and different notions of
+  ``association''. We present a reference ontology that connects genes, genetic
+  variants, longevity associations, biological processes and cell types, and that
+  records which resource asserts each fact. The model is written in OntoUML with
+  the Tonto textual syntax, grounded in the Unified Foundational Ontology (UFO), and
+  exported to OWL through gUFO. Every fact is a relator that mediates the dataset
+  that asserts it, so provenance is part of the model rather than metadata. A
+  reproducible pipeline instantiates the ontology from LongevityMap, GenAge-Human,
+  the GWAS Catalog, Gene Ontology annotations and the Human Protein Atlas,
+  normalising every gene through HGNC and enriching records with the Ensembl VEP and
+  PubMed. The resulting knowledge graph has about 1.09 million triples and 152,000
+  individuals; it satisfies all 37 cardinality restrictions of the exported model
+  under a closed-world check. Five competency questions are answered with SPARQL;
+  for example, 125 genes are shared by LongevityMap and GenAge, 124 of them have
+  experimentally supported process annotations, and LongevityMap and the GWAS
+  Catalog share 29 variants and 7 studies. We discuss the modelling compromises
+  that the data forced, such as treating Gene Ontology terms as individuals and the
+  limited cell-type context available in annotations.
+\end{abstract}
+
+\begin{keywords}
+  reference ontology \sep
+  OntoUML \sep
+  UFO \sep
+  gUFO \sep
+  human longevity \sep
+  data integration \sep
+  provenance
+\end{keywords}
+
+\maketitle
+
+%% ===========================================================================
+\section{Introduction}
+
+Research on the genetics of human longevity produces heterogeneous results.
+Candidate-gene studies report whether a polymorphism is enriched among
+long-lived people; genome-wide association studies (GWAS) report $p$-values for
+hundreds of variants, often for the lifespan of a participant's parents rather than
+the participant's own; curated databases list genes that have some link to ageing,
+from model organisms or from human data. These results live in separate resources.
+LongevityMap~\cite{budovsky2013longevitymap} collects candidate-gene and GWAS
+results, GenAge-Human~\cite{tacutu2018hagr} curates ageing-related genes, and the
+GWAS Catalog~\cite{cerezo2025gwas} records genome-wide associations. Interpreting
+the genes requires further resources: the Gene Ontology (GO) for
+processes~\cite{ashburner2000go,go2026}, the Cell Ontology (CL) for cell
+types~\cite{diehl2016cl}, the Sequence Ontology (SO) for variant
+types~\cite{eilbeck2005so} and HGNC for gene names~\cite{seal2023hgnc}.
+
+Joining these resources is not just a matter of matching identifiers. The same
+gene appears under old and new symbols. A LongevityMap record may concern several
+genes and several variants without saying which variant belongs to which gene. A
+GWAS hit near two genes says nothing about which one is involved. Above all, a
+statement such as ``APOE is associated with longevity'' is only meaningful together
+with who claims it, in which study and in which population.
+
+This paper presents a reference ontology for this domain and its implementation.
+Its contributions are:
+\begin{itemize}
+  \item a conceptual model in OntoUML~\cite{guizzardi2005}, grounded in
+    UFO~\cite{guizzardi2022ufo}, in which every fact is a relator that mediates its
+    source (Section~\ref{sec:model});
+  \item an OWL implementation generated with Tonto~\cite{coutinho2024tonto} and
+    gUFO~\cite{almeida2019gufo}, populated by a reproducible pipeline from nine
+    resources and two web services (Section~\ref{sec:impl});
+  \item SPARQL~\cite{sparql11} queries that answer five competency questions,
+    with their results (Section~\ref{sec:eval});
+  \item an account of the modelling compromises that the data imposed
+    (Section~\ref{sec:disc}).
+\end{itemize}
+
+%% ===========================================================================
+\section{Background}
+\label{sec:background}
+
+\paragraph{UFO, OntoUML and gUFO.}
+UFO is a foundational ontology for conceptual modelling~\cite{guizzardi2022ufo}.
+OntoUML is a UML profile whose stereotypes reflect UFO distinctions: a \emph{kind}
+supplies an identity principle to its instances; a \emph{category} is a rigid,
+non-sortal type that groups instances of different kinds; a \emph{relator} is an
+individual that exists only while it connects other individuals, through
+\emph{mediation} relations~\cite{guizzardi2005,fonseca2019relations}. Marriages,
+enrolments and contracts are classic relators. Here, an association record, a
+curated piece of evidence, a GO annotation and an expression measurement are
+relators: each connects a gene or variant with a source and other entities, and each
+can occur many times for the same pair of entities with different attributes.
+gUFO is a lightweight OWL~2~DL implementation of UFO~\cite{almeida2019gufo}; a
+gUFO-based ontology specialises its classes (\texttt{gufo:Kind},
+\texttt{gufo:Relator}) and properties (\texttt{gufo:mediates}). Tonto is a textual
+syntax for OntoUML with a VS~Code extension that validates the UFO constraints and
+exports to gUFO~\cite{coutinho2024tonto}.
+
+\paragraph{Sources.}
+Table~\ref{tab:sources} lists the resources used. LongevityMap, GenAge-Human, the
+GWAS Catalog, GO, CL, SO and HGNC were in the original proposal. Three resources
+were added during modelling: the GO annotation file (GAF), because GO alone defines
+processes but does not say which gene takes part in them; the Human Protein Atlas
+(HPA) single-cell-type expression data~\cite{karlsson2021hpa}, as a second route
+from genes to cell types; and the Ensembl Variant Effect Predictor
+(VEP)~\cite{mclaren2016vep}, because LongevityMap does not give SO types for its
+variants. PubMed provides study titles.
+
+\begin{table}
+  \caption{Resources used to populate the ontology (downloads of November 2026).}
+  \label{tab:sources}
+  \begin{tabular}{lll}
+    \toprule
+    Resource & Version & Contribution to the model \\
+    \midrule
+    LongevityMap~\cite{budovsky2013longevitymap} & Build 3 & 550 association records \\
+    GenAge-Human~\cite{tacutu2018hagr} & Build 21 & 307 ageing-related genes \\
+    GWAS Catalog~\cite{cerezo2025gwas} & release of 2026-11-18 & 708 associations with longevity traits \\
+    GO annotations (GAF) & 2026-05-21 & gene--process annotations \\
+    Gene Ontology~\cite{go2026} & 2026-07-26 & process terms and hierarchy \\
+    Cell Ontology~\cite{diehl2016cl} & 2026-11-13 & cell-type terms \\
+    Sequence Ontology~\cite{eilbeck2005so} & 2026-08-07 & variant types \\
+    HGNC~\cite{seal2023hgnc} & 2026-11-26 & gene identity (45,470 approved genes) \\
+    HPA single cell type~\cite{karlsson2021hpa} & 2026-11-26 & expression (nCPM) in 155 cell types \\
+    Ensembl VEP~\cite{mclaren2016vep} & REST, 2026-11-30 & SO type and overlapping genes of variants \\
+    PubMed (E-utilities) & 2026-11-30 & study titles \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% ===========================================================================
+\section{Requirements}
+\label{sec:req}
+
+The ontology targets researchers in genetics, bioinformatics and ageing, and
+developers of biomedical search systems who need a common structure for these
+resources. Its scope is the genetics of human longevity and its relation to
+biological processes and cell types, including the source of every record. It does
+not model individual people, phenotypes beyond the longevity traits, or the
+molecular mechanisms behind an association. The competency questions (CQs) are:
+\begin{description}
+  \item[CQ1] Which genes and variants are associated with human longevity in the
+    selected resources?
+  \item[CQ2] Which genes are present in both LongevityMap and GenAge-Human?
+  \item[CQ3] Which GO biological processes are these genes related to?
+  \item[CQ4] Which CL cell types can be related to the biological processes associated
+    with longevity, given the available data?
+  \item[CQ5] Which results and associations are shared between the different sources?
+\end{description}
+
+%% ===========================================================================
+\section{The Ontology}
+\label{sec:model}
+
+Figure~\ref{fig:model} shows the model and Table~\ref{tab:glossary} its main
+elements. Identifiers, and hence IRIs, are in English; every element also has a
+Portuguese label. Three rules hold
+everywhere in the model:
+\begin{enumerate}
+  \item every relator mediates the dataset that asserts the fact, with
+    cardinality exactly one;
+  \item there are no material relations, only relators and plain relations;
+  \item a cardinality is optional ($[0..1]$, $[0..*]$) only when the domain allows the
+    absence. For instance, an intergenic variant has no gene, a haplotype has no
+    single rsID, and an electronically inferred annotation has no study behind it.
+    Gaps caused by a particular source are handled by the instantiation pipeline
+    (normalise, derive or discard with a log entry), not by weakening the model.
+\end{enumerate}
+
+\begin{figure}[!tp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{figuras/modelo}
+  \caption{The OntoUML model, drawn by the Tonto Visualizer from the Tonto source.
+    Classes are coloured by the nature of their instances: objects in red, relators in
+    green. Hollow triangles are generalisations, labelled with their generalisation sets;
+    the padlock marks a relation end that is \emph{not} immutable (\texttt{const}), and
+    an unwritten multiplicity is exactly one.}
+  \label{fig:model}
+\end{figure}
+
+\begin{table}
+  \caption{Main elements of the model.}
+  \label{tab:glossary}
+  \begin{tabular}{l>{\raggedright\arraybackslash}p{9.5cm}}
+    \toprule
+    Element & Notes \\
+    \midrule
+    \texttt{GenomicElement} & category over \texttt{Gene} and \texttt{Variant} \\
+    \texttt{Gene} & \texttt{hgncId} $[1]$, \texttt{symbol} $[1]$ \\
+    \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$ \\
+    \texttt{BiologicalProcess}, \texttt{Cell} & one individual per GO or CL term (\texttt{goId}, \texttt{clId}) \\
+    \texttt{LongevityAssociation} & \texttt{significance}, \texttt{trait}, \texttt{pValue} $[0..1]$, \texttt{sourceId} \\
+    \texttt{AgeingEvidence} & GenAge entry with \texttt{reason} $[1..*]$ (\texttt{GenAgeReason}) \\
+    \texttt{FunctionalAnnotation} & GAF line: \texttt{evidenceCode} and \texttt{reference} \\
+    \texttt{GeneExpression} & HPA value in nCPM \\
+    \texttt{Study}, \texttt{Population} & a study is a PubMed article (\texttt{pubmedId} $[1]$) \\
+    \texttt{Dataset}, \texttt{Ontology} & kinds under the category \texttt{InformationResource} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Genomic elements}
+
+\texttt{Gene} and \texttt{Variant} are kinds, because they have different identity
+principles: a gene is identified by its HGNC identifier (\texttt{hgncId}, exactly
+one, immutable), and a variant by its dbSNP rsID when it has one. They are grouped
+by the category \texttt{GenomicElement} for a single reason: an association record
+evaluates ``genes or variants'' without forcing artificial subtypes. LongevityMap has
+records about genes only (116), about genes and variants (427) and about variants
+only. The GWAS Catalog evaluates only variants. The relation
+\texttt{Variant locatedIn Gene} is a plain relation that follows from genomic
+position. It is optional on both sides, because intergenic variants exist and genes
+overlap.
+
+\subsection{Processes, cells and the GO hierarchy}
+
+Each GO biological-process term and each CL term becomes an \emph{individual} of
+\texttt{BiologicalProcess} or \texttt{Cell}, not a class. Relators need individuals
+to point at, and importing tens of thousands of terms as classes would not answer
+any CQ better. The GO hierarchy is kept as the plain relation \texttt{subprocessOf},
+loaded from the \texttt{is\_a} and \texttt{part\_of} links of \texttt{go-basic}.
+Without it, a query for ``DNA repair'' misses genes annotated to its subprocesses:
+in our data, 62 genes are annotated directly to GO:0006281, but 95 are annotated to
+it or to a descendant.
+
+\subsection{Provenance: sources, studies and populations}
+
+\texttt{Dataset} and \texttt{Ontology} are kinds under the category
+\texttt{InformationResource}, maintained by an \texttt{Organization}. LongevityMap,
+GenAge and the others are instances, not subclasses. An early version modelled
+\texttt{Dataset} as a subkind; because it is mediated by relators, Tonto read
+it as a role, which is wrong for something that is always a dataset. A
+\texttt{Study} is a PubMed article (\texttt{pubmedId} exactly one). Every
+LongevityMap and GWAS record has a PMID, and the several GWAS analyses (GCST
+accessions) of one article collapse into one study, with the accession kept in the
+association's \texttt{sourceId}. \texttt{Dataset reports Study} is derived
+from the relators, not filled independently.
+
+\subsection{Facts as relators}
+
+\texttt{LongevityAssociation} is a LongevityMap or GWAS record. It mediates one or
+more genomic elements, exactly one study, one or more populations and exactly one
+dataset. Its attributes are the significance (an enumeration), the measured trait (an
+EFO/OBA term~\cite{malone2010efo}) and, for GWAS, the $p$-value.
+\texttt{AgeingEvidence} is a GenAge entry: a curated statement that a gene is
+related to ageing, for one or more reasons (\texttt{GenAgeReason}). It has no study,
+because the GenAge file cites the database itself. \texttt{FunctionalAnnotation} is a
+line of the GAF: a gene takes part in a process, with an evidence code and a
+reference. When the reference is a PMID, the annotation \emph{historically depends}
+on that study (\texttt{basedOn}, $[0..1]$); a mediation would demand a minimum of one,
+which electronically inferred annotations do not have. \texttt{GeneExpression} is an
+HPA measurement of a gene in a cell type. All relator attributes and mediations are
+immutable (\texttt{const}): if a source corrects a record, that is a new record. In
+gUFO this becomes \texttt{owl:cardinality 1} for single-valued attributes.
+
+%% ===========================================================================
+\section{Implementation}
+\label{sec:impl}
+
+\subsection{From Tonto to OWL}
+
+The model has 394 lines of Tonto, documentation tags included. The Tonto~0.9.4 validator reports no errors and no
+warnings. One hint remains and was accepted: it suggests a stereotype for
+\texttt{occursIn}, which is neither a mediation (its minimum is zero) nor a historical
+dependence. The gUFO export yields 664 lines of Turtle: 17 classes typed as
+\texttt{gufo:Kind}, \texttt{gufo:Category} or enumeration types, 44 properties
+(sub-properties of \texttt{gufo:mediates}, \texttt{gufo:historicallyDependsOn} and
+\texttt{gufo:hasQualityValue}), 37 cardinality restrictions and the disjointness
+axioms of the generalisation sets. Tonto documentation tags make the ontology
+bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
+declaration become two \texttt{rdfs:label} values with language tags, so all 73
+classes, properties and enumeration values carry an English and a Portuguese label.
+
+\subsection{Instantiation pipeline}
+
+A Python script reads the downloaded files, two manual tables and two web services,
+and writes the individuals as Turtle that imports the model. Its main rules are:
+
+\paragraph{Gene identity.} Every gene passes through HGNC before entering the graph.
+The pipeline resolves a gene in this order: Entrez identifier; current symbol;
+previous symbol or alias, only when unique. GAF products are resolved by their
+UniProt or RNAcentral identifier when HGNC links it to one gene, and HPA and GWAS
+genes by their Ensembl identifier. Of 883 LongevityMap gene names, 90 are not current
+symbols; 28 of these are resolved through previous symbols or aliases, and the
+remaining 62 (mostly \texttt{LOC} and \texttt{LINC} placeholders) are logged and left out.
+Without this step, the LongevityMap--GenAge intersection happens to come out right
+only because both resources use the same outdated symbols; GenAge alone has four.
+
+\paragraph{LongevityMap.} Multi-valued gene and variant fields are split; a ``variant''
+equal to a gene name means the record concerns only the gene; an rsID is the identity
+of a variant, and other names (e.g.\ \texttt{E2/E3/E4}, \texttt{I/D}) become variants
+identified by their label. The two records without significance are discarded. The
+81 free-text population labels are mapped by a manual table to 62 normalised
+populations; composite labels such as ``Spanish and Italian'' are split. The trait is
+always OBA:VT0005372 (\emph{life span}). The VEP gives the most severe consequence
+(as an SO term) and the overlapping genes for 2,843 of the 2,852 rsIDs.
+
+\paragraph{GWAS Catalog.} Associations are kept when their mapped traits include
+\emph{parental longevity} (EFO\_0007796), \emph{life span} (OBA\_VT0005372),
+\emph{healthspan} (EFO\_0009762) or \emph{age at death} (EFO\_0005056), and no trait of
+another nature (cognition, menarche, menopause, smoking). This gives 708 associations,
+49 GCST analyses and 28 articles. The 2026 release now maps 391 further associations
+to EFO\_0022597 (\emph{aging}) alone; these are epigenetic clocks, biological-age
+measures and similar, which measure ageing rather than longevity, so we exclude them.
+The association evaluates the variant only; the gene is reached through
+\texttt{locatedIn}, from the Ensembl genes that overlap the variant. Populations
+come from the ancestry file (broad ancestry plus country of recruitment). For three
+studies the catalogue reports no ancestry; their articles state that all
+participants come from the Framingham Heart Study, so a second manual table derives
+the population from the article.
+
+\paragraph{GAF and GO.} We keep process annotations with the qualifier
+\texttt{involved\_in}, and drop \texttt{NOT}, ``acts upstream of'', the \texttt{ND} code and
+ComplexPortal complexes. The set is restricted to the 1,003 genes of LongevityMap or
+GenAge. Isoforms collapse into their gene, and repeated lines with the same gene,
+term, evidence code and reference become one annotation. The cell context comes from
+the \texttt{occurs\_in(CL:\dots)} extensions. Processes include the annotated terms and all
+their ancestors.
+
+\paragraph{HPA.} We keep expression values of at least 1~nCPM for the same 1,003 genes.
+A manual table maps the 155 HPA cell types to CL: 122 have an exact term and 33 are
+mapped to the closest more general term and marked as approximate (e.g.\ ``other brain
+neurons'' to \emph{neuron}, ``pancreatic islet cells'' to \emph{pancreatic endocrine
+cell}). Because this mapping is ours, the graph does not state that HPA uses CL.
+
+Table~\ref{tab:counts} summarises the result. The full graph has 1,088,594 triples
+(48~MB of Turtle). A second file keeps the GAF and HPA facts only for the 125 genes of
+CQ2 (293,971 triples), small enough to browse in Protégé.
+
+\begin{table}
+  \caption{Individuals created by the pipeline, per class.}
+  \label{tab:counts}
+  \begin{tabular}{lrlr}
+    \toprule
+    Class & Individuals & Class & Individuals \\
+    \midrule
+    \texttt{LongevityAssociation} & 1,256 & \texttt{Gene} & 1,476 \\
+    \texttt{AgeingEvidence} & 307 & \texttt{Variant} & 3,607 \\
+    \texttt{FunctionalAnnotation} & 23,152 & \texttt{BiologicalProcess} & 7,619 \\
+    \texttt{GeneExpression} & 108,352 & \texttt{Cell} & 239 \\
+    \texttt{Study} & 5,777 & \texttt{Population} & 79 \\
+    \texttt{Dataset} & 6 & \texttt{Ontology}, \texttt{Organization} & 4, 7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Validation}
+
+An OWL reasoner works under the open-world assumption: a relator with no dataset
+does not make the ontology inconsistent, because the reasoner assumes the dataset
+exists somewhere. We therefore added a closed-world check that reads the restrictions
+of the exported model and counts, for every individual, the values of the restricted
+property. All 37 restrictions hold, and so do the domains, ranges and disjointness
+axioms of the 44 properties. Injecting a relator without attributes, a gene with two
+HGNC identifiers and an individual typed as both gene and variant makes the check
+report each violation. Under HermiT, run through ROBOT, the model together with gUFO is
+consistent and has no unsatisfiable classes. So is a closed subset of 25,427 instance
+triples around five genes (APOE, FOXO3, TP53, SIRT1 and IGF1R, with all their relators
+and the entities those relators mediate). Adding an individual typed as both gene and
+variant makes HermiT report the inconsistency. On the 294,000-triple sample HermiT did
+not finish within 25 minutes, so we do not claim consistency for the whole graph.
+
+%% ===========================================================================
+\section{Answering the Competency Questions}
+\label{sec:eval}
+
+All queries are in the repository (\texttt{consultas/}) and run on the full graph with
+Oxigraph~\cite{oxigraph}; none takes more than 12 seconds.
+
+\paragraph{CQ1: genes and variants associated with longevity.}
+Counting elements evaluated by at least one significant association, 1,192 variants
+qualify: 575 only in LongevityMap, 597 only in the GWAS Catalog and 20 in both. For
+genes there are two paths: evaluated directly (333 genes, all from LongevityMap) or
+through a significant variant located in the gene (636 genes). Together they give
+711 genes, and 28 of them have significant evidence in both sources. APOE has the
+most associations, 42 through its variants (in both sources) and 20 direct ones in
+LongevityMap; TP53 has the most direct ones (22).
+
+\paragraph{CQ2: genes in LongevityMap and GenAge.}
+The query below returns 125 genes. A gene outside GenAge has no ageing evidence, so
+the condition is a \texttt{FILTER EXISTS}. If we drop genes whose only reason in GenAge is
+``putative'', 108 remain.
+\begin{lstlisting}[language=sparql]
+SELECT DISTINCT ?symbol WHERE {
+  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+     lh:LongevityAssociation.evaluatesElement ?g .
+  ?g a lh:Gene ; lh:Gene.symbol ?symbol .
+  FILTER EXISTS { ?e lh:AgeingEvidence.aboutGene ?g }
+}
+\end{lstlisting}
+
+\paragraph{CQ3: processes of these genes.}
+With experimental evidence or phylogenetic inference (IBA), 124 of the 125 genes have
+at least one process annotation, forming 2,242 gene--process pairs. Climbing the
+hierarchy with \texttt{subprocessOf*} shows the shared themes: regulation of apoptotic
+process (46 genes), DNA repair (33), response to insulin (20), response to oxidative
+stress (18) and telomere maintenance (17). Cellular senescence (GO:0090398) reaches
+only 6 genes with this evidence and 10 with any evidence. The GO term \emph{aging}
+(GO:0007568) is now obsolete, so no annotation points to it.
+
+\paragraph{CQ4: cell types.}
+There are two routes. The curated route uses only GO and CL: the annotation states in
+which cell type the process occurs. It reaches 72 CL types but only 45 of the 125
+genes; the most frequent is \emph{endothelial cell of umbilical vein} (11 genes), a
+common experimental system, followed by \emph{microglial cell} (8). The expression
+route goes through the HPA:
+\texttt{Cell $\leftarrow$ GeneExpression $\rightarrow$ Gene $\leftarrow$
+FunctionalAnnotation $\rightarrow$ BiologicalProcess}. For the 36 CQ2 genes in DNA repair
+(any evidence), the cell types with most genes above 100~nCPM are granulocyte--monocyte
+progenitors (14), erythroid progenitors (13), megakaryocyte progenitors (12) and
+primary spermatocytes (11), all proliferating cells. The two routes answer different
+questions: where the process was observed, and where the genes are expressed.
+
+\paragraph{CQ5: shared results.}
+Table~\ref{tab:shared} counts the entities that two sources share. LongevityMap and the
+GWAS Catalog share 29 variants, 52 genes and 7 articles; LongevityMap and GenAge share
+the 125 genes of CQ2. Of the 29 shared variants, 20 are significant in both sources.
+The shared studies are GWAS articles that LongevityMap also curated, such as the
+Framingham study of Lunetta et al.\ (PMID 17903295).
+
+\begin{table}
+  \caption{Entities shared by pairs of sources (CQ5). A gene belongs to a source when
+    a relator of that source mediates it (for GWAS, also through a located variant).}
+  \label{tab:shared}
+  \begin{tabular}{llr}
+    \toprule
+    Sources & Shared entity & Count \\
+    \midrule
+    LongevityMap -- GWAS Catalog & variants / genes / studies & 29 / 52 / 7 \\
+    LongevityMap -- GenAge-Human & genes & 125 \\
+    GWAS Catalog -- GenAge-Human & genes & 5 \\
+    LongevityMap -- GO annotations & genes & 731 \\
+    GenAge-Human -- GO annotations & genes & 306 \\
+    LongevityMap -- HPA & genes & 750 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Listing~\ref{lst:apoe} shows how one GWAS association and one LongevityMap record
+about the APOE~$\varepsilon$4 variant rs429358 meet in the same \texttt{Variant}.
+
+\begin{lstlisting}[caption={Instances around rs429358 (abridged; $p$-value shortened).},label={lst:apoe}]
+assoc:LM_G480 a lh:LongevityAssociation ;
+  lh:LongevityAssociation.sourceId "G480" ;
+  lh:LongevityAssociation.significance lh:Significance.Significant ;
+  lh:LongevityAssociation.evaluatesElement gene:HGNC_613, var:rs429358, var:rs7412 ;
+  lh:LongevityAssociation.obtainedIn study:PMID_21498624 ;
+  lh:LongevityAssociation.recordedIn res:LongevityMap .
+assoc:GWAS_GCST009890_rs429358 a lh:LongevityAssociation ;
+  lh:LongevityAssociation.trait "http://www.ebi.ac.uk/efo/EFO_0007796" ;
+  lh:LongevityAssociation.pValue 0.00...003 ;                     # 3e-83
+  lh:LongevityAssociation.evaluatesElement var:rs429358 ;
+  lh:LongevityAssociation.obtainedIn study:PMID_30642433 ;
+  lh:LongevityAssociation.recordedIn res:GWAS .
+var:rs429358 a lh:Variant ; lh:Variant.rsId "rs429358" ;
+  lh:Variant.soType "SO:0001583" ;                                # missense_variant
+  lh:Variant.locatedIn gene:HGNC_613 .                            # APOE
+evid:GenAge_138 a lh:AgeingEvidence ;
+  lh:AgeingEvidence.reason lh:GenAgeReason.HumanLink ;
+  lh:AgeingEvidence.aboutGene gene:HGNC_613 ;
+  lh:AgeingEvidence.curatedBy res:GenAge .
+\end{lstlisting}
+
+%% ===========================================================================
+\section{Discussion}
+\label{sec:disc}
+
+\paragraph{Modelling compromises.}
+Four choices should be read as limitations.
+(M1) GO and CL terms are individuals. In UFO a process is an event and a cell type is a
+type; we flattened both so that relators can point at them.
+(M2) ``A gene takes part in a process'' abbreviates ``a product of the gene takes part
+in it'': the GAF annotates proteins and RNAs.
+(M3) ``Longevity'' covers different traits. The participant's own lifespan
+(LongevityMap) is not the parents' lifespan, which 442 of the 708 GWAS associations
+measure in the offspring's genome, mostly in UK Biobank. The \texttt{trait} attribute
+keeps them apart, and queries should say which traits they count.
+(M4) \texttt{occursIn} is optional. Biologically, a cellular process always occurs in
+some cell, which suggests a mandatory mediation. We measured before deciding: only
+4.0\% of the annotations in scope (6.0\% for the CQ2 genes) have a cell context, 2,052
+annotations concern organism-level processes, and requiring a cell would shrink CQ3
+from 124 to 45 genes. The relator is the \emph{record}, which exists without a cell, so
+\texttt{occursIn} stays a plain optional relation.
+In the research module, populations and studies are kinds: a population would be a
+collective, but without persons in scope it would have no members, and a study would be
+an event.
+
+\paragraph{Data issues the model exposed.}
+LongevityMap does not say which variant belongs to which gene in its 66 multi-gene
+records; the pairing is recovered only through genomic position, and for 7 records with
+non-rsID variants it cannot be recovered. Its significance is binary, with no effect size
+or $p$-value. GenAge is a selective curation of 307 genes, so absence from GenAge does
+not mean that a gene is unrelated to ageing; CQ2 measures agreement between curations.
+The HPA-to-CL mapping is approximate for 33 cell types. Finally, both GO and the GWAS
+Catalog changed under us: GO made \emph{aging} obsolete, and the GWAS Catalog moved
+ageing biomarkers under a broad \emph{aging} trait. Recording versions and checksums for
+every download (file \texttt{VERSOES.txt}) was necessary to keep the numbers reproducible.
+
+\paragraph{Open and closed world.}
+The OWL export carries the cardinalities, but a reasoner cannot use them to find a
+missing mediation. The closed-world check described in Section~\ref{sec:impl} filled
+that gap and caught errors during development. SHACL shapes generated from the same
+restrictions would be a more standard way to do this.
+
+%% ===========================================================================
+\section{Conclusion}
+
+We built a UFO-grounded reference ontology for the genetics of human longevity in
+which each fact carries its source, populated it from nine resources and two
+services, and answered five competency questions with SPARQL. Treating facts as
+relators made provenance explicit and made cross-source questions such as CQ5
+ordinary queries. Future work includes the Evidence and Conclusion Ontology to group
+GO evidence codes, HANCESTRO to align population labels across sources, effect sizes
+for GWAS associations, and SHACL shapes for the closed-world constraints.
+
+\begin{acknowledgments}
+  %% TODO(autores): agradecimentos, se houver.
+  We thank the maintainers of HAGR, the GWAS Catalog, the Gene Ontology, the OBO
+  Foundry ontologies, HGNC, the Human Protein Atlas and Ensembl for making their data
+  openly available.
+\end{acknowledgments}
+
+\section*{Declaration on Generative AI}
+%% TODO(autores): conferir e ajustar conforme a política da CEUR
+%% (https://ceur-ws.org/GenAI/Policy.html) e o uso real.
+During the preparation of this work, the authors used Kiro (an AI coding assistant) in
+order to: draft content, generate code for the instantiation pipeline and the SPARQL
+queries, and check references. After using this tool, the authors reviewed and
+edited the content as needed and take full responsibility for the publication's
+content.
+
+\bibliography{referencias}
+
+\end{document}
