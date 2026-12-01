@@ -50,9 +50,9 @@
       "x": 880,
       "y": 976
     },
-    "longevidadehumana::Cell": {
-      "x": 592,
-      "y": 1024
+    "longevidadehumana::Person": {
+      "x": 432,
+      "y": 64
     },
     "longevidadehumana::Organization": {
       "x": 40,
@@ -71,8 +71,8 @@
       "y": 888
     },
     "longevidadehumana::Population": {
-      "x": 424,
-      "y": 304
+      "x": 440,
+      "y": 240
     },
     "longevidadehumana::Study": {
       "x": 184,
@@ -99,8 +99,8 @@
       "y": 32
     },
     "longevidadehumana::AgeingEvidence": {
-      "x": 208,
-      "y": 528
+      "x": 232,
+      "y": 504
     },
     "longevidadehumana::FunctionalAnnotation": {
       "x": 848,
@@ -113,6 +113,14 @@
     "longevidadehumana::GenomicElement": {
       "x": 712,
       "y": -16
+    },
+    "longevidadehumana::CellType": {
+      "x": 712,
+      "y": 1000
+    },
+    "longevidadehumana::Cell": {
+      "x": 720,
+      "y": 1200
     }
   },
   "edges": {}

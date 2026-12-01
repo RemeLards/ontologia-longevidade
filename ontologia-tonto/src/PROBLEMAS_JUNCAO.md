@@ -14,6 +14,8 @@ Documentos dos módulos:
 
 ## 1. Decisões já aplicadas no modelo
 
+**Princípio (2026-12-01):** a ontologia descreve o domínio, não a lacuna dos dados.
+
 **Critério para opcionais:** `[0..1]`/`[0..*]` só quando o domínio permite a falta
 (variante intergênica, anotação IEA sem estudo, haplótipo sem rsID, contexto celular).
 Falta de dado de uma base é resolvida no script: normalizar, derivar ou descartar (com
@@ -26,15 +28,17 @@ log). Por isso saíram `Gene.entrezId`, `Study.sourceId` e os dois `SemInformaca
 | `Gene.hgncId [1]`, sem `entrezId` | Todo gene passa pela HGNC antes de entrar; o Entrez só serve para achar o HGNC (3.1) |
 | Sem `SemInformacao` nos enums | Ausência não vira relator: os 2 registros sem significância saem (log); gene fora da GenAge não tem `AgeingEvidence` |
 | `BiologicalProcess subprocessOf BiologicalProcess` | Hierarquia da GO. Sem ela, "DNA repair" acha 217 genes em vez de 475 |
-| `FunctionalAnnotation occursIn Cell` + `GeneExpression` (HPA) | QC4 por dois caminhos: curado (GO + CL) e por expressão (HPA) |
+| `FunctionalAnnotation occursIn CellType` + `GeneExpression` (HPA) | QC4 por dois caminhos: curado (GO + CL) e por expressão (HPA) |
 | `FunctionalAnnotation.reference [1]` e `basedOn [0..1] Study` | O GAF tem uma referência por linha |
 | `basedOn` é `@historicalDependence` (Estudo `const`, anotação `addOnly`) | A anotação veio de um estudo já feito; não pode ser `@mediation` porque é opcional |
 | Identificadores e atributos de relator são `const` | Não mudam (se a base corrigir, é outro registro). No gUFO viram `owl:cardinality 1`; atributo que muda (`symbol`, `name`, `url`, `sourceLabel`) só ganha mínimo 1, porque o OWL não tem tempo |
 | `category InformationResource`, kinds `Dataset` e `Ontology` | Subkind mediado por relator o Tonto lê como role; ser base de dados é rígido |
 | `GeneExpression.nCPM` | A unidade do HPA é nCPM (não TPM) |
 | `Variant.rsId [0..1]`: haplótipo sem rsId | `E2/E3/E4` = rs429358 + rs7412. Fica como Variante só com `sourceLabel` |
-| `Cell.clId [1]`: tipo HPA → termo CL mais geral | 155 tipos no HPA, alguns sem termo exato |
-| `Population` é `kind` | Sem `Pessoa`, um collective ficaria sem membros |
+| `CellType.clId [1]`: tipo HPA → termo CL mais geral | 155 tipos no HPA, alguns sem termo exato |
+| `Population` é `collective`, com `@membership hasMember [2..*] Person` | A ontologia descreve o domínio, não os dados (2026-12-01): as pessoas existem, só não são listadas (mundo aberto). `Person` e `Cell` não têm instâncias |
+| `Study` é `event`; `Population participatedIn Study` (`@participation`); `obtainedIn` é `@historicalDependence` | O estudo acontece e termina (tudo nele é `const`). `@mediation` só aponta para endurant, por isso `obtainedIn` deixou de ser mediação |
+| `type CellType` (termos CL) instanciado por `kind Cell` (`@instantiation instanceOf`) | O termo CL é um tipo de célula, não uma célula. No gUFO a instanciação é o próprio `rdf:type` (não vira propriedade); `inCell` perde o alinhamento com `gufo:mediates` |
 | GWAS entra **filtrado** para traços de longevidade | 708 associações, 49 estudos, 28 PMIDs; não precisa de `Fenotipo` |
 | `observedIn [1..*] Population` | 4 estudos do GWAS são multiancestrais; rótulos compostos da LongevityMap podem ser separados |
 | `Study` = artigo, `pubmedId [1]` | PMID em 550/550 registros da LongevityMap e 708/708 do GWAS. Os GCST do mesmo artigo (9 dos 28 PMIDs têm vários) viram um Estudo; o GCST vai no `sourceId` da associação |
@@ -49,10 +53,10 @@ Só o que é escolha de modelo. O resto aparece na implementação (seção 3).
 
 | # | Problema | Onde |
 |---|---|---|
-| M1 | **Termos GO e CL são instâncias**, não classes. Na UFO, processo é evento e tipo celular é tipo, mas aqui viram indivíduos para os relatores apontarem para eles | `BiologicalProcess`, `Cell` |
+| M1 | **Termos GO e CL são instâncias**, não classes. Na UFO, processo é evento mas aqui vira indivíduo para os relatores apontarem para ele. **Tipo celular resolvido (2026-12-01):** `type CellType` (alta ordem), instanciado por `kind Cell` | `BiologicalProcess`, `CellType` |
 | M2 | **"Gene participa do processo" abrevia "o produto do gene participa"**. O GAF anota proteínas e RNAs, não genes | `FunctionalAnnotation` |
 | M3 | **"Longevidade" reúne traços diferentes**: longevidade própria (LongevityMap, *life span*), dos pais (*parental longevity*, 62% do GWAS), *healthspan* e idade ao morrer. O atributo `trait` (termo EFO/OBA) distingue; declarar no texto quais traços contam | `LongevityAssociation` |
-| M4 | **Decidido em 2026-11-30: `occursIn` continua opcional** (relação comum). Medido no recorte: 4,0% das anotações têm célula (6,0% nos genes da QC2), e exigir célula derrubaria a QC3 de 124 para 45 genes (`instancias/relatorio.md`). Pergunta original: `occursIn` opcional ou `@mediation`? Biologicamente, o processo ocorre em alguma célula. Hoje é relação comum `[0..*]`, porque o relator é o **registro** do GAF, que existe sem célula (só cerca de 3% das linhas de processo têm `occurs_in`), e porque há processos de organismo (GO:0007568 *aging*, GO:0008340 *determination of adult lifespan*). **Decidir depois do recorte** (3.4b) | `FunctionalAnnotation occursIn Cell` |
+| M4 | **Decidido em 2026-11-30: `occursIn` continua opcional** (relação comum). Medido no recorte: 4,0% das anotações têm célula (6,0% nos genes da QC2), e exigir célula derrubaria a QC3 de 124 para 45 genes (`instancias/relatorio.md`). Pergunta original: `occursIn` opcional ou `@mediation`? Biologicamente, o processo ocorre em alguma célula. Hoje é relação comum `[0..*]`, porque o relator é o **registro** do GAF, que existe sem célula (só cerca de 3% das linhas de processo têm `occurs_in`), e porque há processos de organismo (GO:0007568 *aging*, GO:0008340 *determination of adult lifespan*). **Decidir depois do recorte** (3.4b) | `FunctionalAnnotation occursIn CellType` |
 
 As simplificações do módulo de pesquisa (população e estudo como kind)
 estão em `modulos/pesquisa/src/PROBLEMAS.md`.
@@ -125,7 +129,7 @@ algumas viram uma frase de limitação no texto (marcadas com *texto*).
 - **`soType`:** coluna `CONTEXT` (intron_variant, missense_variant...), sem precisar
   do VEP. O VEP só é necessário para as variantes da LongevityMap.
 - **Estudo:** um por `PUBMEDID` (28), com `name` = título do artigo. O `STUDY
-  ACCESSION` (GCST) entra no `idNaFonte` da associação (`GCST...:rs...`).
+  ACCESSION` (GCST) entra no `sourceId` da associação (`GCST...:rs...`).
 - **População:** do `gwas-catalog-ancestry.tsv`, estágio `initial`: `BROAD ANCESTRAL
   CATEGORY` + `COUNTRY OF RECRUITMENT`. 4 estudos têm mais de uma.
 - **Efeito:** `OR or BETA` está vazio em 180 linhas. Ainda não está no modelo.

@@ -1,6 +1,6 @@
 # Relatório da instanciação
 
-Gerado por `scripts/instanciar.py` em 2026-11-30. Não editar: rodar de novo.
+Gerado por `scripts/instanciar.py` em 2026-12-01. Não editar: rodar de novo.
 
 ## Indivíduos por classe
 
@@ -8,7 +8,7 @@ Gerado por `scripts/instanciar.py` em 2026-11-30. Não editar: rodar de novo.
 |---|---|
 | `AgeingEvidence` | 307 |
 | `BiologicalProcess` | 7.619 |
-| `Cell` | 239 |
+| `CellType` | 239 |
 | `Dataset` | 6 |
 | `FunctionalAnnotation` | 23.152 |
 | `Gene` | 1.476 |

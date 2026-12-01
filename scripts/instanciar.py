@@ -64,7 +64,7 @@ PREFIXOS = {
     "rdf": RDF, "rdfs": RDFS, "owl": OWL, "xsd": XSD, "dcterms": DCT,
     "lh": LH,
     "gene": INST + "gene/", "var": INST + "variant/", "proc": INST + "process/",
-    "cell": INST + "cell/", "study": INST + "study/", "pop": INST + "population/",
+    "cell": INST + "celltype/", "study": INST + "study/", "pop": INST + "population/",
     "assoc": INST + "association/", "evid": INST + "evidence/", "annot": INST + "annotation/",
     "expr": INST + "expression/", "res": INST + "resource/", "org": INST + "organization/",
 }
@@ -826,7 +826,7 @@ class Instanciador:
         for t in sorted(sem_map):
             self.log.descarta("HPA", t, "tipo celular fora da tabela HPA->CL")
 
-    # ---------------- 9. células, genes, estudos, populações
+    # ---------------- 9. tipos celulares, genes, estudos, populações
     def emitir_celulas(self):
         g = self.g
         for cl in sorted(self.celulas):
@@ -834,8 +834,8 @@ class Instanciador:
             if t is None or t["obs"]:
                 self.log.descarta("CL", cl, "termo CL ausente/obsoleto no cl-basic (instanciado mesmo assim)")
             c = nn("cell", cl.replace(":", "_"))
-            g.individuo(c, "Cell", (t or {}).get("nome"))
-            g.add(c, lh("Cell.clId"), lit(cl))
+            g.individuo(c, "CellType", (t or {}).get("nome"))
+            g.add(c, lh("CellType.clId"), lit(cl))
 
     def emitir_genes(self):
         g = self.g
@@ -866,7 +866,7 @@ class Instanciador:
             g.add(no, lh("Study.name"), lit(titulo))
             g.add(no, lh("Study.pubmedId"), lit(p))
             for pop in sorted(e["pops"]):
-                g.add(no, lh("Study.observes"), self.populacao(pop))
+                g.add(self.populacao(pop), lh("Population.participatedIn"), no)
             for f in sorted(e["fontes"]):   # relata: derivado dos relatores
                 g.add(nn("res", f), lh("Dataset.reports"), no)
         for nome, no in sorted(self.populacoes.items()):

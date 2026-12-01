@@ -34,12 +34,12 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 
 | Parte | Elementos |
 |---|---|
-| Biologia | `category GenomicElement` → kinds `Gene`, `Variant`; kinds `BiologicalProcess`, `Cell` |
-| Proveniência | `Organization`; `category InformationResource` → kinds `Dataset`, `Ontology`; `Study`; `Population` |
+| Biologia | `category GenomicElement` → kinds `Gene`, `Variant`; kind `BiologicalProcess`; `type CellType` instanciado por `kind Cell` (`@instantiation`) |
+| Proveniência | `Organization`; `category InformationResource` → kinds `Dataset`, `Ontology`; `event Study`; `collective Population` com membros `kind Person` (`@membership`), que participa do estudo (`@participation`) |
 | Fatos (relatores) | `LongevityAssociation` (LongevityMap + GWAS), `AgeingEvidence` (GenAge), `FunctionalAnnotation` (GAF), `GeneExpression` (HPA) |
 | Enums | `Significance`, `GenAgeReason` |
-| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `maintainedBy`, `usesVocabulary`, `observes`, `reports` |
-| Dependência histórica | `basedOn` (anotação → estudo) |
+| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `maintainedBy`, `usesVocabulary`, `reports` |
+| Dependência histórica | `basedOn` (anotação → estudo), `obtainedIn` (associação → estudo) |
 
 **Regras seguidas em todo o modelo:**
 - todo relator media a base que afirma o fato;
@@ -65,7 +65,7 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | QC1 genes e variantes associados | `LongevityAssociation —evaluatesElement→ Gene/Variant`, filtrando `significance = Significant` (e `trait`; `pValue` no GWAS) | LongevityMap, GWAS, SO (CONTEXT do GWAS; VEP na LongevityMap) | ✔ |
 | QC2 LongevityMap ∩ GenAge | Gene com `LongevityAssociation` **e** `AgeingEvidence` (gene fora da GenAge não tem evidência) | LongevityMap, GenAge, HGNC | ✔ 125 genes |
 | QC3 processos GO | `Gene ← FunctionalAnnotation → BiologicalProcess`, subindo por `subprocessOf*` | GO, GAF | ✔ 122/125 genes anotados |
-| QC4 tipos celulares | (a) `FunctionalAnnotation —occursIn→ Cell`; (b) `Gene ← GeneExpression → Cell` | CL + GAF; HPA | ✔ (a) parcial: 46/125; (b) amplo |
+| QC4 tipos celulares | (a) `FunctionalAnnotation —occursIn→ CellType`; (b) `Gene ← GeneExpression → CellType` | CL + GAF; HPA | ✔ (a) parcial: 46/125; (b) amplo |
 | QC5 resultados compartilhados | Mesmo gene, variante ou estudo em relatores de bases diferentes (`recordedIn`, `curatedBy`, `annotatedIn`, `measuredIn`) | todas | ✔ LongevityMap × GWAS: 29 rsIDs, 61 genes, 7 PMIDs |
 
 ## 5. O que falta, em ordem
@@ -90,7 +90,7 @@ aceito:
 
 | Hint | Onde | Por que fica |
 |---|---|---|
-| `implied-relation-stereotype` | `FunctionalAnnotation occursIn Cell` | Não é `@mediation` (mínimo 0, e mediation exige 1) nem dependência histórica: é só o contexto em que o processo ocorre. Uma relação comum é válida |
+| `implied-relation-stereotype` | `FunctionalAnnotation occursIn CellType` | Não é `@mediation` (mínimo 0, e mediation exige 1) nem dependência histórica: é só o contexto em que o processo ocorre. Uma relação comum é válida |
 
 Resolvidos:
 - `subkind-founded-on-relator` (`Dataset`): `InformationResource` virou

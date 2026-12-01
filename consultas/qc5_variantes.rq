@@ -3,12 +3,14 @@
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+# p-valor como double: o Oxigraph guarda xsd:decimal com só 18 casas (ver qc1.rq).
 
 SELECT ?rsId
        (GROUP_CONCAT(DISTINCT ?gene; separator=", ") AS ?genes)
        (GROUP_CONCAT(DISTINCT ?sigLM; separator=", ") AS ?significanceLM)
        (GROUP_CONCAT(DISTINCT ?idLM; separator=", ") AS ?recordsLM)
-       (MIN(?p) AS ?minPValueGWAS)
+       (MIN(xsd:double(STR(?p))) AS ?minPValueGWAS)
        (COUNT(DISTINCT ?aG) AS ?associationsGWAS)
 WHERE {
   ?v a lh:Variant ; lh:Variant.rsId ?rsId .

@@ -3,13 +3,21 @@
 # Elementos avaliados por pelo menos uma LongevityAssociation significativa.
 # Genes do GWAS entram pelo caminho variante -> locatedIn -> gene (o GWAS avalia
 # só a variante; PROBLEMAS_JUNCAO.md 3.2b). A coluna ?path diz qual foi.
+# MIN(?p) puro dá vazio quando o grupo mistura LongevityMap (sem p-valor) e GWAS:
+# no SPARQL, um valor ausente dentro de um agregado anula o agregado inteiro.
+# xsd:double(STR(?p)): o Oxigraph guarda xsd:decimal com 18 casas, e 36 p-valores do
+# GWAS são menores que 1e-18 (até 1e-126); comparados como decimal, dão erro.
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 
+SELECT ?type ?label ?path ?associations ?sources
+       (IF(?minP < 1, ?minP, "") AS ?minPValue) ?soTypes
+WHERE {
 SELECT ?type ?label ?path
        (COUNT(DISTINCT ?a) AS ?associations)
        (GROUP_CONCAT(DISTINCT ?source; separator=", ") AS ?sources)
-       (MIN(?p) AS ?minPValue)
+       (MIN(COALESCE(xsd:double(STR(?p)), 1)) AS ?minP)   # sem p-valor (LongevityMap) conta como 1
        (GROUP_CONCAT(DISTINCT ?so; separator=" ") AS ?soTypes)
 WHERE {
   ?a a lh:LongevityAssociation ;
@@ -31,4 +39,5 @@ WHERE {
   ?el rdfs:label ?label .
 }
 GROUP BY ?type ?el ?label ?path
+}
 ORDER BY ?type DESC(?associations) ?label

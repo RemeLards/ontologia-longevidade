@@ -23,7 +23,7 @@ WHERE {
   ?an lh:FunctionalAnnotation.annotatesGene ?g ;
       lh:FunctionalAnnotation.inProcess ?p ;
       lh:FunctionalAnnotation.occursIn ?c .
-  ?c lh:Cell.clId ?clId .
+  ?c lh:CellType.clId ?clId .
   OPTIONAL { ?c rdfs:label ?cell }
 }
 GROUP BY ?clId ?cell

@@ -29,7 +29,7 @@ WHERE {
      lh:GeneExpression.inCell ?c ;
      lh:GeneExpression.nCPM ?ncpm .
   BIND(IF(?ncpm >= 100, ?g, ?unbound) AS ?gHigh)
-  ?c lh:Cell.clId ?clId .
+  ?c lh:CellType.clId ?clId .
   OPTIONAL { ?c rdfs:label ?cell }
 }
 GROUP BY ?clId ?cell

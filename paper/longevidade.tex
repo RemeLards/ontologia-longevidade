@@ -214,7 +214,8 @@ everywhere in the model:
   \includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{figuras/modelo}
   \caption{The OntoUML model, drawn by the Tonto Visualizer from the Tonto source.
     Classes are coloured by the nature of their instances: objects in red, relators in
-    green. Hollow triangles are generalisations, labelled with their generalisation sets;
+    green, events in yellow and high-order types in blue. The diamond marks the
+    population as the whole of its members. Hollow triangles are generalisations, labelled with their generalisation sets;
     the padlock marks a relation end that is \emph{not} immutable (\texttt{const}), and
     an unwritten multiplicity is exactly one.}
   \label{fig:model}
@@ -230,12 +231,14 @@ everywhere in the model:
     \texttt{GenomicElement} & category over \texttt{Gene} and \texttt{Variant} \\
     \texttt{Gene} & \texttt{hgncId} $[1]$, \texttt{symbol} $[1]$ \\
     \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$ \\
-    \texttt{BiologicalProcess}, \texttt{Cell} & one individual per GO or CL term (\texttt{goId}, \texttt{clId}) \\
+    \texttt{BiologicalProcess} & one individual per GO term (\texttt{goId}) \\
+    \texttt{CellType}, \texttt{Cell} & high-order \texttt{type}: one individual per CL term (\texttt{clId}), instantiated by the kind \texttt{Cell} \\
     \texttt{LongevityAssociation} & \texttt{significance}, \texttt{trait}, \texttt{pValue} $[0..1]$, \texttt{sourceId} \\
     \texttt{AgeingEvidence} & GenAge entry with \texttt{reason} $[1..*]$ (\texttt{GenAgeReason}) \\
     \texttt{FunctionalAnnotation} & GAF line: \texttt{evidenceCode} and \texttt{reference} \\
     \texttt{GeneExpression} & HPA value in nCPM \\
-    \texttt{Study}, \texttt{Population} & a study is a PubMed article (\texttt{pubmedId} $[1]$) \\
+    \texttt{Study} & event: a PubMed article (\texttt{pubmedId} $[1]$) in which populations participated \\
+    \texttt{Population}, \texttt{Person} & collective whose members are persons (\texttt{@membership}) \\
     \texttt{Dataset}, \texttt{Ontology} & kinds under the category \texttt{InformationResource} \\
     \bottomrule
   \end{tabular}
@@ -256,8 +259,12 @@ overlap.
 
 \subsection{Processes, cells and the GO hierarchy}
 
-Each GO biological-process term and each CL term becomes an \emph{individual} of
-\texttt{BiologicalProcess} or \texttt{Cell}, not a class. Relators need individuals
+Each GO biological-process term becomes an \emph{individual} of
+\texttt{BiologicalProcess}, not a class. Each CL term becomes an individual of
+\texttt{CellType}, a high-order \texttt{type}: a CL term is a kind of cell, not a cell.
+The individual cells that instantiate it (kind \texttt{Cell}, \texttt{@instantiation})
+are in the model but have no instances, since no source says which cell was measured;
+in gUFO, instantiation is \texttt{rdf:type} itself. Relators need individuals
 to point at, and importing tens of thousands of terms as classes would not answer
 any CQ better. The GO hierarchy is kept as the plain relation \texttt{subprocessOf},
 loaded from the \texttt{is\_a} and \texttt{part\_of} links of \texttt{go-basic}.
@@ -272,7 +279,12 @@ it or to a descendant.
 GenAge and the others are instances, not subclasses. An early version modelled
 \texttt{Dataset} as a subkind; because it is mediated by relators, Tonto read
 it as a role, which is wrong for something that is always a dataset. A
-\texttt{Study} is a PubMed article (\texttt{pubmedId} exactly one). Every
+\texttt{Study} is an \emph{event}, a PubMed article (\texttt{pubmedId} exactly one).
+Populations participated in it (\texttt{@participation}), and an association depends
+historically on the study it came from (\texttt{@historicalDependence}): a mediation
+can only reach an endurant. A \texttt{Population} is a \emph{collective} of persons
+(\texttt{@membership}, at least two members). Like \texttt{Cell}, \texttt{Person} has no
+instances: the sources publish only the aggregate. Every
 LongevityMap and GWAS record has a PMID, and the several GWAS analyses (GCST
 accessions) of one article collapse into one study, with the accession kept in the
 association's \texttt{sourceId}. \texttt{Dataset reports Study} is derived
@@ -379,7 +391,7 @@ CQ2 (293,971 triples), small enough to browse in Protégé.
     \texttt{LongevityAssociation} & 1,256 & \texttt{Gene} & 1,476 \\
     \texttt{AgeingEvidence} & 307 & \texttt{Variant} & 3,607 \\
     \texttt{FunctionalAnnotation} & 23,152 & \texttt{BiologicalProcess} & 7,619 \\
-    \texttt{GeneExpression} & 108,352 & \texttt{Cell} & 239 \\
+    \texttt{GeneExpression} & 108,352 & \texttt{CellType} & 239 \\
     \texttt{Study} & 5,777 & \texttt{Population} & 79 \\
     \texttt{Dataset} & 6 & \texttt{Ontology}, \texttt{Organization} & 4, 7 \\
     \bottomrule
@@ -446,7 +458,7 @@ which cell type the process occurs. It reaches 72 CL types but only 45 of the 12
 genes; the most frequent is \emph{endothelial cell of umbilical vein} (11 genes), a
 common experimental system, followed by \emph{microglial cell} (8). The expression
 route goes through the HPA:
-\texttt{Cell $\leftarrow$ GeneExpression $\rightarrow$ Gene $\leftarrow$
+\texttt{CellType $\leftarrow$ GeneExpression $\rightarrow$ Gene $\leftarrow$
 FunctionalAnnotation $\rightarrow$ BiologicalProcess}. For the 36 CQ2 genes in DNA repair
 (any evidence), the cell types with most genes above 100~nCPM are granulocyte--monocyte
 progenitors (14), erythroid progenitors (13), megakaryocyte progenitors (12) and
@@ -509,8 +521,9 @@ evid:GenAge_138 a lh:AgeingEvidence ;
 
 \paragraph{Modelling compromises.}
 Four choices should be read as limitations.
-(M1) GO and CL terms are individuals. In UFO a process is an event and a cell type is a
-type; we flattened both so that relators can point at them.
+(M1) GO terms are individuals. In UFO a process is an event; we flattened it so that
+relators can point at it. CL terms, by contrast, are modelled as what they are: instances
+of the high-order type \texttt{CellType}.
 (M2) ``A gene takes part in a process'' abbreviates ``a product of the gene takes part
 in it'': the GAF annotates proteins and RNAs.
 (M3) ``Longevity'' covers different traits. The participant's own lifespan
@@ -523,9 +536,8 @@ some cell, which suggests a mandatory mediation. We measured before deciding: on
 annotations concern organism-level processes, and requiring a cell would shrink CQ3
 from 124 to 45 genes. The relator is the \emph{record}, which exists without a cell, so
 \texttt{occursIn} stays a plain optional relation.
-In the research module, populations and studies are kinds: a population would be a
-collective, but without persons in scope it would have no members, and a study would be
-an event.
+Throughout, the ontology describes the domain, not the gaps in the data: persons and
+individual cells exist and are modelled, even though no source lists them (open world).
 
 \paragraph{Data issues the model exposed.}
 LongevityMap does not say which variant belongs to which gene in its 66 multi-gene

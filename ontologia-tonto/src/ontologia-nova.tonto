@@ -12,14 +12,17 @@
 //   - opcional ([0..1], [0..*]) só quando o domínio permite a falta (variante
 //     intergênica, anotação sem estudo, haplótipo sem rsID). Falta de dado de uma
 //     base se resolve no script (normaliza, deriva ou descarta), não no modelo.
+//   - a ontologia descreve o domínio, não os dados: o que existe no domínio entra no
+//     modelo mesmo sem instâncias (Person, Cell). Mundo aberto: membro/célula não
+//     listado existe, só não é conhecido.
 //
 // Caminhos das questões de competência:
 //   QC1  Gene/Variant <- evaluatesElement <- LongevityAssociation (significancia)
 //   QC2  Gene avaliado numa LongevityAssociation E com AgeingEvidence
 //        (gene fora da GenAge simplesmente não tem evidência: FILTER EXISTS no SPARQL)
 //   QC3  Gene <- FunctionalAnnotation -> BiologicalProcess
-//   QC4  (a) BiologicalProcess <- FunctionalAnnotation -> occursIn -> Cell      (GO + CL)
-//        (b) BiologicalProcess <- FunctionalAnnotation -> Gene <- GeneExpression -> Cell (HPA)
+//   QC4  (a) BiologicalProcess <- FunctionalAnnotation -> occursIn -> CellType  (GO + CL)
+//        (b) BiologicalProcess <- FunctionalAnnotation -> Gene <- GeneExpression -> CellType (HPA)
 //   QC5  qualquer relator -> recordedIn/curatedBy/annotatedIn/measuredIn -> Dataset
 //        (LongevityMap x GWAS: 29 rsIDs, 61 genes e 7 PMIDs em comum)
 //
@@ -111,18 +114,34 @@ kind BiologicalProcess {
 relation BiologicalProcess [0..*] -- subprocessOf -- [0..*] BiologicalProcess
 
 // ===========================================================================
-// 3. CÉLULAS (CL)                                             [mód. biologia]
+// 3. TIPOS CELULARES (CL)                                    [mód. biologia]
+// Cada termo CL (ex.: CL:0000182 "hepatocyte") é uma instância de CellType.
+// `type` (alta ordem): o termo CL não é uma célula, é um TIPO de célula; as células
+// individuais (kind Cell) instanciam o tipo (@instantiation, abaixo).
 // ===========================================================================
 
-/// @label:pt-br Celula
-/// @label:en Cell
-kind Cell {
+/// @label:pt-br TipoCelular
+/// @label:en CellType
+type CellType {
     /// @label:pt-br tipoCelular_idCL
     /// @label:en clId
     clId: const string [1]     // ex.: CL:0000182 (hepatocyte)
                                      // tipo do HPA sem termo exato -> termo CL mais geral
                                      // (ex.: "other brain neurons" -> CL:0000540 neuron)
 }
+
+// Célula individual (a que foi de fato estudada/medida). Os dados não dizem qual
+// célula foi, só o tipo, então Cell não tem instâncias; mas ela existiu, e o modelo
+// diz isso (a ontologia descreve o domínio, não a lacuna dos dados).
+/// @label:pt-br Celula
+/// @label:en Cell
+kind Cell
+
+// Instanciação: toda célula é de pelo menos um tipo (a CL é hierárquica: um hepatócito
+// também é célula epitelial), e todo tipo estudado teve células que o instanciam.
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation Cell [1..*] -- instanceOf -- [1..*] CellType
 
 // Contexto celular da própria anotação GO (coluna 16 do GAF: occurs_in(CL:...)).
 // Caminho da QC4 só com GO + CL; convive com o HPA (GeneExpression).
@@ -133,7 +152,7 @@ kind Cell {
 // célula; exigir célula derrubaria a QC3 de 124 para 45 genes (instancias/relatorio.md).
 /// @label:pt-br ocorreEm
 /// @label:en occursIn
-relation FunctionalAnnotation [0..*] -- occursIn -- [0..*] Cell
+relation FunctionalAnnotation [0..*] -- occursIn -- [0..*] CellType
 
 // ===========================================================================
 // 4. ORGANIZAÇÕES E RECURSOS                                  [mód. pesquisa]
@@ -196,38 +215,58 @@ relation Dataset [0..*] -- usesVocabulary -- [0..*] Ontology
 // 5. ESTUDOS E POPULAÇÕES                                     [mód. pesquisa]
 // ===========================================================================
 
+// Pessoa: membro de uma população. Os dados não identificam indivíduos (as bases só
+// publicam o agregado), então Person não tem instâncias; mas as pessoas existiram e
+// o modelo diz isso (mundo aberto: os membros existem, só não são listados).
+/// @label:pt-br Pessoa
+/// @label:en Person
+kind Person
+
 // LongevityMap: rótulo tirado do artigo pelo curador (81 rótulos, texto livre).
 // GWAS: ancestralidade + país de recrutamento (gwas-catalog-ancestry.tsv).
-// kind (não collective): sem Pessoa no escopo, um collective ficaria sem membros.
+// Collective: um grupo de pessoas cujos membros têm o mesmo papel no todo.
 // A população é identificada pelo rótulo do estudo.
 /// @label:pt-br Populacao
 /// @label:en Population
-kind Population {
+collective Population {
     /// @label:pt-br nome
     /// @label:en name
     name: string [1]
 }
 
+// Agregação (membership): a população é composta de pessoas; uma pessoa pode estar
+// em várias populações (ex.: holandeses e europeus). [2..*]: um grupo tem mais de um membro.
+/// @label:pt-br temMembro
+/// @label:en hasMember
+@membership relation Population [0..*] <>-- hasMember -- [2..*] Person
+
 // Um estudo = um artigo (PMID). No GWAS, as análises (GCST) do mesmo artigo viram um
 // Study só; o que as diferencia (população, traço) já fica na LongevityAssociation.
+// Event: o estudo acontece num intervalo de tempo e termina; depende das populações
+// que participaram dele. Tudo num evento é const (ele não muda depois de ocorrer).
 /// @label:pt-br Estudo
 /// @label:en Study
-kind Study {
+event Study {
     /// @label:pt-br nome
     /// @label:en name
-    name: string [1]             // título do artigo (via PubMed)
+    name: const string [1]       // título do artigo (via PubMed)
     /// @label:pt-br pubmedId
     /// @label:en pubmedId
     pubmedId: const string [1]         // LongevityMap: 550/550; GWAS: 708/708; GAF: só quando PMID
 }
 
-/// @label:pt-br observa
-/// @label:en observes
-relation Study [0..*] -- observes -- [0..*] Population
+// Participação: a população participou do estudo (o estudo a observou).
+// [0..*] do lado da população: nem todo estudo tem população humana (os artigos citados
+// pelo GAF costumam ser experimentos em célula ou modelo animal). Associação de
+// longevidade sempre tem: observedIn [1..*].
+/// @label:pt-br participouDe
+/// @label:en participatedIn
+@participation relation Population (const) [0..*] -- participatedIn -- [0..*] (addOnly) Study
 
+// A ponta do lado do Dataset pertence ao Study (evento), por isso const.
 /// @label:pt-br relata
 /// @label:en reports
-relation Dataset [0..*] -- reports -- [0..*] Study
+relation Dataset (const) [0..*] -- reports -- [0..*] Study
 
 // ===========================================================================
 // 6. JUNÇÃO: OS FATOS (relatores que ligam biologia e pesquisa)       [novo]
@@ -275,9 +314,11 @@ relator LongevityAssociation {
     /// @label:pt-br avaliaElemento
     /// @label:en evaluatesElement
     @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement
+    // Dependência histórica (não @mediation: mediation só aponta para endurant, e
+    // Study é evento). A associação vem de um estudo que já aconteceu.
     /// @label:pt-br obtidaEm
     /// @label:en obtainedIn
-    @mediation [0..*] -- obtainedIn -- [1] (const) Study
+    @historicalDependence (addOnly) [0..*] -- obtainedIn -- [1] (const) Study
     /// @label:pt-br observadaEm
     /// @label:en observedIn
     @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
@@ -387,7 +428,7 @@ relator GeneExpression {
     @mediation [0..*] -- expressesGene -- [1] (const) Gene
     /// @label:pt-br emCelula
     /// @label:en inCell
-    @mediation [0..*] -- inCell -- [1] (const) Cell
+    @mediation [0..*] -- inCell -- [1] (const) CellType
     /// @label:pt-br medidaEm
     /// @label:en measuredIn
     @mediation [0..*] -- measuredIn -- [1] (const) Dataset
