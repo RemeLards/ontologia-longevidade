@@ -1,0 +1,28 @@
+# QC6 (resumo). Quantas evidências da GenAge cada hallmark explica, para toda a GenAge
+# e para os genes da QC2. Hallmark sem evidência (ex.: dysbiosis) aparece com 0.
+# A última linha (?hallmark vazio) conta as evidências sem hallmark conhecido.
+PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+
+SELECT ?category ?hallmark
+       (COUNT(DISTINCT ?e) AS ?evidencesGenAge)
+       (COUNT(DISTINCT IF(BOUND(?a), ?e, ?nada)) AS ?evidencesQC2)
+WHERE {
+  {
+    ?h a lh:AgeingHallmark ; lh:AgeingHallmark.name ?hallmark ;
+       lh:AgeingHallmark.hallmarkCategory ?c .
+    BIND(STRAFTER(STR(?c), "HallmarkCategory.") AS ?category)
+    OPTIONAL {
+      ?e lh:AgeingEvidence.explainedBy ?h ; lh:AgeingEvidence.aboutGene ?g .
+      OPTIONAL { ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+                    lh:LongevityAssociation.evaluatesElement ?g }
+    }
+  } UNION {
+    ?e a lh:AgeingEvidence ; lh:AgeingEvidence.aboutGene ?g .
+    FILTER NOT EXISTS { ?e lh:AgeingEvidence.explainedBy ?x }
+    OPTIONAL { ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+                  lh:LongevityAssociation.evaluatesElement ?g }
+  }
+}
+GROUP BY ?category ?hallmark
+ORDER BY DESC(BOUND(?category)) ?category DESC(?evidencesGenAge)

@@ -1,0 +1,126 @@
+symbol	genAgeId	hallmarks	categories
+ADCY5	255		
+AGTR1	264	chronic inflammation	Integrative
+AKT1	35	chronic inflammation, deregulated nutrient-sensing, epigenetic alterations, loss of proteostasis, mitochondrial dysfunction	Integrative, Antagonistic, Primary
+APEX1	195	epigenetic alterations, genomic instability, mitochondrial dysfunction, telomere attrition	Primary, Antagonistic
+APOC3	102		
+APOE	138	altered intercellular communication	Integrative
+APTX	95		
+ATM	9	cellular senescence, deregulated nutrient-sensing, epigenetic alterations, genomic instability, telomere attrition	Antagonistic, Primary
+ATR	231	cellular senescence, genomic instability, telomere attrition	Antagonistic, Primary
+BAX	119	mitochondrial dysfunction	Antagonistic
+BLM	68	genomic instability, telomere attrition	Primary
+BMAL1	251	cellular senescence, deregulated nutrient-sensing, epigenetic alterations, loss of proteostasis	Antagonistic, Primary
+BRCA1	61	epigenetic alterations, genomic instability, loss of proteostasis	Primary
+CAT	107	mitochondrial dysfunction	Antagonistic
+CDKN1A	284	altered intercellular communication, cellular senescence, genomic instability	Integrative, Antagonistic, Primary
+CDKN2A	226		
+CDKN2B	288	altered intercellular communication, cellular senescence	Integrative, Antagonistic
+CETP	262		
+CLOCK	252	epigenetic alterations, loss of proteostasis	Primary
+CLU	220	loss of proteostasis, mitochondrial dysfunction	Primary, Antagonistic
+CNR1	282	altered intercellular communication	Integrative
+COQ7	132	mitochondrial dysfunction	Antagonistic
+EGF	48		
+EGFR	40	epigenetic alterations	Primary
+ERBB2	41		
+ERCC1	149	cellular senescence, genomic instability, telomere attrition	Antagonistic, Primary
+ERCC2	11	epigenetic alterations, genomic instability, stem cell exhaustion	Primary, Integrative
+ERCC3	104	epigenetic alterations, genomic instability	Primary
+ERCC4	261	genomic instability, telomere attrition	Primary
+ERCC5	109	genomic instability	Primary
+ERCC6	92		
+ERCC8	12	genomic instability, loss of proteostasis	Primary
+ESR1	216	epigenetic alterations, stem cell exhaustion	Primary, Integrative
+FAS	115	altered intercellular communication	Integrative
+FEN1	114	genomic instability, telomere attrition	Primary
+FGFR1	169		
+FOXO1	124	altered intercellular communication, deregulated nutrient-sensing, disabled macroautophagy, epigenetic alterations, genomic instability, stem cell exhaustion	Integrative, Antagonistic, Primary
+FOXO3	123	altered intercellular communication, epigenetic alterations, mitochondrial dysfunction, stem cell exhaustion	Integrative, Primary, Antagonistic
+FOXO4	183	deregulated nutrient-sensing, epigenetic alterations, stem cell exhaustion	Antagonistic, Primary, Integrative
+GCLC	237	mitochondrial dysfunction	Antagonistic
+GH1	26	deregulated nutrient-sensing	Antagonistic
+GHR	1	deregulated nutrient-sensing	Antagonistic
+GHRHR	222	deregulated nutrient-sensing	Antagonistic
+GPX1	153	mitochondrial dysfunction	Antagonistic
+GPX4	257	mitochondrial dysfunction	Antagonistic
+GRB2	122		
+GSR	154	mitochondrial dysfunction	Antagonistic
+GSS	155		
+GSTA4	156		
+GSTP1	157	mitochondrial dysfunction	Antagonistic
+H2AX	212		
+HIF1A	65	deregulated nutrient-sensing, epigenetic alterations	Antagonistic, Primary
+HMGB1	176	chronic inflammation, disabled macroautophagy, epigenetic alterations, genomic instability	Integrative, Primary
+HRAS	38	cellular senescence, deregulated nutrient-sensing, epigenetic alterations	Antagonistic, Primary
+HSPA1A	160		
+HSPA1B	161		
+IGF1	28	deregulated nutrient-sensing, epigenetic alterations	Antagonistic, Primary
+IGF1R	15	altered intercellular communication, cellular senescence, deregulated nutrient-sensing	Integrative, Antagonistic
+IGF2	29	deregulated nutrient-sensing, epigenetic alterations	Antagonistic, Primary
+IGFBP3	73	deregulated nutrient-sensing	Antagonistic
+IL2	46	altered intercellular communication, epigenetic alterations	Integrative, Primary
+IL6	144	chronic inflammation, epigenetic alterations	Integrative, Primary
+IL7	167	altered intercellular communication	Integrative
+INS	30	altered intercellular communication, chronic inflammation, deregulated nutrient-sensing	Integrative, Antagonistic
+INSR	42	deregulated nutrient-sensing	Antagonistic
+IRS1	32	deregulated nutrient-sensing	Antagonistic
+IRS2	34	deregulated nutrient-sensing	Antagonistic
+JAK2	215	epigenetic alterations	Primary
+KL	17	chronic inflammation, deregulated nutrient-sensing	Integrative, Antagonistic
+LEP	217	altered intercellular communication, deregulated nutrient-sensing, epigenetic alterations	Integrative, Antagonistic, Primary
+LEPR	218		
+LMNA	14	cellular senescence, epigenetic alterations, genomic instability	Antagonistic, Primary
+MAPK3	175	altered intercellular communication, deregulated nutrient-sensing, epigenetic alterations	Integrative, Antagonistic, Primary
+MDM2	210	epigenetic alterations, loss of proteostasis	Primary
+MLH1	243	genomic instability	Primary
+MTOR	221	altered intercellular communication, chronic inflammation, deregulated nutrient-sensing, genomic instability	Integrative, Antagonistic, Primary
+NBN	44	genomic instability, telomere attrition	Primary
+NFKB1	82	chronic inflammation, epigenetic alterations	Integrative, Primary
+NR3C1	75	altered intercellular communication, chronic inflammation, epigenetic alterations	Integrative, Primary
+PARP1	60	epigenetic alterations, genomic instability, loss of proteostasis, mitochondrial dysfunction, telomere attrition	Primary, Antagonistic
+PCNA	113	epigenetic alterations, genomic instability, telomere attrition	Primary
+PDPK1	87		
+PIK3CA	286	deregulated nutrient-sensing, epigenetic alterations	Antagonistic, Primary
+PIK3CB	36	disabled macroautophagy	Primary
+PIK3R1	185	deregulated nutrient-sensing, epigenetic alterations	Antagonistic, Primary
+POLB	236	chronic inflammation, genomic instability	Integrative, Primary
+POLD1	118	genomic instability	Primary
+POLG	72		
+PON1	142		
+PPARA	55	altered intercellular communication, epigenetic alterations	Integrative, Primary
+PPARG	263	epigenetic alterations	Primary
+PPARGC1A	256	epigenetic alterations, mitochondrial dysfunction	Primary, Antagonistic
+PRKCA	99	epigenetic alterations, genomic instability	Primary
+PRKDC	106	epigenetic alterations, genomic instability, telomere attrition	Primary
+PSEN1	224	disabled macroautophagy, epigenetic alterations, genomic instability, loss of proteostasis	Primary
+PTPN11	19		
+RAD51	84	epigenetic alterations, genomic instability, telomere attrition	Primary
+RAD52	147	genomic instability	Primary
+RECQL4	128	genomic instability, telomere attrition	Primary
+RICTOR	303	altered intercellular communication, deregulated nutrient-sensing	Integrative, Antagonistic
+RPA1	67	genomic instability, telomere attrition	Primary
+SERPINE1	301	cellular senescence	Antagonistic
+SHC1	3	deregulated nutrient-sensing	Antagonistic
+SIRT1	150	altered intercellular communication, cellular senescence, deregulated nutrient-sensing, epigenetic alterations, genomic instability, loss of proteostasis	Integrative, Antagonistic, Primary
+SIRT3	275	epigenetic alterations	Primary
+SIRT6	239	cellular senescence, epigenetic alterations, genomic instability	Antagonistic, Primary
+SOCS2	271	deregulated nutrient-sensing	Antagonistic
+SOD1	130	mitochondrial dysfunction	Antagonistic
+SOD2	129	epigenetic alterations, mitochondrial dysfunction	Primary, Antagonistic
+SSTR3	100	altered intercellular communication	Integrative
+TERC	7		
+TERF1	105	genomic instability, telomere attrition	Primary
+TERF2	116	cellular senescence, genomic instability, telomere attrition	Antagonistic, Primary
+TERT	8	cellular senescence, genomic instability, mitochondrial dysfunction, telomere attrition	Antagonistic, Primary
+TGFB1	91	chronic inflammation, epigenetic alterations, loss of proteostasis	Integrative, Primary
+TNF	86	chronic inflammation, epigenetic alterations	Integrative, Primary
+TP53	6	altered intercellular communication, cellular senescence, disabled macroautophagy, epigenetic alterations, genomic instability, mitochondrial dysfunction, stem cell exhaustion	Integrative, Antagonistic, Primary
+UCP1	258	epigenetic alterations	Primary
+UCP2	235	altered intercellular communication	Integrative
+UCP3	232		
+VEGFA	77	epigenetic alterations	Primary
+WRN	13	altered intercellular communication, cellular senescence, genomic instability, telomere attrition	Integrative, Antagonistic, Primary
+XPA	126	genomic instability	Primary
+XRCC5	112	genomic instability, stem cell exhaustion, telomere attrition	Primary, Integrative
+XRCC6	117	epigenetic alterations, genomic instability, telomere attrition	Primary

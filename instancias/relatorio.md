@@ -1,26 +1,27 @@
 # Relatório da instanciação
 
-Gerado por `scripts/instanciar.py` em 2026-11-30. Não editar: rodar de novo.
+Gerado por `scripts/instanciar.py` em 2026-12-01. Não editar: rodar de novo.
 
 ## Indivíduos por classe
 
 | Classe | Indivíduos |
 |---|---|
 | `AgeingEvidence` | 307 |
+| `AgeingHallmark` | 12 |
 | `BiologicalProcess` | 7.619 |
 | `Cell` | 239 |
-| `Dataset` | 6 |
+| `Dataset` | 7 |
 | `FunctionalAnnotation` | 23.152 |
 | `Gene` | 1.476 |
 | `GeneExpression` | 108.352 |
 | `LongevityAssociation` | 1.256 |
 | `Ontology` | 4 |
-| `Organization` | 7 |
+| `Organization` | 8 |
 | `Population` | 79 |
-| `Study` | 5.777 |
+| `Study` | 5.778 |
 | `Variant` | 3.607 |
 
-Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
+Triplas: 1.089.140 no arquivo completo, 294.517 na amostra.
 
 ## Fontes
 
@@ -35,6 +36,9 @@ Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
 | LongevityMap | rsIDs anotados pelo VEP | 2843 de 2852 |
 | LongevityMap | registros com vários genes e variante sem rsID (par desconhecido) | 7 |
 | GenAge | evidências | 307 (com mais de um motivo: 64; símbolo antigo: 4) |
+| Open Genes | genes / evidências GenAge com hallmark / sem hallmark / gene fora do Open Genes | 2405 / 234 / 73 / 24 |
+| Open Genes | evidências com mais de um hallmark | 129 |
+| Hallmarks | evidências por hallmark | genomic instability: 70, telomere attrition: 22, epigenetic alterations: 117, loss of proteostasis: 35, disabled macroautophagy: 8, deregulated nutrient-sensing: 38, mitochondrial dysfunction: 46, cellular senescence: 28, stem cell exhaustion: 16, altered intercellular communication: 53, chronic inflammation: 25, dysbiosis: 0 |
 | GWAS | associações | 708 (com parental longevity entre os traços: 442; com mais de um traço: 27, que recebem o primeiro traço de longevidade listado) |
 | GWAS | GCST / PMIDs | 49 / 28 |
 | GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | 3 |
@@ -48,7 +52,7 @@ Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
 | GAF | anotações com `basedOn` (PMID) | 11.964 |
 | GO | termos anotados / processos instanciados (com ancestrais) | 4.651 / 7.619 |
 | HPA | linhas / expressões no recorte (nCPM ≥ 1) | 3.107.242 / 108.352 |
-| Estudos | total (LongevityMap + GWAS + GAF) | 5777 |
+| Estudos | total (LongevityMap + GWAS + GAF) | 5778 |
 | Populações | total | 79 |
 
 ## Medições para o M4 (PROBLEMAS_JUNCAO.md 3.4b)
@@ -76,3 +80,4 @@ Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
 | LongevityMap | rsID desconhecido no VEP (sem soType nem locatedIn) | 9 |
 | LongevityMap | rsIDs colados, separados | 1 |
 | LongevityMap | sem significância | 2 |
+| OpenGenes | mecanismo sem hallmark correspondente | 4 |

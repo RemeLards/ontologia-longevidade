@@ -49,6 +49,7 @@ Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser
 |---|---|---|---|
 | NCBI E-utilities | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=...` | título do artigo → `Study.name` | 3 requisições/s sem chave |
 | Ensembl VEP REST | `https://rest.ensembl.org/vep/human/id/{rsID}` | tipo SO da variante → `Variant.soType` | 15 requisições/s; existe POST em lote |
+| Open Genes API | `https://open-genes.com/api/gene/search?lang=en&page=N&pageSize=500` | mecanismos de envelhecimento do gene → `AgeingEvidence explainedBy AgeingHallmark` (via `tabelas/opengenes_hallmarks.tsv`) | 5 páginas; cache em `dados/cache/opengenes.json` |
 
 ## Removidas
 
@@ -64,6 +65,7 @@ Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser
 | HPA | CC-BY-SA 4.0 |
 | HGNC | livre, com citação |
 | GWAS Catalog | EMBL-EBI terms of use |
+| Open Genes | não declarada para os dados (código MPL-2.0; artigo CC-BY 4.0): citar o artigo |
 
 Citar as versões e datas registradas em `VERSOES.txt`.
 
@@ -85,5 +87,7 @@ As referências [8] a [11] entraram depois e foram aceitas.
 | [9] | *Human Protein Atlas*, single cell type. Artigo: Karlsson et al. 2021, *Science Advances* 7(31):eabh2169 | **nova**, aceita | QC4 (por expressão) |
 | [10] | Ensembl. *Variant Effect Predictor (VEP)*. Artigo: McLaren et al. 2016, *Genome Biology* 17:122 | **nova**, necessária para a [6]: a LongevityMap não traz o tipo SO | QC1 (`soType`) |
 | [11] | NCBI. *PubMed / E-utilities* | **nova**, só para o título do estudo | `Study.name` |
+| [12] | López-Otín C, Blasco MA, Partridge L, Serrano M, Kroemer G. Hallmarks of aging: an expanding universe. *Cell* 2023;186(2):243–278. PMID 36599349 | **nova** (2026-12-01) | `AgeingHallmark`, QC6 |
+| [13] | *Open Genes*. Artigo: Rafikova et al. 2024, *NAR* 52(D1):D950 | **nova** (2026-12-01) | `explainedBy`, QC6 |
 
 As opcionais (ECO, HANCESTRO) **não entram** nas referências enquanto não forem usadas.

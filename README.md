@@ -44,8 +44,8 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 node scripts/diagrama.cjs                # diagrama OntoUML (Tonto Visualizer) -> paper/figuras/modelo.{svg,pdf}
 ```
 
-A 1ª instanciação consulta o Ensembl VEP (~2.900 rsIDs) e o PubMed (~5.800 PMIDs); as
-respostas ficam em `dados/cache/` e as rodadas seguintes levam poucos minutos. Sem rede:
+A 1ª instanciação consulta o Ensembl VEP (~2.900 rsIDs), o PubMed (~5.800 PMIDs) e o
+Open Genes (hallmarks dos genes, 5 páginas); as respostas ficam em `dados/cache/` e as rodadas seguintes levam poucos minutos. Sem rede:
 `--offline` (usa só o cache). `consultar.py qc2` roda só as consultas que começam com
 `qc2`; os resultados vão para `consultas/resultados/*.tsv`.
 
@@ -60,7 +60,7 @@ servidor da própria extensão; por isso ela precisa estar instalada, mesmo sem 
 | `ontologia-tonto/src/ontologia-nova.tonto` | o modelo atual (nomes em inglês; rótulos `@label:en` e `@label:pt-br`) |
 | `ontologia-tonto/generated/` | o OWL exportado (não editar; gerar de novo) |
 | `scripts/instanciar.py` | instanciação (regras de `PROBLEMAS_JUNCAO.md` seção 3); `scripts/fontes_externas.py`: VEP e PubMed |
-| `tabelas/` | tabelas manuais: HPA → CL, populações da LongevityMap, populações do GWAS sem ancestralidade |
+| `tabelas/` | tabelas manuais: HPA → CL, populações da LongevityMap, populações do GWAS sem ancestralidade, mecanismos do Open Genes → hallmarks de 2023 |
 | `instancias/` | indivíduos gerados (completo e amostra), `relatorio.md` com os números, `log/` com descartes e normalização |
 | `scripts/consultar.py`, `consultas/` | validação de cardinalidades e uma consulta SPARQL por QC (com variações) |
 | `paper/` | artigo em LaTeX (CEUR-WS, inglês) |

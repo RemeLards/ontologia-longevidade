@@ -37,8 +37,9 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | Biologia | `category GenomicElement` → kinds `Gene`, `Variant`; kinds `BiologicalProcess`, `Cell` |
 | Proveniência | `Organization`; `category InformationResource` → kinds `Dataset`, `Ontology`; `Study`; `Population` |
 | Fatos (relatores) | `LongevityAssociation` (LongevityMap + GWAS), `AgeingEvidence` (GenAge), `FunctionalAnnotation` (GAF), `GeneExpression` (HPA) |
-| Enums | `Significance`, `GenAgeReason` |
-| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `maintainedBy`, `usesVocabulary`, `observes`, `reports` |
+| Hallmarks | kind `AgeingHallmark` (12 instâncias, López-Otín et al. 2023) |
+| Enums | `Significance`, `GenAgeReason`, `HallmarkCategory` |
+| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `explainedBy`, `describedIn`, `maintainedBy`, `usesVocabulary`, `observes`, `reports` |
 | Dependência histórica | `basedOn` (anotação → estudo) |
 
 **Regras seguidas em todo o modelo:**
@@ -67,6 +68,7 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | QC3 processos GO | `Gene ← FunctionalAnnotation → BiologicalProcess`, subindo por `subprocessOf*` | GO, GAF | ✔ 122/125 genes anotados |
 | QC4 tipos celulares | (a) `FunctionalAnnotation —occursIn→ Cell`; (b) `Gene ← GeneExpression → Cell` | CL + GAF; HPA | ✔ (a) parcial: 46/125; (b) amplo |
 | QC5 resultados compartilhados | Mesmo gene, variante ou estudo em relatores de bases diferentes (`recordedIn`, `curatedBy`, `annotatedIn`, `measuredIn`) | todas | ✔ LongevityMap × GWAS: 29 rsIDs, 61 genes, 7 PMIDs |
+| QC6 hallmarks (nova, fora da proposta) | `AgeingEvidence —explainedBy→ AgeingHallmark` (opcional) | GenAge, Open Genes, López-Otín et al. 2023 | ✔ 103/125 genes da QC2 com hallmark (seção 7b) |
 
 ## 5. O que falta, em ordem
 
@@ -80,6 +82,7 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | 6 | Script de instanciação, seguindo as regras de `PROBLEMAS_JUNCAO.md` seção 3 | **feito**: `scripts/instanciar.py` → `instancias/` (seção 7) |
 | 6b | Decidir o M4 (`occursIn` como mediation?) com os números do recorte (`PROBLEMAS_JUNCAO.md` 3.4b) | **decidido**: continua relação comum (só 4% das anotações têm célula; seção 7) |
 | 7 | Uma consulta SPARQL por QC (`consultas/qc1.rq` … `qc5.rq`) | **feito**, com variações (`qc2_sem_putative`, `qc3_hierarquia`, `qc4_hpa`, `qc5_variantes`...); `scripts/consultar.py` |
+| 7b | Hallmarks do envelhecimento ligados à `AgeingEvidence` (QC6) | **feito** (2026-12-01): modelo, instâncias, `qc6.rq`; falta revisar `tabelas/opengenes_hallmarks.tsv` e levar ao artigo e ao diagrama |
 | 8 | Texto: classes, relações, limitações (M1–M3, P1–P2 e as notas *texto*) e exemplos de instanciação | **rascunho feito**: `paper/longevidade.tex` (CEUR-WS, inglês); falta revisão e os `TODO(autores)` |
 
 ## 6. Validação no Tonto (2026-11-27)
@@ -158,4 +161,20 @@ Diferenças em relação aos números da seção 4 e do `PROBLEMAS_JUNCAO.md` se
 **M4 decidido** (medições em `instancias/relatorio.md`): só 4,0% das anotações do recorte
 (6,0% nas dos genes da QC2) têm `occurs_in(CL)`; 2.052 são de processos de organismo; exigir
 célula derrubaria a QC3 de 124 para 45 genes. `occursIn` continua relação comum `[0..*]`.
+
+## 7b. Hallmarks do envelhecimento (2026-12-01)
+
+Novo no modelo: `enum HallmarkCategory` (primário, antagonista, integrativo), `kind
+AgeingHallmark` (12 instâncias, `describedIn` o artigo de López-Otín et al. 2023, PMID
+36599349) e `AgeingEvidence explainedBy [0..*] AgeingHallmark`. Regras e limitações em
+`PROBLEMAS_JUNCAO.md` (decisões, M5 e 3.3b).
+
+| Item | Resultado |
+|---|---|
+| Validação no Tonto | sem erros; mais um hint `implied-relation-stereotype` (em `explainedBy`), aceito pelo mesmo motivo do `occursIn` |
+| Triplas | 1.089.140 (completo) |
+| Validação de mundo fechado | 40 restrições, 48 propriedades: sem erros |
+| QC1–QC5 | resultados idênticos aos da seção 7 |
+| Evidências da GenAge | 234 de 307 com hallmark (129 com mais de um); 73 sem |
+| QC6 (`qc6.rq`) | 103 dos 125 genes da QC2 com hallmark; mais frequentes: alterações epigenéticas (48), instabilidade genômica (40), sensoriamento de nutrientes (28) (`qc6_hallmarks.rq`) |
 

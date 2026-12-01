@@ -1,0 +1,24 @@
+# QC6. Quais hallmarks do envelhecimento (López-Otín et al. 2023) explicam a evidência
+# de envelhecimento dos genes da QC2 (LongevityMap ∩ GenAge)?
+# OPTIONAL: o hallmark nem sempre é conhecido (gene fora do Open Genes ou sem
+# mecanismo); esses genes aparecem com ?hallmarks vazio. Ligação via Open Genes e
+# tabelas/opengenes_hallmarks.tsv (PROBLEMAS_JUNCAO.md 3.3b).
+PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+
+SELECT ?symbol ?genAgeId
+       (GROUP_CONCAT(DISTINCT ?nome; separator=", ") AS ?hallmarks)
+       (GROUP_CONCAT(DISTINCT ?cat; separator=", ") AS ?categories)
+WHERE {
+  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+     lh:LongevityAssociation.evaluatesElement ?g .
+  ?g a lh:Gene ; lh:Gene.symbol ?symbol .
+  ?e lh:AgeingEvidence.aboutGene ?g ; lh:AgeingEvidence.sourceId ?genAgeId .
+  OPTIONAL {
+    ?e lh:AgeingEvidence.explainedBy ?h .
+    ?h lh:AgeingHallmark.name ?nome ; lh:AgeingHallmark.hallmarkCategory ?c .
+    BIND(STRAFTER(STR(?c), "HallmarkCategory.") AS ?cat)
+  }
+}
+GROUP BY ?symbol ?genAgeId
+ORDER BY ?symbol

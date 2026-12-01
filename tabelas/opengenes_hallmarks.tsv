@@ -1,0 +1,24 @@
+mecanismo_opengenes	hallmark	correspondencia	nota
+nuclear DNA instability	GenomicInstability	exata
+mitochondrial DNA instability	GenomicInstability	agrupada	López-Otín et al. tratam mutações do mtDNA dentro de instabilidade genômica
+nuclear architecture impairment	GenomicInstability	agrupada	defeitos da lâmina nuclear estão em instabilidade genômica no artigo
+transposon activity	EpigeneticAlterations	aproximada	ativação de retrotransposons por perda de repressão epigenética; também citada em instabilidade genômica. Nenhum gene do Open Genes tem este mecanismo (download de 2026-12-01)
+telomere attrition	TelomereAttrition	exata
+alterations in DNA methylation	EpigeneticAlterations	agrupada
+alterations in histone modifications	EpigeneticAlterations	agrupada
+chromatin remodeling	EpigeneticAlterations	agrupada
+transcriptional alterations	EpigeneticAlterations	agrupada	alterações transcricionais estão em alterações epigenéticas no artigo
+impairment of proteins folding and stability	LossOfProteostasis	agrupada
+degradation of proteolytic systems	LossOfProteostasis	agrupada	proteassomo e lisossomo; a macroautofagia tem mecanismo próprio
+disabled macroautophagy	DisabledMacroautophagy	exata
+INS/IGF-1 pathway dysregulation	DeregulatedNutrientSensing	agrupada
+TOR pathway dysregulation	DeregulatedNutrientSensing	agrupada
+AMPK pathway dysregulation	DeregulatedNutrientSensing	agrupada
+SIRT pathway dysregulation	DeregulatedNutrientSensing	agrupada
+impairment of the mitochondrial integrity and biogenesis	MitochondrialDysfunction	agrupada
+accumulation of reactive oxygen species	MitochondrialDysfunction	agrupada	ROS mitocondriais estão em disfunção mitocondrial no artigo
+senescent cells accumulation	CellularSenescence	exata
+stem cell exhaustion	StemCellExhaustion	exata
+intercellular communication impairment	AlteredIntercellularCommunication	exata
+sterile inflammation	ChronicInflammation	exata	inflammaging
+changes in the extracellular matrix structure		nenhuma	não é um dos 12 hallmarks de 2023: a evidência fica sem ligação por este mecanismo

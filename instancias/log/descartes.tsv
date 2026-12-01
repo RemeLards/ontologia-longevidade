@@ -65,6 +65,10 @@ LongevityMap	G547	gene sem hgncId	LOC105378228
 LongevityMap	G547	gene sem hgncId	LOC105372352
 LongevityMap	G547	gene sem hgncId	LOC105376622
 LongevityMap	G547	rsIDs colados, separados	rs3918188rs3918226 -> rs3918188 rs3918226
+OpenGenes	TGFB1	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
+OpenGenes	CTGF	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
+OpenGenes	ELN	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
+OpenGenes	EFEMP1	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
 GWAS	GCST006697:rs1510224	gene sobreposto sem hgncId (locatedIn)	ENSG00000290613
 GWAS	GCST009450:rs11250076	gene sobreposto sem hgncId (locatedIn)	ENSG00000258724
 GWAS	GCST009448:rs6063377	rsID fundido, usado o atual	rs1130146

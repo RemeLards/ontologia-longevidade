@@ -280,6 +280,58 @@ longevidadehumana:AgeingEvidence a owl:Class, gufo:Kind ;
           owl:onClass longevidadehumana:Dataset ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
+longevidadehumana:HallmarkCategory a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "CategoriaHallmark"@pt-br, "HallmarkCategory"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              longevidadehumana:HallmarkCategory.Antagonistic
+                              longevidadehumana:HallmarkCategory.Integrative
+                              longevidadehumana:HallmarkCategory.Primary
+                          ) ] .
+
+longevidadehumana:HallmarkCategory.Primary a
+        owl:NamedIndividual,
+        longevidadehumana:HallmarkCategory ;
+    rdfs:label "Primario"@pt-br, "Primary"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+longevidadehumana:HallmarkCategory.Antagonistic a
+        owl:NamedIndividual,
+        longevidadehumana:HallmarkCategory ;
+    rdfs:label "Antagonista"@pt-br, "Antagonistic"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+longevidadehumana:HallmarkCategory.Integrative a
+        owl:NamedIndividual,
+        longevidadehumana:HallmarkCategory ;
+    rdfs:label "Integrativo"@pt-br, "Integrative"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        longevidadehumana:HallmarkCategory.Antagonistic
+        longevidadehumana:HallmarkCategory.Integrative
+        longevidadehumana:HallmarkCategory.Primary
+    ) .
+
+longevidadehumana:AgeingHallmark a owl:Class, gufo:Kind ;
+    rdfs:label "HallmarkEnvelhecimento"@pt-br, "AgeingHallmark"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:AgeingHallmark.name ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:AgeingHallmark.hallmarkCategory ;
+          owl:onClass longevidadehumana:HallmarkCategory ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:AgeingHallmark.describedIn ;
+          owl:someValuesFrom longevidadehumana:Study ] .
+
 longevidadehumana:FunctionalAnnotation a owl:Class, gufo:Kind ;
     rdfs:label "AnotacaoFuncional"@pt-br, "FunctionalAnnotation"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -482,6 +534,20 @@ longevidadehumana:AgeingEvidence.reason a owl:ObjectProperty ;
     rdfs:range longevidadehumana:GenAgeReason ;
     rdfs:subPropertyOf gufo:hasReifiedQualityValue .
 
+longevidadehumana:AgeingHallmark.name a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "nome"@pt-br, "name"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:AgeingHallmark ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+longevidadehumana:AgeingHallmark.hallmarkCategory a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "categoria"@pt-br, "hallmarkCategory"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:AgeingHallmark ;
+    rdfs:range longevidadehumana:HallmarkCategory ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
 longevidadehumana:FunctionalAnnotation.evidenceCode a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "codigoEvidencia"@pt-br, "evidenceCode"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -587,6 +653,18 @@ longevidadehumana:AgeingEvidence.curatedBy a owl:ObjectProperty, owl:FunctionalP
     rdfs:range longevidadehumana:Dataset ;
     rdfs:subPropertyOf gufo:mediates .
 
+longevidadehumana:AgeingHallmark.describedIn a owl:ObjectProperty ;
+    rdfs:label "descritoEm"@pt-br, "describedIn"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:AgeingHallmark ;
+    rdfs:range longevidadehumana:Study .
+
+longevidadehumana:AgeingEvidence.explainedBy a owl:ObjectProperty ;
+    rdfs:label "explicadaPor"@pt-br, "explainedBy"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:AgeingEvidence ;
+    rdfs:range longevidadehumana:AgeingHallmark .
+
 longevidadehumana:FunctionalAnnotation.annotatesGene a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "anotaGene"@pt-br, "annotatesGene"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -639,6 +717,7 @@ longevidadehumana:GeneExpression.measuredIn a owl:ObjectProperty, owl:Functional
 [] a owl:AllDisjointClasses ;
     owl:members (
         longevidadehumana:AgeingEvidence
+        longevidadehumana:AgeingHallmark
         longevidadehumana:BiologicalProcess
         longevidadehumana:Cell
         longevidadehumana:Dataset

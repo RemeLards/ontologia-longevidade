@@ -40,6 +40,7 @@ log). Por isso saíram `Gene.entrezId`, `Study.sourceId` e os dois `SemInformaca
 | `Study` = artigo, `pubmedId [1]` | PMID em 550/550 registros da LongevityMap e 708/708 do GWAS. Os GCST do mesmo artigo (9 dos 28 PMIDs têm vários) viram um Estudo; o GCST vai no `sourceId` da associação |
 | `LongevityAssociation.trait [1]` | 442 das 708 associações do GWAS são longevidade **dos pais** (EFO_0007796); a LongevityMap recebe OBA_VT0005372 (*life span*) |
 | `LongevityAssociation.pValue [0..1]` | O GWAS traz o p-valor (todas ≤ 1e-5); a LongevityMap não |
+| `AgeingHallmark` (kind, 12 instâncias) e `AgeingEvidence explainedBy [0..*] AgeingHallmark` (2026-12-01) | Hallmarks de López-Otín et al. 2023 (PMID 36599349, `describedIn`). Instâncias, como os termos GO: a lista muda entre versões (9 em 2013, 12 em 2023). `[0..*]`: o hallmark nem sempre é conhecido e um gene pode agir em vários. Relação comum, como `occursIn` (opcional não pode ser `@mediation`) |
 
 ---
 
@@ -53,6 +54,8 @@ Só o que é escolha de modelo. O resto aparece na implementação (seção 3).
 | M2 | **"Gene participa do processo" abrevia "o produto do gene participa"**. O GAF anota proteínas e RNAs, não genes | `FunctionalAnnotation` |
 | M3 | **"Longevidade" reúne traços diferentes**: longevidade própria (LongevityMap, *life span*), dos pais (*parental longevity*, 62% do GWAS), *healthspan* e idade ao morrer. O atributo `trait` (termo EFO/OBA) distingue; declarar no texto quais traços contam | `LongevityAssociation` |
 | M4 | **Decidido em 2026-11-30: `occursIn` continua opcional** (relação comum). Medido no recorte: 4,0% das anotações têm célula (6,0% nos genes da QC2), e exigir célula derrubaria a QC3 de 124 para 45 genes (`instancias/relatorio.md`). Pergunta original: `occursIn` opcional ou `@mediation`? Biologicamente, o processo ocorre em alguma célula. Hoje é relação comum `[0..*]`, porque o relator é o **registro** do GAF, que existe sem célula (só cerca de 3% das linhas de processo têm `occurs_in`), e porque há processos de organismo (GO:0007568 *aging*, GO:0008340 *determination of adult lifespan*). **Decidir depois do recorte** (3.4b) | `FunctionalAnnotation occursIn Cell` |
+
+| M5 | **A ligação evidência → hallmark não vem da GenAge** (2026-12-01). A GenAge não diz o hallmark; ele vem do Open Genes (mecanismos atribuídos ao gene via termos GO) e da nossa tabela mecanismo → hallmark (3.3b). A relação comum `explainedBy` não registra essa fonte, o que foge da regra "todo fato media a base que o afirma". Alternativa, se a fonte precisar aparecer no grafo: um relator `HallmarkAttribution` mediando `AgeingEvidence` (ou `Gene`), `AgeingHallmark` e `Dataset` (Open Genes) | `AgeingEvidence explainedBy AgeingHallmark` |
 
 As simplificações do módulo de pesquisa (população e estudo como kind)
 estão em `modulos/pesquisa/src/PROBLEMAS.md`.
@@ -141,6 +144,26 @@ algumas viram uma frase de limitação no texto (marcadas com *texto*).
 - *texto*: a GenAge é curadoria seletiva (307 genes). A QC2 mede concordância entre
   curadorias; ausência na GenAge não significa que o gene não tem relação.
 - QC2 filtrada: oferecer uma versão sem `Putative` (80 genes de evidência fraca).
+
+### 3.3b Hallmarks (Open Genes)
+
+- **Fonte:** API do Open Genes (`/api/gene/search`, todos os 2.405 genes em páginas de
+  500; cache em `dados/cache/opengenes.json`). Cada gene traz `agingMechanisms`: os 20
+  hallmarks "analíticos" de Lemoine, mais *disabled macroautophagy* e dois de Pun et al.,
+  atribuídos ao gene por termos GO (Rafikova et al. 2024, *NAR* 52:D950).
+- **Mecanismo → hallmark de 2023:** tabela manual `tabelas/opengenes_hallmarks.tsv`
+  (23 mecanismos; 7 exatos, 14 agrupados, 1 aproximado, 1 sem correspondência).
+  *changes in the extracellular matrix structure* não é um dos 12 e fica sem ligação
+  (vai para o log). Mecanismo novo, fora da tabela, também vai para o log.
+- **Gene:** `ncbiId` (Entrez) → HGNC; senão, o símbolo (3.1). A evidência da GenAge
+  recebe os hallmarks do seu gene.
+- **Números (2026-12-01):** 234 das 307 evidências com hallmark (129 com mais de um);
+  73 sem (24 genes fora do Open Genes, os outros sem mecanismo). Na QC2, 103 dos 125.
+  Nenhuma evidência em *dysbiosis* (o Open Genes não tem o mecanismo).
+- `Open Genes usesVocabulary GO` é instanciado (a atribuição usa a GO).
+- *texto*: a ligação é derivada (M5), por gene, e herda a cobertura da GO.
+- *texto*: licença dos dados do Open Genes não declarada (o código é MPL-2.0); citar o
+  artigo.
 
 ### 3.4 GAF (anotações GO)
 

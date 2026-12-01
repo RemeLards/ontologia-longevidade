@@ -4,6 +4,7 @@
 @prefix expr: <https://remelards.github.io/ontologia-longevidade/instancias/expression/> .
 @prefix pop: <https://remelards.github.io/ontologia-longevidade/instancias/population/> .
 @prefix evid: <https://remelards.github.io/ontologia-longevidade/instancias/evidence/> .
+@prefix hallmark: <https://remelards.github.io/ontologia-longevidade/instancias/hallmark/> .
 @prefix res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/> .
 @prefix proc: <https://remelards.github.io/ontologia-longevidade/instancias/process/> .
 @prefix var: <https://remelards.github.io/ontologia-longevidade/instancias/variant/> .
@@ -19,7 +20,7 @@
 <https://remelards.github.io/ontologia-longevidade/longevidadehumana-instancias-amostra> a owl:Ontology ;
 	owl:imports <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
 	rdfs:label "Human Longevity: sample (GAF and HPA only for the CQ2 genes)" ;
-	dcterms:created "2026-11-30"^^xsd:date ;
+	dcterms:created "2026-12-01"^^xsd:date ;
 	dcterms:source "Gerado por scripts/instanciar.py; versões das fontes em VERSOES.txt" .
 org:HAGR a owl:NamedIndividual , lh:Organization ;
 	rdfs:label "Human Ageing Genomic Resources (HAGR)" ;
@@ -42,6 +43,9 @@ org:HPA a owl:NamedIndividual , lh:Organization ;
 org:EMBL_EBI a owl:NamedIndividual , lh:Organization ;
 	rdfs:label "EMBL-EBI" ;
 	lh:Organization.name "EMBL-EBI" .
+org:OpenLongevity a owl:NamedIndividual , lh:Organization ;
+	rdfs:label "Open Longevity" ;
+	lh:Organization.name "Open Longevity" .
 res:LongevityMap a owl:NamedIndividual , lh:Dataset ;
 	rdfs:label "LongevityMap" ;
 	lh:Dataset.name "LongevityMap" ;
@@ -72,6 +76,11 @@ res:HPA a owl:NamedIndividual , lh:Dataset ;
 	lh:Dataset.name "Human Protein Atlas (single cell type)" ;
 	lh:Dataset.url "https://www.proteinatlas.org/" ;
 	lh:InformationResource.maintainedBy org:HPA .
+res:OpenGenes a owl:NamedIndividual , lh:Dataset ;
+	rdfs:label "Open Genes" ;
+	lh:Dataset.name "Open Genes" ;
+	lh:Dataset.url "https://open-genes.com/" ;
+	lh:InformationResource.maintainedBy org:OpenLongevity .
 res:GO a owl:NamedIndividual , lh:Ontology ;
 	rdfs:label "Gene Ontology" ;
 	lh:Ontology.name "Gene Ontology" ;
@@ -94,6 +103,7 @@ res:EFO a owl:NamedIndividual , lh:Ontology ;
 	lh:InformationResource.maintainedBy org:EMBL_EBI .
 res:GAF lh:Dataset.usesVocabulary res:GO , res:CL .
 res:GWAS lh:Dataset.usesVocabulary res:EFO , res:SO .
+res:OpenGenes lh:Dataset.usesVocabulary res:GO .
 assoc:LM_1 a owl:NamedIndividual , lh:LongevityAssociation ;
 	rdfs:label "LongevityMap 1" ;
 	lh:LongevityAssociation.sourceId "1" ;
@@ -6868,6 +6878,300 @@ evid:GenAge_309 a owl:NamedIndividual , lh:AgeingEvidence ;
 	lh:AgeingEvidence.reason lh:GenAgeReason.Mammal , lh:GenAgeReason.HumanLink ;
 	lh:AgeingEvidence.aboutGene gene:HGNC_4216 ;
 	lh:AgeingEvidence.curatedBy res:GenAge .
+hallmark:GenomicInstability a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "genomic instability" ;
+	lh:AgeingHallmark.name "genomic instability" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Primary ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:TelomereAttrition a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "telomere attrition" ;
+	lh:AgeingHallmark.name "telomere attrition" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Primary ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:EpigeneticAlterations a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "epigenetic alterations" ;
+	lh:AgeingHallmark.name "epigenetic alterations" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Primary ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:LossOfProteostasis a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "loss of proteostasis" ;
+	lh:AgeingHallmark.name "loss of proteostasis" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Primary ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:DisabledMacroautophagy a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "disabled macroautophagy" ;
+	lh:AgeingHallmark.name "disabled macroautophagy" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Primary ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:DeregulatedNutrientSensing a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "deregulated nutrient-sensing" ;
+	lh:AgeingHallmark.name "deregulated nutrient-sensing" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Antagonistic ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:MitochondrialDysfunction a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "mitochondrial dysfunction" ;
+	lh:AgeingHallmark.name "mitochondrial dysfunction" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Antagonistic ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:CellularSenescence a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "cellular senescence" ;
+	lh:AgeingHallmark.name "cellular senescence" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Antagonistic ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:StemCellExhaustion a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "stem cell exhaustion" ;
+	lh:AgeingHallmark.name "stem cell exhaustion" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Integrative ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:AlteredIntercellularCommunication a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "altered intercellular communication" ;
+	lh:AgeingHallmark.name "altered intercellular communication" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Integrative ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:ChronicInflammation a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "chronic inflammation" ;
+	lh:AgeingHallmark.name "chronic inflammation" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Integrative ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+hallmark:Dysbiosis a owl:NamedIndividual , lh:AgeingHallmark ;
+	rdfs:label "dysbiosis" ;
+	lh:AgeingHallmark.name "dysbiosis" ;
+	lh:AgeingHallmark.hallmarkCategory lh:HallmarkCategory.Integrative ;
+	lh:AgeingHallmark.describedIn study:PMID_36599349 .
+evid:GenAge_1 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_2 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:DeregulatedNutrientSensing .
+evid:GenAge_3 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_4 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_5 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_6 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:DisabledMacroautophagy , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:MitochondrialDysfunction , hallmark:StemCellExhaustion .
+evid:GenAge_8 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:GenomicInstability , hallmark:MitochondrialDysfunction , hallmark:TelomereAttrition .
+evid:GenAge_9 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_10 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis .
+evid:GenAge_11 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:StemCellExhaustion .
+evid:GenAge_12 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_13 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_14 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_15 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:DeregulatedNutrientSensing .
+evid:GenAge_16 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:MitochondrialDysfunction .
+evid:GenAge_17 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:DeregulatedNutrientSensing .
+evid:GenAge_18 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_20 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_21 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_22 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_23 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_24 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_25 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_26 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_28 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_29 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_30 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:ChronicInflammation , hallmark:DeregulatedNutrientSensing .
+evid:GenAge_32 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_33 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_34 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_35 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_36 lh:AgeingEvidence.explainedBy hallmark:DisabledMacroautophagy .
+evid:GenAge_38 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_39 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_40 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_42 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_44 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_45 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_46 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations .
+evid:GenAge_47 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:MitochondrialDysfunction .
+evid:GenAge_50 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_53 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_54 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence .
+evid:GenAge_55 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations .
+evid:GenAge_56 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis .
+evid:GenAge_58 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_59 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_60 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction , hallmark:TelomereAttrition .
+evid:GenAge_61 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_62 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_63 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence .
+evid:GenAge_64 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_65 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_67 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_68 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_69 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:GenomicInstability , hallmark:MitochondrialDysfunction , hallmark:StemCellExhaustion .
+evid:GenAge_71 lh:AgeingEvidence.explainedBy hallmark:DisabledMacroautophagy , hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_73 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_74 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction , hallmark:TelomereAttrition .
+evid:GenAge_75 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_76 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_77 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_79 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_81 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_82 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_83 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_84 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_86 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_88 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:MitochondrialDysfunction .
+evid:GenAge_89 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_90 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_91 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis .
+evid:GenAge_94 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_96 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_97 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_99 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_100 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_101 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_104 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_105 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_106 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_107 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_109 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_110 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_112 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:StemCellExhaustion , hallmark:TelomereAttrition .
+evid:GenAge_113 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_114 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_115 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_116 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_117 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_118 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_119 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_120 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_123 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations , hallmark:MitochondrialDysfunction , hallmark:StemCellExhaustion .
+evid:GenAge_124 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:DeregulatedNutrientSensing , hallmark:DisabledMacroautophagy , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:StemCellExhaustion .
+evid:GenAge_125 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_126 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_127 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_128 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_129 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:MitochondrialDysfunction .
+evid:GenAge_130 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_131 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_132 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_133 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_134 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_135 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:GenomicInstability , hallmark:MitochondrialDysfunction .
+evid:GenAge_136 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:LossOfProteostasis .
+evid:GenAge_137 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_138 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_139 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:StemCellExhaustion .
+evid:GenAge_140 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_141 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_143 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_144 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_147 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_148 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_149 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_150 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_151 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_152 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_153 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_154 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_157 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_158 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_159 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_163 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:MitochondrialDysfunction .
+evid:GenAge_164 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_167 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_168 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_170 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations .
+evid:GenAge_172 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_174 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence .
+evid:GenAge_175 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_176 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:DisabledMacroautophagy , hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_178 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_179 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence .
+evid:GenAge_181 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_182 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_183 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_185 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_188 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_190 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_192 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_193 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:MitochondrialDysfunction .
+evid:GenAge_194 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_195 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:MitochondrialDysfunction , hallmark:TelomereAttrition .
+evid:GenAge_196 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_197 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_198 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:MitochondrialDysfunction .
+evid:GenAge_199 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:LossOfProteostasis .
+evid:GenAge_200 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_202 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_203 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_204 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_205 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:MitochondrialDysfunction .
+evid:GenAge_206 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:MitochondrialDysfunction .
+evid:GenAge_207 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_208 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations .
+evid:GenAge_209 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_210 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis .
+evid:GenAge_211 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_213 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_214 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_215 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_216 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_217 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_219 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_220 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_221 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:ChronicInflammation , hallmark:DeregulatedNutrientSensing , hallmark:GenomicInstability .
+evid:GenAge_222 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_223 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:ChronicInflammation , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis , hallmark:StemCellExhaustion .
+evid:GenAge_224 lh:AgeingEvidence.explainedBy hallmark:DisabledMacroautophagy , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_228 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_229 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_231 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_233 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_234 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:EpigeneticAlterations , hallmark:StemCellExhaustion .
+evid:GenAge_235 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_236 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:GenomicInstability .
+evid:GenAge_237 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_238 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_239 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_241 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_242 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_243 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_244 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_245 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_246 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:EpigeneticAlterations .
+evid:GenAge_248 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_251 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis .
+evid:GenAge_252 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis .
+evid:GenAge_253 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_254 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis .
+evid:GenAge_256 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:MitochondrialDysfunction .
+evid:GenAge_257 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_258 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_259 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_261 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:TelomereAttrition .
+evid:GenAge_263 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_264 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation .
+evid:GenAge_265 lh:AgeingEvidence.explainedBy hallmark:DisabledMacroautophagy , hallmark:MitochondrialDysfunction .
+evid:GenAge_266 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence .
+evid:GenAge_269 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_271 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_273 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis .
+evid:GenAge_274 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_275 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_276 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
+evid:GenAge_277 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability .
+evid:GenAge_278 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_279 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing .
+evid:GenAge_280 lh:AgeingEvidence.explainedBy hallmark:MitochondrialDysfunction .
+evid:GenAge_281 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_282 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_283 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:ChronicInflammation , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_284 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence , hallmark:GenomicInstability .
+evid:GenAge_286 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations .
+evid:GenAge_287 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_288 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:CellularSenescence .
+evid:GenAge_290 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence , hallmark:ChronicInflammation .
+evid:GenAge_293 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_294 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_295 lh:AgeingEvidence.explainedBy hallmark:DeregulatedNutrientSensing , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_296 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:GenomicInstability .
+evid:GenAge_297 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_298 lh:AgeingEvidence.explainedBy hallmark:DisabledMacroautophagy , hallmark:EpigeneticAlterations , hallmark:LossOfProteostasis , hallmark:MitochondrialDysfunction .
+evid:GenAge_299 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations , hallmark:GenomicInstability .
+evid:GenAge_301 lh:AgeingEvidence.explainedBy hallmark:CellularSenescence .
+evid:GenAge_302 lh:AgeingEvidence.explainedBy hallmark:GenomicInstability , hallmark:LossOfProteostasis .
+evid:GenAge_303 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication , hallmark:DeregulatedNutrientSensing .
+evid:GenAge_304 lh:AgeingEvidence.explainedBy hallmark:AlteredIntercellularCommunication .
+evid:GenAge_305 lh:AgeingEvidence.explainedBy hallmark:LossOfProteostasis .
+evid:GenAge_306 lh:AgeingEvidence.explainedBy hallmark:ChronicInflammation , hallmark:EpigeneticAlterations .
+evid:GenAge_307 lh:AgeingEvidence.explainedBy hallmark:EpigeneticAlterations .
 assoc:GWAS_GCST006697_rs17630235 a owl:NamedIndividual , lh:LongevityAssociation ;
 	rdfs:label "GWAS GCST006697:rs17630235" ;
 	lh:LongevityAssociation.sourceId "GCST006697:rs17630235" ;
@@ -94144,6 +94448,10 @@ study:PMID_36586411 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Palmitoylation prevents sustained inflammation by limiting NLRP3 inflammasome activation through chaperone-mediated autophagy." ;
 	lh:Study.pubmedId "36586411" .
 res:GAF lh:Dataset.reports study:PMID_36586411 .
+study:PMID_36599349 a owl:NamedIndividual , lh:Study ;
+	rdfs:label "Hallmarks of aging: An expanding universe." ;
+	lh:Study.name "Hallmarks of aging: An expanding universe." ;
+	lh:Study.pubmedId "36599349" .
 study:PMID_36599982 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Structures and mechanisms of tRNA methylation by METTL1-WDR4." ;
 	lh:Study.name "Structures and mechanisms of tRNA methylation by METTL1-WDR4." ;

@@ -22,6 +22,8 @@
 //        (b) BiologicalProcess <- FunctionalAnnotation -> Gene <- GeneExpression -> Cell (HPA)
 //   QC5  qualquer relator -> recordedIn/curatedBy/annotatedIn/measuredIn -> Dataset
 //        (LongevityMap x GWAS: 29 rsIDs, 61 genes e 7 PMIDs em comum)
+//   QC6  Gene <- aboutGene <- AgeingEvidence -> explainedBy -> AgeingHallmark
+//        (OPTIONAL no SPARQL: evidência sem hallmark conhecido também aparece)
 //
 // Documentação: AVALIACAO_MODELO.md (estado geral)
 //               modulos/biologia/src/FONTES_FORA_DA_PROPOSTA.md
@@ -340,6 +342,51 @@ relator AgeingEvidence {
     /// @label:en curatedBy
     @mediation [0..*] -- curatedBy -- [1] (const) Dataset
 }
+
+// --- 6.2b Hallmarks do envelhecimento (López-Otín et al. 2023) --------------
+// Os 12 hallmarks de "Hallmarks of aging: An expanding universe" (Cell 186:243,
+// PMID 36599349), nas três categorias do artigo. Cada hallmark é uma instância
+// (como os termos GO), não uma classe: a lista muda entre versões (9 em 2013, 12 em 2023).
+
+/// @label:pt-br CategoriaHallmark
+/// @label:en HallmarkCategory
+enum HallmarkCategory {
+    /// @label:pt-br Primario
+    /// @label:en Primary
+    Primary,          // causa dano (instabilidade genômica, telômeros, epigenética, proteostase, macroautofagia)
+    /// @label:pt-br Antagonista
+    /// @label:en Antagonistic
+    Antagonistic,     // resposta ao dano, benéfica em nível baixo (nutrientes, mitocôndria, senescência)
+    /// @label:pt-br Integrativo
+    /// @label:en Integrative
+    Integrative       // consequência no tecido (células-tronco, comunicação, inflamação, disbiose)
+}
+
+/// @label:pt-br HallmarkEnvelhecimento
+/// @label:en AgeingHallmark
+kind AgeingHallmark {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]                 // ex.: genomic instability
+    /// @label:pt-br categoria
+    /// @label:en hallmarkCategory
+    hallmarkCategory: const HallmarkCategory [1]   // "category" é palavra reservada do Tonto
+}
+
+// O artigo que define o hallmark (fixa a versão da lista).
+/// @label:pt-br descritoEm
+/// @label:en describedIn
+relation AgeingHallmark [0..*] -- describedIn -- [1..*] Study
+
+// Hallmark que explica por que o gene da evidência tem relação com o envelhecimento.
+// [0..*]: nem sempre se sabe (gene sem mecanismo conhecido) e um gene pode agir em
+// vários hallmarks (ex.: TP53). Relação comum, como occursIn: opcional não pode ser
+// @mediation (mínimo 1). A GenAge não diz o hallmark: a ligação vem do Open Genes
+// (mecanismos atribuídos via termos GO) e da tabela tabelas/opengenes_hallmarks.tsv
+// (PROBLEMAS_JUNCAO.md 3.3b).
+/// @label:pt-br explicadaPor
+/// @label:en explainedBy
+relation AgeingEvidence [0..*] -- explainedBy -- [0..*] AgeingHallmark
 
 // --- 6.3 GAF: anotação funcional (gene participa de processo) --------------
 

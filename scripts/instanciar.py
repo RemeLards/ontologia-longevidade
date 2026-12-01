@@ -3,8 +3,8 @@
 
 Segue as regras de ontologia-tonto/src/PROBLEMAS_JUNCAO.md (seção 3) e
 modulos/pesquisa/src/PROBLEMAS.md. Lê os arquivos baixados por baixar_dados.sh,
-as tabelas manuais de tabelas/ e duas APIs (PubMed e Ensembl VEP, com cache em
-dados/cache/).
+as tabelas manuais de tabelas/ e três APIs (PubMed, Ensembl VEP e Open Genes, com
+cache em dados/cache/).
 
 Uso:
     .venv/bin/python scripts/instanciar.py            # tudo
@@ -67,6 +67,7 @@ PREFIXOS = {
     "cell": INST + "cell/", "study": INST + "study/", "pop": INST + "population/",
     "assoc": INST + "association/", "evid": INST + "evidence/", "annot": INST + "annotation/",
     "expr": INST + "expression/", "res": INST + "resource/", "org": INST + "organization/",
+    "hallmark": INST + "hallmark/",
 }
 
 TRAIT_LM = "http://purl.obolibrary.org/obo/OBA_VT0005372"   # life span
@@ -94,6 +95,7 @@ ORGANIZACOES = {
     "OBO": "OBO Foundry",
     "HPA": "Human Protein Atlas",
     "EMBL_EBI": "EMBL-EBI",
+    "OpenLongevity": "Open Longevity",
 }
 CONJUNTOS = {  # id: (nome, url, mantenedor)
     "LongevityMap": ("LongevityMap", "https://genomics.senescence.info/longevity/", "HAGR"),
@@ -102,6 +104,7 @@ CONJUNTOS = {  # id: (nome, url, mantenedor)
     "HGNC": ("HGNC", "https://www.genenames.org/", "HGNC"),
     "GAF": ("GO Annotations (GAF)", "https://current.geneontology.org/products/pages/downloads.html", "GOC"),
     "HPA": ("Human Protein Atlas (single cell type)", "https://www.proteinatlas.org/", "HPA"),
+    "OpenGenes": ("Open Genes", "https://open-genes.com/", "OpenLongevity"),
 }
 ONTOLOGIAS = {
     "GO": ("Gene Ontology", "https://geneontology.org/", "GOC"),
@@ -110,7 +113,26 @@ ONTOLOGIAS = {
     "EFO": ("Experimental Factor Ontology", "https://www.ebi.ac.uk/efo/", "EMBL_EBI"),
 }
 # Usos reais de vocabulário. HPA -> CL não entra: o mapeamento é nosso.
-USA_VOCABULARIO = [("GAF", "GO"), ("GAF", "CL"), ("GWAS", "EFO"), ("GWAS", "SO")]
+USA_VOCABULARIO = [("GAF", "GO"), ("GAF", "CL"), ("GWAS", "EFO"), ("GWAS", "SO"), ("OpenGenes", "GO")]
+
+# Hallmarks of aging: an expanding universe (López-Otín et al., Cell 2023; PMID 36599349).
+# id: (nome no artigo, categoria). A ligação gene -> hallmark vem do Open Genes
+# (PROBLEMAS_JUNCAO.md 3.3b, tabela tabelas/opengenes_hallmarks.tsv).
+HALLMARKS_PMID = "36599349"
+HALLMARKS = {
+    "GenomicInstability": ("genomic instability", "Primary"),
+    "TelomereAttrition": ("telomere attrition", "Primary"),
+    "EpigeneticAlterations": ("epigenetic alterations", "Primary"),
+    "LossOfProteostasis": ("loss of proteostasis", "Primary"),
+    "DisabledMacroautophagy": ("disabled macroautophagy", "Primary"),
+    "DeregulatedNutrientSensing": ("deregulated nutrient-sensing", "Antagonistic"),
+    "MitochondrialDysfunction": ("mitochondrial dysfunction", "Antagonistic"),
+    "CellularSenescence": ("cellular senescence", "Antagonistic"),
+    "StemCellExhaustion": ("stem cell exhaustion", "Integrative"),
+    "AlteredIntercellularCommunication": ("altered intercellular communication", "Integrative"),
+    "ChronicInflammation": ("chronic inflammation", "Integrative"),
+    "Dysbiosis": ("dysbiosis", "Integrative"),
+}
 
 
 def nn(prefixo: str, local: str) -> ox.NamedNode:
@@ -303,6 +325,7 @@ class Instanciador:
         self.genes: set[str] = set()            # hgncIds instanciados
         self.genes_lm: set[str] = set()
         self.genes_genage: set[str] = set()
+        self.evid_por_gene: dict[str, list[ox.NamedNode]] = collections.defaultdict(list)
         self.variantes: dict[str, dict] = {}    # chave -> {rs, descricao, so, genes}
         self.estudos: dict[str, dict] = collections.defaultdict(lambda: {"pops": set(), "fontes": set(), "titulo_fonte": ""})
         self.populacoes: dict[str, ox.NamedNode] = {}
@@ -501,11 +524,61 @@ class Instanciador:
             g.add(e, lh("AgeingEvidence.aboutGene"), self.gene(h))
             g.add(e, lh("AgeingEvidence.curatedBy"), fonte)
             self.genes_genage.add(h)
+            self.evid_por_gene[h].append(e)
             self.n["genage_evidencias"] += 1
             if len(motivos) > 1:
                 self.n["genage_varios_motivos"] += 1
             if r["symbol"].strip().upper() != self.hgnc.simbolo[h].upper():
                 self.n["genage_simbolo_antigo"] += 1
+
+    # ---------------- 3b. Hallmarks (3.3b)
+    def hallmarks(self):
+        info("Hallmarks do envelhecimento (Open Genes)...")
+        g = self.g
+        estudo = self.estudo(HALLMARKS_PMID)
+        for hid, (nome, cat) in HALLMARKS.items():
+            no = nn("hallmark", hid)
+            g.individuo(no, "AgeingHallmark", nome)
+            g.add(no, lh("AgeingHallmark.name"), lit(nome))
+            g.add(no, lh("AgeingHallmark.hallmarkCategory"), lh(f"HallmarkCategory.{cat}"))
+            g.add(no, lh("AgeingHallmark.describedIn"), estudo)
+        mapa = {}
+        for r in ler_tsv(TABELAS / "opengenes_hallmarks.tsv"):
+            if r["hallmark"] and r["hallmark"] not in HALLMARKS:
+                sys.exit(f"opengenes_hallmarks.tsv: hallmark desconhecido {r['hallmark']!r}")
+            mapa[r["mecanismo_opengenes"]] = r["hallmark"]
+        og = fontes_externas.mecanismos_opengenes(log=info, offline=self.offline)
+        if not og:
+            info("  aviso: Open Genes sem cache e --offline: evidências ficam sem hallmark")
+        self.n["og_genes"] = len(og)
+        por_gene: dict[str, set[str]] = collections.defaultdict(set)
+        for it in og:
+            if not it["mecanismos"]:
+                continue
+            h = self.normaliza("OpenGenes", it["symbol"], it["ncbiId"] or None)
+            if not h:
+                self.log.descarta("OpenGenes", it["symbol"], "gene sem hgncId")
+                continue
+            for m in it["mecanismos"]:
+                if m not in mapa:
+                    self.log.descarta("OpenGenes", it["symbol"], "mecanismo fora da tabela (ignorado)", m)
+                elif mapa[m]:
+                    por_gene[h].add(mapa[m])
+                elif h in self.genes_genage:
+                    self.log.descarta("OpenGenes", it["symbol"], "mecanismo sem hallmark correspondente", m)
+        og_hgnc = {self.hgnc.resolver(it["symbol"], it["ncbiId"] or None)[0] for it in og}
+        self.n_hallmark = collections.Counter()
+        for h, evids in self.evid_por_gene.items():
+            hs = por_gene.get(h, set())
+            if h not in og_hgnc:
+                self.n["genage_fora_opengenes"] += 1
+            for e in evids:
+                for hid in sorted(hs):
+                    g.add(e, lh("AgeingEvidence.explainedBy"), nn("hallmark", hid))
+                    self.n_hallmark[hid] += 1
+                self.n["genage_com_hallmark" if hs else "genage_sem_hallmark"] += 1
+            if len(hs) > 1:
+                self.n["genage_varios_hallmarks"] += 1
 
     # ---------------- 4. GWAS Catalog (3.2b)
     def gwas(self):
@@ -946,6 +1019,9 @@ class Instanciador:
             f"| LongevityMap | rsIDs anotados pelo VEP | {n['lm_rsids_vep']} de {len(self.lm_rsids)} |",
             f"| LongevityMap | registros com vários genes e variante sem rsID (par desconhecido) | {n['lm_registros_par_ambiguo']} |",
             f"| GenAge | evidências | {n['genage_evidencias']} (com mais de um motivo: {n['genage_varios_motivos']}; símbolo antigo: {n['genage_simbolo_antigo']}) |",
+            f"| Open Genes | genes / evidências GenAge com hallmark / sem hallmark / gene fora do Open Genes | {n['og_genes']} / {n['genage_com_hallmark']} / {n['genage_sem_hallmark']} / {n['genage_fora_opengenes']} |",
+            f"| Open Genes | evidências com mais de um hallmark | {n['genage_varios_hallmarks']} |",
+            f"| Hallmarks | evidências por hallmark | {', '.join(f'{HALLMARKS[k][0]}: {self.n_hallmark[k]}' for k in HALLMARKS)} |",
             f"| GWAS | associações | {n['gwas_associacoes']} (com parental longevity entre os traços: {n['gwas_parental']}; com mais de um traço: {n['gwas_varios_traits']}, que recebem o primeiro traço de longevidade listado) |",
             f"| GWAS | GCST / PMIDs | {n['gwas_gcst']} / {n['gwas_pmids']} |",
             f"| GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | {n['gwas_estudos_pop_derivada']} |",
@@ -988,6 +1064,7 @@ class Instanciador:
         self.recursos()
         self.longevitymap()
         self.genage()
+        self.hallmarks()
         self.gwas()
         self.vep_longevitymap()
         self.gaf()

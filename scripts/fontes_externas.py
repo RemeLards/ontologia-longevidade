@@ -5,6 +5,9 @@
   (PROBLEMAS_JUNCAO.md 3.6). Defina NCBI_API_KEY no ambiente para subir o limite.
 - Ensembl VEP (REST, POST /vep/human/id): consequência mais grave (soType) e genes
   sobrepostos (locatedIn) das variantes da LongevityMap. Lotes de 200 rsIDs.
+- Open Genes (REST, GET /api/gene/search): mecanismos de envelhecimento de cada gene
+  (agingMechanisms), ligados aos hallmarks pela tabela tabelas/opengenes_hallmarks.tsv
+  (PROBLEMAS_JUNCAO.md 3.3b). Todos os genes, em páginas de 500.
 
 O cache fica em dados/cache/ (fora do git, como o resto de dados/). Apague o arquivo
 para consultar de novo.
@@ -23,6 +26,7 @@ CACHE = RAIZ / "dados" / "cache"
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 VEP = "https://rest.ensembl.org/vep/human/id"
+OPEN_GENES = "https://open-genes.com/api/gene/search"
 LOTE = 200
 
 
@@ -48,6 +52,21 @@ def _post(url: str, tentativas: int = 5, **kw) -> requests.Response:
         if r.status_code == 429 or r.status_code >= 500:
             espera = float(r.headers.get("Retry-After", 2 ** i))
             time.sleep(espera)
+            continue
+        r.raise_for_status()
+        return r
+    raise RuntimeError(f"falhou depois de {tentativas} tentativas: {url}")
+
+
+def _get(url: str, tentativas: int = 5, **kw) -> requests.Response:
+    for i in range(tentativas):
+        try:
+            r = requests.get(url, timeout=300, **kw)
+        except requests.RequestException:
+            time.sleep(2 ** i)
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
+            time.sleep(float(r.headers.get("Retry-After", 2 ** i)))
             continue
         r.raise_for_status()
         return r
@@ -104,3 +123,25 @@ def anotar_vep(rsids: set[str], log=print) -> dict[str, dict]:
         log(f"    VEP {min(i + LOTE, len(faltam))}/{len(faltam)}")
         time.sleep(0.1)
     return {r: cache.get(r, {}) for r in rsids}
+
+
+def mecanismos_opengenes(log=print, offline: bool = False) -> list[dict]:
+    """Todos os genes do Open Genes: [{"symbol", "ncbiId", "mecanismos": [nome...]}].
+    O cache guarda a lista inteira (a API não filtra por lista de genes)."""
+    cache = _ler("opengenes.json")
+    if cache.get("genes") or offline:
+        return cache.get("genes", [])
+    genes, pagina, total = [], 1, 1
+    while pagina <= total:
+        res = _get(OPEN_GENES, params={"lang": "en", "page": pagina, "pageSize": 500}).json()
+        total = res["options"]["pagination"]["pagesTotal"]
+        for it in res["items"]:
+            genes.append({
+                "symbol": it.get("symbol") or "",
+                "ncbiId": str(it["ncbiId"]) if it.get("ncbiId") else "",
+                "mecanismos": sorted({m["name"] for m in it.get("agingMechanisms") or []}),
+            })
+        log(f"    Open Genes página {pagina}/{total}")
+        pagina += 1
+    _gravar("opengenes.json", {"genes": genes})
+    return genes
