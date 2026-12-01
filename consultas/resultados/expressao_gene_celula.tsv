@@ -1,0 +1,5 @@
+gene	clId	tipoCelular	nCPM
+APOE	CL:0000182	hepatocyte	10246.2
+APOE	CL:0000127	astrocyte	1044.2
+APOE	CL:0000129	microglial cell	457.2
+APOE	CL:0000540	neuron	7.2

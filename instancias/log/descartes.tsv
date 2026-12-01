@@ -1,9 +1,11 @@
 fonte	id	motivo	detalhe
+LongevityMap	242	alelo ADA*2 ligado ao gene ADA2, corrigido para ADA	ADA*2 / ADA2 -> ADA*2 / ADA
 LongevityMap	245	gene sem hgncId	LOC105375494
 LongevityMap	279	gene sem hgncId	LOC107987209
 LongevityMap	315	gene sem hgncId	LOC100631378
 LongevityMap	340	sem significância	
 LongevityMap	361	gene sem hgncId	LOC105378102
+LongevityMap	389	alelo do APOE ligado a gene errado, corrigido para APOE	E4 / UBE4B -> E2/E3/E4 / APOE
 LongevityMap	G435	gene sem hgncId	LOC107984390
 LongevityMap	G435	gene sem hgncId	LOC107984897
 LongevityMap	G435	gene sem hgncId	LOC105376823
@@ -59,12 +61,16 @@ LongevityMap	G507	gene sem hgncId	LOC107986820
 LongevityMap	G508	gene sem hgncId	LOC101059906
 LongevityMap	G508	gene sem hgncId	LOC107987209
 LongevityMap	G508	gene sem hgncId	LOC105375091
+LongevityMap	G535	alelo do APOE ligado a gene errado, corrigido para APOE	E2,E3 / DBT,DLD -> E2/E3/E4 / APOE
+LongevityMap	G536	alelo do APOE ligado a gene errado, corrigido para APOE	E2,E3,E4 / DBT,DLD,UBE4B -> E2/E3/E4 / APOE
+LongevityMap	G537	alelo do APOE ligado a gene errado, corrigido para APOE	E2,E3,E4 / DBT,DLD,UBE4B -> E2/E3/E4 / APOE
 LongevityMap	G541	gene sem hgncId	LOC400627
 LongevityMap	G546	gene sem hgncId	LOC105371093
 LongevityMap	G547	gene sem hgncId	LOC105378228
 LongevityMap	G547	gene sem hgncId	LOC105372352
 LongevityMap	G547	gene sem hgncId	LOC105376622
 LongevityMap	G547	rsIDs colados, separados	rs3918188rs3918226 -> rs3918188 rs3918226
+LongevityMap	555	alelo do APOE ligado a gene errado, corrigido para APOE	E4 / UBE4B -> E2/E3/E4 / APOE
 GWAS	GCST006697:rs1510224	gene sobreposto sem hgncId (locatedIn)	ENSG00000290613
 GWAS	GCST009450:rs11250076	gene sobreposto sem hgncId (locatedIn)	ENSG00000258724
 GWAS	GCST009448:rs6063377	rsID fundido, usado o atual	rs1130146

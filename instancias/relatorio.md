@@ -7,20 +7,20 @@ Gerado por `scripts/instanciar.py` em 2026-12-01. Não editar: rodar de novo.
 | Classe | Indivíduos |
 |---|---|
 | `AgeingEvidence` | 307 |
-| `BiologicalProcess` | 7.619 |
+| `BiologicalProcess` | 7.610 |
 | `CellType` | 239 |
 | `Dataset` | 6 |
-| `FunctionalAnnotation` | 23.152 |
-| `Gene` | 1.476 |
-| `GeneExpression` | 108.352 |
+| `FunctionalAnnotation` | 23.114 |
+| `Gene` | 1.472 |
+| `GeneExpression` | 107.744 |
 | `LongevityAssociation` | 1.256 |
 | `Ontology` | 4 |
 | `Organization` | 7 |
 | `Population` | 79 |
-| `Study` | 5.777 |
-| `Variant` | 3.607 |
+| `Study` | 5.768 |
+| `Variant` | 3.604 |
 
-Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
+Triplas: 1.083.863 no arquivo completo, 293.816 na amostra.
 
 ## Fontes
 
@@ -29,33 +29,33 @@ Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
 | LongevityMap | registros no CSV | 550 |
 | LongevityMap | associações instanciadas | 548 (274 significativas, 274 não) |
 | LongevityMap | gene + variante / só gene / só variante | 427 / 116 / 5 |
-| LongevityMap | nomes de gene distintos | 883 |
+| LongevityMap | nomes de gene distintos | 879 |
 | LongevityMap | nomes de gene que não são símbolo atual | 90 (resolvidos por anterior/alias: 28) |
-| LongevityMap | genes (hgncId) | 821 |
+| LongevityMap | genes (hgncId) | 817 |
 | LongevityMap | rsIDs anotados pelo VEP | 2843 de 2852 |
-| LongevityMap | registros com vários genes e variante sem rsID (par desconhecido) | 7 |
+| LongevityMap | registros com vários genes e variante sem rsID (par desconhecido) | 4 |
 | GenAge | evidências | 307 (com mais de um motivo: 64; símbolo antigo: 4) |
 | GWAS | associações | 708 (com parental longevity entre os traços: 442; com mais de um traço: 27, que recebem o primeiro traço de longevidade listado) |
 | GWAS | GCST / PMIDs | 49 / 28 |
 | GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | 3 |
 | GWAS | variantes sem rsID | 15 |
-| Variantes | total / com rsID / com gene (locatedIn) | 3607 / 3425 / 2716 |
+| Variantes | total / com rsID / com gene (locatedIn) | 3604 / 3425 / 2715 |
 | QC2 | genes LongevityMap ∩ GenAge | 125 |
-| Recorte | genes LongevityMap ∪ GenAge | 1003 |
+| Recorte | genes LongevityMap ∪ GenAge | 999 |
 | GAF | linhas de processo (P) | 204.919 |
 | GAF | fora: NOT / upstream / ND / ComplexPortal / sem hgncId | 621 / 4154 / 102 / 4503 / 15404 |
-| GAF | linhas no recorte / anotações (gene, termo, evidência, referência) | 23.669 / 23.152 |
-| GAF | anotações com `basedOn` (PMID) | 11.964 |
-| GO | termos anotados / processos instanciados (com ancestrais) | 4.651 / 7.619 |
-| HPA | linhas / expressões no recorte (nCPM ≥ 1) | 3.107.242 / 108.352 |
-| Estudos | total (LongevityMap + GWAS + GAF) | 5777 |
+| GAF | linhas no recorte / anotações (gene, termo, evidência, referência) | 23.631 / 23.114 |
+| GAF | anotações com `basedOn` (PMID) | 11.948 |
+| GO | termos anotados / processos instanciados (com ancestrais) | 4.644 / 7.610 |
+| HPA | linhas / expressões no recorte (nCPM ≥ 1) | 3.107.242 / 107.744 |
+| Estudos | total (LongevityMap + GWAS + GAF) | 5768 |
 | Populações | total | 79 |
 
 ## Medições para o M4 (PROBLEMAS_JUNCAO.md 3.4b)
 
 | Medida | Valor |
 |---|---|
-| Anotações no recorte | 23.152 |
+| Anotações no recorte | 23.114 |
 | ... com `occurs_in(CL)` | 936 (4.0%) |
 | Anotações dos genes da QC2 | 6.163 |
 | ... com `occurs_in(CL)` | 369 (6.0%) |
@@ -72,6 +72,8 @@ Triplas: 1.088.594 no arquivo completo, 293.971 na amostra.
 | GAF | termo GO ausente/obsoleto no go-basic | 2 |
 | GWAS | gene sobreposto sem hgncId (locatedIn) | 7 |
 | GWAS | rsID fundido, usado o atual | 4 |
+| LongevityMap | alelo ADA*2 ligado ao gene ADA2, corrigido para ADA | 1 |
+| LongevityMap | alelo do APOE ligado a gene errado, corrigido para APOE | 5 |
 | LongevityMap | gene sem hgncId | 63 |
 | LongevityMap | rsID desconhecido no VEP (sem soType nem locatedIn) | 9 |
 | LongevityMap | rsIDs colados, separados | 1 |

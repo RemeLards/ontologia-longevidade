@@ -1,0 +1,19 @@
+# Quanto um gene é expresso num tipo celular (HPA, em nCPM).
+# Troque o gene e o tipo celular nos VALUES. Para ver todos os tipos celulares do gene,
+# apague a linha do ?tipoCelular. O tipo pode ser o nome (rdfs:label) ou o ID da CL.
+# Caminho: Gene <- expressesGene - GeneExpression - inCell -> CellType
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?gene ?clId ?tipoCelular ?nCPM
+WHERE {
+  VALUES ?gene        { "APOE" }
+  VALUES ?tipoCelular { "hepatocyte" "astrocyte" "microglial cell" "neuron" }
+  ?g lh:Gene.symbol ?gene .
+  ?e lh:GeneExpression.expressesGene ?g ;
+     lh:GeneExpression.inCell ?c ;
+     lh:GeneExpression.nCPM ?n .
+  ?c lh:CellType.clId ?clId ; rdfs:label ?tipoCelular .
+  BIND(xsd:double(STR(?n)) AS ?nCPM)
+}
+ORDER BY DESC(?nCPM)

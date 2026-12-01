@@ -98,7 +98,18 @@ algumas viram uma frase de limitação no texto (marcadas com *texto*).
 - **Significância:** normalizar a grafia (`significant`, `non-significant`,
   `Non-significant`). Os 2 registros vazios não entram (log).
 - **`trait`:** sempre OBA_VT0005372 (*life span*).
-- A população do registro tem de estar entre as que o `Study` observa.
+- A população do registro tem de estar entre as que participaram do `Study`
+  (`Population participatedIn Study`).
+- **Erros de curadoria corrigidos (2026-12-01, log `descartes.tsv`):** alelos ligados ao
+  gene errado porque o nome do alelo é apelido/nome de outro gene na HGNC.
+  - APOE `E2`/`E3`/`E4` → DBT (nome "...transacylase E2"), DLD (apelido `E3`), UBE4B
+    (apelido `E4`): 5 registros (389, G535, G536, G537, 555; PMIDs 24534555, 24746514).
+    Corrigido para APOE, variante `E2/E3/E4`.
+  - `ADA*2` (G22A, rs73598374, do gene ADA) → ADA2 (antigo CECR1): registro 242, PMID
+    20174870. Corrigido para ADA (o mesmo grupo registra rs73598374 no ADA, PMID 21865054).
+  - Procurados em toda a base: rótulo de variante que é apelido do gene listado (só os 5
+    do APOE); os 28 nomes resolvidos por símbolo antigo/apelido (renomeações sem
+    ambiguidade); gene do registro × gene do título do artigo (14 artigos, só o ADA suspeito).
 - *texto*: o CSV não diz qual variante é de qual gene (154 registros com várias
   variantes, 66 com vários genes). O par se recupera só pela posição (`locatedIn`).
 - *texto*: o G481 tem 8 rsIDs, sem dizer se é um haplótipo ou se são 8 testes.

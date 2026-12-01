@@ -396,6 +396,24 @@ class Instanciador:
                 self.log.descarta("LongevityMap", rid, "significância desconhecida", sig)
                 continue
             genes_brutos = [x.strip() for x in r["Gene(s)"].split(",") if x.strip()]
+            # Erro de curadoria da LongevityMap: os alelos do APOE (E2, E3, E4) foram ligados
+            # aos genes que têm "E2/E3/E4" como apelido ou nome na HGNC (DBT, DLD, UBE4B).
+            # 5 registros (PMIDs 24534555 e 24746514). Corrige para APOE, com o mesmo rótulo
+            # de variante dos outros registros do APOE (E2/E3/E4).
+            variantes_brutas = {x.strip() for x in r["Variant(s)"].split(",") if x.strip()}
+            if variantes_brutas and variantes_brutas <= {"E2", "E3", "E4"} \
+                    and set(genes_brutos) <= {"DBT", "DLD", "UBE4B"}:
+                self.log.descarta("LongevityMap", rid, "alelo do APOE ligado a gene errado, corrigido para APOE",
+                                  f"{r['Variant(s)']} / {r['Gene(s)']} -> E2/E3/E4 / APOE")
+                genes_brutos = ["APOE"]
+                r = {**r, "Variant(s)": "E2/E3/E4"}
+            # Mesmo tipo de erro: o alelo ADA*2 (polimorfismo G22A, rs73598374, do gene ADA)
+            # virou o gene ADA2 (antigo CECR1). Registro 242, PMID 20174870; o mesmo grupo
+            # registra rs73598374 no ADA (PMID 21865054).
+            if variantes_brutas == {"ADA*2"} and genes_brutos == ["ADA2"]:
+                self.log.descarta("LongevityMap", rid, "alelo ADA*2 ligado ao gene ADA2, corrigido para ADA",
+                                  f"{r['Variant(s)']} / {r['Gene(s)']} -> ADA*2 / ADA")
+                genes_brutos = ["ADA"]
             nomes_gene.update(genes_brutos)
             hgncs = []
             for s in genes_brutos:

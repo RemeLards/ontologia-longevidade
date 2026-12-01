@@ -2250,7 +2250,7 @@ assoc:LM_242 a owl:NamedIndividual , lh:LongevityAssociation ;
 	lh:LongevityAssociation.sourceId "242" ;
 	lh:LongevityAssociation.significance lh:Significance.Significant ;
 	lh:LongevityAssociation.trait "http://purl.obolibrary.org/obo/OBA_VT0005372" ;
-	lh:LongevityAssociation.evaluatesElement gene:HGNC_1839 , var:lm_ADA_2_ac0e6c ;
+	lh:LongevityAssociation.evaluatesElement gene:HGNC_186 , var:lm_ADA_2_ac0e6c ;
 	lh:LongevityAssociation.obtainedIn study:PMID_20174870 ;
 	lh:LongevityAssociation.observedIn pop:Italian ;
 	lh:LongevityAssociation.recordedIn res:LongevityMap .
@@ -3537,7 +3537,7 @@ assoc:LM_389 a owl:NamedIndividual , lh:LongevityAssociation ;
 	lh:LongevityAssociation.sourceId "389" ;
 	lh:LongevityAssociation.significance lh:Significance.Significant ;
 	lh:LongevityAssociation.trait "http://purl.obolibrary.org/obo/OBA_VT0005372" ;
-	lh:LongevityAssociation.evaluatesElement gene:HGNC_12500 , var:lm_E4_12667a ;
+	lh:LongevityAssociation.evaluatesElement gene:HGNC_613 , var:lm_E2_E3_E4_0f152a ;
 	lh:LongevityAssociation.obtainedIn study:PMID_24534555 ;
 	lh:LongevityAssociation.observedIn pop:Spanish ;
 	lh:LongevityAssociation.recordedIn res:LongevityMap .
@@ -4815,7 +4815,7 @@ assoc:LM_G535 a owl:NamedIndividual , lh:LongevityAssociation ;
 	lh:LongevityAssociation.sourceId "G535" ;
 	lh:LongevityAssociation.significance lh:Significance.NotSignificant ;
 	lh:LongevityAssociation.trait "http://purl.obolibrary.org/obo/OBA_VT0005372" ;
-	lh:LongevityAssociation.evaluatesElement gene:HGNC_2698 , gene:HGNC_2898 , var:lm_E2_6a24a3 , var:lm_E3_26ef2f ;
+	lh:LongevityAssociation.evaluatesElement gene:HGNC_613 , var:lm_E2_E3_E4_0f152a ;
 	lh:LongevityAssociation.obtainedIn study:PMID_24534555 ;
 	lh:LongevityAssociation.observedIn pop:Spanish ;
 	lh:LongevityAssociation.recordedIn res:LongevityMap .
@@ -4824,7 +4824,7 @@ assoc:LM_G536 a owl:NamedIndividual , lh:LongevityAssociation ;
 	lh:LongevityAssociation.sourceId "G536" ;
 	lh:LongevityAssociation.significance lh:Significance.Significant ;
 	lh:LongevityAssociation.trait "http://purl.obolibrary.org/obo/OBA_VT0005372" ;
-	lh:LongevityAssociation.evaluatesElement gene:HGNC_2698 , gene:HGNC_2898 , gene:HGNC_12500 , var:lm_E2_6a24a3 , var:lm_E3_26ef2f , var:lm_E4_12667a ;
+	lh:LongevityAssociation.evaluatesElement gene:HGNC_613 , var:lm_E2_E3_E4_0f152a ;
 	lh:LongevityAssociation.obtainedIn study:PMID_24534555 ;
 	lh:LongevityAssociation.observedIn pop:Italian ;
 	lh:LongevityAssociation.recordedIn res:LongevityMap .
@@ -4833,7 +4833,7 @@ assoc:LM_G537 a owl:NamedIndividual , lh:LongevityAssociation ;
 	lh:LongevityAssociation.sourceId "G537" ;
 	lh:LongevityAssociation.significance lh:Significance.Significant ;
 	lh:LongevityAssociation.trait "http://purl.obolibrary.org/obo/OBA_VT0005372" ;
-	lh:LongevityAssociation.evaluatesElement gene:HGNC_2698 , gene:HGNC_2898 , gene:HGNC_12500 , var:lm_E2_6a24a3 , var:lm_E3_26ef2f , var:lm_E4_12667a ;
+	lh:LongevityAssociation.evaluatesElement gene:HGNC_613 , var:lm_E2_E3_E4_0f152a ;
 	lh:LongevityAssociation.obtainedIn study:PMID_24534555 ;
 	lh:LongevityAssociation.observedIn pop:Japanese ;
 	lh:LongevityAssociation.recordedIn res:LongevityMap .
@@ -4986,7 +4986,7 @@ assoc:LM_555 a owl:NamedIndividual , lh:LongevityAssociation ;
 	lh:LongevityAssociation.sourceId "555" ;
 	lh:LongevityAssociation.significance lh:Significance.Significant ;
 	lh:LongevityAssociation.trait "http://purl.obolibrary.org/obo/OBA_VT0005372" ;
-	lh:LongevityAssociation.evaluatesElement gene:HGNC_12500 , var:lm_E4_12667a ;
+	lh:LongevityAssociation.evaluatesElement gene:HGNC_613 , var:lm_E2_E3_E4_0f152a ;
 	lh:LongevityAssociation.obtainedIn study:PMID_24746514 ;
 	lh:LongevityAssociation.observedIn pop:Chinese ;
 	lh:LongevityAssociation.recordedIn res:LongevityMap .
@@ -14271,7 +14271,7 @@ var:lm_Gly1057Asp_IRS2_445aa9 a owl:NamedIndividual , lh:Variant ;
 var:lm_ADA_2_ac0e6c a owl:NamedIndividual , lh:Variant ;
 	rdfs:label "ADA*2" ;
 	lh:Variant.sourceLabel "ADA*2" ;
-	lh:Variant.locatedIn gene:HGNC_1839 .
+	lh:Variant.locatedIn gene:HGNC_186 .
 var:rs1501299 a owl:NamedIndividual , lh:Variant ;
 	rdfs:label "rs1501299" ;
 	lh:Variant.rsId "rs1501299" ;
@@ -14833,10 +14833,6 @@ var:lm_374T_A_34abe7 a owl:NamedIndividual , lh:Variant ;
 	rdfs:label "-374T/A" ;
 	lh:Variant.sourceLabel "-374T/A" ;
 	lh:Variant.locatedIn gene:HGNC_320 .
-var:lm_E4_12667a a owl:NamedIndividual , lh:Variant ;
-	rdfs:label "E4" ;
-	lh:Variant.sourceLabel "E4" ;
-	lh:Variant.locatedIn gene:HGNC_12500 .
 var:rs3825075 a owl:NamedIndividual , lh:Variant ;
 	rdfs:label "rs3825075" ;
 	lh:Variant.rsId "rs3825075" ;
@@ -25210,12 +25206,6 @@ var:lm_s647126_7de15d a owl:NamedIndividual , lh:Variant ;
 	rdfs:label "s647126" ;
 	lh:Variant.sourceLabel "s647126" ;
 	lh:Variant.locatedIn gene:HGNC_12519 .
-var:lm_E2_6a24a3 a owl:NamedIndividual , lh:Variant ;
-	rdfs:label "E2" ;
-	lh:Variant.sourceLabel "E2" .
-var:lm_E3_26ef2f a owl:NamedIndividual , lh:Variant ;
-	rdfs:label "E3" ;
-	lh:Variant.sourceLabel "E3" .
 var:rs1981429 a owl:NamedIndividual , lh:Variant ;
 	rdfs:label "rs1981429" ;
 	lh:Variant.rsId "rs1981429" ;
@@ -36879,14 +36869,6 @@ proc:GO_0006084 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "acetyl-CoA metabolic process" ;
 	lh:BiologicalProcess.goId "GO:0006084" ;
 	lh:BiologicalProcess.subprocessOf proc:GO_0006637 .
-proc:GO_0006085 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "acetyl-CoA biosynthetic process" ;
-	lh:BiologicalProcess.goId "GO:0006085" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0006084 , proc:GO_0071616 .
-proc:GO_0006086 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "pyruvate decarboxylation to acetyl-CoA" ;
-	lh:BiologicalProcess.goId "GO:0006086" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0006085 , proc:GO_0006090 , proc:GO_0009060 .
 proc:GO_0006089 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "lactate metabolic process" ;
 	lh:BiologicalProcess.goId "GO:0006089" ;
@@ -37479,18 +37461,6 @@ proc:GO_0006548 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "L-histidine catabolic process" ;
 	lh:BiologicalProcess.goId "GO:0006548" ;
 	lh:BiologicalProcess.subprocessOf proc:GO_0009063 , proc:GO_0009074 , proc:GO_0052805 , proc:GO_0170040 .
-proc:GO_0006550 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "L-isoleucine catabolic process" ;
-	lh:BiologicalProcess.goId "GO:0006550" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0009083 , proc:GO_0170040 .
-proc:GO_0006551 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "L-leucine metabolic process" ;
-	lh:BiologicalProcess.goId "GO:0006551" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0009081 , proc:GO_0170039 .
-proc:GO_0006552 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "L-leucine catabolic process" ;
-	lh:BiologicalProcess.goId "GO:0006552" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0006551 , proc:GO_0009083 , proc:GO_0170040 .
 proc:GO_0006555 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "L-methionine metabolic process" ;
 	lh:BiologicalProcess.goId "GO:0006555" ;
@@ -37503,10 +37473,6 @@ proc:GO_0006560 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "L-proline metabolic process" ;
 	lh:BiologicalProcess.goId "GO:0006560" ;
 	lh:BiologicalProcess.subprocessOf proc:GO_0170039 .
-proc:GO_0006574 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "L-valine catabolic process" ;
-	lh:BiologicalProcess.goId "GO:0006574" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0009083 , proc:GO_0170040 .
 proc:GO_0006575 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "modified amino acid metabolic process" ;
 	lh:BiologicalProcess.goId "GO:0006575" ;
@@ -39194,14 +39160,6 @@ proc:GO_0009074 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "aromatic amino acid catabolic process" ;
 	lh:BiologicalProcess.goId "GO:0009074" ;
 	lh:BiologicalProcess.subprocessOf proc:GO_0009072 , proc:GO_0046395 .
-proc:GO_0009081 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "branched-chain amino acid metabolic process" ;
-	lh:BiologicalProcess.goId "GO:0009081" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0006520 , proc:GO_0019752 .
-proc:GO_0009083 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "branched-chain amino acid catabolic process" ;
-	lh:BiologicalProcess.goId "GO:0009083" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0009063 , proc:GO_0009081 , proc:GO_0046395 .
 proc:GO_0009084 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "glutamate family amino acid biosynthetic process" ;
 	lh:BiologicalProcess.goId "GO:0009084" ;
@@ -59042,10 +59000,6 @@ proc:GO_0120551 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "2-oxoglutarate decarboxylation to succinyl-CoA" ;
 	lh:BiologicalProcess.goId "GO:0120551" ;
 	lh:BiologicalProcess.subprocessOf proc:GO_0006099 , proc:GO_0006103 , proc:GO_1901290 .
-proc:GO_0120552 a owl:NamedIndividual , lh:BiologicalProcess ;
-	rdfs:label "branched-chain alpha-keto acid decarboxylation to branched-chain acyl-CoA" ;
-	lh:BiologicalProcess.goId "GO:0120552" ;
-	lh:BiologicalProcess.subprocessOf proc:GO_0009083 , proc:GO_0019752 , proc:GO_0035337 .
 proc:GO_0140013 a owl:NamedIndividual , lh:BiologicalProcess ;
 	rdfs:label "meiotic nuclear division" ;
 	lh:BiologicalProcess.goId "GO:0140013" ;
@@ -66642,11 +66596,6 @@ study:PMID_3584986 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Complete sequence of the HLA DQ alpha and DQ beta cDNA from a DR5/DQw3 cell line." ;
 	lh:Study.pubmedId "3584986" .
 res:GAF lh:Dataset.reports study:PMID_3584986 .
-study:PMID_3593587 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "Purification and characterization of human liver branched-chain alpha-keto acid dehydrogenase complex." ;
-	lh:Study.name "Purification and characterization of human liver branched-chain alpha-keto acid dehydrogenase complex." ;
-	lh:Study.pubmedId "3593587" .
-res:GAF lh:Dataset.reports study:PMID_3593587 .
 study:PMID_3619920 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Evidence for a direct role of the DNA polymerase gamma in the replication of the human mitochondrial DNA in vitro." ;
 	lh:Study.name "Evidence for a direct role of the DNA polymerase gamma in the replication of the human mitochondrial DNA in vitro." ;
@@ -73578,11 +73527,6 @@ study:PMID_11801724 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Myne-1, a spectrin repeat transmembrane protein of the myocyte inner nuclear membrane, interacts with lamin A/C." ;
 	lh:Study.pubmedId "11801724" .
 res:GAF lh:Dataset.reports study:PMID_11801724 .
-study:PMID_11802788 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "The human homologue of the yeast polyubiquitination factor Ufd2p is cleaved by caspase 6 and granzyme B during apoptosis." ;
-	lh:Study.name "The human homologue of the yeast polyubiquitination factor Ufd2p is cleaved by caspase 6 and granzyme B during apoptosis." ;
-	lh:Study.pubmedId "11802788" .
-res:GAF lh:Dataset.reports study:PMID_11802788 .
 study:PMID_11802795 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Human Hand1 basic helix-loop-helix (bHLH) protein: extra-embryonic expression pattern, interaction partners and identification of its transcriptional repressor domains." ;
 	lh:Study.name "Human Hand1 basic helix-loop-helix (bHLH) protein: extra-embryonic expression pattern, interaction partners and identification of its transcriptional repressor domains." ;
@@ -77020,11 +76964,6 @@ study:PMID_15710329 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Human MUC1 oncoprotein regulates p53-responsive gene transcription in the genotoxic stress response." ;
 	lh:Study.pubmedId "15710329" .
 res:GAF lh:Dataset.reports study:PMID_15710329 .
-study:PMID_15712224 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "A novel mutation in the dihydrolipoamide dehydrogenase E3 subunit gene (DLD) resulting in an atypical form of alpha-ketoglutarate dehydrogenase deficiency." ;
-	lh:Study.name "A novel mutation in the dihydrolipoamide dehydrogenase E3 subunit gene (DLD) resulting in an atypical form of alpha-ketoglutarate dehydrogenase deficiency." ;
-	lh:Study.pubmedId "15712224" .
-res:GAF lh:Dataset.reports study:PMID_15712224 .
 study:PMID_15718470 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Phosphorylation and regulation of Akt/PKB by the rictor-mTOR complex." ;
 	lh:Study.name "Phosphorylation and regulation of Akt/PKB by the rictor-mTOR complex." ;
@@ -78078,11 +78017,6 @@ study:PMID_16440063 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Mitochondrial aldehyde dehydrogenase-2 (ALDH2) Glu504Lys polymorphism contributes to the variation in efficacy of sublingual nitroglycerin." ;
 	lh:Study.pubmedId "16440063" .
 res:GAF lh:Dataset.reports study:PMID_16440063 .
-study:PMID_16442803 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "Structural insight into interactions between dihydrolipoamide dehydrogenase (E3) and E3 binding protein of human pyruvate dehydrogenase complex." ;
-	lh:Study.name "Structural insight into interactions between dihydrolipoamide dehydrogenase (E3) and E3 binding protein of human pyruvate dehydrogenase complex." ;
-	lh:Study.pubmedId "16442803" .
-res:GAF lh:Dataset.reports study:PMID_16442803 .
 study:PMID_16443932 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Apolipoprotein A-I activates Cdc42 signaling through the ABCA1 transporter." ;
 	lh:Study.name "Apolipoprotein A-I activates Cdc42 signaling through the ABCA1 transporter." ;
@@ -83706,11 +83640,6 @@ study:PMID_20141570 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Functional and physical interactions between formyl-peptide-receptors and scavenger receptor MARCO and their involvement in amyloid beta 1-42-induced signal transduction in glial cells." ;
 	lh:Study.pubmedId "20141570" .
 res:GAF lh:Dataset.reports study:PMID_20141570 .
-study:PMID_20147294 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "Structural basis for the growth factor activity of human adenosine deaminase ADA2." ;
-	lh:Study.name "Structural basis for the growth factor activity of human adenosine deaminase ADA2." ;
-	lh:Study.pubmedId "20147294" .
-res:GAF lh:Dataset.reports study:PMID_20147294 .
 study:PMID_20153724 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Daxx is reciprocally regulated by Mdm2 and Hausp." ;
 	lh:Study.name "Daxx is reciprocally regulated by Mdm2 and Hausp." ;
@@ -84979,11 +84908,6 @@ study:PMID_21310825 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "The androgen receptor induces integrin α6β1 to promote prostate tumor cell survival via NF-κB and Bcl-xL Independently of PI3K signaling." ;
 	lh:Study.pubmedId "21310825" .
 res:GAF lh:Dataset.reports study:PMID_21310825 .
-study:PMID_21317885 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "UBE4B promotes Hdm2-mediated degradation of the tumor suppressor p53." ;
-	lh:Study.name "UBE4B promotes Hdm2-mediated degradation of the tumor suppressor p53." ;
-	lh:Study.pubmedId "21317885" .
-res:GAF lh:Dataset.reports study:PMID_21317885 .
 study:PMID_21319131 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "The role of bone morphogenetic protein-5 (BMP-5) in human nephrosclerosis." ;
 	lh:Study.name "The role of bone morphogenetic protein-5 (BMP-5) in human nephrosclerosis." ;
@@ -88504,11 +88428,6 @@ study:PMID_24531622 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Glucocerebrosidase is shaking up the synucleinopathies." ;
 	lh:Study.pubmedId "24531622" .
 res:GAF lh:Dataset.reports study:PMID_24531622 .
-study:PMID_24534072 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "Component co-expression and purification of recombinant human pyruvate dehydrogenase complex from baculovirus infected SF9 cells." ;
-	lh:Study.name "Component co-expression and purification of recombinant human pyruvate dehydrogenase complex from baculovirus infected SF9 cells." ;
-	lh:Study.pubmedId "24534072" .
-res:GAF lh:Dataset.reports study:PMID_24534072 .
 study:PMID_24534091 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "Rad17 recruits the MRE11-RAD50-NBS1 complex to regulate the cellular response to DNA double-strand breaks." ;
 	lh:Study.name "Rad17 recruits the MRE11-RAD50-NBS1 complex to regulate the cellular response to DNA double-strand breaks." ;
@@ -94191,11 +94110,6 @@ study:PMID_36380021 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Death by TNF: a road to inflammation." ;
 	lh:Study.pubmedId "36380021" .
 res:GAF lh:Dataset.reports study:PMID_36380021 .
-study:PMID_36440598 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "Fine-tuning of mTOR signaling by the UBE4B-KLHL22 E3 ubiquitin ligase cascade in brain development." ;
-	lh:Study.name "Fine-tuning of mTOR signaling by the UBE4B-KLHL22 E3 ubiquitin ligase cascade in brain development." ;
-	lh:Study.pubmedId "36440598" .
-res:GAF lh:Dataset.reports study:PMID_36440598 .
 study:PMID_36563124 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "RNF126-Mediated MRE11 Ubiquitination Activates the DNA Damage Response and Confers Resistance of Triple-Negative Breast Cancer to Radiotherapy." ;
 	lh:Study.name "RNF126-Mediated MRE11 Ubiquitination Activates the DNA Damage Response and Confers Resistance of Triple-Negative Breast Cancer to Radiotherapy." ;
@@ -94402,11 +94316,6 @@ study:PMID_37696958 a owl:NamedIndividual , lh:Study ;
 	lh:Study.name "Dynamics of the DYNLL1-MRE11 complex regulate DNA end resection and recruitment of Shieldin to DSBs." ;
 	lh:Study.pubmedId "37696958" .
 res:GAF lh:Dataset.reports study:PMID_37696958 .
-study:PMID_37701333 a owl:NamedIndividual , lh:Study ;
-	rdfs:label "Biochemical characterization of patients with dihydrolipoamide dehydrogenase deficiency." ;
-	lh:Study.name "Biochemical characterization of patients with dihydrolipoamide dehydrogenase deficiency." ;
-	lh:Study.pubmedId "37701333" .
-res:GAF lh:Dataset.reports study:PMID_37701333 .
 study:PMID_37788673 a owl:NamedIndividual , lh:Study ;
 	rdfs:label "ATR promotes clearance of damaged DNA and damaged cells by rupturing micronuclei." ;
 	lh:Study.name "ATR promotes clearance of damaged DNA and damaged cells by rupturing micronuclei." ;
@@ -95621,10 +95530,6 @@ gene:HGNC_12485 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "UBE2I" ;
 	lh:Gene.symbol "UBE2I" ;
 	lh:Gene.hgncId "HGNC:12485" .
-gene:HGNC_12500 a owl:NamedIndividual , lh:Gene ;
-	rdfs:label "UBE4B" ;
-	lh:Gene.symbol "UBE4B" ;
-	lh:Gene.hgncId "HGNC:12500" .
 gene:HGNC_12502 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "SUMO1" ;
 	lh:Gene.symbol "SUMO1" ;
@@ -96477,10 +96382,6 @@ gene:HGNC_18362 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "IMPG2" ;
 	lh:Gene.symbol "IMPG2" ;
 	lh:Gene.hgncId "HGNC:18362" .
-gene:HGNC_1839 a owl:NamedIndividual , lh:Gene ;
-	rdfs:label "ADA2" ;
-	lh:Gene.symbol "ADA2" ;
-	lh:Gene.hgncId "HGNC:1839" .
 gene:HGNC_18448 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "NEIL1" ;
 	lh:Gene.symbol "NEIL1" ;
@@ -97465,10 +97366,6 @@ gene:HGNC_2695 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "DBN1" ;
 	lh:Gene.symbol "DBN1" ;
 	lh:Gene.hgncId "HGNC:2695" .
-gene:HGNC_2698 a owl:NamedIndividual , lh:Gene ;
-	rdfs:label "DBT" ;
-	lh:Gene.symbol "DBT" ;
-	lh:Gene.hgncId "HGNC:2698" .
 gene:HGNC_270 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "PARP1" ;
 	lh:Gene.symbol "PARP1" ;
@@ -97721,10 +97618,6 @@ gene:HGNC_28917 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "JAZF1" ;
 	lh:Gene.symbol "JAZF1" ;
 	lh:Gene.hgncId "HGNC:28917" .
-gene:HGNC_2898 a owl:NamedIndividual , lh:Gene ;
-	rdfs:label "DLD" ;
-	lh:Gene.symbol "DLD" ;
-	lh:Gene.hgncId "HGNC:2898" .
 gene:HGNC_28990 a owl:NamedIndividual , lh:Gene ;
 	rdfs:label "ZNF516" ;
 	lh:Gene.symbol "ZNF516" ;

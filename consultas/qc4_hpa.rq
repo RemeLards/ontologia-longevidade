@@ -1,5 +1,5 @@
 # QC4, caminho (b), por expressão (HPA):
-#   Cell <- GeneExpression -> Gene <- FunctionalAnnotation -> BiologicalProcess
+#   CellType <- GeneExpression -> Gene <- FunctionalAnnotation -> BiologicalProcess
 # Para um processo (VALUES; padrão GO:0006281 DNA repair, com subprocessos), em que
 # tipos celulares os genes da QC2 anotados nele são mais expressos.
 # Só há GeneExpression com nCPM >= 1 (recorte da instanciação). ?meanNCPM é a média

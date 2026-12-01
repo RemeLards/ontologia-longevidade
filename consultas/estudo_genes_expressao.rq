@@ -1,0 +1,38 @@
+# Genes com associação SIGNIFICATIVA num estudo (LongevityMap ou GWAS) e onde eles são
+# mais expressos segundo outro dataset (HPA).
+# Troque o PMID nos VALUES. O gene vem direto da associação ou da variante (locatedIn).
+# Para cada gene: o tipo celular de maior expressão, o nCPM dele e em quantos tipos o
+# gene passa de 100 nCPM.
+# Caminho: Study <- obtainedIn - LongevityAssociation - evaluatesElement -> Gene/Variant
+#          Gene <- expressesGene - GeneExpression (measuredIn HPA) - inCell -> CellType
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+SELECT ?pmid ?gene ?baseAssociacao ?topTipoCelular ?topNCPM ?tiposAcima100 ?baseExpressao
+WHERE {
+  {
+    SELECT ?pmid ?g ?gene ?baseAssociacao ?baseExpressao
+           (MAX(?n) AS ?topNCPM) (COUNT(DISTINCT ?c100) AS ?tiposAcima100)
+    WHERE {
+      VALUES ?pmid { "24534555" }
+      ?st lh:Study.pubmedId ?pmid .
+      ?a lh:LongevityAssociation.obtainedIn ?st ;
+         lh:LongevityAssociation.significance lh:Significance.Significant ;
+         lh:LongevityAssociation.recordedIn/lh:Dataset.name ?baseAssociacao .
+      { ?a lh:LongevityAssociation.evaluatesElement ?g . ?g a lh:Gene }
+      UNION { ?a lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?g }
+      ?g lh:Gene.symbol ?gene .
+      ?e lh:GeneExpression.expressesGene ?g ; lh:GeneExpression.inCell ?c ;
+         lh:GeneExpression.nCPM ?n0 ;
+         lh:GeneExpression.measuredIn/lh:Dataset.name ?baseExpressao .
+      BIND(xsd:double(STR(?n0)) AS ?n)
+      BIND(IF(?n >= 100, ?c, ?u) AS ?c100)
+    }
+    GROUP BY ?pmid ?g ?gene ?baseAssociacao ?baseExpressao
+  }
+  # tipo celular onde está o máximo
+  ?e2 lh:GeneExpression.expressesGene ?g ; lh:GeneExpression.inCell ?ct ; lh:GeneExpression.nCPM ?m .
+  FILTER(xsd:double(STR(?m)) = ?topNCPM)
+  ?ct rdfs:label ?topTipoCelular .
+}
+ORDER BY DESC(?topNCPM)
