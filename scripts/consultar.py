@@ -13,7 +13,8 @@ consultas/resultados/<consulta>.tsv.
 
 Validação (mundo fechado, que o raciocinador OWL não faz): para cada restrição de
 cardinalidade do modelo exportado (owl:cardinality, min, max, qualified,
-someValuesFrom), conta os valores de cada indivíduo da classe. Pula as restrições
+someValuesFrom), conta os valores de cada indivíduo da classe (inclusive os das
+subpropriedades: aboutGene etc. especializam AgeingEvidence.concerns). Pula as restrições
 sobre eventos (Transcription, Translation...), que o modelo descreve mas as bases
 não registram (PROBLEMAS_JUNCAO.md, M8). Confere também o
 domínio e a imagem (range) de cada propriedade usada.
@@ -96,9 +97,11 @@ def validar(s: ox.Store) -> int:
         hi = int(n.value) if n else (int(r["max"].value) if r["max"] else None)
         cond = [f"?n < {lo}"] + ([f"?n > {hi}"] if hi is not None else [])
         membro = f"?x a/<{RDFS}subClassOf>* {c}"     # instâncias da classe e das subclasses
+        # valores da propriedade e das subpropriedades (ex.: aboutGene especializa
+        # AgeingEvidence.concerns, que não é gravada: vem por inferência)
         q = f"""SELECT ?x ?n WHERE {{
                   {{ SELECT ?x (COUNT(?o) AS ?n) WHERE {{ {{ SELECT DISTINCT ?x WHERE {{ {membro} }} }}
-                                                       OPTIONAL {{ ?x {p} ?o }} }} GROUP BY ?x }}
+                                                       OPTIONAL {{ ?x ?sp ?o . ?sp <{RDFS}subPropertyOf>* {p} }} }} GROUP BY ?x }}
                   FILTER({' || '.join(cond)}) }} LIMIT 5"""
         ruins = list(s.query(q))
         total = next(iter(s.query(f"SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {{ {membro} }}")))["n"].value

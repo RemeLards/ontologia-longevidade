@@ -157,6 +157,10 @@
     "longevidadehumana::Cell": {
       "x": 720,
       "y": 1200
+    },
+    "longevidadehumana::EvidenceSubject": {
+      "x": 111,
+      "y": -156
     }
   },
   "edges": {}

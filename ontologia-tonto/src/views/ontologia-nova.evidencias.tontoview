@@ -145,6 +145,10 @@
     "longevidadehumana::Compound": {
       "x": 1168,
       "y": 840
+    },
+    "longevidadehumana::EvidenceSubject": {
+      "x": 352,
+      "y": 0
     }
   },
   "edges": {}

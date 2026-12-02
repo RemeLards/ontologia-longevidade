@@ -19,14 +19,14 @@
 <!-- OpenGenes_1402 -->
 <g id="node11" class="node">
 <title>OpenGenes_1402</title>
-<path fill="#ffc0c5" stroke="black" d="M988,-335C988,-335 852,-335 852,-335 846,-335 840,-329 840,-323 840,-323 840,-305 840,-305 840,-299 846,-293 852,-293 852,-293 988,-293 988,-293 994,-293 1000,-299 1000,-305 1000,-305 1000,-323 1000,-323 1000,-329 994,-335 988,-335"/>
+<path fill="#b9f2a8" stroke="black" d="M988,-335C988,-335 852,-335 852,-335 846,-335 840,-329 840,-323 840,-323 840,-305 840,-305 840,-299 846,-293 852,-293 852,-293 988,-293 988,-293 994,-293 1000,-299 1000,-305 1000,-305 1000,-323 1000,-323 1000,-329 994,-335 988,-335"/>
 <text text-anchor="middle" x="920" y="-319" font-family="Helvetica,sans-Serif" font-size="15.00">OpenGenes_1402 :</text>
 <text text-anchor="middle" x="920" y="-302" font-family="Helvetica,sans-Serif" font-size="15.00">GeneIntervention</text>
 </g>
 <!-- APOE&#45;&gt;OpenGenes_1402 -->
 <g id="edge15" class="edge">
 <title>APOE&#45;&gt;OpenGenes_1402</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M760.72,-393.06C795.45,-376.03 844.64,-351.93 879.13,-335.03"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M760.72,-393.06C795.45,-376.03 844.64,-351.93 879.13,-335.03"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="759.05,-390.76 753.1,-396.79 761.51,-395.78 759.05,-390.76"/>
 <text text-anchor="middle" x="878" y="-356.6" font-family="Helvetica,sans-Serif" font-size="13.00">targetsGene</text>
 </g>
@@ -75,21 +75,21 @@
 <!-- LM_G480 -->
 <g id="node3" class="node">
 <title>LM_G480</title>
-<path fill="#ffc0c5" stroke="black" d="M349,-628C349,-628 155,-628 155,-628 149,-628 143,-622 143,-616 143,-616 143,-598 143,-598 143,-592 149,-586 155,-586 155,-586 349,-586 349,-586 355,-586 361,-592 361,-598 361,-598 361,-616 361,-616 361,-622 355,-628 349,-628"/>
+<path fill="#b9f2a8" stroke="black" d="M349,-628C349,-628 155,-628 155,-628 149,-628 143,-622 143,-616 143,-616 143,-598 143,-598 143,-592 149,-586 155,-586 155,-586 349,-586 349,-586 355,-586 361,-592 361,-598 361,-598 361,-616 361,-616 361,-622 355,-628 349,-628"/>
 <text text-anchor="middle" x="252" y="-612" font-family="Helvetica,sans-Serif" font-size="15.00">LM_G480 :</text>
 <text text-anchor="middle" x="252" y="-595" font-family="Helvetica,sans-Serif" font-size="15.00">CandidateGeneAssociation</text>
 </g>
 <!-- LM_G480&#45;&gt;APOE -->
 <g id="edge6" class="edge">
 <title>LM_G480&#45;&gt;APOE</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M315.29,-585.9C349.59,-575.47 392.86,-563.05 432,-554 477.28,-543.54 496.07,-561.39 535,-536 553.79,-523.74 545.21,-507.67 563,-494 582.73,-478.84 593.36,-486.31 616,-476 638.53,-465.75 662.43,-451.9 681.54,-440.05"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M315.29,-585.9C349.59,-575.47 392.86,-563.05 432,-554 477.28,-543.54 496.07,-561.39 535,-536 553.79,-523.74 545.21,-507.67 563,-494 582.73,-478.84 593.36,-486.31 616,-476 638.53,-465.75 662.43,-451.9 681.54,-440.05"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="683.06,-442.4 688.35,-435.78 680.09,-437.66 683.06,-442.4"/>
 <text text-anchor="middle" x="623" y="-511.6" font-family="Helvetica,sans-Serif" font-size="13.00">evaluatesElement</text>
 </g>
 <!-- LM_G480&#45;&gt;rs429358 -->
 <g id="edge5" class="edge">
 <title>LM_G480&#45;&gt;rs429358</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M342.59,-585.99C392.9,-575.4 456.7,-562.79 514,-554 586.91,-542.81 606.93,-551.75 679,-536 680,-535.78 681,-535.55 682,-535.32"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M342.59,-585.99C392.9,-575.4 456.7,-562.79 514,-554 586.91,-542.81 606.93,-551.75 679,-536 680,-535.78 681,-535.55 682,-535.32"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="682.73,-538.02 689.79,-533.33 681.35,-532.59 682.73,-538.02"/>
 <text text-anchor="middle" x="574" y="-557.6" font-family="Helvetica,sans-Serif" font-size="13.00">evaluatesElement</text>
 </g>
@@ -117,7 +117,7 @@
 <!-- LM_G480&#45;&gt;European -->
 <g id="edge3" class="edge">
 <title>LM_G480&#45;&gt;European</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M252,-586C252,-535.33 252,-401.8 252,-343.22"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M252,-586C252,-535.33 252,-401.8 252,-343.22"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="254.8,-343.14 252,-335.14 249.2,-343.14 254.8,-343.14"/>
 <text text-anchor="middle" x="288.5" y="-465.6" font-family="Helvetica,sans-Serif" font-size="13.00">observedIn</text>
 </g>
@@ -131,28 +131,28 @@
 <!-- LM_G480&#45;&gt;LongevityMap -->
 <g id="edge2" class="edge">
 <title>LM_G480&#45;&gt;LongevityMap</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M142.84,-592.05C113.64,-586.24 87.3,-578.36 77,-568 70.79,-561.75 67.68,-552.93 66.22,-544.33"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M142.84,-592.05C113.64,-586.24 87.3,-578.36 77,-568 70.79,-561.75 67.68,-552.93 66.22,-544.33"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="68.99,-543.86 65.29,-536.23 63.42,-544.5 68.99,-543.86"/>
 <text text-anchor="middle" x="113" y="-557.6" font-family="Helvetica,sans-Serif" font-size="13.00">recordedIn</text>
 </g>
 <!-- GWAS_GCST009890 -->
 <g id="node4" class="node">
 <title>GWAS_GCST009890</title>
-<path fill="#ffc0c5" stroke="black" d="M582,-628C582,-628 404,-628 404,-628 398,-628 392,-622 392,-616 392,-616 392,-598 392,-598 392,-592 398,-586 404,-586 404,-586 582,-586 582,-586 588,-586 594,-592 594,-598 594,-598 594,-616 594,-616 594,-622 588,-628 582,-628"/>
+<path fill="#b9f2a8" stroke="black" d="M582,-628C582,-628 404,-628 404,-628 398,-628 392,-622 392,-616 392,-616 392,-598 392,-598 392,-592 398,-586 404,-586 404,-586 582,-586 582,-586 588,-586 594,-592 594,-598 594,-598 594,-616 594,-616 594,-622 588,-628 582,-628"/>
 <text text-anchor="middle" x="493" y="-612" font-family="Helvetica,sans-Serif" font-size="15.00">GWAS_GCST009890 :</text>
 <text text-anchor="middle" x="493" y="-595" font-family="Helvetica,sans-Serif" font-size="15.00">GenomeWideAssociation</text>
 </g>
 <!-- GWAS_GCST009890&#45;&gt;rs429358 -->
 <g id="edge8" class="edge">
 <title>GWAS_GCST009890&#45;&gt;rs429358</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M581.14,-585.93C599.82,-580.8 619.25,-574.78 637,-568 657.15,-560.31 678.54,-549.79 696.5,-540.23"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M581.14,-585.93C599.82,-580.8 619.25,-574.78 637,-568 657.15,-560.31 678.54,-549.79 696.5,-540.23"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="698.26,-542.47 703.98,-536.21 695.6,-537.54 698.26,-542.47"/>
 <text text-anchor="middle" x="728" y="-557.6" font-family="Helvetica,sans-Serif" font-size="13.00">evaluatesElement</text>
 </g>
 <!-- GWAS_GCST009890&#45;&gt;European -->
 <g id="edge7" class="edge">
 <title>GWAS_GCST009890&#45;&gt;European</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M435.31,-586C409.32,-574.64 379.85,-558.18 359,-536 334.34,-509.76 341.43,-494.54 326,-462 306.1,-420.06 281.65,-372.14 266.45,-342.73"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M435.31,-586C409.32,-574.64 379.85,-558.18 359,-536 334.34,-509.76 341.43,-494.54 326,-462 306.1,-420.06 281.65,-372.14 266.45,-342.73"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="268.77,-341.12 262.6,-335.3 263.79,-343.69 268.77,-341.12"/>
 <text text-anchor="middle" x="368.5" y="-465.6" font-family="Helvetica,sans-Serif" font-size="13.00">observedIn</text>
 </g>
@@ -173,28 +173,28 @@
 <!-- GenAge_138 -->
 <g id="node8" class="node">
 <title>GenAge_138</title>
-<path fill="#ffc0c5" stroke="black" d="M951.5,-536C951.5,-536 814.5,-536 814.5,-536 808.5,-536 802.5,-530 802.5,-524 802.5,-524 802.5,-506 802.5,-506 802.5,-500 808.5,-494 814.5,-494 814.5,-494 951.5,-494 951.5,-494 957.5,-494 963.5,-500 963.5,-506 963.5,-506 963.5,-524 963.5,-524 963.5,-530 957.5,-536 951.5,-536"/>
+<path fill="#b9f2a8" stroke="black" d="M951.5,-536C951.5,-536 814.5,-536 814.5,-536 808.5,-536 802.5,-530 802.5,-524 802.5,-524 802.5,-506 802.5,-506 802.5,-500 808.5,-494 814.5,-494 814.5,-494 951.5,-494 951.5,-494 957.5,-494 963.5,-500 963.5,-506 963.5,-506 963.5,-524 963.5,-524 963.5,-530 957.5,-536 951.5,-536"/>
 <text text-anchor="middle" x="883" y="-520" font-family="Helvetica,sans-Serif" font-size="15.00">GenAge_138 :</text>
 <text text-anchor="middle" x="883" y="-503" font-family="Helvetica,sans-Serif" font-size="15.00">CuratorAssessment</text>
 </g>
 <!-- GenAge_138&#45;&gt;APOE -->
 <g id="edge11" class="edge">
 <title>GenAge_138&#45;&gt;APOE</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M849.42,-493.83C823.44,-478.23 787.36,-456.56 759.73,-439.96"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M849.42,-493.83C823.44,-478.23 787.36,-456.56 759.73,-439.96"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="760.84,-437.36 752.54,-435.64 757.96,-442.16 760.84,-437.36"/>
 <text text-anchor="middle" x="851.5" y="-465.6" font-family="Helvetica,sans-Serif" font-size="13.00">aboutGene</text>
 </g>
 <!-- OpenGenes_APOE -->
 <g id="node9" class="node">
 <title>OpenGenes_APOE</title>
-<path fill="#ffc0c5" stroke="black" d="M516,-536C516,-536 378,-536 378,-536 372,-536 366,-530 366,-524 366,-524 366,-506 366,-506 366,-500 372,-494 378,-494 378,-494 516,-494 516,-494 522,-494 528,-500 528,-506 528,-506 528,-524 528,-524 528,-530 522,-536 516,-536"/>
+<path fill="#b9f2a8" stroke="black" d="M516,-536C516,-536 378,-536 378,-536 372,-536 366,-530 366,-524 366,-524 366,-506 366,-506 366,-500 372,-494 378,-494 378,-494 516,-494 516,-494 522,-494 528,-500 528,-506 528,-506 528,-524 528,-524 528,-530 522,-536 516,-536"/>
 <text text-anchor="middle" x="447" y="-520" font-family="Helvetica,sans-Serif" font-size="15.00">OpenGenes_APOE :</text>
 <text text-anchor="middle" x="447" y="-503" font-family="Helvetica,sans-Serif" font-size="15.00">CuratorAssessment</text>
 </g>
 <!-- OpenGenes_APOE&#45;&gt;APOE -->
 <g id="edge13" class="edge">
 <title>OpenGenes_APOE&#45;&gt;APOE</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M490.78,-493.83C501.8,-488.36 513.48,-482.23 524,-476 533.34,-470.47 533.91,-465.98 544,-462 597.03,-441.08 617.22,-462.92 671,-444 674.64,-442.72 678.3,-441.15 681.9,-439.41"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M490.78,-493.83C501.8,-488.36 513.48,-482.23 524,-476 533.34,-470.47 533.91,-465.98 544,-462 597.03,-441.08 617.22,-462.92 671,-444 674.64,-442.72 678.3,-441.15 681.9,-439.41"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="683.35,-441.81 689.16,-435.64 680.77,-436.84 683.35,-441.81"/>
 <text text-anchor="middle" x="580.5" y="-465.6" font-family="Helvetica,sans-Serif" font-size="13.00">aboutGene</text>
 </g>
@@ -223,7 +223,7 @@
 <!-- OpenGenes_1402&#45;&gt;Mus_musculus -->
 <g id="edge14" class="edge">
 <title>OpenGenes_1402&#45;&gt;Mus_musculus</title>
-<path fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="1,5" d="M927.49,-292.58C932.03,-280.18 937.9,-264.19 942.86,-250.66"/>
+<path fill="none" stroke="black" stroke-width="1.2" d="M927.49,-292.58C932.03,-280.18 937.9,-264.19 942.86,-250.66"/>
 <polygon fill="black" stroke="black" stroke-width="1.2" points="945.53,-251.51 945.66,-243.03 940.27,-249.58 945.53,-251.51"/>
 <text text-anchor="middle" x="976" y="-264.6" font-family="Helvetica,sans-Serif" font-size="13.00">inOrganism</text>
 </g>

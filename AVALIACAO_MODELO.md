@@ -39,7 +39,7 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | Biologia | `category GenomicElement` → kinds `Gene`, `Variant`, `ModelOrganismGene`; kinds `BiologicalProcess`, `Pathway`, `Tissue`, `Organism`, `Compound`, `Disease`; `type CellType` instanciado por `kind Cell` (`@instantiation`) |
 | Parte molecular (2026-12-02) | `category GeneProduct` → kinds `Transcript`, `Protein` (subkinds `ProteinIsoform`, `ProteinChain`); kind `PrimaryTranscript`; eventos `Transcription`, `RNAProcessing` (parte `@structural`: evento `Splicing`, especializado por `AlternativeSplicing`), `Translation`, `ProteinProcessing` (não instanciados, M8) |
 | Proveniência | `Organization`; `category InformationResource` → kinds `Dataset`, `Ontology`; `event Study`; `collective Population` com membros `kind Person` (`@membership`), que participa do estudo (`@participation`) |
-| Evidências (registros, 2026-12-02) | `category AgeingEvidence` → kinds `StudyEvidence` (desenho do estudo: `LongevityAssociation` → `CandidateGeneAssociation`/`GenomeWideAssociation`; `LifespanExperiment` → `GeneIntervention`/`CompoundIntervention`; `SenescenceExperiment`; `AgeRelatedExpressionChange`; `ProgeroidSyndromeAssociation`) e `CuratorAssessment` (GenAge, Open Genes) |
+| Evidências (relatores, 2026-12-02) | `AgeingEvidence` → `StudyEvidence` (desenho do estudo: `LongevityAssociation` → `CandidateGeneAssociation`/`GenomeWideAssociation`; `LifespanExperiment` → `GeneIntervention`/`CompoundIntervention`; `SenescenceExperiment`; `AgeRelatedExpressionChange`; `ProgeroidSyndromeAssociation`) e `CuratorAssessment` (GenAge, Open Genes) |
 | Outros fatos (relatores) | `FunctionalAnnotation` (GAF), `GeneExpression` (HPA), `PathwayParticipation` (Reactome), `OrthologyPrediction` (HCOP), `TissueExpression` (HPA tecidos) |
 | Hallmarks | kind `AgeingHallmark` (12 instâncias, López-Otín et al. 2023) |
 | Enums | `Significance`, `GenAgeReason`, `HallmarkCategory`, `LifespanEffect`, `SenescenceEffect`, `ChangeDirection` |
@@ -259,39 +259,54 @@ No gUFO a parte vira `gufo:isEventProperPartOf` (inverso); o critério "estrutur
 só no modelo conceitual. Subkind de evento é evento: o export dá `gufo:EventType`; o
 Tonto não aceita `event X specializes Y` (evento é sortal último, topo da linhagem).
 
-**Diagnósticos atuais: 0 erros, 0 warnings, 3 hints** (desde a mudança para category + kinds, abaixo). Nenhum impede o export ou as consultas.
+**Diagnósticos atuais: 0 erros, 0 warnings, 3 hints.** Nenhum impede o export ou as consultas.
+
+**Warning `relator-mediates-one` resolvido (2026-12-02).** O Tonto soma o mínimo das
+`@mediation` do próprio relator (precisa dar ≥ 2); `AgeingEvidence` só tinha `recordedIn [1]`.
+Nos dados, além da base, toda evidência é sobre algo: 9.771 de 9.771 têm ao menos um gene,
+variante ou composto (máx. 681 numa associação da LongevityMap). Criada a `category
+EvidenceSubject` (junta a category `GenomicElement` e o kind `Compound`) e a mediação
+`AgeingEvidence concerns [1..*] EvidenceSubject`. As mediações dos subtipos (`aboutGene`,
+`evaluatesElement`, `targetsGene`, `testsCompound`, 3× `concernsGene`) ficam e fazem
+`specializes concerns`: no OWL viram `rdfs:subPropertyOf AgeingEvidence.concerns`, então os
+dados têm uma só ligação (não é circular nem duplicado) e o script não mudou. O validador de
+mundo fechado (`consultar.py`) passou a contar os valores das subpropriedades. Testado antes:
+subir `inOrganism` (forçado para avaliação de curador) e `Study` (as 771 avaliações não têm;
+é evento) não servem. Todas as consultas deram resultado idêntico.
+
+Histórico (antes de 2026-12-02): 1 warning `relator-mediates-one` em `AgeingEvidence`.
 
 | Nível | Código | Onde | Por que fica |
 |---|---|---|---|
-| warning | `relator-mediates-one` | `AgeingEvidence` | O topo da hierarquia só media o `Dataset`; cada subtipo acrescenta o alvo (gene, variante, composto, organismo). Como o genset `AgeingEvidenceKinds` é completo, todo registro tem a 2ª mediação. É o único que um revisor pode questionar: citado como limitação no artigo |
+| ~~warning~~ resolvido | `relator-mediates-one` | `AgeingEvidence` | (Resolvido com `EvidenceSubject`, acima.) Antes: o topo da hierarquia só media o `Dataset`; cada subtipo acrescenta o alvo (gene, variante, composto, organismo). Como o genset `AgeingEvidenceKinds` é completo, todo registro tem a 2ª mediação. É o único que um revisor pode questionar: citado como limitação no artigo |
 | hint | `implied-relation-stereotype` | `FunctionalAnnotation occursIn CellType` | Decisão M4: a anotação existe sem tipo celular (mínimo 0), e `@mediation` exige mínimo 1. Relação comum é válida |
 | hint | `implied-relation-stereotype` | `Gene associatedWithDisease DiseaseType` | O Open Genes não diz o tipo da ligação; não há nada no meio (critério do relator), então relação comum |
 | hint | `implied-relation-stereotype` | `AgeingEvidence explainedBy AgeingHallmark` | O hallmark costuma ser desconhecido (mínimo 0): não pode ser mediação |
-| hint | `event-without-participation` | `Splicing` | Escolha de modelagem: o pré-mRNA participa do `RNAProcessing`, do qual o splicing é parte; a participação fica implícita. Para zerar, voltar `@participation PrimaryTranscript -- splicedIn -- Splicing` |
+| ~~hint~~ resolvido | `event-without-participation` | `Splicing` | Resolvido em 2026-12-02: voltou `@participation PrimaryTranscript (const) [1] -- splicedIn -- [0..*] (const) Splicing` |
 
-**Adotado (2026-12-02): `category AgeingEvidence` + kinds `StudyEvidence` e `CuratorAssessment`**, os
-outros tipos como subkinds, e as ligações das evidências (base, alvo, hallmark) como relações
-comuns. A evidência é o **registro** (objeto de informação), não um relator; o fato com algo no
-meio continua relator nos outros casos (anotação GO, expressão, via, ortologia). Resultado: o
-warning `relator-mediates-one` e o hint do `explainedBy` somem; nomes das propriedades e
-instâncias iguais (consultas com o mesmo resultado); perde-se o `gufo:mediates` nessas ligações.
-As linhas `relator-mediates-one` e `explainedBy` da tabela acima ficam como histórico.
+**Mantido o desenho do Breno (relator + subkinds).** Pelo critério do relator (algo no meio,
+com propriedades próprias), as evidências são relators: ligam gene, população, organismo,
+estudo e base, e têm significância, efeito, % de mudança etc. Testado e revertido em
+2026-12-02: `category` + `kind`s (0 warnings, mas as evidências deixam de ser relators e o
+fato que o registro afirma some do modelo).
 
-**Alternativas testadas antes:**
+**Alternativas testadas:**
 
 | Topo da hierarquia | Erros | Warnings | Custo |
 |---|---|---|---|
-| relator (atual, desenho do Breno) | 0 | 1 | nenhum |
+| relator (desenho do Breno) | 0 | 1 | nenhum |
+| **relator + `concerns` → `EvidenceSubject`, subtipos com `specializes` (atual)** | 0 | 0 | 1 category, 1 propriedade; validador segue `subPropertyOf`; script e consultas iguais |
 | category de relators, `recordedIn` nas folhas | 0 | 1 (a category "não media nada") | 6 propriedades `recordedIn`, script e 21 consultas |
 | category, sem `recordedIn` | 0 | 2 | perde a base de cada evidência (QC1–QC14) |
-| kind, com ou sem `recordedIn` | 10–11 | — | mediações dos subtipos viram erro (resolvido trocando-as por relações comuns: é o adotado) |
+| kind, com ou sem `recordedIn` | 10–11 | — | mediações dos subtipos viram erro |
+| category + kinds, mediações → relações comuns | 0 | 0 | as evidências deixam de ser relators (testado e revertido) |
 | kind + `LongevityAssociation` relator que media a evidência | 0 | 0 (1 hint) | cada registro vira 2 indivíduos; script, 21 consultas e artigo (testado e revertido) |
 
 | Item | Resultado |
 |---|---|
-| Export gUFO | 1.062 linhas de Tonto → Turtle com 56 classes (26 kinds e relators, 11 subkinds, 4 categories, 7 tipos de evento, 2 types: CellType e DiseaseType, 6 enums), 113 propriedades, 107 restrições |
+| Export gUFO | 1.078 linhas de Tonto → 1.859 de Turtle com 57 classes (25 kinds e relators, 13 subkinds, 4 categories, 7 tipos de evento, 2 types: CellType e DiseaseType, 6 enums), 115 propriedades, 109 restrições (com `splicedIn`; antes do EvidenceSubject: 1.058 linhas, 56 classes, 113, 107) |
 | Triplas | 1.818.356 (completo), 516.401 (amostra) |
-| Validação de mundo fechado | 93 restrições (eventos sem instância pulados; `Study` agora conferido), 113 propriedades: **sem erros** |
+| Validação de mundo fechado | 94 restrições (15 sobre eventos sem instância puladas; `Study` conferido; subpropriedades contam), 115 propriedades: **sem erros** |
 | Views | renomeadas para `ontologia-nova.<nome>.tontoview` (o *Open Diagram View* do Visualizer só lista esse padrão); nova `ontologia-nova.completo.tontoview` com as 55 classes |
 | Doenças | relator `DiseaseAssociation` trocado por `Gene associatedWithDisease DiseaseType` (relação comum): 541 ligações, 370 tipos de doença; `type DiseaseType` instanciado por `kind Disease` (sem instâncias), como CellType/Cell; QC9 igual (77 genes). Hint aceito: `implied-relation-stereotype` em `associatedWithDisease` (mesmo motivo do `occursIn`) |
 | Teste das consultas (2026-12-02) | 27 consultas rodam no completo e na amostra; sem linhas duplicadas ou malformadas. Vazios conferidos e esperados (p-valor só no GWAS, tipo SO só em variante, 10 variantes compartilhadas sem gene: intergênicas ou em lncRNA sem HGNC, ex. rs9616906). Recalculadas dos arquivos brutos e iguais: QC2 (125 genes), QC9 (77 genes, mesmas contagens), `qc3_dna_repair` (62/95). **Corrigido:** `qc3_dna_repair` contava 63/96 porque, subindo proteína → transcrito → gene, um transcrito de *readthrough* (ENST00000400206, TPTEP2-CSNK1E) traz um gene fora do recorte; agora filtra o recorte, como o comentário dizia. Há 4 genes assim no grafo (3 readthrough e C4A_2, cópia válida da HGNC), nenhum em outra fonte: as demais consultas filtram a QC2 ou não são afetadas. Números do resumo do artigo conferidos (103, 84, 119, 77, 124, 122) |

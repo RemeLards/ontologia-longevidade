@@ -7,6 +7,7 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
+      "longevidadehumana::EvidenceSubject",
       "longevidadehumana::AgeRelatedExpressionChange",
       "longevidadehumana::AgeingEvidence",
       "longevidadehumana::AgeingHallmark",
@@ -112,12 +113,12 @@
       "y": 560
     },
     "longevidadehumana::DiseaseType": {
-      "x": 920,
-      "y": 560
+      "x": 904,
+      "y": 432
     },
     "longevidadehumana::Disease": {
-      "x": 920,
-      "y": 740
+      "x": 904,
+      "y": 664
     }
   },
   "edges": {}

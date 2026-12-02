@@ -54,7 +54,7 @@
   types and tissues, the hallmarks of ageing and diseases, and that records which
   resource asserts each fact. The model is written in OntoUML with the Tonto textual
   syntax, grounded in the Unified Foundational Ontology (UFO), and exported to OWL
-  through gUFO. Every fact is linked to the dataset that asserts it, so
+  through gUFO. Every fact is a relator that mediates the dataset that asserts it, so
   provenance is part of the model; transcription, splicing, translation and protein
   processing are events whose outcomes are recorded as historical dependences. A
   reproducible pipeline instantiates the ontology from sixteen downloaded resources,
@@ -127,7 +127,7 @@ This paper presents a reference ontology for this domain and its implementation.
 Its contributions are:
 \begin{itemize}
   \item a conceptual model in OntoUML~\cite{guizzardi2005}, grounded in
-    UFO~\cite{guizzardi2022ufo}, in which every fact is linked to its
+    UFO~\cite{guizzardi2022ufo}, in which every fact is a relator that mediates its
     source (Section~\ref{sec:model});
   \item an OWL implementation generated with Tonto~\cite{coutinho2024tonto} and
     gUFO~\cite{almeida2019gufo}, populated by a reproducible pipeline from sixteen
@@ -151,11 +151,11 @@ rigidly; a \emph{category} is a rigid, non-sortal type that groups instances of
 different kinds; a \emph{relator} is an individual that exists only while it connects
 other individuals, through \emph{mediation}
 relations~\cite{guizzardi2005,fonseca2019relations}. Marriages, enrolments and
-contracts are classic relators. Here, a GO annotation, an expression measurement, a
-pathway participation and an orthology prediction are relators: each connects a gene
-or gene product with a source and other entities, with attributes of its own, and can
-occur many times for the same pair of entities. Pieces of ageing evidence, in
-contrast, are records: objects grouped by a category. gUFO is a lightweight OWL~2~DL implementation of
+contracts are classic relators. Here, an association record, a curated piece of
+evidence, a GO annotation, an expression measurement, an orthology prediction and a
+lifespan experiment are relators: each connects a gene or variant with a source and
+other entities, and each can occur many times for the same pair of entities with
+different attributes. gUFO is a lightweight OWL~2~DL implementation of
 UFO~\cite{almeida2019gufo}; a gUFO-based ontology specialises its classes
 (\texttt{gufo:Kind}, \texttt{gufo:Relator}) and properties (\texttt{gufo:mediates}).
 Tonto is a textual syntax for OntoUML with a VS~Code extension that validates the UFO
@@ -283,8 +283,8 @@ Figure~\ref{fig:organisms} shows orthologues, diseases and tissues.
 Table~\ref{tab:glossary} lists the main elements. Identifiers, and hence IRIs, are in English; every element
 also has a Portuguese label. Three rules hold everywhere in the model:
 \begin{enumerate}
-  \item every fact names the dataset that asserts it, with cardinality exactly one: a
-    relator mediates it, and an evidence record points to it (\texttt{recordedIn});
+  \item every relator mediates the dataset that asserts the fact, with
+    cardinality exactly one;
   \item there are no material relations, only relators and plain relations;
   \item a cardinality is optional ($[0..1]$, $[0..*]$) only when the domain allows the
     absence. For instance, an intergenic variant has no gene, a haplotype has no
@@ -361,7 +361,7 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \texttt{BiologicalProcess} & one individual per GO term (\texttt{goId}) \\
     \texttt{CellType}, \texttt{Cell} & high-order \texttt{type}: one individual per CL term (\texttt{clId}), instantiated by the kind \texttt{Cell} \\
     \texttt{Pathway}, \texttt{Tissue} & one individual per Reactome pathway or Uberon term \\
-    \texttt{AgeingEvidence} & category of records linking something to ageing; \texttt{recordedIn} \texttt{Dataset}, \texttt{explainedBy} $[0..*]$ \texttt{AgeingHallmark}; kinds \texttt{StudyEvidence} (\texttt{reportedIn} \texttt{Study}) and \texttt{CuratorAssessment} \\
+    \texttt{AgeingEvidence} & record linking something to ageing; \texttt{recordedIn} \texttt{Dataset}, \texttt{explainedBy} $[0..*]$ \texttt{AgeingHallmark}; subkinds \texttt{StudyEvidence} (\texttt{reportedIn} \texttt{Study}) and \texttt{CuratorAssessment} \\
     \texttt{LongevityAssociation} & \texttt{significance}, \texttt{trait}, \texttt{pValue} $[0..1]$; subkinds \texttt{CandidateGeneAssociation}, \texttt{GenomeWideAssociation} \\
     \texttt{CuratorAssessment} & GenAge or Open Genes entry about a gene; \texttt{reason} $[0..*]$ (\texttt{GenAgeReason}) \\
     \texttt{AgeRelatedExpressionChange} & Open Genes: expression or activity of a gene changes with age, in an organism and a sample \\
@@ -421,7 +421,8 @@ events in the sense of UFO-B~\cite{guizzardi2022ufo}: \texttt{Transcription},
 \texttt{RNAProcessing} (\texttt{@structural}, at most one): processing a transcript
 consists of capping, splicing and polyadenylation, so splicing is a step that belongs
 to the definition of the whole, not a kind of it~\cite{guizzardi2013events}. A
-transcript without introns is processed without splicing. \texttt{AlternativeSplicing}
+transcript without introns is processed without splicing. The primary transcript
+participates in the splicing as well (\texttt{splicedIn}). \texttt{AlternativeSplicing}
 (GO:0000380) specialises \texttt{Splicing} and is not a part of its own, since it may
 not occur. In gUFO the part becomes a sub-property of the inverse of
 \texttt{gufo:isEventProperPartOf}; the structural criterion is kept only in the
@@ -478,11 +479,11 @@ from the relators and is not filled independently.
 An \texttt{AgeingEvidence} is a record, in some dataset, that links something to
 ageing or longevity (Figure~\ref{fig:evidence}). What it links depends on the kind of
 evidence: a GWAS association concerns a variant, a DrugAge experiment a compound, a
-CellAge experiment a gene manipulated in cultured cells. An evidence is modelled as a
-record, an object of information, not as a relator: \texttt{AgeingEvidence} is a
-\emph{category}, like \texttt{GenomicElement}, and its two kinds supply the identity.
-Its links to the dataset, to the hallmarks and, in each subkind, to the target are
-plain relations, since a mediation can only start at a relator. Following the
+CellAge experiment a gene manipulated in cultured cells. The general relator therefore
+mediates its dataset and its subject (\texttt{concerns}, at least one), typed by the
+category \texttt{EvidenceSubject}, which groups genomic elements and compounds; each
+subkind specialises this mediation with its own target (a gene, a genomic element or a
+compound). Following the
 Evidence and Conclusion Ontology (ECO)~\cite{nadendla2022eco}, which separates
 experimental evidence from a curator's inference, the evidence is divided into a
 complete and disjoint generalisation set. A \texttt{StudyEvidence} is reported in one
@@ -546,7 +547,7 @@ update, each with its category (\texttt{HallmarkCategory}: primary, antagonistic
 integrative) and linked to the article that describes it (\texttt{describedIn}). The
 hallmarks are individuals because the list changes between versions: nine in 2013,
 twelve in 2023. \texttt{AgeingEvidence explainedBy AgeingHallmark} states which
-hallmarks explain a piece of evidence. It is declared on the category, so any
+hallmarks explain a piece of evidence. It is declared on the general relator, so any
 kind of evidence can carry it. The relation is optional, because the hallmark is often
 unknown, and many-valued, because a gene such as TP53 acts on several hallmarks. It is a
 plain relation, since a mediation cannot have a minimum of zero. Among the current
@@ -570,9 +571,9 @@ maximum lifespan in percent. Its two subkinds form a complete and disjoint
 generalisation set: \texttt{GeneIntervention}, from Open Genes, targets one or more
 human genes with one or more intervention methods (for instance gene knockout or
 additional gene copies); \texttt{CompoundIntervention}, from DrugAge, tests one
-\texttt{Compound} at a given dosage. The common links (organism, study, dataset) belong to
-the general types and the target to each subkind; all are plain relations, except the
-historical dependence on the study.
+\texttt{Compound} at a given dosage. The common mediations (organism, study, dataset)
+belong to the general relators and the target to each subkind; Tonto accepts mediations
+declared on a subkind of a relator.
 
 %% ===========================================================================
 \section{Implementation}
@@ -580,24 +581,27 @@ historical dependence on the study.
 
 \subsection{From Tonto to OWL}
 
-The model has 1,062 lines of Tonto, documentation tags included. The Tonto~0.9.4
-validator reports no errors and no warnings. An earlier version modelled
-\texttt{AgeingEvidence} as a relator that mediated only its dataset, which the
-validator flags, since a relator binds at least two individuals; modelling the
-evidence as a record removed the warning. Three hints remain and were accepted: two
-suggest a stereotype for \texttt{occursIn} and \texttt{associatedWithDisease}, which
-are neither mediations (their minimum is zero) nor historical dependences, and one
-notes that \texttt{Splicing} has no participant of its own, since the transcript takes
-part in the processing that contains it. The gUFO export yields 1,823 lines of Turtle: 56
-classes (26 kinds and relators, among them the collective \texttt{Population}; 11
+The model has 1,078 lines of Tonto, documentation tags included. The Tonto~0.9.4
+validator reports no errors and no warnings. A relator must mediate at least two
+individuals, so the general relator \texttt{AgeingEvidence} mediates its dataset and its
+subject: the category \texttt{EvidenceSubject} groups the category
+\texttt{GenomicElement} (genes and variants) and the kind \texttt{Compound}, and every
+evidence concerns at least one of them (all 9,771 do). Each subkind's own mediation
+(\texttt{aboutGene}, \texttt{evaluatesElement}, \texttt{testsCompound}\ldots)
+specialises \texttt{concerns}, so the data hold a single link and the general one is
+inferred through \texttt{rdfs:subPropertyOf}. Three hints remain and were accepted:
+they suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy} and
+\texttt{associatedWithDisease}, which are neither mediations (their minimum is zero, or
+there is no relator) nor historical dependences. The gUFO export yields 1,859 lines of Turtle: 57
+classes (25 kinds and relators, among them the collective \texttt{Population}; 13
 subkinds; 4 categories; 7 event types, among them \texttt{Study} and \texttt{Splicing}; the high-order types
-\texttt{CellType} and \texttt{DiseaseType}; and 6 enumerations), 113
+\texttt{CellType} and \texttt{DiseaseType}; and 6 enumerations), 115
 properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedIn},
 \texttt{gufo:wasCreatedIn}, \texttt{gufo:historicallyDependsOn} and
-\texttt{gufo:hasQualityValue}), 107 cardinality restrictions and the disjointness
+\texttt{gufo:hasQualityValue}), 109 cardinality restrictions and the disjointness
 axioms of the generalisation sets. Tonto documentation tags make the ontology
 bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
-declaration become two \texttt{rdfs:label} values with language tags, so all 191
+declaration become two \texttt{rdfs:label} values with language tags, so all 194
 classes, properties and enumeration values carry an English and a Portuguese label.
 The four figures are drawn from four views of the same model, each of which hides
 part of the classes.
@@ -693,7 +697,7 @@ FOXO3 and FOXO4 with \emph{daf-16}, the best-known longevity gene of \emph{C.~el
 keep results on lifespan and drop results on survival under stress (157). Open Genes
 gives a DOI for most experiments; PubMed converts it into a PMID (1,441 of 1,645
 experiments). An experiment listed under two genes, such as a double knockout, becomes
-one record that targets both (120 experiments). DrugAge has no record identifier, so
+one relator that targets both (120 experiments). DrugAge has no record identifier, so
 the line number is used; its effect comes from the mean change in lifespan (or the
 maximum, when the mean is missing), and a change marked as not significant becomes
 ``no effect''. A manual table maps the organism names of DrugAge and Open Genes to NCBI
@@ -771,20 +775,20 @@ metabolism.
 
 \subsection{Validation}
 
-An OWL reasoner works under the open-world assumption: a fact with no dataset
+An OWL reasoner works under the open-world assumption: a relator with no dataset
 does not make the ontology inconsistent, because the reasoner assumes the dataset
 exists somewhere. We therefore added a closed-world check that reads the restrictions
 of the exported model and counts, for every individual, the values of the restricted
-property. The check skips the 12 restrictions that involve the molecular events,
-which are not instantiated (Section~\ref{sec:disc}, M8). The other 93 restrictions
-hold, and so do the domains, ranges and disjointness axioms of the 113 properties. The
+property. The check skips the 15 restrictions that involve the molecular events,
+which are not instantiated (Section~\ref{sec:disc}, M8). The other 94 restrictions
+hold (counting the values of sub-properties), and so do the domains, ranges and disjointness axioms of the 115 properties. The
 check caught one modelling error during the extensions: Open Genes lists some
 experiments under two genes, which violated an earlier upper bound of one on
 \texttt{targetsGene}. Injecting a relator without attributes, a gene with two HGNC
 identifiers and an individual typed as both gene and variant makes the check report
 each violation.
 %% TODO(autores): o HermiT abaixo foi rodado antes do merge de 2026-12-02 (Study evento,
-%% Population collective, CellType/DiseaseType types, AgeingEvidence category com kinds, Splicing evento).
+%% Population collective, CellType/DiseaseType types, Splicing evento).
 %% Rodar de novo (ROBOT ou Protégé) no modelo atual antes de submeter.
 Under HermiT, run through ROBOT, the model together with gUFO is
 consistent and has no unsatisfiable classes. So is the closed subset around each of six
@@ -862,7 +866,7 @@ common.
 
 \begin{table}
   \caption{Entities shared by pairs of sources (CQ5). A gene belongs to a source when
-    a fact of that source refers to it (for GWAS, also through a located variant;
+    a relator of that source mediates it (for GWAS, also through a located variant;
     for GO annotations, through the transcript, isoform or chain).}
   \label{tab:shared}
   \begin{tabular}{llr}
@@ -1100,8 +1104,8 @@ restrictions would be a more standard way to do this.
 
 We built a UFO-grounded reference ontology for the genetics of human longevity in
 which each fact carries its source, populated it from sixteen resources and four
-services, and answered fourteen competency questions with SPARQL. Linking every fact
-to its dataset made provenance explicit and made cross-source questions such as CQ5
+services, and answered fourteen competency questions with SPARQL. Treating facts as
+relators made provenance explicit and made cross-source questions such as CQ5
 ordinary queries. The extensions placed the genes in the context of the hallmarks of
 ageing, of experiments in model organisms and of pathways, tissues, diseases and
 senescence. Two revisions came from reviewing the first version of the model: ageing

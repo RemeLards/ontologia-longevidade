@@ -6,8 +6,7 @@
 // O modelo antigo continua em ontologia.tonto (mesma pasta).
 //
 // Regras do modelo:
-//   - todo fato depende da fonte que o afirma: o relator media a base (@mediation) e a
-//     evidência (objeto) aponta para ela (recordedIn);
+//   - todo fato (relator) depende da fonte que o afirma (@mediation para a base);
 //   - sem @material: só relatores e relações comuns;
 //   - relator só quando há algo no meio que relaciona as entidades, com propriedades
 //     próprias (evidência, nível de expressão, significância...). Sem isso, relação
@@ -66,12 +65,20 @@ ontology longevidadehumana
 // 1. GENES E VARIANTES (genoma de referência)                  [mód. biologia]
 // ===========================================================================
 
+// Assunto de uma evidência de envelhecimento (6.1): o que a evidência liga ao
+// envelhecimento. Category (rígida): junta a category GenomicElement (gene, variante,
+// gene de outro organismo) e o kind Compound (DrugAge). Toda evidência tem ao menos um
+// (9.771 de 9.771, 2026-12-02), por isso AgeingEvidence media EvidenceSubject [1..*].
+/// @label:pt-br AssuntoDeEvidencia
+/// @label:en EvidenceSubject
+category EvidenceSubject of functional-complexes
+
 // Category (não-sortal rígido): agrupa dois kinds com identidades diferentes,
 // Gene e Variant, só para o relator poder apontar para "gene ou variante".
 // Não é mixin: mixin é semirrígido; gene e variante são sempre o que são.
 /// @label:pt-br ElementoGenomico
 /// @label:en GenomicElement
-category GenomicElement of functional-complexes
+category GenomicElement of functional-complexes specializes EvidenceSubject
 
 /// @label:pt-br Gene
 /// @label:en Gene
@@ -297,26 +304,29 @@ relation Dataset (const) [0..*] -- reports -- [0..*] Study
 // Uma evidência é um registro de uma base que liga algo ao envelhecimento ou à
 // longevidade. Não é sempre sobre um gene: pode ser sobre uma variante (GWAS),
 // um composto (DrugAge) ou um gene manipulado em outro organismo. O que a
-// evidência liga depende do tipo, por isso cada subtipo liga o seu alvo.
-// Category + kinds (2026-12-02): a evidência é o REGISTRO (objeto de informação), não
-// um relator. AgeingEvidence é category (guarda-chuva, como GenomicElement); os dois
-// kinds dão a identidade; as ligações com base, alvo e hallmark são relações comuns
-// (mediation só sai de relator). O estudo continua @historicalDependence.
+// evidência liga depende do tipo: o topo media o assunto geral (concerns ->
+// EvidenceSubject) e cada subtipo especializa essa mediação com o seu alvo.
 // Duas divisões, como no Evidence & Conclusion Ontology (ECO):
 //   StudyEvidence      relatada num estudo (artigo): associação, experimento, observação
 //   CuratorAssessment  juízo de curador de uma base (GenAge, Open Genes), sem estudo único
 // Os subtipos de StudyEvidence seguem o desenho do estudo, não a base de origem.
 /// @label:pt-br EvidenciaEnvelhecimento
 /// @label:en AgeingEvidence
-category AgeingEvidence of functional-complexes {
+relator AgeingEvidence {
     /// @label:pt-br registradaEm
     /// @label:en recordedIn
-    [0..*] -- recordedIn -- [1] (const) Dataset
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+    // O assunto da evidência (gene, variante ou composto), obrigatório. Cada subtipo diz
+    // qual, com uma mediação própria que especializa esta (aboutGene, evaluatesElement...):
+    // nos dados há uma só ligação; concerns vem por inferência (rdfs:subPropertyOf).
+    /// @label:pt-br dizRespeitoA
+    /// @label:en concerns
+    @mediation [0..*] -- concerns -- [1..*] (const) EvidenceSubject
 }
 
 /// @label:pt-br EvidenciaDeEstudo
 /// @label:en StudyEvidence
-kind StudyEvidence specializes AgeingEvidence {
+subkind StudyEvidence specializes AgeingEvidence {
     // Dependência histórica (não @mediation: mediation só aponta para endurant, e
     // Study é evento). A evidência vem de um estudo que já aconteceu.
     /// @label:pt-br relatadaEm
@@ -382,10 +392,10 @@ subkind LongevityAssociation specializes StudyEvidence {
                                          // publica o valor (só a significância)
     /// @label:pt-br avaliaElemento
     /// @label:en evaluatesElement
-    [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement
+    @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement specializes concerns
     /// @label:pt-br observadaEm
     /// @label:en observedIn
-    [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
+    @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
 }
 
 // Gene candidato: testa genes escolhidos antes (hipótese). Genômica ampla (GWAS):
@@ -447,7 +457,7 @@ enum GenAgeReason {
 // do gene, que viram hallmarks (explainedBy, 6.2b).
 /// @label:pt-br AvaliacaoDeCurador
 /// @label:en CuratorAssessment
-kind CuratorAssessment specializes AgeingEvidence {
+subkind CuratorAssessment specializes AgeingEvidence {
     /// @label:pt-br idNaFonte
     /// @label:en sourceId
     sourceId: const string [1]                // GenAge ID; no Open Genes, o símbolo do gene
@@ -456,7 +466,7 @@ kind CuratorAssessment specializes AgeingEvidence {
     reason: GenAgeReason [0..*]               // só a GenAge registra motivos
     /// @label:pt-br sobreGene
     /// @label:en aboutGene
-    [0..*] -- aboutGene -- [1] (const) Gene
+    @mediation [0..*] -- aboutGene -- [1] (const) Gene specializes concerns
 }
 
 // --- 6.2b Hallmarks do envelhecimento (López-Otín et al. 2023) --------------
@@ -710,6 +720,11 @@ event ProteinProcessing
 /// @label:pt-br processadoEm
 /// @label:en processedIn
 @participation relation PrimaryTranscript (const) [1] -- processedIn -- [0..*] (const) RNAProcessing
+// O pré-mRNA participa também da etapa de splicing (parte do processamento): cada
+// splicing é de um pré-mRNA; [0..*] do lado do transcrito, pois sem íntron não há splicing.
+/// @label:pt-br processadoNoSplicing
+/// @label:en splicedIn
+@participation relation PrimaryTranscript (const) [1] -- splicedIn -- [0..*] (const) Splicing
 /// @label:pt-br criadoNoProcessamento
 /// @label:en createdInProcessing
 @creation relation Transcript (const) [1] -- createdInProcessing -- [1] (const) RNAProcessing
@@ -868,7 +883,7 @@ subkind LifespanExperiment specializes StudyEvidence {
     strain: const string [0..1]               // nem todo experimento informa a linhagem
     /// @label:pt-br emOrganismo
     /// @label:en inOrganism
-    [0..*] -- inOrganism -- [1] (const) Organism
+    @mediation [0..*] -- inOrganism -- [1] (const) Organism
 }
 
 // O Open Genes registra o experimento no gene HUMANO, embora o manipulado seja o
@@ -881,7 +896,7 @@ subkind GeneIntervention specializes LifespanExperiment {
     interventionMethod: const string [1..*]   // ex.: gene knockout, gene overexpression
     /// @label:pt-br alvoGene
     /// @label:en targetsGene
-    [0..*] -- targetsGene -- [1..*] (const) Gene   // [1..*]: duplo nocaute etc.
+    @mediation [0..*] -- targetsGene -- [1..*] (const) Gene specializes concerns   // [1..*]: duplo nocaute etc.
 }
 
 /// @label:pt-br IntervencaoComComposto
@@ -892,7 +907,7 @@ subkind CompoundIntervention specializes LifespanExperiment {
     dosage: const string [0..1]
     /// @label:pt-br testaComposto
     /// @label:en testsCompound
-    [0..*] -- testsCompound -- [1] (const) Compound
+    @mediation [0..*] -- testsCompound -- [1] (const) Compound specializes concerns
 }
 
 disjoint complete genset LifespanExperimentTypes {
@@ -903,7 +918,7 @@ disjoint complete genset LifespanExperimentTypes {
 // Composto do DrugAge, identificado pelo nome (a DrugAge não traz ChEBI/PubChem).
 /// @label:pt-br Composto
 /// @label:en Compound
-kind Compound {
+kind Compound specializes EvidenceSubject {
     /// @label:pt-br nome
     /// @label:en name
     name: const string [1]
@@ -938,7 +953,8 @@ kind Disease
 
 // Ligação direta gene -> tipo de doença (2026-12-02; antes era o relator DiseaseAssociation).
 // Relação comum: o Open Genes não diz o tipo da ligação (causa, risco, marcador), e a
-// fonte não fica registrada no fato (a única fonte de doenças é o Open Genes).
+// fonte não fica registrada no fato (exceção à regra "todo fato media a base"; a única
+// fonte de doenças é o Open Genes).
 /// @label:pt-br associadoADoenca
 /// @label:en associatedWithDisease
 relation Gene [0..*] -- associatedWithDisease -- [0..*] DiseaseType
@@ -1003,7 +1019,7 @@ subkind SenescenceExperiment specializes StudyEvidence {
     inCancerCell: const boolean [1]
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
-    [0..*] -- concernsGene -- [1] (const) Gene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
 }
 
 // --- 7.8 Mudança com a idade (Open Genes) -------------------------------------
@@ -1040,10 +1056,10 @@ subkind AgeRelatedExpressionChange specializes StudyEvidence {
     sample: const string [1]           // texto livre do Open Genes (ex.: liver, hippocampus)
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
-    [0..*] -- concernsGene -- [1] (const) Gene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
     /// @label:pt-br emOrganismo
     /// @label:en inOrganism
-    [0..*] -- inOrganism -- [1] (const) Organism
+    @mediation [0..*] -- inOrganism -- [1] (const) Organism
 }
 
 // --- 7.9 Síndromes progeroides (Open Genes) ------------------------------------
@@ -1058,5 +1074,5 @@ subkind ProgeroidSyndromeAssociation specializes StudyEvidence {
     syndrome: const string [1]         // nome no Open Genes (sem código CID na API)
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
-    [0..*] -- concernsGene -- [1] (const) Gene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
 }
