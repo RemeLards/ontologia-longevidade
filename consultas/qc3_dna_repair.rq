@@ -1,6 +1,7 @@
 # Por que a hierarquia importa (PROBLEMAS_JUNCAO.md, decisão subprocessOf):
 # genes do recorte (LongevityMap ∪ GenAge) em GO:0006281 "DNA repair", só com a
 # anotação direta e contando os subprocessos. Todas as evidências.
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX proc: <https://remelards.github.io/ontologia-longevidade/instancias/process/>
 
@@ -11,6 +12,11 @@ WHERE {
   VALUES ?target { proc:GO_0006281 }
   ?an lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ; lh:FunctionalAnnotation.inProcess ?p .
   ?p lh:BiologicalProcess.subprocessOf* ?target .
+  # só genes do recorte: subindo proteína -> transcrito -> gene, um transcrito de
+  # readthrough (ex.: ENST00000400206, TPTEP2-CSNK1E) traz um gene vizinho fora dele
+  FILTER EXISTS { { ?x lh:LongevityAssociation.evaluatesElement ?g ;
+                       lh:AgeingEvidence.recordedIn res:LongevityMap }
+                  UNION { ?x lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } }
   BIND(IF(?p = ?target, ?g, ?unbound) AS ?gDirect)   # ?unbound nunca tem valor
 }
 GROUP BY ?target
