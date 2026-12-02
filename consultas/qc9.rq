@@ -11,8 +11,8 @@ WHERE {
          lh:LongevityAssociation.evaluatesElement ?g .
       ?g a lh:Gene ; lh:Gene.symbol ?symbol .
       FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
-  ?da lh:DiseaseAssociation.involvesGene ?g ; lh:DiseaseAssociation.withDisease ?d .
-  ?d lh:Disease.name ?disease ; lh:Disease.icdCode ?icd .
+  ?g lh:Gene.associatedWithDisease ?d .
+  ?d lh:DiseaseType.name ?disease ; lh:DiseaseType.icdCode ?icd .
 }
 GROUP BY ?symbol
 ORDER BY DESC(?diseases) ?symbol

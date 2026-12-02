@@ -40,9 +40,9 @@ const pedidas = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 // figura (arquivo em paper/figuras) -> vista. As classes escondidas ficam na vista.
 const FIGURAS = {
   "modelo": "ontologia-nova.tontoview",                    // núcleo: genes, fatos, proveniência
-  "modelo-evidencias": "evidencias.tontoview",              // tipos de evidência de envelhecimento e hallmarks
-  "modelo-molecular": "molecular.tontoview",                // gene -> transcrito -> isoforma -> cadeia (eventos)
-  "modelo-organismos": "organismos.tontoview",              // ortólogos, doenças e tecidos
+  "modelo-evidencias": "ontologia-nova.evidencias.tontoview",              // tipos de evidência de envelhecimento e hallmarks
+  "modelo-molecular": "ontologia-nova.molecular.tontoview",                // gene -> transcrito -> isoforma -> cadeia (eventos)
+  "modelo-organismos": "ontologia-nova.organismos.tontoview",              // ortólogos, doenças e tecidos
 };
 
 function acharExtensao() {

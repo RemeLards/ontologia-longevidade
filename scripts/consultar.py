@@ -79,8 +79,11 @@ def validar(s: ox.Store) -> int:
         }"""))
     # Eventos (gufo:Event) não têm instâncias (M8): as bases registram o resultado do
     # processo (transcribedFrom...), não o processo. Restrições sobre eles ficam de fora.
+    # Study também é evento (2026-12-02), mas é instanciado: só os eventos SEM instâncias
+    # ficam de fora.
     eventos = {x["c"] for x in s.query(pre + """PREFIX gufo: <http://purl.org/nemo/gufo#>
-        SELECT ?c WHERE { ?c rdfs:subClassOf+ gufo:Event }""")}
+        SELECT ?c WHERE { ?c rdfs:subClassOf+ gufo:Event
+                          FILTER NOT EXISTS { ?x a/rdfs:subClassOf* ?c } }""")}
     para_evento = {x["p"] for x in s.query(pre + "SELECT ?p ?r WHERE { ?p rdfs:range ?r }") if x["r"] in eventos}
     pulei = [r for r in restricoes if r["c"] in eventos or r["p"] in para_evento]
     restricoes = [r for r in restricoes if r not in pulei]

@@ -20,7 +20,7 @@ As versões baixadas ficam registradas em `VERSOES.txt`. O modelo é
 | HGNC | https://www.genenames.org/download/ | `hgnc_complete_set.txt` | 17 MB | sim | `Gene.symbol/hgncId` (normalização) | todas |
 | Human Protein Atlas (single cell) | https://www.proteinatlas.org/about/download | `rna_single_cell_type.tsv.zip` | 16 MB (150 MB descompactado) | **não** | `GeneExpression` | QC4 |
 | Gene Ontology | https://geneontology.org/docs/download-ontology/ | `go-basic.obo` | 32 MB | sim | `BiologicalProcess`, `subprocessOf` | QC3, QC4 |
-| Cell Ontology | https://obofoundry.org/ontology/cl.html | `cl-basic.obo` | 4 MB | sim | `Cell.clId` | QC4 |
+| Cell Ontology | https://obofoundry.org/ontology/cl.html | `cl-basic.obo` | 4 MB | sim | `CellType.clId` | QC4 |
 | Sequence Ontology | https://obofoundry.org/ontology/so.html | `so.obo` | 1 MB | sim | `Variant.soType` | QC1 |
 
 ## Extensões de 2026-12-01 (fora da proposta; download padrão)
@@ -70,7 +70,7 @@ Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser
 |---|---|---|---|
 | NCBI E-utilities | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=...` | título do artigo → `Study.name` | 3 requisições/s sem chave |
 | Ensembl VEP REST | `https://rest.ensembl.org/vep/human/id/{rsID}` | tipo SO da variante → `Variant.soType` | 15 requisições/s; existe POST em lote |
-| Open Genes API | `https://open-genes.com/api/gene/search?lang=en&page=N&pageSize=500` | avaliação do gene → `CuratorAssessment`; mecanismos de envelhecimento → `explainedBy AgeingHallmark` (via `tabelas/opengenes_hallmarks.tsv`); doenças → `DiseaseAssociation` | 5 páginas; cache em `dados/cache/opengenes.json` |
+| Open Genes API | `https://open-genes.com/api/gene/search?lang=en&page=N&pageSize=500` | avaliação do gene → `CuratorAssessment`; mecanismos de envelhecimento → `explainedBy AgeingHallmark` (via `tabelas/opengenes_hallmarks.tsv`); doenças → `Gene associatedWithDisease DiseaseType` | 5 páginas; cache em `dados/cache/opengenes.json` |
 | Open Genes API | `https://open-genes.com/api/gene/{símbolo}?lang=en` | experimentos de tempo de vida → `GeneIntervention` | um gene por vez, só os do recorte (465); ~6 s por gene na 1ª vez; cache em `dados/cache/opengenes_experimentos.json` |
 | Open Genes API | idem | mudanças com a idade → `AgeRelatedExpressionChange`; síndromes progeroides → `ProgeroidSyndromeAssociation` (2026-12-02) | mesmos genes; cache em `dados/cache/opengenes_pesquisas.json` |
 | UniProt REST | `https://rest.uniprot.org/uniprotkb/stream?query=accession:...&format=json` | isoformas, referências ao Ensembl e cadeias (`Chain`, `Peptide`) das proteínas do GAF e do Reactome | lotes de 100; cache em `dados/cache/uniprot.json` |
@@ -121,7 +121,7 @@ As referências [8] a [11] entraram depois e foram aceitas.
 | [10] | Ensembl. *Variant Effect Predictor (VEP)*. Artigo: McLaren et al. 2016, *Genome Biology* 17:122 | **nova**, necessária para a [6]: a LongevityMap não traz o tipo SO | QC1 (`soType`) |
 | [11] | NCBI. *PubMed / E-utilities* | **nova**, só para o título do estudo | `Study.name` |
 | [12] | López-Otín C, Blasco MA, Partridge L, Serrano M, Kroemer G. Hallmarks of aging: an expanding universe. *Cell* 2023;186(2):243–278. PMID 36599349 | **nova** (2026-12-01) | `AgeingHallmark`, QC6 |
-| [13] | *Open Genes*. Artigo: Rafikova et al. 2024, *NAR* 52(D1):D950 | **nova** (2026-12-01) | `CuratorAssessment`, `explainedBy`, QC6; `GeneIntervention` (QC7), `DiseaseAssociation` (QC9), `AgeRelatedExpressionChange`, `ProgeroidSyndromeAssociation` (QC13) |
+| [13] | *Open Genes*. Artigo: Rafikova et al. 2024, *NAR* 52(D1):D950 | **nova** (2026-12-01) | `CuratorAssessment`, `explainedBy`, QC6; `GeneIntervention` (QC7), `Gene associatedWithDisease DiseaseType` (QC9), `AgeRelatedExpressionChange`, `ProgeroidSyndromeAssociation` (QC13) |
 | [14] | HAGR. *DrugAge*. Artigo: Barardo et al. 2017, *Aging Cell* 16(3):594 | **nova** (2026-12-01) | QC8 |
 | [15] | HAGR. *CellAge*. Artigo: Avelar et al. 2020, *Genome Biology* 21:91 | **nova** (2026-12-01) | QC12 |
 | [16] | *Reactome*. Artigo: Milacic et al. 2024, *NAR* 52(D1):D672 | **nova** (2026-12-01) | QC11 |

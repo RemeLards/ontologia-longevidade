@@ -1,9 +1,9 @@
 evidenceType	records	genes	genesQC2	sources
 CompoundIntervention	3388	0	0	DrugAge
-AgeRelatedExpressionChange	1745	338	94	Open Genes
+AgeRelatedExpressionChange	1744	337	94	Open Genes
 GeneIntervention	1645	185	84	Open Genes
 SenescenceExperiment	949	866	48	CellAge
-CuratorAssessment	772	489	125	Open Genes, GenAge-Human
+CuratorAssessment	771	488	125	Open Genes, GenAge-Human
 GenomeWideAssociation	730	555	15	GWAS Catalog, LongevityMap
-CandidateGeneAssociation	526	809	123	LongevityMap
+CandidateGeneAssociation	526	805	123	LongevityMap
 ProgeroidSyndromeAssociation	18	14	10	Open Genes

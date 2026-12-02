@@ -12,13 +12,14 @@
       "longevidadehumana::AgeingHallmark",
       "longevidadehumana::CandidateGeneAssociation",
       "longevidadehumana::Cell",
+      "longevidadehumana::CellType",
       "longevidadehumana::ChangeDirection",
       "longevidadehumana::Compound",
       "longevidadehumana::CompoundIntervention",
       "longevidadehumana::CuratorAssessment",
       "longevidadehumana::Dataset",
       "longevidadehumana::Disease",
-      "longevidadehumana::DiseaseAssociation",
+      "longevidadehumana::DiseaseType",
       "longevidadehumana::GenAgeReason",
       "longevidadehumana::GeneExpression",
       "longevidadehumana::GeneIntervention",
@@ -34,6 +35,7 @@
       "longevidadehumana::Organism",
       "longevidadehumana::Organization",
       "longevidadehumana::OrthologyPrediction",
+      "longevidadehumana::Person",
       "longevidadehumana::Population",
       "longevidadehumana::ProgeroidSyndromeAssociation",
       "longevidadehumana::SenescenceEffect",
@@ -127,7 +129,7 @@
     },
     "longevidadehumana::Splicing": {
       "x": 440,
-      "y": 1260
+      "y": 1250
     },
     "longevidadehumana::Translation": {
       "x": 780,
@@ -136,6 +138,10 @@
     "longevidadehumana::ProteinProcessing": {
       "x": 1160,
       "y": 1100
+    },
+    "longevidadehumana::AlternativeSplicing": {
+      "x": 440,
+      "y": 1400
     }
   },
   "edges": {}

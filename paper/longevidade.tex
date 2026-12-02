@@ -54,15 +54,15 @@
   types and tissues, the hallmarks of ageing and diseases, and that records which
   resource asserts each fact. The model is written in OntoUML with the Tonto textual
   syntax, grounded in the Unified Foundational Ontology (UFO), and exported to OWL
-  through gUFO. Every fact is a relator that mediates the dataset that asserts it, so
+  through gUFO. Every fact is linked to the dataset that asserts it, so
   provenance is part of the model; transcription, splicing, translation and protein
   processing are events whose outcomes are recorded as historical dependences. A
   reproducible pipeline instantiates the ontology from sixteen downloaded resources,
   among them LongevityMap, GenAge-Human, the GWAS Catalog, Gene Ontology annotations,
   the Human Protein Atlas, Reactome, DrugAge, CellAge and Ensembl, and from four web
   services (Ensembl VEP, PubMed, Open Genes and UniProt), normalising every human gene
-  through HGNC. The resulting knowledge graph has about 1.83 million triples and
-  255,000 individuals, and it satisfies all 95 cardinality restrictions on its
+  through HGNC. The resulting knowledge graph has about 1.82 million triples and
+  253,000 individuals, and it satisfies all 93 cardinality restrictions on its
   instantiated classes under a closed-world check. Fourteen competency questions are
   answered with SPARQL. For example, 125 genes are shared by LongevityMap and GenAge;
   103 of them can be linked to at least one hallmark of ageing, 84 have lifespan
@@ -127,7 +127,7 @@ This paper presents a reference ontology for this domain and its implementation.
 Its contributions are:
 \begin{itemize}
   \item a conceptual model in OntoUML~\cite{guizzardi2005}, grounded in
-    UFO~\cite{guizzardi2022ufo}, in which every fact is a relator that mediates its
+    UFO~\cite{guizzardi2022ufo}, in which every fact is linked to its
     source (Section~\ref{sec:model});
   \item an OWL implementation generated with Tonto~\cite{coutinho2024tonto} and
     gUFO~\cite{almeida2019gufo}, populated by a reproducible pipeline from sixteen
@@ -151,11 +151,11 @@ rigidly; a \emph{category} is a rigid, non-sortal type that groups instances of
 different kinds; a \emph{relator} is an individual that exists only while it connects
 other individuals, through \emph{mediation}
 relations~\cite{guizzardi2005,fonseca2019relations}. Marriages, enrolments and
-contracts are classic relators. Here, an association record, a curated piece of
-evidence, a GO annotation, an expression measurement, an orthology prediction and a
-lifespan experiment are relators: each connects a gene or variant with a source and
-other entities, and each can occur many times for the same pair of entities with
-different attributes. gUFO is a lightweight OWL~2~DL implementation of
+contracts are classic relators. Here, a GO annotation, an expression measurement, a
+pathway participation and an orthology prediction are relators: each connects a gene
+or gene product with a source and other entities, with attributes of its own, and can
+occur many times for the same pair of entities. Pieces of ageing evidence, in
+contrast, are records: objects grouped by a category. gUFO is a lightweight OWL~2~DL implementation of
 UFO~\cite{almeida2019gufo}; a gUFO-based ontology specialises its classes
 (\texttt{gufo:Kind}, \texttt{gufo:Relator}) and properties (\texttt{gufo:mediates}).
 Tonto is a textual syntax for OntoUML with a VS~Code extension that validates the UFO
@@ -283,8 +283,8 @@ Figure~\ref{fig:organisms} shows orthologues, diseases and tissues.
 Table~\ref{tab:glossary} lists the main elements. Identifiers, and hence IRIs, are in English; every element
 also has a Portuguese label. Three rules hold everywhere in the model:
 \begin{enumerate}
-  \item every relator mediates the dataset that asserts the fact, with
-    cardinality exactly one;
+  \item every fact names the dataset that asserts it, with cardinality exactly one: a
+    relator mediates it, and an evidence record points to it (\texttt{recordedIn});
   \item there are no material relations, only relators and plain relations;
   \item a cardinality is optional ($[0..1]$, $[0..*]$) only when the domain allows the
     absence. For instance, an intergenic variant has no gene, a haplotype has no
@@ -299,7 +299,8 @@ also has a Portuguese label. Three rules hold everywhere in the model:
   \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figuras/modelo}
   \caption{Core of the OntoUML model, drawn by the Tonto Visualizer from the Tonto
     source. Classes are coloured by the nature of their instances: objects in red,
-    relators in green. Hollow triangles are generalisations, labelled with their
+    relators in green, events in yellow and high-order types in blue. The diamond
+    marks the population as the whole of its members. Hollow triangles are generalisations, labelled with their
     generalisation sets; the padlock marks a mutable relation end (one that is not
     \texttt{const}), and an unwritten multiplicity is exactly one. The
     classes shown in Figures~\ref{fig:evidence} to~\ref{fig:organisms} are
@@ -356,10 +357,11 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$ \\
     \texttt{GeneProduct} & category over \texttt{Transcript} (Ensembl \texttt{ensemblId}, \texttt{biotype}) and \texttt{Protein} (\texttt{uniprotId}), whose subkinds are \texttt{ProteinIsoform} and \texttt{ProteinChain} \\
     \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & historical dependences: transcript on gene, isoform on transcripts $[1..*]$, chain on isoform \\
-    \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a subkind of \texttt{RNAProcessing} \\
-    \texttt{BiologicalProcess}, \texttt{Cell} & one individual per GO or CL term (\texttt{goId}, \texttt{clId}) \\
+    \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing}, specialised by \texttt{AlternativeSplicing} \\
+    \texttt{BiologicalProcess} & one individual per GO term (\texttt{goId}) \\
+    \texttt{CellType}, \texttt{Cell} & high-order \texttt{type}: one individual per CL term (\texttt{clId}), instantiated by the kind \texttt{Cell} \\
     \texttt{Pathway}, \texttt{Tissue} & one individual per Reactome pathway or Uberon term \\
-    \texttt{AgeingEvidence} & record linking something to ageing; \texttt{recordedIn} \texttt{Dataset}, \texttt{explainedBy} $[0..*]$ \texttt{AgeingHallmark}; subkinds \texttt{StudyEvidence} (\texttt{reportedIn} \texttt{Study}) and \texttt{CuratorAssessment} \\
+    \texttt{AgeingEvidence} & category of records linking something to ageing; \texttt{recordedIn} \texttt{Dataset}, \texttt{explainedBy} $[0..*]$ \texttt{AgeingHallmark}; kinds \texttt{StudyEvidence} (\texttt{reportedIn} \texttt{Study}) and \texttt{CuratorAssessment} \\
     \texttt{LongevityAssociation} & \texttt{significance}, \texttt{trait}, \texttt{pValue} $[0..1]$; subkinds \texttt{CandidateGeneAssociation}, \texttt{GenomeWideAssociation} \\
     \texttt{CuratorAssessment} & GenAge or Open Genes entry about a gene; \texttt{reason} $[0..*]$ (\texttt{GenAgeReason}) \\
     \texttt{AgeRelatedExpressionChange} & Open Genes: expression or activity of a gene changes with age, in an organism and a sample \\
@@ -371,8 +373,9 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \texttt{OrthologyPrediction} & HCOP link between a \texttt{Gene} and a \texttt{ModelOrganismGene}, with \texttt{supportCount} \\
     \texttt{LifespanExperiment} & \texttt{effect} (\texttt{LifespanEffect}), lifespan change in \%; subkinds \texttt{GeneIntervention} and \texttt{CompoundIntervention} \\
     \texttt{SenescenceExperiment} & CellAge record: \texttt{effect} (\texttt{SenescenceEffect}), \texttt{senescenceType}, \texttt{inCancerCell} \\
-    \texttt{DiseaseAssociation} & Open Genes link between a gene and a \texttt{Disease} (\texttt{icdCode}) \\
-    \texttt{Study}, \texttt{Population} & a study is a PubMed article (\texttt{pubmedId} $[1]$) \\
+    \texttt{DiseaseType}, \texttt{Disease} & high-order \texttt{type}: one individual per Open Genes disease (\texttt{icdCode}), linked to genes by \texttt{associatedWithDisease} and instantiated by the kind \texttt{Disease} \\
+    \texttt{Study} & event: a PubMed article (\texttt{pubmedId} $[1]$) in which populations participated \\
+    \texttt{Population}, \texttt{Person} & collective whose members are persons (\texttt{@membership}) \\
     \texttt{Organism} & one individual per taxon (\texttt{taxonId}) \\
     \texttt{Dataset}, \texttt{Ontology} & kinds under the category \texttt{InformationResource} \\
     \bottomrule
@@ -411,9 +414,18 @@ category \texttt{GeneProduct}. A protein is either a \texttt{ProteinIsoform}, th
 direct product of translation, or a \texttt{ProteinChain}, the product of cleavage;
 the two subkinds form a complete and disjoint generalisation set. The processes are
 events in the sense of UFO-B~\cite{guizzardi2022ufo}: \texttt{Transcription},
-\texttt{RNAProcessing} (with the subkind \texttt{Splicing}), \texttt{Translation} and
+\texttt{RNAProcessing}, \texttt{Translation} and
 \texttt{ProteinProcessing}. In each event the template participates
-(\texttt{@participation}) and the product is created (\texttt{@creation}). No
+(\texttt{@participation}) and the product is created (\texttt{@creation}).
+\texttt{Splicing} is an event of its own and a \emph{structural} part of
+\texttt{RNAProcessing} (\texttt{@structural}, at most one): processing a transcript
+consists of capping, splicing and polyadenylation, so splicing is a step that belongs
+to the definition of the whole, not a kind of it~\cite{guizzardi2013events}. A
+transcript without introns is processed without splicing. \texttt{AlternativeSplicing}
+(GO:0000380) specialises \texttt{Splicing} and is not a part of its own, since it may
+not occur. In gUFO the part becomes a sub-property of the inverse of
+\texttt{gufo:isEventProperPartOf}; the structural criterion is kept only in the
+conceptual model. No
 resource records individual events; they record their outcome, for example that a
 transcript belongs to a gene or that an isoform is encoded by a transcript. The model
 therefore also has three historical dependences that summarise the events and are
@@ -429,9 +441,13 @@ the mature transcript itself, so it needs no class of its own.
 
 \subsection{Processes, pathways, cells and tissues}
 
-Each GO biological-process term, Reactome pathway, CL term and Uberon term becomes an
-\emph{individual} of \texttt{BiologicalProcess}, \texttt{Pathway}, \texttt{Cell} or
-\texttt{Tissue}, not a class. Relators need individuals to point at, and importing tens
+Each GO biological-process term, Reactome pathway and Uberon term becomes an
+\emph{individual} of \texttt{BiologicalProcess}, \texttt{Pathway} or \texttt{Tissue},
+not a class. Each CL term becomes an individual of \texttt{CellType}, a high-order
+\texttt{type}: a CL term is a kind of cell, not a cell. The individual cells that
+instantiate it (kind \texttt{Cell}, \texttt{@instantiation}) are in the model but
+have no instances, since no source says which cell was measured; in gUFO,
+instantiation is \texttt{rdf:type} itself. Relators need individuals to point at, and importing tens
 of thousands of terms as classes would not answer any CQ better. The GO hierarchy is
 kept as the plain relation \texttt{subprocessOf}, loaded from the \texttt{is\_a} and
 \texttt{part\_of} links of \texttt{go-basic}, and the Reactome hierarchy as
@@ -446,7 +462,12 @@ to its subprocesses: in our data, 63 genes are annotated directly to GO:0006281,
 GenAge and the others are instances, not subclasses. An early version modelled
 \texttt{Dataset} as a subkind; because it is mediated by relators, Tonto read
 it as a role, which is wrong for something that is always a dataset. A
-\texttt{Study} is a PubMed article (\texttt{pubmedId} exactly one). Every
+\texttt{Study} is an \emph{event}, a PubMed article (\texttt{pubmedId} exactly one).
+Populations participated in it (\texttt{@participation}), and a study evidence depends
+historically on the study it was reported in (\texttt{@historicalDependence}): a
+mediation can only reach an endurant. A \texttt{Population} is a \emph{collective} of persons
+(\texttt{@membership}, at least two members). Like \texttt{Cell}, \texttt{Person} has no
+instances: the sources publish only the aggregate. Every
 LongevityMap and GWAS record has a PMID, and the several GWAS analyses (GCST
 accessions) of one article collapse into one study, with the accession kept in the
 association's \texttt{sourceId}. \texttt{Dataset reports Study} is derived
@@ -457,12 +478,16 @@ from the relators and is not filled independently.
 An \texttt{AgeingEvidence} is a record, in some dataset, that links something to
 ageing or longevity (Figure~\ref{fig:evidence}). What it links depends on the kind of
 evidence: a GWAS association concerns a variant, a DrugAge experiment a compound, a
-CellAge experiment a gene manipulated in cultured cells. The general relator therefore
-mediates only its dataset, and each subkind mediates its own target. Following the
+CellAge experiment a gene manipulated in cultured cells. An evidence is modelled as a
+record, an object of information, not as a relator: \texttt{AgeingEvidence} is a
+\emph{category}, like \texttt{GenomicElement}, and its two kinds supply the identity.
+Its links to the dataset, to the hallmarks and, in each subkind, to the target are
+plain relations, since a mediation can only start at a relator. Following the
 Evidence and Conclusion Ontology (ECO)~\cite{nadendla2022eco}, which separates
 experimental evidence from a curator's inference, the evidence is divided into a
 complete and disjoint generalisation set. A \texttt{StudyEvidence} is reported in one
-study (\texttt{reportedIn}, exactly one). A \texttt{CuratorAssessment} is the judgement
+study (\texttt{reportedIn}, exactly one), a historical dependence because the study
+is an event. A \texttt{CuratorAssessment} is the judgement
 of a database curator that a gene is related to ageing, without a single study behind
 it; GenAge entries are assessments with one or more reasons (\texttt{GenAgeReason}),
 and Open Genes entries are assessments with ageing mechanisms (see below).
@@ -499,11 +524,17 @@ $[0..1]$); a mediation would demand a minimum of one, which electronically infer
 annotations do not have. \texttt{GeneExpression} and \texttt{TissueExpression} are HPA
 measurements of a gene in a cell type or a tissue; they are separate relators because
 the unit (nCPM or nTPM) and the place differ. \texttt{PathwayParticipation} is a
-Reactome link between a product and a pathway. \texttt{DiseaseAssociation} is an Open
-Genes link between a gene and a \texttt{Disease}, an individual with a name and an
-ICD-10 code; the code is not the identity of the disease, because Open Genes sometimes
-gives a range of codes (for example F30--F39). A disease association is not ageing
-evidence by itself, so it stays outside the hierarchy. All relator attributes and
+Reactome link between a product and a pathway. A gene is linked directly to a
+\texttt{DiseaseType} (\texttt{associatedWithDisease}). As with cell types, an Open Genes
+disease such as dilated cardiomyopathy is a type of disease, so \texttt{DiseaseType} is a
+high-order \texttt{type}, with a name and an ICD-10 code, instantiated by the kind
+\texttt{Disease} (a person's disease, with no instances in the data). The code is not
+the identity of the type, because Open Genes sometimes gives a range of codes (for
+example F30--F39). The link is a plain relation:
+Open Genes does not say what kind of link it is (cause, risk or marker), and it is the
+only fact in the model that does not name its dataset, since Open Genes is the only
+source of diseases. It is not ageing evidence by itself, so it stays outside the
+hierarchy. All relator attributes and
 mediations are immutable (\texttt{const}): if a source corrects a record, that is a
 new record. In gUFO this becomes \texttt{owl:cardinality 1} for single-valued
 attributes.
@@ -515,7 +546,7 @@ update, each with its category (\texttt{HallmarkCategory}: primary, antagonistic
 integrative) and linked to the article that describes it (\texttt{describedIn}). The
 hallmarks are individuals because the list changes between versions: nine in 2013,
 twelve in 2023. \texttt{AgeingEvidence explainedBy AgeingHallmark} states which
-hallmarks explain a piece of evidence. It is declared on the general relator, so any
+hallmarks explain a piece of evidence. It is declared on the category, so any
 kind of evidence can carry it. The relation is optional, because the hallmark is often
 unknown, and many-valued, because a gene such as TP53 acts on several hallmarks. It is a
 plain relation, since a mediation cannot have a minimum of zero. Among the current
@@ -539,9 +570,9 @@ maximum lifespan in percent. Its two subkinds form a complete and disjoint
 generalisation set: \texttt{GeneIntervention}, from Open Genes, targets one or more
 human genes with one or more intervention methods (for instance gene knockout or
 additional gene copies); \texttt{CompoundIntervention}, from DrugAge, tests one
-\texttt{Compound} at a given dosage. The common mediations (organism, study, dataset)
-belong to the general relators and the target to each subkind; Tonto accepts mediations
-declared on a subkind of a relator.
+\texttt{Compound} at a given dosage. The common links (organism, study, dataset) belong to
+the general types and the target to each subkind; all are plain relations, except the
+historical dependence on the study.
 
 %% ===========================================================================
 \section{Implementation}
@@ -549,21 +580,24 @@ declared on a subkind of a relator.
 
 \subsection{From Tonto to OWL}
 
-The model has 988 lines of Tonto, documentation tags included. The Tonto~0.9.4
-validator reports no errors and one warning, which we accepted: the general relator
-\texttt{AgeingEvidence} mediates only its dataset, and the validator expects a relator
-to mediate at least two individuals. Every instance of \texttt{AgeingEvidence} belongs to
-one of its subkinds, which add the second mediation, because the generalisation set is
-complete. Two hints also remain and were accepted: they suggest a stereotype for
-\texttt{occursIn} and \texttt{explainedBy}, which are neither mediations (their minimum
-is zero) nor historical dependences. The gUFO export yields 1,814 lines of Turtle: 53
-classes (26 kinds, 13 subkinds, 3 categories, 5 event types and 6 enumerations), 113
+The model has 1,062 lines of Tonto, documentation tags included. The Tonto~0.9.4
+validator reports no errors and no warnings. An earlier version modelled
+\texttt{AgeingEvidence} as a relator that mediated only its dataset, which the
+validator flags, since a relator binds at least two individuals; modelling the
+evidence as a record removed the warning. Three hints remain and were accepted: two
+suggest a stereotype for \texttt{occursIn} and \texttt{associatedWithDisease}, which
+are neither mediations (their minimum is zero) nor historical dependences, and one
+notes that \texttt{Splicing} has no participant of its own, since the transcript takes
+part in the processing that contains it. The gUFO export yields 1,823 lines of Turtle: 56
+classes (26 kinds and relators, among them the collective \texttt{Population}; 11
+subkinds; 4 categories; 7 event types, among them \texttt{Study} and \texttt{Splicing}; the high-order types
+\texttt{CellType} and \texttt{DiseaseType}; and 6 enumerations), 113
 properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedIn},
 \texttt{gufo:wasCreatedIn}, \texttt{gufo:historicallyDependsOn} and
 \texttt{gufo:hasQualityValue}), 107 cardinality restrictions and the disjointness
 axioms of the generalisation sets. Tonto documentation tags make the ontology
 bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
-declaration become two \texttt{rdfs:label} values with language tags, so all 189
+declaration become two \texttt{rdfs:label} values with language tags, so all 191
 classes, properties and enumeration values carry an English and a Portuguese label.
 The four figures are drawn from four views of the same model, each of which hides
 part of the classes.
@@ -659,7 +693,7 @@ FOXO3 and FOXO4 with \emph{daf-16}, the best-known longevity gene of \emph{C.~el
 keep results on lifespan and drop results on survival under stress (157). Open Genes
 gives a DOI for most experiments; PubMed converts it into a PMID (1,441 of 1,645
 experiments). An experiment listed under two genes, such as a double knockout, becomes
-one relator that targets both (120 experiments). DrugAge has no record identifier, so
+one record that targets both (120 experiments). DrugAge has no record identifier, so
 the line number is used; its effect comes from the mean change in lifespan (or the
 maximum, when the mean is missing), and a change marked as not significant becomes
 ``no effect''. A manual table maps the organism names of DrugAge and Open Genes to NCBI
@@ -716,39 +750,43 @@ metabolism.
     \toprule
     Class & Individuals & Class & Individuals \\
     \midrule
-    \texttt{CandidateGeneAssociation} & 526 & \texttt{Gene} & 2,164 \\
-    \texttt{GenomeWideAssociation} & 730 & \texttt{Variant} & 3,607 \\
-    \texttt{GeneIntervention} & 1,645 & \texttt{Transcript} & 28,590 \\
-    \texttt{CompoundIntervention} & 3,388 & \texttt{ProteinIsoform} & 1,986 \\
-    \texttt{SenescenceExperiment} & 949 & \texttt{ProteinChain} & 536 \\
-    \texttt{AgeRelatedExpressionChange} & 1,745 & \texttt{BiologicalProcess} & 7,619 \\
-    \texttt{ProgeroidSyndromeAssociation} & 18 & \texttt{Cell}, \texttt{Tissue} & 239, 51 \\
-    \texttt{CuratorAssessment} & 772 & \texttt{Pathway} & 2,027 \\
-    \texttt{FunctionalAnnotation} & 23,280 & \texttt{ModelOrganismGene} & 5,541 \\
-    \texttt{GeneExpression} & 108,352 & \texttt{Organism} & 53 \\
-    \texttt{TissueExpression} & 37,746 & \texttt{Compound} & 1,043 \\
-    \texttt{PathwayParticipation} & 7,015 & \texttt{Disease} & 371 \\
-    \texttt{OrthologyPrediction} & 6,283 & \texttt{AgeingHallmark} & 12 \\
-    \texttt{DiseaseAssociation} & 542 & \texttt{Dataset}, \texttt{Ontology}, \texttt{Organization} & 12, 5, 9 \\
-    \texttt{Study}, \texttt{Population} & 7,921, 79 & & \\
+    \texttt{CandidateGeneAssociation} & 526 & \texttt{Gene} & 2,160 \\
+    \texttt{GenomeWideAssociation} & 730 & \texttt{Variant} & 3,604 \\
+    \texttt{GeneIntervention} & 1,645 & \texttt{Transcript} & 28,469 \\
+    \texttt{CompoundIntervention} & 3,388 & \texttt{ProteinIsoform} & 1,978 \\
+    \texttt{SenescenceExperiment} & 949 & \texttt{ProteinChain} & 533 \\
+    \texttt{AgeRelatedExpressionChange} & 1,744 & \texttt{BiologicalProcess} & 7,610 \\
+    \texttt{ProgeroidSyndromeAssociation} & 18 & \texttt{CellType}, \texttt{Tissue} & 239, 51 \\
+    \texttt{CuratorAssessment} & 771 & \texttt{Pathway} & 2,014 \\
+    \texttt{FunctionalAnnotation} & 23,242 & \texttt{ModelOrganismGene} & 5,515 \\
+    \texttt{GeneExpression} & 107,744 & \texttt{Organism} & 53 \\
+    \texttt{TissueExpression} & 37,542 & \texttt{Compound} & 1,043 \\
+    \texttt{PathwayParticipation} & 6,990 & \texttt{DiseaseType} & 370 \\
+    \texttt{OrthologyPrediction} & 6,257 & \texttt{AgeingHallmark} & 12 \\
+    \texttt{Dataset}, \texttt{Ontology}, \texttt{Organization} & 12, 5, 9 & & \\
+    \texttt{Study}, \texttt{Population} & 7,912, 79 & & \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Validation}
 
-An OWL reasoner works under the open-world assumption: a relator with no dataset
+An OWL reasoner works under the open-world assumption: a fact with no dataset
 does not make the ontology inconsistent, because the reasoner assumes the dataset
 exists somewhere. We therefore added a closed-world check that reads the restrictions
 of the exported model and counts, for every individual, the values of the restricted
 property. The check skips the 12 restrictions that involve the molecular events,
-which are not instantiated (Section~\ref{sec:disc}, M8). The other 95 restrictions
+which are not instantiated (Section~\ref{sec:disc}, M8). The other 93 restrictions
 hold, and so do the domains, ranges and disjointness axioms of the 113 properties. The
 check caught one modelling error during the extensions: Open Genes lists some
 experiments under two genes, which violated an earlier upper bound of one on
 \texttt{targetsGene}. Injecting a relator without attributes, a gene with two HGNC
 identifiers and an individual typed as both gene and variant makes the check report
-each violation. Under HermiT, run through ROBOT, the model together with gUFO is
+each violation.
+%% TODO(autores): o HermiT abaixo foi rodado antes do merge de 2026-12-02 (Study evento,
+%% Population collective, CellType/DiseaseType types, AgeingEvidence category com kinds, Splicing evento).
+%% Rodar de novo (ROBOT ou Protégé) no modelo atual antes de submeter.
+Under HermiT, run through ROBOT, the model together with gUFO is
 consistent and has no unsatisfiable classes. So is the closed subset around each of six
 genes (APOE, FOXO3, TP53, SIRT1, IGF1R and APP, the last chosen for its 8 isoforms and 15
 chains): the gene, its transcripts, isoforms and chains, all individuals that point at
@@ -804,7 +842,7 @@ which cell type the process occurs. It reaches 72 CL types but only 44 of the 12
 genes; the most frequent is \emph{endothelial cell of umbilical vein} (11 genes), a
 common experimental system, followed by \emph{microglial cell} (8). The expression
 route goes through the HPA:
-\texttt{Cell $\leftarrow$ GeneExpression $\rightarrow$ Gene $\leftarrow$ \dots{}
+\texttt{CellType $\leftarrow$ GeneExpression $\rightarrow$ Gene $\leftarrow$ \dots{}
 $\leftarrow$ GeneProduct $\leftarrow$ FunctionalAnnotation $\rightarrow$
 BiologicalProcess}, where the dots stand for the molecular chain. For the 36 CQ2 genes in DNA repair (any evidence), the cell types
 with most genes above 100~nCPM are granulocyte--monocyte progenitors (14), erythroid
@@ -824,7 +862,7 @@ common.
 
 \begin{table}
   \caption{Entities shared by pairs of sources (CQ5). A gene belongs to a source when
-    a relator of that source mediates it (for GWAS, also through a located variant;
+    a fact of that source refers to it (for GWAS, also through a located variant;
     for GO annotations, through the transcript, isoform or chain).}
   \label{tab:shared}
   \begin{tabular}{llr}
@@ -993,8 +1031,9 @@ now the processed form that the GAF names is kept.
 \paragraph{Modelling compromises.}
 Eight choices should be read as limitations.
 (M1) GO, CL, Reactome and Uberon terms, taxa, diseases and hallmarks are individuals.
-In UFO a process is an event and a cell type is a type; we flattened them so that
-relators can point at them. Genes, transcripts, isoforms and chains are also sequence
+In UFO a process is an event; we flattened it so that relators can point at it. CL
+terms, by contrast, are modelled as what they are: instances of the high-order type
+\texttt{CellType}. Genes, transcripts, isoforms and chains are also sequence
 types treated as individuals: ``the transcript ENST00000252486'' stands for all
 molecules with that structure.
 (M3) ``Longevity'' covers different traits. The participant's own lifespan
@@ -1033,10 +1072,8 @@ GWAS, and as a candidate-gene association otherwise. A candidate-gene analysis i
 GWAS article is therefore counted as genome-wide.
 The numbering follows the project documentation, where M2, the abbreviation ``a gene
 takes part in a process'', was resolved first by a direct link between gene products
-and genes and then by the molecular chain of Figure~\ref{fig:molecular}. In the
-research module, populations and studies are kinds: a population would be a
-collective, but without persons in scope it would have no members, and a study would
-be an event.
+and genes and then by the molecular chain of Figure~\ref{fig:molecular}. Throughout, the ontology describes the domain, not the gaps in the data: persons and
+individual cells exist and are modelled, even though no source lists them (open world).
 
 \paragraph{Data issues the model exposed.}
 LongevityMap does not say which variant belongs to which gene in its 66 multi-gene
@@ -1063,8 +1100,8 @@ restrictions would be a more standard way to do this.
 
 We built a UFO-grounded reference ontology for the genetics of human longevity in
 which each fact carries its source, populated it from sixteen resources and four
-services, and answered fourteen competency questions with SPARQL. Treating facts as
-relators made provenance explicit and made cross-source questions such as CQ5
+services, and answered fourteen competency questions with SPARQL. Linking every fact
+to its dataset made provenance explicit and made cross-source questions such as CQ5
 ordinary queries. The extensions placed the genes in the context of the hallmarks of
 ageing, of experiments in model organisms and of pathways, tissues, diseases and
 senescence. Two revisions came from reviewing the first version of the model: ageing

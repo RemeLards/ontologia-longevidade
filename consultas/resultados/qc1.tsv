@@ -1,23 +1,23 @@
 type	label	path	associations	sources	minPValue	soTypes
-Gene	APOE	via variant	42	GWAS Catalog, LongevityMap		
+Gene	APOE	via variant	46	GWAS Catalog, LongevityMap	0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001	
+Gene	APOE	direct	24	LongevityMap		
 Gene	TP53	direct	22	LongevityMap		
-Gene	APOE	direct	20	LongevityMap		
-Gene	CDKN2B-AS1	via variant	16	GWAS Catalog, LongevityMap		
+Gene	CDKN2B-AS1	via variant	16	GWAS Catalog, LongevityMap	0.00000000000000000001	
 Gene	ACE	via variant	12	LongevityMap		
 Gene	ACE	direct	12	LongevityMap		
 Gene	LPA	via variant	11	GWAS Catalog	0.000000000000000000000000000004	
-Gene	TOMM40	via variant	9	LongevityMap, GWAS Catalog		
+Gene	TOMM40	via variant	9	LongevityMap, GWAS Catalog	0.00000000000000003	
 Gene	ATXN2	via variant	8	GWAS Catalog	0.00000000000003	
 Gene	FOXO3	direct	8	LongevityMap		
-Gene	IL6	via variant	8	GWAS Catalog, LongevityMap		
-Gene	APOC1	via variant	7	GWAS Catalog, LongevityMap		
+Gene	IL6	via variant	8	GWAS Catalog, LongevityMap	0.000000002	
+Gene	APOC1	via variant	7	GWAS Catalog, LongevityMap	0.000000000000000000000000000000000003	
 Gene	FOXO3	via variant	7	LongevityMap		
 Gene	TOMM40	direct	7	LongevityMap		
 Gene	FURIN	via variant	5	GWAS Catalog	0.0000000001	
 Gene	HSPA1A	direct	5	LongevityMap		
 Gene	IL6	direct	5	LongevityMap		
-Gene	PON1	via variant	5	LongevityMap		
 Gene	PON1	direct	5	LongevityMap		
+Gene	PON1	via variant	5	LongevityMap		
 Gene	TP53	via variant	5	LongevityMap		
 Gene	AKT1	direct	4	LongevityMap		
 Gene	APOC1	direct	4	LongevityMap		
@@ -34,14 +34,14 @@ Gene	IL10	direct	4	LongevityMap
 Gene	KL	direct	4	LongevityMap		
 Gene	KL	via variant	4	LongevityMap		
 Gene	SEMA6D	via variant	4	GWAS Catalog	0.00000001	
-Gene	UBE4B	via variant	4	LongevityMap		
-Gene	UBE4B	direct	4	LongevityMap		
-Gene	WRN	via variant	4	GWAS Catalog, LongevityMap		
+Gene	WRN	via variant	4	GWAS Catalog, LongevityMap	0.00000006	
 Gene	YLPM1	via variant	4	GWAS Catalog	0.00000002	
+Gene	ADA	via variant	3	LongevityMap		
+Gene	ADA	direct	3	LongevityMap		
 Gene	ADIPOQ	via variant	3	LongevityMap		
 Gene	ADIPOQ	direct	3	LongevityMap		
 Gene	APOC3	via variant	3	LongevityMap		
-Gene	CDH4	via variant	3	GWAS Catalog, LongevityMap		
+Gene	CDH4	via variant	3	GWAS Catalog, LongevityMap	0.000001	
 Gene	CETP	via variant	3	LongevityMap		
 Gene	CHRNA3	via variant	3	GWAS Catalog	0.0000000000000000000000000000002	
 Gene	CHRNA5	via variant	3	GWAS Catalog	0.00000000000006	
@@ -51,48 +51,44 @@ Gene	HSPA1A	via variant	3	LongevityMap
 Gene	HSPA1B	direct	3	LongevityMap		
 Gene	HSPA1L	via variant	3	LongevityMap		
 Gene	HTT	via variant	3	GWAS Catalog	0.000000006	
-Gene	IGF2R	via variant	3	GWAS Catalog, LongevityMap		
+Gene	IGF2R	via variant	3	GWAS Catalog, LongevityMap	0.000000000007	
 Gene	KCNK3	via variant	3	GWAS Catalog	0.000000006	
 Gene	LDLR	via variant	3	GWAS Catalog	0.000000003	
 Gene	LINC01470	via variant	3	GWAS Catalog	0.000005	
-Gene	LINC02227	via variant	3	GWAS Catalog, LongevityMap		
-Gene	LRP1B	via variant	3	GWAS Catalog, LongevityMap		
+Gene	LINC02227	via variant	3	GWAS Catalog, LongevityMap	0.00000002	
+Gene	LRP1B	via variant	3	GWAS Catalog, LongevityMap	0.000002	
 Gene	PPARG	direct	3	LongevityMap		
 Gene	PROX2	via variant	3	GWAS Catalog	0.00000002	
 Gene	SIRT1	direct	3	LongevityMap		
 Gene	SIRT3	direct	3	LongevityMap		
 Gene	SIRT3	via variant	3	LongevityMap		
-Gene	SOD2	via variant	3	LongevityMap		
 Gene	SOD2	direct	3	LongevityMap		
+Gene	SOD2	via variant	3	LongevityMap		
 Gene	TNF	direct	3	LongevityMap		
-Gene	TOX	via variant	3	GWAS Catalog, LongevityMap		
+Gene	TOX	via variant	3	GWAS Catalog, LongevityMap	0.00000003	
 Gene	UCP3	via variant	3	LongevityMap		
 Gene	UCP3	direct	3	LongevityMap		
-Gene	ABCC4	via variant	2	GWAS Catalog, LongevityMap		
-Gene	ADA	via variant	2	LongevityMap		
-Gene	ADA	direct	2	LongevityMap		
+Gene	ABCC4	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	ADIPOQ-AS1	via variant	2	LongevityMap		
 Gene	ADRB2	via variant	2	LongevityMap		
 Gene	ADRB2	direct	2	LongevityMap		
 Gene	AKT1	via variant	2	LongevityMap		
 Gene	APOB	direct	2	LongevityMap		
-Gene	ASIC2	via variant	2	GWAS Catalog, LongevityMap		
+Gene	ASIC2	via variant	2	GWAS Catalog, LongevityMap	0.000006	
 Gene	ATM	via variant	2	LongevityMap		
 Gene	ATM	direct	2	LongevityMap		
 Gene	ATXN2-AS	via variant	2	GWAS Catalog	0.000000000001	
 Gene	BEND3	via variant	2	GWAS Catalog	0.00000004	
 Gene	BET1L	via variant	2	GWAS Catalog	0.000000006	
-Gene	CAMK4	via variant	2	GWAS Catalog, LongevityMap		
-Gene	CARS1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	CAMK4	via variant	2	GWAS Catalog, LongevityMap	0.000002	
+Gene	CARS1	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	CCDC171	via variant	2	GWAS Catalog	0.000003	
 Gene	CEP89	via variant	2	GWAS Catalog	0.0000004	
-Gene	CHLSN	via variant	2	GWAS Catalog, LongevityMap		
+Gene	CHLSN	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	CHRNA4	via variant	2	GWAS Catalog	0.00000002	
 Gene	CHRNB4	via variant	2	GWAS Catalog	0.000000002	
 Gene	CSMD1	via variant	2	GWAS Catalog	0.000003	
-Gene	DBT	direct	2	LongevityMap		
 Gene	DFFB	via variant	2	GWAS Catalog	0.000002	
-Gene	DLD	direct	2	LongevityMap		
 Gene	FOXO1	via variant	2	LongevityMap		
 Gene	HFE	via variant	2	LongevityMap		
 Gene	HFE	direct	2	LongevityMap		
@@ -106,50 +102,50 @@ Gene	INS	direct	2	LongevityMap
 Gene	IREB2	via variant	2	GWAS Catalog	0.00000000000000000000001	
 Gene	IRS2	via variant	2	LongevityMap		
 Gene	IRS2	direct	2	LongevityMap		
-Gene	LINC00299	via variant	2	GWAS Catalog, LongevityMap		
+Gene	LINC00299	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	LMNA	via variant	2	LongevityMap		
 Gene	LMNA	direct	2	LongevityMap		
 Gene	MAD1L1	via variant	2	GWAS Catalog	0.000001	
 Gene	MAGI3	via variant	2	GWAS Catalog	0.000000002	
 Gene	MARK4	via variant	2	GWAS Catalog	0.000000009	
 Gene	MC2R	via variant	2	GWAS Catalog	0.00000002	
-Gene	MLH1	direct	2	LongevityMap		
 Gene	MLH1	via variant	2	LongevityMap		
+Gene	MLH1	direct	2	LongevityMap		
 Gene	MSANTD1	via variant	2	GWAS Catalog	0.0000006	
 Gene	MYL2	via variant	2	GWAS Catalog	0.00000000002	
-Gene	MYT1L	via variant	2	GWAS Catalog, LongevityMap		
-Gene	NCAM2	via variant	2	GWAS Catalog, LongevityMap		
+Gene	MYT1L	via variant	2	GWAS Catalog, LongevityMap	0.000005	
+Gene	NCAM2	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	NR3C1	direct	2	LongevityMap		
 Gene	NR3C1	via variant	2	LongevityMap		
 Gene	NRDE2	via variant	2	GWAS Catalog	0.000000002	
 Gene	NRP1	via variant	2	GWAS Catalog	0.0000007	
 Gene	NRXN1	via variant	2	GWAS Catalog	0.000001	
-Gene	PGPEP1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	PGPEP1	via variant	2	GWAS Catalog, LongevityMap	0.0000009	
 Gene	POU5F1	via variant	2	GWAS Catalog	0.0000000002	
 Gene	PSORS1C3	via variant	2	GWAS Catalog	0.0000000002	
 Gene	RABGAP1L	via variant	2	GWAS Catalog	0.00000002	
-Gene	RARB	via variant	2	GWAS Catalog, LongevityMap		
-Gene	RYR3	via variant	2	GWAS Catalog, LongevityMap		
+Gene	RARB	via variant	2	GWAS Catalog, LongevityMap	0.000001	
+Gene	RYR3	via variant	2	GWAS Catalog, LongevityMap	0.000006	
 Gene	SERPINE1	direct	2	LongevityMap		
 Gene	SGK1	direct	2	LongevityMap		
 Gene	SIRT1	via variant	2	LongevityMap		
 Gene	SLC22A3	via variant	2	GWAS Catalog	0.000000000004	
 Gene	SNX29	via variant	2	GWAS Catalog	0.000006	
-Gene	SORCS1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	SORCS1	via variant	2	GWAS Catalog, LongevityMap	0.000005	
 Gene	STEAP1B	via variant	2	LongevityMap		
-Gene	STK24	via variant	2	GWAS Catalog, LongevityMap		
-Gene	SVEP1	via variant	2	GWAS Catalog, LongevityMap		
+Gene	STK24	via variant	2	GWAS Catalog, LongevityMap	0.000001	
+Gene	SVEP1	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	TCF7L2	via variant	2	GWAS Catalog	0.000000000000000000000000000004	
 Gene	TERT	direct	2	LongevityMap		
-Gene	TGFA	via variant	2	GWAS Catalog, LongevityMap		
+Gene	TGFA	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	TH	direct	2	LongevityMap		
 Gene	TNF	via variant	2	LongevityMap		
 Gene	TXNRD1	direct	2	LongevityMap		
 Gene	TXNRD1	via variant	2	LongevityMap		
 Gene	UBE2H-DT	via variant	2	GWAS Catalog	0.0000004	
-Gene	UCP2	direct	2	LongevityMap		
 Gene	UCP2	via variant	2	LongevityMap		
-Gene	WDR87BP	via variant	2	GWAS Catalog, LongevityMap		
+Gene	UCP2	direct	2	LongevityMap		
+Gene	WDR87BP	via variant	2	GWAS Catalog, LongevityMap	0.000001	
 Gene	WRN	direct	2	LongevityMap		
 Gene	XDH	via variant	2	LongevityMap		
 Gene	XDH	direct	2	LongevityMap		
@@ -159,12 +155,10 @@ Gene	ZW10	via variant	2	GWAS Catalog	0.0000000004
 Gene	ABCC4	direct	1	LongevityMap		
 Gene	ABCC8	via variant	1	GWAS Catalog	0.000007	
 Gene	ABI2	via variant	1	GWAS Catalog	0.000002	
-Gene	ADA2	via variant	1	LongevityMap		
-Gene	ADA2	direct	1	LongevityMap		
 Gene	ADAMTSL1	via variant	1	LongevityMap		
 Gene	ADAMTSL1	direct	1	LongevityMap		
-Gene	ADARB1	via variant	1	LongevityMap		
 Gene	ADARB1	direct	1	LongevityMap		
+Gene	ADARB1	via variant	1	LongevityMap		
 Gene	ADARB2	via variant	1	LongevityMap		
 Gene	ADARB2	direct	1	LongevityMap		
 Gene	ADGRB2	via variant	1	GWAS Catalog	0.000005	
@@ -177,8 +171,8 @@ Gene	AGER	via variant	1	LongevityMap
 Gene	AGT	via variant	1	LongevityMap		
 Gene	AGT	direct	1	LongevityMap		
 Gene	AGTR1	direct	1	LongevityMap		
-Gene	AIF1	via variant	1	LongevityMap		
 Gene	AIF1	direct	1	LongevityMap		
+Gene	AIF1	via variant	1	LongevityMap		
 Gene	AKAP10	direct	1	LongevityMap		
 Gene	AKAP19	via variant	1	LongevityMap		
 Gene	AKR1B15	via variant	1	GWAS Catalog	0.000001	
@@ -187,8 +181,8 @@ Gene	AKT1S1	direct	1	LongevityMap
 Gene	AKT3	direct	1	LongevityMap		
 Gene	ALKBH8	via variant	1	GWAS Catalog	0.000007	
 Gene	AMACR	via variant	1	GWAS Catalog	0.0000001	
-Gene	ANGEL1	via variant	1	LongevityMap		
 Gene	ANGEL1	direct	1	LongevityMap		
+Gene	ANGEL1	via variant	1	LongevityMap		
 Gene	ANGPTL5	via variant	1	LongevityMap		
 Gene	ANK2	via variant	1	GWAS Catalog	0.000008	
 Gene	ANKRD20A9P	via variant	1	GWAS Catalog	0.00000004	
@@ -197,12 +191,12 @@ Gene	AOPEP	via variant	1	LongevityMap
 Gene	AOPEP	direct	1	LongevityMap		
 Gene	AP5Z1	via variant	1	GWAS Catalog	0.00000003	
 Gene	APBA2	via variant	1	GWAS Catalog	0.00000001	
-Gene	APBB2	direct	1	LongevityMap		
 Gene	APBB2	via variant	1	LongevityMap		
-Gene	APOA1	direct	1	LongevityMap		
+Gene	APBB2	direct	1	LongevityMap		
 Gene	APOA1	via variant	1	LongevityMap		
-Gene	APOA4	direct	1	LongevityMap		
+Gene	APOA1	direct	1	LongevityMap		
 Gene	APOA4	via variant	1	LongevityMap		
+Gene	APOA4	direct	1	LongevityMap		
 Gene	ARHGAP42	via variant	1	GWAS Catalog	0.000009	
 Gene	ARPP21	via variant	1	GWAS Catalog	0.000004	
 Gene	ASIC2	direct	1	LongevityMap		
@@ -229,18 +223,18 @@ Gene	BSN	via variant	1	GWAS Catalog	0.0000006
 Gene	BSN-AS1	via variant	1	GWAS Catalog	0.0000006	
 Gene	BTBD19	via variant	1	LongevityMap		
 Gene	BTBD19	direct	1	LongevityMap		
-Gene	BTBD9	via variant	1	LongevityMap		
 Gene	BTBD9	direct	1	LongevityMap		
-Gene	BTG3	via variant	1	LongevityMap		
+Gene	BTBD9	via variant	1	LongevityMap		
 Gene	BTG3	direct	1	LongevityMap		
+Gene	BTG3	via variant	1	LongevityMap		
 Gene	BTNL2	direct	1	LongevityMap		
 Gene	C1QTNF3-AMACR	via variant	1	GWAS Catalog	0.0000001	
 Gene	C1QTNF7-AS1	via variant	1	GWAS Catalog	0.0000004	
-Gene	C2	direct	1	LongevityMap		
 Gene	C2	via variant	1	LongevityMap		
+Gene	C2	direct	1	LongevityMap		
 Gene	C4B-AS1	via variant	1	LongevityMap		
-Gene	CACNA1C	direct	1	LongevityMap		
 Gene	CACNA1C	via variant	1	LongevityMap		
+Gene	CACNA1C	direct	1	LongevityMap		
 Gene	CADM1	via variant	1	LongevityMap		
 Gene	CADM1	direct	1	LongevityMap		
 Gene	CADM2	via variant	1	GWAS Catalog	0.0000009	
@@ -250,28 +244,28 @@ Gene	CAMTA1	via variant	1	LongevityMap
 Gene	CARD14	via variant	1	LongevityMap		
 Gene	CARS1	direct	1	LongevityMap		
 Gene	CASC15	via variant	1	GWAS Catalog	0.0000003	
-Gene	CASP5	direct	1	LongevityMap		
 Gene	CASP5	via variant	1	LongevityMap		
+Gene	CASP5	direct	1	LongevityMap		
 Gene	CASP8	via variant	1	GWAS Catalog	0.00000002	
 Gene	CAST	via variant	1	LongevityMap		
 Gene	CCDC85A	via variant	1	LongevityMap		
 Gene	CCDC85A	direct	1	LongevityMap		
 Gene	CCDC88C	direct	1	LongevityMap		
 Gene	CCDC88C	via variant	1	LongevityMap		
-Gene	CCL5	direct	1	LongevityMap		
 Gene	CCL5	via variant	1	LongevityMap		
+Gene	CCL5	direct	1	LongevityMap		
 Gene	CD226	via variant	1	GWAS Catalog	0.000005	
 Gene	CD46	via variant	1	GWAS Catalog	0.000002	
 Gene	CDH1	via variant	1	GWAS Catalog	0.000007	
 Gene	CDH4	direct	1	LongevityMap		
-Gene	CDK14	via variant	1	LongevityMap		
 Gene	CDK14	direct	1	LongevityMap		
+Gene	CDK14	via variant	1	LongevityMap		
 Gene	CDK6	via variant	1	LongevityMap		
 Gene	CDK6	direct	1	LongevityMap		
 Gene	CDKN1A	via variant	1	LongevityMap		
 Gene	CDKN1A	direct	1	LongevityMap		
-Gene	CDKN2B	direct	1	LongevityMap		
 Gene	CDKN2B	via variant	1	LongevityMap		
+Gene	CDKN2B	direct	1	LongevityMap		
 Gene	CDKN2B-AS1	direct	1	LongevityMap		
 Gene	CDKN2C	direct	1	LongevityMap		
 Gene	CEACAM16-AS1	via variant	1	LongevityMap		
@@ -288,8 +282,8 @@ Gene	CGNL1	direct	1	LongevityMap
 Gene	CHIT1	direct	1	LongevityMap		
 Gene	CHLSN	direct	1	LongevityMap		
 Gene	CHN2	via variant	1	GWAS Catalog	0.00001	
-Gene	CHST11	via variant	1	LongevityMap		
 Gene	CHST11	direct	1	LongevityMap		
+Gene	CHST11	via variant	1	LongevityMap		
 Gene	CLSTN2	via variant	1	LongevityMap		
 Gene	CLSTN2	direct	1	LongevityMap		
 Gene	CLYBL	direct	1	LongevityMap		
@@ -304,14 +298,14 @@ Gene	CPB2	direct	1	LongevityMap
 Gene	CPB2	via variant	1	LongevityMap		
 Gene	CRYBG1	via variant	1	GWAS Catalog	0.000001	
 Gene	CSE1L	via variant	1	GWAS Catalog	0.0000002	
-Gene	CSF1R	via variant	1	LongevityMap		
 Gene	CSF1R	direct	1	LongevityMap		
-Gene	CSMD3	direct	1	LongevityMap		
+Gene	CSF1R	via variant	1	LongevityMap		
 Gene	CSMD3	via variant	1	LongevityMap		
+Gene	CSMD3	direct	1	LongevityMap		
 Gene	CSRNP3	via variant	1	GWAS Catalog	0.000009	
 Gene	CSRP3-AS1	via variant	1	GWAS Catalog	0.000001	
-Gene	CTNNA2	direct	1	LongevityMap		
 Gene	CTNNA2	via variant	1	LongevityMap		
+Gene	CTNNA2	direct	1	LongevityMap		
 Gene	CTNNA3	direct	1	LongevityMap		
 Gene	CTNNA3	via variant	1	LongevityMap		
 Gene	CTNND2	via variant	1	LongevityMap		
@@ -325,8 +319,8 @@ Gene	CYP1B1	direct	1	LongevityMap
 Gene	CYP51A1	via variant	1	GWAS Catalog	0.00000002	
 Gene	DCC	via variant	1	GWAS Catalog	0.000009	
 Gene	DCLRE1B	via variant	1	GWAS Catalog	0.000006	
-Gene	DCPS	direct	1	LongevityMap		
 Gene	DCPS	via variant	1	LongevityMap		
+Gene	DCPS	direct	1	LongevityMap		
 Gene	DDX27	via variant	1	GWAS Catalog	0.0000004	
 Gene	DEF8	via variant	1	GWAS Catalog	0.000000000007	
 Gene	DELEC1	via variant	1	LongevityMap		
@@ -339,24 +333,24 @@ Gene	DNAAF9	via variant	1	LongevityMap
 Gene	DNAAF9	direct	1	LongevityMap		
 Gene	DOCK2	via variant	1	LongevityMap		
 Gene	DOCK2	direct	1	LongevityMap		
-Gene	DOCK8	direct	1	LongevityMap		
 Gene	DOCK8	via variant	1	LongevityMap		
+Gene	DOCK8	direct	1	LongevityMap		
 Gene	DPEP1	via variant	1	GWAS Catalog	0.0000002	
 Gene	DRD4	direct	1	LongevityMap		
 Gene	DRD4	via variant	1	LongevityMap		
-Gene	DSG1-AS1	via variant	1	LongevityMap		
 Gene	DSG1-AS1	direct	1	LongevityMap		
+Gene	DSG1-AS1	via variant	1	LongevityMap		
 Gene	DYRK1A	via variant	1	GWAS Catalog	0.000005	
-Gene	DZIP3	direct	1	LongevityMap		
 Gene	DZIP3	via variant	1	LongevityMap		
-Gene	EBF3	direct	1	LongevityMap		
+Gene	DZIP3	direct	1	LongevityMap		
 Gene	EBF3	via variant	1	LongevityMap		
+Gene	EBF3	direct	1	LongevityMap		
 Gene	EBF3-AS1	via variant	1	LongevityMap		
 Gene	ECHS1	via variant	1	GWAS Catalog	0.0000000003	
-Gene	EEF1AKMT3	direct	1	LongevityMap		
 Gene	EEF1AKMT3	via variant	1	LongevityMap		
-Gene	EGFR	via variant	1	LongevityMap		
+Gene	EEF1AKMT3	direct	1	LongevityMap		
 Gene	EGFR	direct	1	LongevityMap		
+Gene	EGFR	via variant	1	LongevityMap		
 Gene	EGFR-AS1	via variant	1	LongevityMap		
 Gene	EIF4B	direct	1	LongevityMap		
 Gene	EIF4E	direct	1	LongevityMap		
@@ -366,8 +360,8 @@ Gene	EIF4EBP1	direct	1	LongevityMap
 Gene	ENOX1	via variant	1	LongevityMap		
 Gene	ENOX1	direct	1	LongevityMap		
 Gene	EOGT-DT	via variant	1	GWAS Catalog	0.000004	
-Gene	EPB41L4B	direct	1	LongevityMap		
 Gene	EPB41L4B	via variant	1	LongevityMap		
+Gene	EPB41L4B	direct	1	LongevityMap		
 Gene	EPHB2	via variant	1	GWAS Catalog	0.000006	
 Gene	EQTN	direct	1	LongevityMap		
 Gene	EQTN	via variant	1	LongevityMap		
@@ -388,8 +382,8 @@ Gene	F7	direct	1	LongevityMap
 Gene	FAM13A	via variant	1	GWAS Catalog	0.0000002	
 Gene	FAM186B	via variant	1	GWAS Catalog	0.000007	
 Gene	FANK1	via variant	1	GWAS Catalog	0.000007	
-Gene	FAS	direct	1	LongevityMap		
 Gene	FAS	via variant	1	LongevityMap		
+Gene	FAS	direct	1	LongevityMap		
 Gene	FASTKD2	via variant	1	GWAS Catalog	0.000002	
 Gene	FBRSL1	via variant	1	GWAS Catalog	0.000006	
 Gene	FGD6	via variant	1	GWAS Catalog	0.000000008	
@@ -410,8 +404,8 @@ Gene	GBA3	via variant	1	LongevityMap
 Gene	GBA3	direct	1	LongevityMap		
 Gene	GBP6	via variant	1	GWAS Catalog	0.000009	
 Gene	GH1	direct	1	LongevityMap		
-Gene	GHRHR	direct	1	LongevityMap		
 Gene	GHRHR	via variant	1	LongevityMap		
+Gene	GHRHR	direct	1	LongevityMap		
 Gene	GHRL	via variant	1	LongevityMap		
 Gene	GHRL	direct	1	LongevityMap		
 Gene	GHRLOS	via variant	1	LongevityMap		
@@ -426,8 +420,8 @@ Gene	GRHL2	via variant	1	GWAS Catalog	0.000009
 Gene	GSG1L	via variant	1	LongevityMap		
 Gene	GSG1L	direct	1	LongevityMap		
 Gene	GSR	direct	1	LongevityMap		
-Gene	GSTZ1	via variant	1	LongevityMap		
 Gene	GSTZ1	direct	1	LongevityMap		
+Gene	GSTZ1	via variant	1	LongevityMap		
 Gene	GUCY1A2	via variant	1	GWAS Catalog	0.000006	
 Gene	H2AX	direct	1	LongevityMap		
 Gene	H2BC5	via variant	1	GWAS Catalog	0.0000007	
@@ -438,15 +432,15 @@ Gene	HLA-B	via variant	1	GWAS Catalog	0.000006
 Gene	HLA-DQA1	via variant	1	LongevityMap		
 Gene	HLA-DQB1	direct	1	LongevityMap		
 Gene	HLA-DQB1	via variant	1	LongevityMap		
-Gene	HMOX1	direct	1	LongevityMap		
 Gene	HMOX1	via variant	1	LongevityMap		
+Gene	HMOX1	direct	1	LongevityMap		
 Gene	HORMAD2	via variant	1	GWAS Catalog	0.000002	
 Gene	HP	direct	1	LongevityMap		
-Gene	HPCAL1	via variant	1	LongevityMap		
 Gene	HPCAL1	direct	1	LongevityMap		
+Gene	HPCAL1	via variant	1	LongevityMap		
 Gene	HRAS	direct	1	LongevityMap		
-Gene	HS3ST3B1	direct	1	LongevityMap		
 Gene	HS3ST3B1	via variant	1	LongevityMap		
+Gene	HS3ST3B1	direct	1	LongevityMap		
 Gene	HS6ST3	via variant	1	GWAS Catalog	0.0000004	
 Gene	HSD17B12	via variant	1	GWAS Catalog	0.000000004	
 Gene	HSPA14	via variant	1	LongevityMap		
@@ -459,8 +453,8 @@ Gene	IGF2BP1	via variant	1	GWAS Catalog	0.000006
 Gene	IGF2R	direct	1	LongevityMap		
 Gene	IL12A	direct	1	LongevityMap		
 Gene	IL12A-AS1	via variant	1	LongevityMap		
-Gene	IL18	via variant	1	LongevityMap		
 Gene	IL18	direct	1	LongevityMap		
+Gene	IL18	via variant	1	LongevityMap		
 Gene	IL6R	via variant	1	GWAS Catalog	0.000002	
 Gene	IMMP2L	via variant	1	GWAS Catalog	0.000006	
 Gene	ING2-DT	via variant	1	LongevityMap		
@@ -477,19 +471,19 @@ Gene	JAZF1	via variant	1	GWAS Catalog	0.000004
 Gene	JCAD	via variant	1	GWAS Catalog	0.000004	
 Gene	KALRN	via variant	1	GWAS Catalog	0.0000008	
 Gene	KAZN	via variant	1	GWAS Catalog	0.000004	
-Gene	KCTD1	via variant	1	LongevityMap		
 Gene	KCTD1	direct	1	LongevityMap		
-Gene	KIF13B	direct	1	LongevityMap		
+Gene	KCTD1	via variant	1	LongevityMap		
 Gene	KIF13B	via variant	1	LongevityMap		
+Gene	KIF13B	direct	1	LongevityMap		
 Gene	KIF21B	via variant	1	GWAS Catalog	0.000003	
-Gene	KLRF1	direct	1	LongevityMap		
 Gene	KLRF1	via variant	1	LongevityMap		
+Gene	KLRF1	direct	1	LongevityMap		
 Gene	KSR2	via variant	1	GWAS Catalog	0.000008	
 Gene	LAMB2	via variant	1	GWAS Catalog	0.000007	
 Gene	LAMTOR2	direct	1	LongevityMap		
 Gene	LAMTOR3	direct	1	LongevityMap		
-Gene	LARGE1	direct	1	LongevityMap		
 Gene	LARGE1	via variant	1	LongevityMap		
+Gene	LARGE1	direct	1	LongevityMap		
 Gene	LDLRAD4	via variant	1	GWAS Catalog	0.0000009	
 Gene	LEFTY1	via variant	1	GWAS Catalog	0.000003	
 Gene	LGI2	via variant	1	GWAS Catalog	0.000008	
@@ -503,13 +497,13 @@ Gene	LINC00865	via variant	1	GWAS Catalog	0.00000003
 Gene	LINC00881	via variant	1	GWAS Catalog	0.000007	
 Gene	LINC00970	via variant	1	GWAS Catalog	0.000007	
 Gene	LINC01091	via variant	1	LongevityMap		
-Gene	LINC01182	via variant	1	LongevityMap		
 Gene	LINC01182	direct	1	LongevityMap		
-Gene	LINC01234	direct	1	LongevityMap		
+Gene	LINC01182	via variant	1	LongevityMap		
 Gene	LINC01234	via variant	1	LongevityMap		
+Gene	LINC01234	direct	1	LongevityMap		
 Gene	LINC01237	direct	1	LongevityMap		
-Gene	LINC01250	direct	1	LongevityMap		
 Gene	LINC01250	via variant	1	LongevityMap		
+Gene	LINC01250	direct	1	LongevityMap		
 Gene	LINC01258	via variant	1	LongevityMap		
 Gene	LINC01258	direct	1	LongevityMap		
 Gene	LINC01331	via variant	1	LongevityMap		
@@ -531,8 +525,8 @@ Gene	LINC02300	via variant	1	GWAS Catalog	0.000001
 Gene	LINC02360	via variant	1	LongevityMap		
 Gene	LINC02391	direct	1	LongevityMap		
 Gene	LINC02391	via variant	1	LongevityMap		
-Gene	LINC02463	direct	1	LongevityMap		
 Gene	LINC02463	via variant	1	LongevityMap		
+Gene	LINC02463	direct	1	LongevityMap		
 Gene	LINC02511	via variant	1	GWAS Catalog	0.000005	
 Gene	LINC02513	via variant	1	GWAS Catalog	0.00000004	
 Gene	LINC02516	via variant	1	GWAS Catalog	0.000009	
@@ -560,36 +554,36 @@ Gene	LRP1B	direct	1	LongevityMap
 Gene	LRRC4C	via variant	1	GWAS Catalog	0.000001	
 Gene	LRRFIP1	via variant	1	GWAS Catalog	0.0000002	
 Gene	LSM3	via variant	1	GWAS Catalog	0.000003	
-Gene	LY6G6F	direct	1	LongevityMap		
 Gene	LY6G6F	via variant	1	LongevityMap		
+Gene	LY6G6F	direct	1	LongevityMap		
 Gene	LY86	via variant	1	LongevityMap		
 Gene	LY86	direct	1	LongevityMap		
 Gene	LY86-AS1	via variant	1	LongevityMap		
-Gene	LYN	via variant	1	LongevityMap		
 Gene	LYN	direct	1	LongevityMap		
-Gene	LYPLAL1	direct	1	LongevityMap		
+Gene	LYN	via variant	1	LongevityMap		
 Gene	LYPLAL1	via variant	1	LongevityMap		
+Gene	LYPLAL1	direct	1	LongevityMap		
 Gene	MACC1-OT1	via variant	1	LongevityMap		
 Gene	MAP3K20	via variant	1	GWAS Catalog	0.000001	
 Gene	MAP3K20-AS1	via variant	1	GWAS Catalog	0.000001	
 Gene	MAP3K7	direct	1	LongevityMap		
 Gene	MAP3K7	via variant	1	LongevityMap		
-Gene	MAPKAP1	direct	1	LongevityMap		
 Gene	MAPKAP1	via variant	1	GWAS Catalog	0.000003	
+Gene	MAPKAP1	direct	1	LongevityMap		
 Gene	MATN4	via variant	1	GWAS Catalog	0.000006	
 Gene	MEF2C	via variant	1	GWAS Catalog	0.000008	
 Gene	MEF2C-AS2	via variant	1	GWAS Catalog	0.000008	
 Gene	MEFV	via variant	1	LongevityMap		
 Gene	MEFV	direct	1	LongevityMap		
-Gene	METTL1	direct	1	LongevityMap		
 Gene	METTL1	via variant	1	LongevityMap		
+Gene	METTL1	direct	1	LongevityMap		
 Gene	MFRP	via variant	1	GWAS Catalog	0.0000000000000002	
 Gene	MGST3	via variant	1	GWAS Catalog	0.000004	
 Gene	MINDY2-DT	via variant	1	GWAS Catalog	0.000002	
 Gene	MIR1915HG	via variant	1	GWAS Catalog	0.000005	
 Gene	MIR4432HG	via variant	1	GWAS Catalog	0.000003	
-Gene	MIR4500HG	direct	1	LongevityMap		
 Gene	MIR4500HG	via variant	1	LongevityMap		
+Gene	MIR4500HG	direct	1	LongevityMap		
 Gene	MIR4713HG	via variant	1	LongevityMap		
 Gene	MIR670HG	via variant	1	GWAS Catalog	0.00000002	
 Gene	MLST8	direct	1	LongevityMap		
@@ -600,16 +594,16 @@ Gene	MSANTD7	via variant	1	LongevityMap
 Gene	MST1R	via variant	1	GWAS Catalog	0.0000002	
 Gene	MSTN	via variant	1	LongevityMap		
 Gene	MSTN	direct	1	LongevityMap		
-Gene	MT-ATP8	via variant	1	LongevityMap		
 Gene	MT-ATP8	direct	1	LongevityMap		
-Gene	MT-ND2	via variant	1	LongevityMap		
+Gene	MT-ATP8	via variant	1	LongevityMap		
 Gene	MT-ND2	direct	1	LongevityMap		
-Gene	MT-ND5	direct	1	LongevityMap		
+Gene	MT-ND2	via variant	1	LongevityMap		
 Gene	MT-ND5	via variant	1	LongevityMap		
+Gene	MT-ND5	direct	1	LongevityMap		
 Gene	MT1A	via variant	1	LongevityMap		
 Gene	MT1A	direct	1	LongevityMap		
-Gene	MT2A	via variant	1	LongevityMap		
 Gene	MT2A	direct	1	LongevityMap		
+Gene	MT2A	via variant	1	LongevityMap		
 Gene	MTHFD1	via variant	1	GWAS Catalog	0.0000001	
 Gene	MTOR	direct	1	LongevityMap		
 Gene	MTR	direct	1	LongevityMap		
@@ -627,13 +621,13 @@ Gene	NAV2	direct	1	LongevityMap
 Gene	NBEA	via variant	1	LongevityMap		
 Gene	NBEA	direct	1	LongevityMap		
 Gene	NCAM2	direct	1	LongevityMap		
-Gene	NDUFS1	direct	1	LongevityMap		
 Gene	NDUFS1	via variant	1	LongevityMap		
+Gene	NDUFS1	direct	1	LongevityMap		
 Gene	NEK5	via variant	1	GWAS Catalog	0.000007	
 Gene	NFIA	via variant	1	GWAS Catalog	0.000007	
 Gene	NFIA-AS2	via variant	1	GWAS Catalog	0.000007	
-Gene	NFKB1	direct	1	LongevityMap		
 Gene	NFKB1	via variant	1	LongevityMap		
+Gene	NFKB1	direct	1	LongevityMap		
 Gene	NHERF2	direct	1	LongevityMap		
 Gene	NLGN1	via variant	1	GWAS Catalog	0.000007	
 Gene	NLRC5	direct	1	LongevityMap		
@@ -642,17 +636,17 @@ Gene	NNMT	via variant	1	LongevityMap
 Gene	NOL4L	via variant	1	GWAS Catalog	0.00000004	
 Gene	NOS1	via variant	1	LongevityMap		
 Gene	NOS1	direct	1	LongevityMap		
-Gene	NR2F2-AS1	via variant	1	LongevityMap		
 Gene	NR2F2-AS1	direct	1	LongevityMap		
+Gene	NR2F2-AS1	via variant	1	LongevityMap		
 Gene	NRXN1-DT	via variant	1	GWAS Catalog	0.000003	
 Gene	NT5DC1	direct	1	LongevityMap		
 Gene	NT5DC1	via variant	1	LongevityMap		
 Gene	NTHL1	via variant	1	GWAS Catalog	0.000001	
 Gene	NXPE3	via variant	1	GWAS Catalog	0.000008	
-Gene	OBI1-AS1	direct	1	LongevityMap		
 Gene	OBI1-AS1	via variant	1	LongevityMap		
-Gene	OGDH	direct	1	LongevityMap		
+Gene	OBI1-AS1	direct	1	LongevityMap		
 Gene	OGDH	via variant	1	LongevityMap		
+Gene	OGDH	direct	1	LongevityMap		
 Gene	OR56A1	via variant	1	LongevityMap		
 Gene	OTUD7A	via variant	1	GWAS Catalog	0.000007	
 Gene	PAMR1	via variant	1	GWAS Catalog	0.000001	
@@ -673,8 +667,8 @@ Gene	PFKM	via variant	1	GWAS Catalog	0.000008
 Gene	PGGT1B	via variant	1	GWAS Catalog	0.000009	
 Gene	PGPEP1	direct	1	LongevityMap		
 Gene	PHIP	via variant	1	GWAS Catalog	0.000009	
-Gene	PHYHIP	via variant	1	LongevityMap		
 Gene	PHYHIP	direct	1	LongevityMap		
+Gene	PHYHIP	via variant	1	LongevityMap		
 Gene	PICALM	direct	1	LongevityMap		
 Gene	PIK3AP1	via variant	1	GWAS Catalog	0.000006	
 Gene	PIK3CA	direct	1	LongevityMap		
@@ -687,10 +681,10 @@ Gene	PKHD1	via variant	1	GWAS Catalog	0.000004
 Gene	PKNOX2	direct	1	LongevityMap		
 Gene	PKNOX2	via variant	1	LongevityMap		
 Gene	PLB1	via variant	1	LongevityMap		
-Gene	PLEKHA7	via variant	1	LongevityMap		
 Gene	PLEKHA7	direct	1	LongevityMap		
-Gene	PLXNA4	via variant	1	LongevityMap		
+Gene	PLEKHA7	via variant	1	LongevityMap		
 Gene	PLXNA4	direct	1	LongevityMap		
+Gene	PLXNA4	via variant	1	LongevityMap		
 Gene	PLXNB2	via variant	1	GWAS Catalog	0.000005	
 Gene	PMF1	via variant	1	GWAS Catalog	0.000001	
 Gene	PMF1-BGLAP	via variant	1	GWAS Catalog	0.000001	
@@ -709,18 +703,18 @@ Gene	PPP1R26-AS1	via variant	1	LongevityMap
 Gene	PPP1R26-AS1	direct	1	LongevityMap		
 Gene	PPP2R2B	via variant	1	LongevityMap		
 Gene	PPP2R2B	direct	1	LongevityMap		
-Gene	PPP2R2C	via variant	1	LongevityMap		
 Gene	PPP2R2C	direct	1	LongevityMap		
+Gene	PPP2R2C	via variant	1	LongevityMap		
 Gene	PRANCR	via variant	1	LongevityMap		
 Gene	PRDM16	via variant	1	GWAS Catalog	0.0000004	
-Gene	PREX1	via variant	1	LongevityMap		
 Gene	PREX1	direct	1	LongevityMap		
+Gene	PREX1	via variant	1	LongevityMap		
 Gene	PRICKLE2	via variant	1	GWAS Catalog	0.000007	
 Gene	PRIM2	via variant	1	GWAS Catalog	0.000004	
 Gene	PRKCA	direct	1	LongevityMap		
 Gene	PRKD3	via variant	1	GWAS Catalog	0.00000003	
-Gene	PRKN	direct	1	LongevityMap		
 Gene	PRKN	via variant	1	LongevityMap		
+Gene	PRKN	direct	1	LongevityMap		
 Gene	PROM1	direct	1	LongevityMap		
 Gene	PROM1	via variant	1	LongevityMap		
 Gene	PRPF40B	via variant	1	GWAS Catalog	0.000007	
@@ -734,12 +728,12 @@ Gene	PTAR1	direct	1	LongevityMap
 Gene	PTAR1	via variant	1	LongevityMap		
 Gene	PTPN11	via variant	1	GWAS Catalog	0.0000000001	
 Gene	PTPRD	via variant	1	GWAS Catalog	0.000005	
-Gene	RAD23B	direct	1	LongevityMap		
 Gene	RAD23B	via variant	1	LongevityMap		
+Gene	RAD23B	direct	1	LongevityMap		
 Gene	RAD51B	via variant	1	LongevityMap		
 Gene	RAD51B	direct	1	LongevityMap		
-Gene	RAD51D	direct	1	LongevityMap		
 Gene	RAD51D	via variant	1	LongevityMap		
+Gene	RAD51D	direct	1	LongevityMap		
 Gene	RAD52	direct	1	LongevityMap		
 Gene	RAD52	via variant	1	LongevityMap		
 Gene	RAMP1	via variant	1	GWAS Catalog	0.000007	
@@ -752,8 +746,8 @@ Gene	RBM47	via variant	1	GWAS Catalog	0.000006
 Gene	RC3H1	via variant	1	GWAS Catalog	0.00000002	
 Gene	REEP5	via variant	1	GWAS Catalog	0.000007	
 Gene	RETREG1	via variant	1	GWAS Catalog	0.000007	
-Gene	REXO6P	direct	1	LongevityMap		
 Gene	REXO6P	via variant	1	LongevityMap		
+Gene	REXO6P	direct	1	LongevityMap		
 Gene	RFX3	via variant	1	GWAS Catalog	0.0000001	
 Gene	RGS12	via variant	1	GWAS Catalog	0.0000007	
 Gene	RHEB	direct	1	LongevityMap		
@@ -765,8 +759,8 @@ Gene	RNF145	via variant	1	LongevityMap
 Gene	RNR2	direct	1	LongevityMap		
 Gene	RNR2	via variant	1	LongevityMap		
 Gene	ROBO2	via variant	1	GWAS Catalog	0.000008	
-Gene	ROCR	via variant	1	LongevityMap		
 Gene	ROCR	direct	1	LongevityMap		
+Gene	ROCR	via variant	1	LongevityMap		
 Gene	ROPN1L	via variant	1	GWAS Catalog	0.000008	
 Gene	RP1	via variant	1	GWAS Catalog	0.0000006	
 Gene	RPA3	via variant	1	GWAS Catalog	0.000003	
@@ -790,8 +784,8 @@ Gene	SCN2B	via variant	1	GWAS Catalog	0.000006
 Gene	SCP2D1-AS1	via variant	1	LongevityMap		
 Gene	SCP2D1-AS1	direct	1	LongevityMap		
 Gene	SDAD1	via variant	1	GWAS Catalog	0.000001	
-Gene	SDC4	via variant	1	LongevityMap		
 Gene	SDC4	direct	1	LongevityMap		
+Gene	SDC4	via variant	1	LongevityMap		
 Gene	SEMA3F	via variant	1	GWAS Catalog	0.000004	
 Gene	SEMA4A	direct	1	LongevityMap		
 Gene	SEMA6A	via variant	1	LongevityMap		
@@ -801,11 +795,11 @@ Gene	SERPINC1	via variant	1	GWAS Catalog	0.0000001
 Gene	SERPINE1	via variant	1	LongevityMap		
 Gene	SFI1	via variant	1	GWAS Catalog	0.000004	
 Gene	SGK3	direct	1	LongevityMap		
-Gene	SGSH	via variant	1	LongevityMap		
 Gene	SGSH	direct	1	LongevityMap		
+Gene	SGSH	via variant	1	LongevityMap		
 Gene	SH2B3	via variant	1	GWAS Catalog	0.00000004	
-Gene	SH2D4A	via variant	1	LongevityMap		
 Gene	SH2D4A	direct	1	LongevityMap		
+Gene	SH2D4A	via variant	1	LongevityMap		
 Gene	SH3BP5	via variant	1	GWAS Catalog	0.000007	
 Gene	SHROOM3	via variant	1	GWAS Catalog	0.000007	
 Gene	SIRT6	direct	1	LongevityMap		
@@ -815,20 +809,20 @@ Gene	SLC12A1	via variant	1	GWAS Catalog	0.000005
 Gene	SLC14A2	via variant	1	GWAS Catalog	0.000001	
 Gene	SLC22A1	via variant	1	GWAS Catalog	0.0000009	
 Gene	SLC22A2	via variant	1	GWAS Catalog	0.00000004	
-Gene	SLC25A21	via variant	1	LongevityMap		
 Gene	SLC25A21	direct	1	LongevityMap		
-Gene	SLC25A27	direct	1	LongevityMap		
+Gene	SLC25A21	via variant	1	LongevityMap		
 Gene	SLC25A27	via variant	1	LongevityMap		
+Gene	SLC25A27	direct	1	LongevityMap		
 Gene	SLC38A10	via variant	1	GWAS Catalog	0.000001	
 Gene	SLC39A11	via variant	1	GWAS Catalog	0.000008	
-Gene	SLC4A4	via variant	1	LongevityMap		
 Gene	SLC4A4	direct	1	LongevityMap		
+Gene	SLC4A4	via variant	1	LongevityMap		
 Gene	SLC6A4	direct	1	LongevityMap		
 Gene	SLC6A7	via variant	1	LongevityMap		
 Gene	SLC6A7	direct	1	LongevityMap		
 Gene	SMAD7	via variant	1	GWAS Catalog	0.0000002	
-Gene	SNAP25-AS1	via variant	1	LongevityMap		
 Gene	SNAP25-AS1	direct	1	LongevityMap		
+Gene	SNAP25-AS1	via variant	1	LongevityMap		
 Gene	SNPH	via variant	1	GWAS Catalog	0.000008	
 Gene	SOCS2	via variant	1	LongevityMap		
 Gene	SOCS2	direct	1	LongevityMap		
@@ -848,10 +842,10 @@ Gene	STAU1	via variant	1	GWAS Catalog	0.00000007
 Gene	STK10	via variant	1	GWAS Catalog	0.000009	
 Gene	STK24	direct	1	LongevityMap		
 Gene	STON1-GTF2A1L	via variant	1	GWAS Catalog	0.000001	
-Gene	SULT1A1	direct	1	LongevityMap		
 Gene	SULT1A1	via variant	1	LongevityMap		
-Gene	SUMF1	via variant	1	LongevityMap		
+Gene	SULT1A1	direct	1	LongevityMap		
 Gene	SUMF1	direct	1	LongevityMap		
+Gene	SUMF1	via variant	1	LongevityMap		
 Gene	SUSD1	via variant	1	GWAS Catalog	0.000008	
 Gene	SUV39H2-DT	via variant	1	LongevityMap		
 Gene	SVEP1	direct	1	LongevityMap		
@@ -861,8 +855,8 @@ Gene	SYT13	direct	1	LongevityMap
 Gene	SYT13	via variant	1	LongevityMap		
 Gene	SYT16	via variant	1	GWAS Catalog	0.000009	
 Gene	TAFA1	via variant	1	GWAS Catalog	0.000003	
-Gene	TAFA5	direct	1	LongevityMap		
 Gene	TAFA5	via variant	1	LongevityMap		
+Gene	TAFA5	direct	1	LongevityMap		
 Gene	TANGO6	via variant	1	GWAS Catalog	0.000003	
 Gene	TAP2	via variant	1	GWAS Catalog	0.000007	
 Gene	TAS2R16	direct	1	LongevityMap		
@@ -876,8 +870,8 @@ Gene	TCP11L2	via variant	1	GWAS Catalog	0.000004
 Gene	TDRD6-AS1	via variant	1	LongevityMap		
 Gene	TENM4	direct	1	LongevityMap		
 Gene	TENM4	via variant	1	LongevityMap		
-Gene	TENT4B	direct	1	LongevityMap		
 Gene	TENT4B	via variant	1	LongevityMap		
+Gene	TENT4B	direct	1	LongevityMap		
 Gene	TERC	direct	1	LongevityMap		
 Gene	TERT	via variant	1	LongevityMap		
 Gene	TGFA	direct	1	LongevityMap		
@@ -886,19 +880,19 @@ Gene	TGFB1	direct	1	LongevityMap
 Gene	THSD7B	direct	1	LongevityMap		
 Gene	THSD7B	via variant	1	LongevityMap		
 Gene	TLK2	via variant	1	GWAS Catalog	0.00000000000000000005	
-Gene	TLR4	direct	1	LongevityMap		
 Gene	TLR4	via variant	1	LongevityMap		
+Gene	TLR4	direct	1	LongevityMap		
 Gene	TMC3-AS1	via variant	1	GWAS Catalog	0.000009	
 Gene	TMED10	via variant	1	GWAS Catalog	0.000007	
 Gene	TMED8	via variant	1	GWAS Catalog	0.000003	
-Gene	TMEM151B	direct	1	LongevityMap		
 Gene	TMEM151B	via variant	1	LongevityMap		
+Gene	TMEM151B	direct	1	LongevityMap		
 Gene	TMEM220-AS1	via variant	1	LongevityMap		
 Gene	TMEM43	via variant	1	GWAS Catalog	0.00000004	
 Gene	TMF1	via variant	1	GWAS Catalog	0.000004	
 Gene	TMTC1	via variant	1	GWAS Catalog	0.000008	
-Gene	TNFRSF11A	direct	1	LongevityMap		
 Gene	TNFRSF11A	via variant	1	LongevityMap		
+Gene	TNFRSF11A	direct	1	LongevityMap		
 Gene	TNFSF8	via variant	1	LongevityMap		
 Gene	TNFSF8	direct	1	LongevityMap		
 Gene	TNNI3K	via variant	1	GWAS Catalog	0.00000005	
@@ -906,31 +900,31 @@ Gene	TOP3A	via variant	1	GWAS Catalog	0.000008
 Gene	TOX	direct	1	LongevityMap		
 Gene	TOX3	via variant	1	GWAS Catalog	0.00000001	
 Gene	TPM4	via variant	1	GWAS Catalog	0.000001	
-Gene	TRIM25	via variant	1	LongevityMap		
 Gene	TRIM25	direct	1	LongevityMap		
+Gene	TRIM25	via variant	1	LongevityMap		
 Gene	TRIM71	via variant	1	GWAS Catalog	0.000002	
 Gene	TRPC6	via variant	1	LongevityMap		
 Gene	TRPM3	via variant	1	GWAS Catalog	0.000001	
 Gene	TSC1	direct	1	LongevityMap		
 Gene	TSC2	direct	1	LongevityMap		
-Gene	TSFM	via variant	1	LongevityMap		
 Gene	TSFM	direct	1	LongevityMap		
+Gene	TSFM	via variant	1	LongevityMap		
 Gene	TSPAN8	via variant	1	GWAS Catalog	0.000008	
-Gene	TTC27	via variant	1	LongevityMap		
 Gene	TTC27	direct	1	LongevityMap		
+Gene	TTC27	via variant	1	LongevityMap		
 Gene	TTC6	direct	1	LongevityMap		
 Gene	TTC6	via variant	1	LongevityMap		
 Gene	TTR	direct	1	LongevityMap		
 Gene	TTR	via variant	1	LongevityMap		
-Gene	TUSC3	direct	1	LongevityMap		
 Gene	TUSC3	via variant	1	LongevityMap		
+Gene	TUSC3	direct	1	LongevityMap		
 Gene	TWSG1	via variant	1	GWAS Catalog	0.000007	
 Gene	TXNRD1-AS1	via variant	1	LongevityMap		
 Gene	TYR	via variant	1	GWAS Catalog	0.0000000000008	
-Gene	UBE2H	via variant	1	LongevityMap		
 Gene	UBE2H	direct	1	LongevityMap		
-Gene	UCP1	via variant	1	LongevityMap		
+Gene	UBE2H	via variant	1	LongevityMap		
 Gene	UCP1	direct	1	LongevityMap		
+Gene	UCP1	via variant	1	LongevityMap		
 Gene	ULK1	direct	1	LongevityMap		
 Gene	UMAD1	via variant	1	GWAS Catalog	0.000003	
 Gene	UPP2	via variant	1	LongevityMap		
@@ -943,21 +937,21 @@ Gene	VHRT	via variant	1	GWAS Catalog	0.00000000002
 Gene	VPS33B	via variant	1	GWAS Catalog	0.000006	
 Gene	VPS33B-DT	via variant	1	GWAS Catalog	0.000006	
 Gene	VWA5A	via variant	1	GWAS Catalog	0.000002	
-Gene	WDR72	direct	1	LongevityMap		
 Gene	WDR72	via variant	1	LongevityMap		
+Gene	WDR72	direct	1	LongevityMap		
 Gene	WFS1	via variant	1	GWAS Catalog	0.0000002	
 Gene	WNT3	via variant	1	LongevityMap		
-Gene	WWOX	direct	1	LongevityMap		
 Gene	WWOX	via variant	1	LongevityMap		
-Gene	XKR6	via variant	1	LongevityMap		
+Gene	WWOX	direct	1	LongevityMap		
 Gene	XKR6	direct	1	LongevityMap		
-Gene	XRCC5	direct	1	LongevityMap		
+Gene	XKR6	via variant	1	LongevityMap		
 Gene	XRCC5	via variant	1	LongevityMap		
+Gene	XRCC5	direct	1	LongevityMap		
 Gene	YTHDF2	direct	1	LongevityMap		
 Gene	YWHAG	direct	1	LongevityMap		
 Gene	YY1	direct	1	LongevityMap		
-Gene	ZBTB20	direct	1	LongevityMap		
 Gene	ZBTB20	via variant	1	LongevityMap		
+Gene	ZBTB20	direct	1	LongevityMap		
 Gene	ZCCHC4	via variant	1	GWAS Catalog	0.0000003	
 Gene	ZFP69B	via variant	1	GWAS Catalog	0.000003	
 Gene	ZFYVE28	via variant	1	GWAS Catalog	0.000002	
@@ -966,22 +960,21 @@ Gene	ZNF385D	via variant	1	GWAS Catalog	0.000002
 Gene	ZNF516	via variant	1	GWAS Catalog	0.000001	
 Gene	ZNFX1	via variant	1	GWAS Catalog	0.0000004	
 Gene	ZPLD1	via variant	1	LongevityMap		
-Gene	ZWINT	direct	1	LongevityMap		
 Gene	ZWINT	via variant	1	LongevityMap		
-Variant	rs429358	direct	21	GWAS Catalog, LongevityMap		SO:0001583
-Variant	E2/E3/E4	direct	13	LongevityMap		
+Gene	ZWINT	direct	1	LongevityMap		
+Variant	rs429358	direct	21	GWAS Catalog, LongevityMap	0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001	SO:0001583
+Variant	E2/E3/E4	direct	17	LongevityMap		
 Variant	I/D	direct	11	LongevityMap		
-Variant	rs2075650	direct	8	GWAS Catalog, LongevityMap		SO:0001627
-Variant	rs4420638	direct	7	GWAS Catalog, LongevityMap		SO:0001628 SO:0001624
-Variant	rs7412	direct	7	GWAS Catalog, LongevityMap		SO:0001583
+Variant	rs2075650	direct	8	GWAS Catalog, LongevityMap	0.00000000000000003	SO:0001627
+Variant	rs4420638	direct	7	GWAS Catalog, LongevityMap	0.000000000000000000000000000000000003	SO:0001628 SO:0001624
+Variant	rs7412	direct	7	GWAS Catalog, LongevityMap	0.000000000002	SO:0001583
 Variant	rs7137828	direct	6	GWAS Catalog	0.00000000000003	SO:0001627
 Variant	rs10455872	direct	5	GWAS Catalog	0.000000000000000000000000000004	SO:0001627
 Variant	rs1556516	direct	5	GWAS Catalog	0.00000000000000000001	SO:0001627
 Variant	rs55730499	direct	5	GWAS Catalog	0.000000000000000002	SO:0001627
-Variant	E4	direct	4	LongevityMap		
 Variant	Q192R	direct	4	LongevityMap		
 Variant	rs2802292	direct	4	LongevityMap		SO:0001627
-Variant	rs769449	direct	4	GWAS Catalog, LongevityMap		SO:0001792 SO:0001627
+Variant	rs769449	direct	4	GWAS Catalog, LongevityMap	0.00000000000000000000000000000000000000000000000000000000000000000000000006	SO:0001792 SO:0001627
 Variant	rs7844965	direct	4	GWAS Catalog	0.0000000006	SO:0001627
 Variant	-1082G/A	direct	3	LongevityMap		
 Variant	-110A/C	direct	3	LongevityMap		
@@ -993,7 +986,7 @@ Variant	rs1333042	direct	3	GWAS Catalog	0.000000000000007	SO:0001627
 Variant	rs1333049	direct	3	LongevityMap		SO:0001627
 Variant	rs17514846	direct	3	GWAS Catalog	0.0000000007	SO:0001627
 Variant	rs2069837	direct	3	GWAS Catalog	0.000000002	SO:0001627
-Variant	rs2149954	direct	3	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs2149954	direct	3	GWAS Catalog, LongevityMap	0.00000002	SO:0001627
 Variant	rs2764264	direct	3	LongevityMap		SO:0001627
 Variant	rs3131621	direct	3	GWAS Catalog	0.000000009	SO:0001627
 Variant	rs602633	direct	3	GWAS Catalog	0.000000004	SO:0001628
@@ -1004,13 +997,11 @@ Variant	rs951266	direct	3	GWAS Catalog	0.00000000000006	SO:0001627
 Variant	-308G/A	direct	2	LongevityMap		
 Variant	874T/A	direct	2	LongevityMap		
 Variant	C282Y	direct	2	LongevityMap		
-Variant	E2	direct	2	LongevityMap		
-Variant	E3	direct	2	LongevityMap		
 Variant	KL-VS	direct	2	LongevityMap		
 Variant	rs10047589	direct	2	LongevityMap		SO:0001624
-Variant	rs10256972	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs10256972	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs1042522	direct	2	LongevityMap		SO:0001583
-Variant	rs10491334	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs10491334	direct	2	GWAS Catalog, LongevityMap	0.000002	SO:0001627
 Variant	rs1061801	direct	2	GWAS Catalog	0.000002	SO:0001624
 Variant	rs11065979	direct	2	GWAS Catalog	0.000000000001	SO:0001627
 Variant	rs11143626	direct	2	GWAS Catalog	0.0000003	SO:0001627
@@ -1018,17 +1009,17 @@ Variant	rs1123415	direct	2	GWAS Catalog	0.000001	SO:0001792
 Variant	rs11235972	direct	2	LongevityMap		SO:0001627
 Variant	rs1230666	direct	2	GWAS Catalog	0.000000002	SO:0001627
 Variant	rs1275922	direct	2	GWAS Catalog	0.000000006	SO:0001627
-Variant	rs13008689	direct	2	GWAS Catalog, LongevityMap		SO:0001628 SO:0001627
-Variant	rs13053175	direct	2	GWAS Catalog, LongevityMap		SO:0001631 SO:0001628
+Variant	rs13008689	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001628 SO:0001627
+Variant	rs13053175	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001631 SO:0001628
 Variant	rs13220810	direct	2	LongevityMap		SO:0001627
-Variant	rs1327533	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs1327533	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs1627804	direct	2	GWAS Catalog	0.00000004	SO:0001627
-Variant	rs16975963	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs16975963	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs1800629	direct	2	LongevityMap		SO:0001631
 Variant	rs1800795	direct	2	LongevityMap		SO:0001623
 Variant	rs186696265	direct	2	GWAS Catalog	0.000000000000000008	SO:0001628
 Variant	rs189037	direct	2	LongevityMap		SO:0001623
-Variant	rs2024714	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs2024714	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs2229765	direct	2	LongevityMap		SO:0001583
 Variant	rs2253310	direct	2	LongevityMap		SO:0001792
 Variant	rs2273500	direct	2	GWAS Catalog	0.00000002	SO:0001627
@@ -1037,7 +1028,7 @@ Variant	rs2755209	direct	2	LongevityMap		SO:0001627
 Variant	rs2755213	direct	2	LongevityMap		SO:0001627
 Variant	rs2758331	direct	2	LongevityMap		SO:0001627
 Variant	rs2802288	direct	2	LongevityMap		SO:0001627
-Variant	rs2826891	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs2826891	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs28383322	direct	2	GWAS Catalog	0.00000000005	SO:0001628
 Variant	rs28926173	direct	2	GWAS Catalog	0.00000002	SO:0001627
 Variant	rs3130507	direct	2	GWAS Catalog	0.0000000002	SO:0001627
@@ -1045,7 +1036,7 @@ Variant	rs3205087	direct	2	GWAS Catalog	0.000002	SO:0001819
 Variant	rs34831921	direct	2	GWAS Catalog	0.0000000000006	SO:0001566
 Variant	rs3781907	direct	2	LongevityMap		SO:0001627
 Variant	rs3803304	direct	2	LongevityMap		SO:0001627
-Variant	rs432203	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs432203	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs479744	direct	2	LongevityMap		SO:0001628
 Variant	rs4946936	direct	2	LongevityMap		SO:0001624
 Variant	rs5882	direct	2	LongevityMap		SO:0001583
@@ -1053,9 +1044,9 @@ Variant	rs61348208	direct	2	GWAS Catalog	0.000000006	SO:0001627
 Variant	rs61905747	direct	2	GWAS Catalog	0.0000000004	SO:0001627
 Variant	rs6224	direct	2	GWAS Catalog	0.0000000001	SO:0001627
 Variant	rs660339	direct	2	LongevityMap		SO:0001583
-Variant	rs6911407	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs6911407	direct	2	GWAS Catalog, LongevityMap	0.000006	SO:0001627
 Variant	rs73598374	direct	2	LongevityMap		SO:0001583
-Variant	rs739401	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs739401	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	rs74011415	direct	2	GWAS Catalog	0.00000001	SO:0001627
 Variant	rs74705824	direct	2	GWAS Catalog	0.000002	SO:0001628
 Variant	rs75737809	direct	2	GWAS Catalog	0.000003	SO:0001628
@@ -1067,9 +1058,9 @@ Variant	rs915179	direct	2	LongevityMap		SO:0001627
 Variant	rs9400239	direct	2	LongevityMap		SO:0001623
 Variant	rs9457827	direct	2	GWAS Catalog	0.000000000007	SO:0001627
 Variant	rs9457925	direct	2	GWAS Catalog	0.000000000004	SO:0001627
-Variant	rs9517320	direct	2	GWAS Catalog, LongevityMap		SO:0001627
-Variant	rs9616906	direct	2	GWAS Catalog, LongevityMap		SO:0001627
-Variant	rs9876781	direct	2	GWAS Catalog, LongevityMap		SO:0001627
+Variant	rs9517320	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
+Variant	rs9616906	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
+Variant	rs9876781	direct	2	GWAS Catalog, LongevityMap	0.000001	SO:0001627
 Variant	(GT)n repeat	direct	1	LongevityMap		
 Variant	-107T/C	direct	1	LongevityMap		
 Variant	-110A>C	direct	1	LongevityMap		

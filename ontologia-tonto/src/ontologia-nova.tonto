@@ -6,21 +6,28 @@
 // O modelo antigo continua em ontologia.tonto (mesma pasta).
 //
 // Regras do modelo:
-//   - todo fato (relator) depende da fonte que o afirma (@mediation para a base);
+//   - todo fato depende da fonte que o afirma: o relator media a base (@mediation) e a
+//     evidência (objeto) aponta para ela (recordedIn);
 //   - sem @material: só relatores e relações comuns;
+//   - relator só quando há algo no meio que relaciona as entidades, com propriedades
+//     próprias (evidência, nível de expressão, significância...). Sem isso, relação
+//     comum direta (ex.: Gene associatedWithDisease Disease, 2026-12-02);
 //   - termos de GO, SO e CL entram como ID (atributo ou instância), não como classe;
 //   - opcional ([0..1], [0..*]) só quando o domínio permite a falta (variante
 //     intergênica, anotação sem estudo, haplótipo sem rsID). Falta de dado de uma
 //     base se resolve no script (normaliza, deriva ou descarta), não no modelo.
+//   - a ontologia descreve o domínio, não os dados: o que existe no domínio entra no
+//     modelo mesmo sem instâncias (Person, Cell). Mundo aberto: membro/célula não
+//     listado existe, só não é conhecido.
 //
 // Caminhos das questões de competência (produto -> gene: P2G, ver abaixo):
 //   QC1  Gene/Variant <- evaluatesElement <- LongevityAssociation (significancia)
 //   QC2  Gene avaliado numa LongevityAssociation E com CuratorAssessment da GenAge
 //        (gene fora da GenAge simplesmente não tem avaliação: FILTER EXISTS no SPARQL)
 //   QC3  Gene <- P2G <- GeneProduct <- FunctionalAnnotation -> BiologicalProcess
-//   QC4  (a) BiologicalProcess <- FunctionalAnnotation -> occursIn -> Cell      (GO + CL)
+//   QC4  (a) BiologicalProcess <- FunctionalAnnotation -> occursIn -> CellType  (GO + CL)
 //        (b) BiologicalProcess <- FunctionalAnnotation -> GeneProduct -> P2G -> Gene
-//            <- GeneExpression -> Cell (HPA)
+//            <- GeneExpression -> CellType (HPA)
 //   QC5  qualquer relator -> recordedIn/annotatedIn/measuredIn/predictedIn -> Dataset
 //        (LongevityMap x GWAS: 29 rsIDs, 61 genes e 7 PMIDs em comum)
 //   QC6  Gene <- aboutGene <- CuratorAssessment -> explainedBy -> AgeingHallmark
@@ -29,7 +36,7 @@
 //   QC7  Gene <- targetsGene <- GeneIntervention -> inOrganism -> Organism
 //        (+ OrthologyPrediction: o ortólogo do gene naquele organismo)
 //   QC8  Compound <- testsCompound <- CompoundIntervention -> inOrganism -> Organism
-//   QC9  Gene <- involvesGene <- DiseaseAssociation -> withDisease -> Disease
+//   QC9  Gene -> associatedWithDisease -> Disease
 //   QC10 Gene <- expressesGene <- TissueExpression -> inTissue -> Tissue
 //   QC11 Gene <- P2G <- GeneProduct <- PathwayParticipation -> Pathway
 //   QC12 Gene <- concernsGene <- SenescenceExperiment (efeito na senescência)
@@ -128,18 +135,34 @@ kind BiologicalProcess {
 relation BiologicalProcess [0..*] -- subprocessOf -- [0..*] BiologicalProcess
 
 // ===========================================================================
-// 3. CÉLULAS (CL)                                             [mód. biologia]
+// 3. TIPOS CELULARES (CL)                                    [mód. biologia]
+// Cada termo CL (ex.: CL:0000182 "hepatocyte") é uma instância de CellType.
+// `type` (alta ordem): o termo CL não é uma célula, é um TIPO de célula; as células
+// individuais (kind Cell) instanciam o tipo (@instantiation, abaixo).
 // ===========================================================================
 
-/// @label:pt-br Celula
-/// @label:en Cell
-kind Cell {
+/// @label:pt-br TipoCelular
+/// @label:en CellType
+type CellType {
     /// @label:pt-br tipoCelular_idCL
     /// @label:en clId
     clId: const string [1]     // ex.: CL:0000182 (hepatocyte)
                                      // tipo do HPA sem termo exato -> termo CL mais geral
                                      // (ex.: "other brain neurons" -> CL:0000540 neuron)
 }
+
+// Célula individual (a que foi de fato estudada/medida). Os dados não dizem qual
+// célula foi, só o tipo, então Cell não tem instâncias; mas ela existiu, e o modelo
+// diz isso (a ontologia descreve o domínio, não a lacuna dos dados).
+/// @label:pt-br Celula
+/// @label:en Cell
+kind Cell
+
+// Instanciação: toda célula é de pelo menos um tipo (a CL é hierárquica: um hepatócito
+// também é célula epitelial), e todo tipo estudado teve células que o instanciam.
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation Cell [1..*] -- instanceOf -- [1..*] CellType
 
 // Contexto celular da própria anotação GO (coluna 16 do GAF: occurs_in(CL:...)).
 // Caminho da QC4 só com GO + CL; convive com o HPA (GeneExpression).
@@ -150,7 +173,7 @@ kind Cell {
 // célula; exigir célula derrubaria a QC3 de 124 para 45 genes (instancias/relatorio.md).
 /// @label:pt-br ocorreEm
 /// @label:en occursIn
-relation FunctionalAnnotation [0..*] -- occursIn -- [0..*] Cell
+relation FunctionalAnnotation [0..*] -- occursIn -- [0..*] CellType
 
 // ===========================================================================
 // 4. ORGANIZAÇÕES E RECURSOS                                  [mód. pesquisa]
@@ -213,38 +236,58 @@ relation Dataset [0..*] -- usesVocabulary -- [0..*] Ontology
 // 5. ESTUDOS E POPULAÇÕES                                     [mód. pesquisa]
 // ===========================================================================
 
+// Pessoa: membro de uma população. Os dados não identificam indivíduos (as bases só
+// publicam o agregado), então Person não tem instâncias; mas as pessoas existiram e
+// o modelo diz isso (mundo aberto: os membros existem, só não são listados).
+/// @label:pt-br Pessoa
+/// @label:en Person
+kind Person
+
 // LongevityMap: rótulo tirado do artigo pelo curador (81 rótulos, texto livre).
 // GWAS: ancestralidade + país de recrutamento (gwas-catalog-ancestry.tsv).
-// kind (não collective): sem Pessoa no escopo, um collective ficaria sem membros.
+// Collective: um grupo de pessoas cujos membros têm o mesmo papel no todo.
 // A população é identificada pelo rótulo do estudo.
 /// @label:pt-br Populacao
 /// @label:en Population
-kind Population {
+collective Population {
     /// @label:pt-br nome
     /// @label:en name
     name: string [1]
 }
 
+// Agregação (membership): a população é composta de pessoas; uma pessoa pode estar
+// em várias populações (ex.: holandeses e europeus). [2..*]: um grupo tem mais de um membro.
+/// @label:pt-br temMembro
+/// @label:en hasMember
+@membership relation Population [0..*] <>-- hasMember -- [2..*] Person
+
 // Um estudo = um artigo (PMID). No GWAS, as análises (GCST) do mesmo artigo viram um
 // Study só; o que as diferencia (população, traço) já fica na LongevityAssociation.
+// Event: o estudo acontece num intervalo de tempo e termina; depende das populações
+// que participaram dele. Tudo num evento é const (ele não muda depois de ocorrer).
 /// @label:pt-br Estudo
 /// @label:en Study
-kind Study {
+event Study {
     /// @label:pt-br nome
     /// @label:en name
-    name: string [1]             // título do artigo (via PubMed)
+    name: const string [1]       // título do artigo (via PubMed)
     /// @label:pt-br pubmedId
     /// @label:en pubmedId
     pubmedId: const string [1]         // LongevityMap: 550/550; GWAS: 708/708; GAF: só quando PMID
 }
 
-/// @label:pt-br observa
-/// @label:en observes
-relation Study [0..*] -- observes -- [0..*] Population
+// Participação: a população participou do estudo (o estudo a observou).
+// [0..*] do lado da população: nem todo estudo tem população humana (os artigos citados
+// pelo GAF costumam ser experimentos em célula ou modelo animal). Associação de
+// longevidade sempre tem: observedIn [1..*].
+/// @label:pt-br participouDe
+/// @label:en participatedIn
+@participation relation Population (const) [0..*] -- participatedIn -- [0..*] (addOnly) Study
 
+// A ponta do lado do Dataset pertence ao Study (evento), por isso const.
 /// @label:pt-br relata
 /// @label:en reports
-relation Dataset [0..*] -- reports -- [0..*] Study
+relation Dataset (const) [0..*] -- reports -- [0..*] Study
 
 // ===========================================================================
 // 6. JUNÇÃO: OS FATOS (relatores que ligam biologia e pesquisa)       [novo]
@@ -254,25 +297,31 @@ relation Dataset [0..*] -- reports -- [0..*] Study
 // Uma evidência é um registro de uma base que liga algo ao envelhecimento ou à
 // longevidade. Não é sempre sobre um gene: pode ser sobre uma variante (GWAS),
 // um composto (DrugAge) ou um gene manipulado em outro organismo. O que a
-// evidência liga depende do tipo, por isso cada subtipo media o seu alvo.
+// evidência liga depende do tipo, por isso cada subtipo liga o seu alvo.
+// Category + kinds (2026-12-02): a evidência é o REGISTRO (objeto de informação), não
+// um relator. AgeingEvidence é category (guarda-chuva, como GenomicElement); os dois
+// kinds dão a identidade; as ligações com base, alvo e hallmark são relações comuns
+// (mediation só sai de relator). O estudo continua @historicalDependence.
 // Duas divisões, como no Evidence & Conclusion Ontology (ECO):
 //   StudyEvidence      relatada num estudo (artigo): associação, experimento, observação
 //   CuratorAssessment  juízo de curador de uma base (GenAge, Open Genes), sem estudo único
 // Os subtipos de StudyEvidence seguem o desenho do estudo, não a base de origem.
 /// @label:pt-br EvidenciaEnvelhecimento
 /// @label:en AgeingEvidence
-relator AgeingEvidence {
+category AgeingEvidence of functional-complexes {
     /// @label:pt-br registradaEm
     /// @label:en recordedIn
-    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+    [0..*] -- recordedIn -- [1] (const) Dataset
 }
 
 /// @label:pt-br EvidenciaDeEstudo
 /// @label:en StudyEvidence
-subkind StudyEvidence specializes AgeingEvidence {
+kind StudyEvidence specializes AgeingEvidence {
+    // Dependência histórica (não @mediation: mediation só aponta para endurant, e
+    // Study é evento). A evidência vem de um estudo que já aconteceu.
     /// @label:pt-br relatadaEm
     /// @label:en reportedIn
-    @mediation [0..*] -- reportedIn -- [1] (const) Study
+    @historicalDependence (addOnly) [0..*] -- reportedIn -- [1] (const) Study
 }
 
 disjoint complete genset AgeingEvidenceKinds {
@@ -333,10 +382,10 @@ subkind LongevityAssociation specializes StudyEvidence {
                                          // publica o valor (só a significância)
     /// @label:pt-br avaliaElemento
     /// @label:en evaluatesElement
-    @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement
+    [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement
     /// @label:pt-br observadaEm
     /// @label:en observedIn
-    @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
+    [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
 }
 
 // Gene candidato: testa genes escolhidos antes (hipótese). Genômica ampla (GWAS):
@@ -398,7 +447,7 @@ enum GenAgeReason {
 // do gene, que viram hallmarks (explainedBy, 6.2b).
 /// @label:pt-br AvaliacaoDeCurador
 /// @label:en CuratorAssessment
-subkind CuratorAssessment specializes AgeingEvidence {
+kind CuratorAssessment specializes AgeingEvidence {
     /// @label:pt-br idNaFonte
     /// @label:en sourceId
     sourceId: const string [1]                // GenAge ID; no Open Genes, o símbolo do gene
@@ -407,7 +456,7 @@ subkind CuratorAssessment specializes AgeingEvidence {
     reason: GenAgeReason [0..*]               // só a GenAge registra motivos
     /// @label:pt-br sobreGene
     /// @label:en aboutGene
-    @mediation [0..*] -- aboutGene -- [1] (const) Gene
+    [0..*] -- aboutGene -- [1] (const) Gene
 }
 
 // --- 6.2b Hallmarks do envelhecimento (López-Otín et al. 2023) --------------
@@ -441,9 +490,10 @@ kind AgeingHallmark {
 }
 
 // O artigo que define o hallmark (fixa a versão da lista).
+// A ponta do lado do AgeingHallmark pertence ao Study (evento), por isso const.
 /// @label:pt-br descritoEm
 /// @label:en describedIn
-relation AgeingHallmark [0..*] -- describedIn -- [1..*] Study
+relation AgeingHallmark (const) [0..*] -- describedIn -- [1..*] Study
 
 // Hallmark que explica a evidência. Fica na evidência geral: vale para qualquer tipo.
 // [0..*]: nem sempre se sabe e uma evidência pode envolver vários hallmarks (ex.: TP53).
@@ -507,7 +557,7 @@ relator GeneExpression {
     @mediation [0..*] -- expressesGene -- [1] (const) Gene
     /// @label:pt-br emCelula
     /// @label:en inCell
-    @mediation [0..*] -- inCell -- [1] (const) Cell
+    @mediation [0..*] -- inCell -- [1] (const) CellType
     /// @label:pt-br medidaEm
     /// @label:en measuredIn
     @mediation [0..*] -- measuredIn -- [1] (const) Dataset
@@ -616,14 +666,31 @@ disjoint complete genset GeneProductTypes {
 event Transcription
 
 // Splicing, adição do cap e da cauda poli-A; para transcritos sem íntron, só as duas
-// últimas. GO:0006396 (RNA processing); o splicing é um subtipo (GO:0008380).
+// últimas. GO:0006396 (RNA processing).
 /// @label:pt-br ProcessamentoDeRNA
 /// @label:en RNAProcessing
 event RNAProcessing
 
+// O splicing (GO:0008380) é uma ETAPA do processamento, não um tipo dele: um
+// processamento que tem splicing contém um splicing (com o cap e a poli-A).
 /// @label:pt-br Splicing
 /// @label:en Splicing
-subkind Splicing specializes RNAProcessing
+event Splicing
+
+// Parte estrutural (UFO-B): a etapa pertence à definição do todo. [0..1]: transcrito
+// sem íntron não tem splicing. Partes de evento não mudam (const nas duas pontas).
+/// @label:pt-br incluiSplicing
+/// @label:en includesSplicing
+@structural relation RNAProcessing (const) [1] <>-- includesSplicing -- [0..1] (const) Splicing
+
+
+// Splicing alternativo (GO:0000380 alternative mRNA splicing, via spliceosome): o que
+// gera transcritos diferentes do mesmo gene (pular éxon, sítio alternativo, reter íntron).
+// "Alternativo" é relativo aos outros transcritos do gene, não uma propriedade isolada do
+// evento; fica como subkind (rígido) porque o tipo de splicing não muda depois de ocorrer.
+/// @label:pt-br SplicingAlternativo
+/// @label:en AlternativeSplicing
+subkind AlternativeSplicing specializes Splicing
 
 /// @label:pt-br Traducao
 /// @label:en Translation
@@ -801,7 +868,7 @@ subkind LifespanExperiment specializes StudyEvidence {
     strain: const string [0..1]               // nem todo experimento informa a linhagem
     /// @label:pt-br emOrganismo
     /// @label:en inOrganism
-    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+    [0..*] -- inOrganism -- [1] (const) Organism
 }
 
 // O Open Genes registra o experimento no gene HUMANO, embora o manipulado seja o
@@ -814,7 +881,7 @@ subkind GeneIntervention specializes LifespanExperiment {
     interventionMethod: const string [1..*]   // ex.: gene knockout, gene overexpression
     /// @label:pt-br alvoGene
     /// @label:en targetsGene
-    @mediation [0..*] -- targetsGene -- [1..*] (const) Gene   // [1..*]: duplo nocaute etc.
+    [0..*] -- targetsGene -- [1..*] (const) Gene   // [1..*]: duplo nocaute etc.
 }
 
 /// @label:pt-br IntervencaoComComposto
@@ -825,7 +892,7 @@ subkind CompoundIntervention specializes LifespanExperiment {
     dosage: const string [0..1]
     /// @label:pt-br testaComposto
     /// @label:en testsCompound
-    @mediation [0..*] -- testsCompound -- [1] (const) Compound
+    [0..*] -- testsCompound -- [1] (const) Compound
 }
 
 disjoint complete genset LifespanExperimentTypes {
@@ -844,10 +911,12 @@ kind Compound {
 
 // --- 7.5 Doenças (Open Genes) ------------------------------------------------
 
-// Cada doença do Open Genes é uma instância, com o código CID-10 (às vezes uma faixa).
-/// @label:pt-br Doenca
-/// @label:en Disease
-kind Disease {
+// Como CellType/Cell (seção 3): cada doença do Open Genes (ex.: "Dilated
+// cardiomyopathy") é um TIPO de doença, não a doença de alguém. `type` (alta ordem),
+// com o código CID-10 (às vezes uma faixa).
+/// @label:pt-br TipoDeDoenca
+/// @label:en DiseaseType
+type DiseaseType {
     /// @label:pt-br nome
     /// @label:en name
     name: const string [1]
@@ -856,19 +925,23 @@ kind Disease {
     icdCode: const string [1]          // ex.: G30.0; F30-F39 (faixa)
 }
 
-/// @label:pt-br AssociacaoDoenca
-/// @label:en DiseaseAssociation
-relator DiseaseAssociation {
-    /// @label:pt-br envolveGene
-    /// @label:en involvesGene
-    @mediation [0..*] -- involvesGene -- [1] (const) Gene
-    /// @label:pt-br comDoenca
-    /// @label:en withDisease
-    @mediation [0..*] -- withDisease -- [1] (const) Disease
-    /// @label:pt-br registradaEm
-    /// @label:en recordedIn
-    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
-}
+// A doença concreta (a de uma pessoa). Nenhuma base lista casos, então Disease não tem
+// instâncias; mas existe no domínio (a ontologia descreve o domínio, não os dados).
+/// @label:pt-br Doenca
+/// @label:en Disease
+kind Disease
+
+// Instanciação: toda doença concreta é de pelo menos um tipo; todo tipo registrado teve casos.
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation Disease [1..*] -- instanceOf -- [1..*] DiseaseType
+
+// Ligação direta gene -> tipo de doença (2026-12-02; antes era o relator DiseaseAssociation).
+// Relação comum: o Open Genes não diz o tipo da ligação (causa, risco, marcador), e a
+// fonte não fica registrada no fato (a única fonte de doenças é o Open Genes).
+/// @label:pt-br associadoADoenca
+/// @label:en associatedWithDisease
+relation Gene [0..*] -- associatedWithDisease -- [0..*] DiseaseType
 
 // --- 7.6 Tecidos (HPA tissue consensus + UBERON) -----------------------------
 
@@ -930,7 +1003,7 @@ subkind SenescenceExperiment specializes StudyEvidence {
     inCancerCell: const boolean [1]
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
-    @mediation [0..*] -- concernsGene -- [1] (const) Gene
+    [0..*] -- concernsGene -- [1] (const) Gene
 }
 
 // --- 7.8 Mudança com a idade (Open Genes) -------------------------------------
@@ -967,10 +1040,10 @@ subkind AgeRelatedExpressionChange specializes StudyEvidence {
     sample: const string [1]           // texto livre do Open Genes (ex.: liver, hippocampus)
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
-    @mediation [0..*] -- concernsGene -- [1] (const) Gene
+    [0..*] -- concernsGene -- [1] (const) Gene
     /// @label:pt-br emOrganismo
     /// @label:en inOrganism
-    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+    [0..*] -- inOrganism -- [1] (const) Organism
 }
 
 // --- 7.9 Síndromes progeroides (Open Genes) ------------------------------------
@@ -985,5 +1058,5 @@ subkind ProgeroidSyndromeAssociation specializes StudyEvidence {
     syndrome: const string [1]         // nome no Open Genes (sem código CID na API)
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
-    @mediation [0..*] -- concernsGene -- [1] (const) Gene
+    [0..*] -- concernsGene -- [1] (const) Gene
 }

@@ -64,7 +64,7 @@ PREFIXOS = {
     "rdf": RDF, "rdfs": RDFS, "owl": OWL, "xsd": XSD, "dcterms": DCT,
     "lh": LH,
     "gene": INST + "gene/", "var": INST + "variant/", "proc": INST + "process/",
-    "cell": INST + "cell/", "study": INST + "study/", "pop": INST + "population/",
+    "cell": INST + "celltype/", "study": INST + "study/", "pop": INST + "population/",
     "assoc": INST + "association/", "evid": INST + "evidence/", "annot": INST + "annotation/",
     "expr": INST + "expression/", "res": INST + "resource/", "org": INST + "organization/",
     "hallmark": INST + "hallmark/",
@@ -468,6 +468,24 @@ class Instanciador:
                 self.log.descarta("LongevityMap", rid, "significância desconhecida", sig)
                 continue
             genes_brutos = [x.strip() for x in r["Gene(s)"].split(",") if x.strip()]
+            # Erro de curadoria da LongevityMap: os alelos do APOE (E2, E3, E4) foram ligados
+            # aos genes que têm "E2/E3/E4" como apelido ou nome na HGNC (DBT, DLD, UBE4B).
+            # 5 registros (PMIDs 24534555 e 24746514). Corrige para APOE, com o mesmo rótulo
+            # de variante dos outros registros do APOE (E2/E3/E4).
+            variantes_brutas = {x.strip() for x in r["Variant(s)"].split(",") if x.strip()}
+            if variantes_brutas and variantes_brutas <= {"E2", "E3", "E4"} \
+                    and set(genes_brutos) <= {"DBT", "DLD", "UBE4B"}:
+                self.log.descarta("LongevityMap", rid, "alelo do APOE ligado a gene errado, corrigido para APOE",
+                                  f"{r['Variant(s)']} / {r['Gene(s)']} -> E2/E3/E4 / APOE")
+                genes_brutos = ["APOE"]
+                r = {**r, "Variant(s)": "E2/E3/E4"}
+            # Mesmo tipo de erro: o alelo ADA*2 (polimorfismo G22A, rs73598374, do gene ADA)
+            # virou o gene ADA2 (antigo CECR1). Registro 242, PMID 20174870; o mesmo grupo
+            # registra rs73598374 no ADA (PMID 21865054).
+            if variantes_brutas == {"ADA*2"} and genes_brutos == ["ADA2"]:
+                self.log.descarta("LongevityMap", rid, "alelo ADA*2 ligado ao gene ADA2, corrigido para ADA",
+                                  f"{r['Variant(s)']} / {r['Gene(s)']} -> ADA*2 / ADA")
+                genes_brutos = ["ADA"]
             nomes_gene.update(genes_brutos)
             hgncs = []
             for s in genes_brutos:
@@ -1312,17 +1330,14 @@ class Instanciador:
                     self.log.descarta("OpenGenes", f"{it['symbol']} doença {d['id']}", "doença sem nome ou código CID")
                     continue
                 doencas[d["id"]] = d
-                no = nn("dassoc", f"{h.replace(':', '_')}_OG_{d['id']}")
-                g.individuo(no, "DiseaseAssociation", f"{self.hgnc.simbolo[h]} ~ {d['name']}")
-                g.add(no, lh("DiseaseAssociation.involvesGene"), self.gene(h))
-                g.add(no, lh("DiseaseAssociation.withDisease"), nn("dis", f"OG_{d['id']}"))
-                g.add(no, lh("DiseaseAssociation.recordedIn"), fonte)
+                # ligação direta gene -> doença (2026-12-02; antes, relator DiseaseAssociation)
+                g.add(self.gene(h), lh("Gene.associatedWithDisease"), nn("dis", f"OG_{d['id']}"))
                 self.n["og_assoc_doenca"] += 1
         for did, d in sorted(doencas.items()):
             no = nn("dis", f"OG_{did}")
-            g.individuo(no, "Disease", d["name"])
-            g.add(no, lh("Disease.name"), lit(d["name"]))
-            g.add(no, lh("Disease.icdCode"), lit(d["icdCode"]))
+            g.individuo(no, "DiseaseType", d["name"])
+            g.add(no, lh("DiseaseType.name"), lit(d["name"]))
+            g.add(no, lh("DiseaseType.icdCode"), lit(d["icdCode"]))
         self.n["og_doencas"] = len(doencas)
 
     # ---------------- 7d2. Open Genes: mudanças com a idade e síndromes progeroides (3.8b)
@@ -1579,7 +1594,7 @@ class Instanciador:
         for t in sorted(sem_map):
             self.log.descarta("HPA", t, "tipo celular fora da tabela HPA->CL")
 
-    # ---------------- 9. células, genes, estudos, populações
+    # ---------------- 9. tipos celulares, genes, estudos, populações
     def emitir_celulas(self):
         g = self.g
         for cl in sorted(self.celulas):
@@ -1587,8 +1602,8 @@ class Instanciador:
             if t is None or t["obs"]:
                 self.log.descarta("CL", cl, "termo CL ausente/obsoleto no cl-basic (instanciado mesmo assim)")
             c = nn("cell", cl.replace(":", "_"))
-            g.individuo(c, "Cell", (t or {}).get("nome"))
-            g.add(c, lh("Cell.clId"), lit(cl))
+            g.individuo(c, "CellType", (t or {}).get("nome"))
+            g.add(c, lh("CellType.clId"), lit(cl))
 
     def emitir_genes(self):
         g = self.g
@@ -1619,7 +1634,7 @@ class Instanciador:
             g.add(no, lh("Study.name"), lit(titulo))
             g.add(no, lh("Study.pubmedId"), lit(p))
             for pop in sorted(e["pops"]):
-                g.add(no, lh("Study.observes"), self.populacao(pop))
+                g.add(self.populacao(pop), lh("Population.participatedIn"), no)
             for f in sorted(e["fontes"]):   # relata: derivado dos relatores
                 g.add(nn("res", f), lh("Dataset.reports"), no)
         for nome, no in sorted(self.populacoes.items()):

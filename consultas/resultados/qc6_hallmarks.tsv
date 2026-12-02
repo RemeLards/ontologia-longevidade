@@ -1,5 +1,5 @@
 category	hallmark	genesOpenGenes	genesQC2
-Antagonistic	mitochondrial dysfunction	75	18
+Antagonistic	mitochondrial dysfunction	74	18
 Antagonistic	deregulated nutrient-sensing	56	28
 Antagonistic	cellular senescence	29	16
 Integrative	altered intercellular communication	87	23
@@ -8,7 +8,7 @@ Integrative	stem cell exhaustion	18	7
 Integrative	dysbiosis	0	0
 Primary	epigenetic alterations	147	48
 Primary	genomic instability	95	40
-Primary	loss of proteostasis	56	11
+Primary	loss of proteostasis	55	11
 Primary	telomere attrition	27	20
 Primary	disabled macroautophagy	10	5
 		111	17

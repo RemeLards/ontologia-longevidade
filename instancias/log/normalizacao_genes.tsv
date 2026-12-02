@@ -1183,7 +1183,6 @@ LongevityMap	ACSS3	HGNC:24723	ACSS3	simbolo_atual
 LongevityMap	ACTN3	HGNC:165	ACTN3	simbolo_atual
 LongevityMap	ACTR3B	HGNC:17256	ACTR3B	simbolo_atual
 LongevityMap	ADA	HGNC:186	ADA	simbolo_atual
-LongevityMap	ADA2	HGNC:1839	ADA2	simbolo_atual
 LongevityMap	ADAMTS7	HGNC:223	ADAMTS7	simbolo_atual
 LongevityMap	ADAMTSL1	HGNC:14632	ADAMTSL1	simbolo_atual
 LongevityMap	ADARB1	HGNC:226	ADARB1	simbolo_atual
@@ -1355,7 +1354,6 @@ LongevityMap	CYP2D6	HGNC:2625	CYP2D6	simbolo_atual
 LongevityMap	CYP2E1	HGNC:2631	CYP2E1	simbolo_atual
 LongevityMap	CYP2R1	HGNC:20580	CYP2R1	simbolo_atual
 LongevityMap	CYTH3	HGNC:9504	CYTH3	simbolo_atual
-LongevityMap	DBT	HGNC:2698	DBT	simbolo_atual
 LongevityMap	DCLK1	HGNC:2700	DCLK1	simbolo_atual
 LongevityMap	DCLRE1C	HGNC:17642	DCLRE1C	simbolo_atual
 LongevityMap	DCPS	HGNC:29812	DCPS	simbolo_atual
@@ -1364,7 +1362,6 @@ LongevityMap	DDB2	HGNC:2718	DDB2	simbolo_atual
 LongevityMap	DEAF1	HGNC:14677	DEAF1	simbolo_atual
 LongevityMap	DEPTOR	HGNC:22953	DEPTOR	simbolo_atual
 LongevityMap	DIRAS2	HGNC:19323	DIRAS2	simbolo_atual
-LongevityMap	DLD	HGNC:2898	DLD	simbolo_atual
 LongevityMap	DLGAP5	HGNC:16864	DLGAP5	simbolo_atual
 LongevityMap	DNM3	HGNC:29125	DNM3	simbolo_atual
 LongevityMap	DOCK2	HGNC:2988	DOCK2	simbolo_atual
@@ -2018,7 +2015,6 @@ LongevityMap	TWNK	HGNC:1160	TWNK	simbolo_atual
 LongevityMap	TXN2	HGNC:17772	TXN2	simbolo_atual
 LongevityMap	TXNRD1	HGNC:12437	TXNRD1	simbolo_atual
 LongevityMap	UBE2H	HGNC:12484	UBE2H	simbolo_atual
-LongevityMap	UBE4B	HGNC:12500	UBE4B	simbolo_atual
 LongevityMap	UCK2	HGNC:12562	UCK2	simbolo_atual
 LongevityMap	UCP1	HGNC:12517	UCP1	simbolo_atual
 LongevityMap	UCP2	HGNC:12518	UCP2	simbolo_atual
