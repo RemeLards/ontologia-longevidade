@@ -3,8 +3,8 @@
 
 Segue as regras de ontologia-tonto/src/PROBLEMAS_JUNCAO.md (seção 3) e
 modulos/pesquisa/src/PROBLEMAS.md. Lê os arquivos baixados por baixar_dados.sh,
-as tabelas manuais de tabelas/ e três APIs (PubMed, Ensembl VEP e Open Genes, com
-cache em dados/cache/).
+as tabelas manuais de tabelas/ e quatro APIs (PubMed, Ensembl VEP, Open Genes e
+UniProt, com cache em dados/cache/).
 
 Uso:
     .venv/bin/python scripts/instanciar.py            # tudo
@@ -68,6 +68,12 @@ PREFIXOS = {
     "assoc": INST + "association/", "evid": INST + "evidence/", "annot": INST + "annotation/",
     "expr": INST + "expression/", "res": INST + "resource/", "org": INST + "organization/",
     "hallmark": INST + "hallmark/",
+    "prot": INST + "protein/", "tx": INST + "transcript/", "pway": INST + "pathway/",
+    "ppart": INST + "pathway-participation/", "taxon": INST + "organism/",
+    "mgene": INST + "model-gene/", "ortho": INST + "orthology/", "exp": INST + "experiment/",
+    "comp": INST + "compound/", "dis": INST + "disease/", "dassoc": INST + "disease-association/",
+    "tissue": INST + "tissue/", "texpr": INST + "tissue-expression/", "senes": INST + "senescence/",
+    "agechg": INST + "age-change/", "progeroid": INST + "progeroid/",
 }
 
 TRAIT_LM = "http://purl.obolibrary.org/obo/OBA_VT0005372"   # life span
@@ -96,6 +102,7 @@ ORGANIZACOES = {
     "HPA": "Human Protein Atlas",
     "EMBL_EBI": "EMBL-EBI",
     "OpenLongevity": "Open Longevity",
+    "Reactome": "Reactome",
 }
 CONJUNTOS = {  # id: (nome, url, mantenedor)
     "LongevityMap": ("LongevityMap", "https://genomics.senescence.info/longevity/", "HAGR"),
@@ -105,12 +112,18 @@ CONJUNTOS = {  # id: (nome, url, mantenedor)
     "GAF": ("GO Annotations (GAF)", "https://current.geneontology.org/products/pages/downloads.html", "GOC"),
     "HPA": ("Human Protein Atlas (single cell type)", "https://www.proteinatlas.org/", "HPA"),
     "OpenGenes": ("Open Genes", "https://open-genes.com/", "OpenLongevity"),
+    "Reactome": ("Reactome", "https://reactome.org/", "Reactome"),
+    "HCOP": ("HCOP (HGNC Comparison of Orthology Predictions)", "https://www.genenames.org/tools/hcop/", "HGNC"),
+    "DrugAge": ("DrugAge", "https://genomics.senescence.info/drugs/", "HAGR"),
+    "CellAge": ("CellAge", "https://genomics.senescence.info/cells/", "HAGR"),
+    "HPA_tissue": ("Human Protein Atlas (tissue consensus)", "https://www.proteinatlas.org/", "HPA"),
 }
 ONTOLOGIAS = {
     "GO": ("Gene Ontology", "https://geneontology.org/", "GOC"),
     "CL": ("Cell Ontology", "https://obofoundry.org/ontology/cl.html", "OBO"),
     "SO": ("Sequence Ontology", "https://obofoundry.org/ontology/so.html", "OBO"),
     "EFO": ("Experimental Factor Ontology", "https://www.ebi.ac.uk/efo/", "EMBL_EBI"),
+    "UBERON": ("Uberon", "https://obofoundry.org/ontology/uberon.html", "OBO"),
 }
 # Usos reais de vocabulário. HPA -> CL não entra: o mapeamento é nosso.
 USA_VOCABULARIO = [("GAF", "GO"), ("GAF", "CL"), ("GWAS", "EFO"), ("GWAS", "SO"), ("OpenGenes", "GO")]
@@ -118,6 +131,22 @@ USA_VOCABULARIO = [("GAF", "GO"), ("GAF", "CL"), ("GWAS", "EFO"), ("GWAS", "SO")
 # Hallmarks of aging: an expanding universe (López-Otín et al., Cell 2023; PMID 36599349).
 # id: (nome no artigo, categoria). A ligação gene -> hallmark vem do Open Genes
 # (PROBLEMAS_JUNCAO.md 3.3b, tabela tabelas/opengenes_hallmarks.tsv).
+# Extensões (PROBLEMAS_JUNCAO.md 3.8)
+HCOP_ESPECIES = {  # arquivo -> autoridade do ID do gene (coluna 10)
+    "mouse": "MGI", "rat": "RGD", "zebrafish": "ZFIN", "fruitfly": "FlyBase",
+    "c.elegans": "WormBase", "s.cerevisiae": "SGD",
+}
+HCOP_SUPORTE_MIN = 2     # nº mínimo de recursos que concordam. Com 3 (corte usual para
+                         # vertebrados) caem FOXO1/FOXO3 -> daf-16 (2 recursos no verme)
+EFEITO_OPENGENES = {
+    "increases lifespan": "Increases",
+    "increases lifespan in animals with decreased lifespans": "Increases",
+    "decreases lifespan": "Decreases",
+    "decreases lifespan in animals with increased lifespans": "Decreases",
+    "no change": "NoEffect",
+}
+BOOLEANO = ox.NamedNode(XSD + "boolean")
+
 HALLMARKS_PMID = "36599349"
 HALLMARKS = {
     "GenomicInstability": ("genomic instability", "Primary"),
@@ -325,7 +354,13 @@ class Instanciador:
         self.genes: set[str] = set()            # hgncIds instanciados
         self.genes_lm: set[str] = set()
         self.genes_genage: set[str] = set()
-        self.evid_por_gene: dict[str, list[ox.NamedNode]] = collections.defaultdict(list)
+        self.produtos: dict[tuple[str, str], set[str]] = collections.defaultdict(set)  # (classe, id) -> genes
+        self.organismos: dict[str, str] = {}    # taxonId -> nome científico
+        self.tecidos: dict[str, str] = {}       # uberonId -> nome
+        self.og_por_hgnc: dict[str, dict] = {}  # gene -> registro do Open Genes
+        self.genes_cellage: set[str] = set()
+        self.genes_mudanca: set[str] = set()
+        self.genes_progeroides: set[str] = set()
         self.variantes: dict[str, dict] = {}    # chave -> {rs, descricao, so, genes}
         self.estudos: dict[str, dict] = collections.defaultdict(lambda: {"pops": set(), "fontes": set(), "titulo_fonte": ""})
         self.populacoes: dict[str, ox.NamedNode] = {}
@@ -355,6 +390,14 @@ class Instanciador:
         fonte, _, nome = chave.partition(":")
         return nn("var", f"{fonte}_{slug(nome)}_{curto(chave)[:6]}")
 
+    def organismo(self, fonte: str, nome: str):
+        """Nome do organismo na fonte -> nó (tabela organismos.tsv) ou None."""
+        r = self.tab_organismos.get((fonte, nome))
+        if not r or not r["taxon_id"]:
+            return None
+        self.organismos[r["taxon_id"]] = r["nome_cientifico"]
+        return nn("taxon", r["taxon_id"].replace(":", "_"))
+
     def populacao(self, nome: str) -> ox.NamedNode:
         if nome not in self.populacoes:
             self.populacoes[nome] = nn("pop", slug(nome))
@@ -373,6 +416,7 @@ class Instanciador:
         so, _ = ler_obo(OBO / "so.obo")
         self.so_por_nome = {t["nome"]: tid for tid, t in so.items() if "nome" in t and not t["obs"]}
         self.n["hgnc_genes"] = len(self.hgnc.simbolo)
+        self.tab_organismos = {(r["fonte"], r["nome_na_fonte"]): r for r in ler_tsv(TABELAS / "organismos.tsv")}
 
     # ---------------- 1. recursos, organizações
     def recursos(self):
@@ -405,6 +449,11 @@ class Instanciador:
             linhas = list(csv.DictReader(f))
         self.n["lm_registros"] = len(linhas)
         fonte = nn("res", "LongevityMap")
+        # desenho do estudo (3.2c): GWAS se o artigo está no GWAS Catalog (qualquer traço)
+        self.pmids_gwas_catalogo = set()
+        with open(DADOS / "gwas" / "gwas-catalog-download-associations-alt-full.tsv", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                self.pmids_gwas_catalogo.add(r["PUBMEDID"].strip())
         nomes_gene = set()
         self.lm_rsids: set[str] = set()
         self.lm_var_local: list[tuple[str, str]] = []   # (chave variante, hgnc) por posição única
@@ -467,7 +516,9 @@ class Instanciador:
             pmid = r["PubMed"].strip()
             a = nn("assoc", f"LM_{rid}")
             g = self.g
-            g.individuo(a, "LongevityAssociation", f"LongevityMap {rid}")
+            desenho = "GenomeWideAssociation" if pmid in self.pmids_gwas_catalogo else "CandidateGeneAssociation"
+            self.n[f"lm_{desenho}"] += 1
+            g.individuo(a, desenho, f"LongevityMap {rid}")
             g.add(a, lh("LongevityAssociation.sourceId"), lit(rid))
             g.add(a, lh("LongevityAssociation.significance"), lh(f"Significance.{significancia}"))
             g.add(a, lh("LongevityAssociation.trait"), lit(TRAIT_LM))
@@ -476,11 +527,11 @@ class Instanciador:
                 self.genes_lm.add(h)
             for c in chaves:
                 g.add(a, lh("LongevityAssociation.evaluatesElement"), self._no_variante(c))
-            g.add(a, lh("LongevityAssociation.obtainedIn"), self.estudo(pmid))
+            g.add(a, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
             for p in pops[rotulo]:
                 g.add(a, lh("LongevityAssociation.observedIn"), self.populacao(p))
                 self.estudos[pmid]["pops"].add(p)
-            g.add(a, lh("LongevityAssociation.recordedIn"), fonte)
+            g.add(a, lh("AgeingEvidence.recordedIn"), fonte)
             self.estudos[pmid]["fontes"].add("LongevityMap")
             self.n["lm_associacoes"] += 1
             self.n[f"lm_{significancia}"] += 1
@@ -517,14 +568,13 @@ class Instanciador:
                 continue
             e = nn("evid", f"GenAge_{gid}")
             g = self.g
-            g.individuo(e, "AgeingEvidence", f"GenAge {gid} ({r['symbol'].strip()})")
-            g.add(e, lh("AgeingEvidence.sourceId"), lit(gid))
+            g.individuo(e, "CuratorAssessment", f"GenAge {gid} ({r['symbol'].strip()})")
+            g.add(e, lh("CuratorAssessment.sourceId"), lit(gid))
             for m in motivos:
-                g.add(e, lh("AgeingEvidence.reason"), lh(f"GenAgeReason.{m}"))
-            g.add(e, lh("AgeingEvidence.aboutGene"), self.gene(h))
-            g.add(e, lh("AgeingEvidence.curatedBy"), fonte)
+                g.add(e, lh("CuratorAssessment.reason"), lh(f"GenAgeReason.{m}"))
+            g.add(e, lh("CuratorAssessment.aboutGene"), self.gene(h))
+            g.add(e, lh("AgeingEvidence.recordedIn"), fonte)
             self.genes_genage.add(h)
-            self.evid_por_gene[h].append(e)
             self.n["genage_evidencias"] += 1
             if len(motivos) > 1:
                 self.n["genage_varios_motivos"] += 1
@@ -564,21 +614,33 @@ class Instanciador:
                     self.log.descarta("OpenGenes", it["symbol"], "mecanismo fora da tabela (ignorado)", m)
                 elif mapa[m]:
                     por_gene[h].add(mapa[m])
-                elif h in self.genes_genage:
+                elif h in self.genes_lm | self.genes_genage:
                     self.log.descarta("OpenGenes", it["symbol"], "mecanismo sem hallmark correspondente", m)
-        og_hgnc = {self.hgnc.resolver(it["symbol"], it["ncbiId"] or None)[0] for it in og}
+        for it in og:
+            h = self.hgnc.resolver(it["symbol"], it["ncbiId"] or None)[0]
+            if h:
+                self.og_por_hgnc.setdefault(h, it)
+        # Avaliação do Open Genes (CuratorAssessment) para cada gene do recorte que ele
+        # tem, explicada pelos hallmarks dos mecanismos que ele atribui ao gene
+        recorte = self.genes_lm | self.genes_genage
+        self.n["genage_fora_opengenes"] = len(self.genes_genage - set(self.og_por_hgnc))
         self.n_hallmark = collections.Counter()
-        for h, evids in self.evid_por_gene.items():
+        fonte_og = nn("res", "OpenGenes")
+        for h in sorted(set(self.og_por_hgnc) & recorte):
+            it = self.og_por_hgnc[h]
+            e = nn("evid", f"OpenGenes_{slug(it['symbol'])}")
+            g.individuo(e, "CuratorAssessment", f"Open Genes {it['symbol']}")
+            g.add(e, lh("CuratorAssessment.sourceId"), lit(it["symbol"]))
+            g.add(e, lh("CuratorAssessment.aboutGene"), self.gene(h))
+            g.add(e, lh("AgeingEvidence.recordedIn"), fonte_og)
             hs = por_gene.get(h, set())
-            if h not in og_hgnc:
-                self.n["genage_fora_opengenes"] += 1
-            for e in evids:
-                for hid in sorted(hs):
-                    g.add(e, lh("AgeingEvidence.explainedBy"), nn("hallmark", hid))
-                    self.n_hallmark[hid] += 1
-                self.n["genage_com_hallmark" if hs else "genage_sem_hallmark"] += 1
+            for hid in sorted(hs):
+                g.add(e, lh("AgeingEvidence.explainedBy"), nn("hallmark", hid))
+                self.n_hallmark[hid] += 1
+            self.n["og_avaliacoes"] += 1
+            self.n["og_aval_com_hallmark" if hs else "og_aval_sem_hallmark"] += 1
             if len(hs) > 1:
-                self.n["genage_varios_hallmarks"] += 1
+                self.n["og_aval_varios_hallmarks"] += 1
 
     # ---------------- 4. GWAS Catalog (3.2b)
     def gwas(self):
@@ -656,7 +718,7 @@ class Instanciador:
             idf = f"{gc}:{snps}"
             a = nn("assoc", f"GWAS_{gc}_{slug(snps)}")
             pmid = r["PUBMEDID"].strip()
-            g.individuo(a, "LongevityAssociation", f"GWAS {idf}")
+            g.individuo(a, "GenomeWideAssociation", f"GWAS {idf}")
             g.add(a, lh("LongevityAssociation.sourceId"), lit(idf))
             g.add(a, lh("LongevityAssociation.significance"), lh("Significance.Significant"))
             g.add(a, lh("LongevityAssociation.trait"), lit(trait))
@@ -664,11 +726,11 @@ class Instanciador:
                 g.add(a, lh("LongevityAssociation.pValue"), dec(pval))
             for c in chaves:
                 g.add(a, lh("LongevityAssociation.evaluatesElement"), self._no_variante(c))
-            g.add(a, lh("LongevityAssociation.obtainedIn"), self.estudo(pmid))
+            g.add(a, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
             for p in anc[gc]:
                 g.add(a, lh("LongevityAssociation.observedIn"), self.populacao(p))
                 self.estudos[pmid]["pops"].add(p)
-            g.add(a, lh("LongevityAssociation.recordedIn"), fonte)
+            g.add(a, lh("AgeingEvidence.recordedIn"), fonte)
             self.estudos[pmid]["fontes"].add("GWAS")
             self.estudos[pmid]["titulo_fonte"] = r["STUDY"].strip()
             self.n["gwas_associacoes"] += 1
@@ -749,24 +811,34 @@ class Instanciador:
                 if col[0] == "ComplexPortal":
                     c["gaf_fora_complexo"] += 1
                     continue
-                # produto -> gene: pelo ID do produto (UniProt, RNAcentral) quando a HGNC
-                # o liga a um gene só; senão, pelo símbolo da coluna 3 (3.1)
-                h = None
+                # a anotação é do produto (M2): (base, acesso, forma). A forma vem da
+                # coluna 17 (isoforma P05067-2 ou cadeia PRO_...); vazia = isoforma canônica
+                # (resolvida em molecular()). Genes pela HGNC (uniprot_ids, rna_central_id)
+                # só para o recorte e o M4; no grafo, o gene vem pela cadeia molecular (7.1)
                 if col[0] == "UniProtKB":
-                    hs = self.hgnc.por_uniprot.get(col[1].split("-")[0], set())
+                    acc = col[1].split("-")[0]
+                    forma = col[16].strip().removeprefix("UniProtKB:") if len(col) > 16 else ""
+                    if forma.startswith(acc + "-PRO_"):
+                        forma = forma[len(acc) + 1:]
+                    elif not re.fullmatch(re.escape(acc) + r"-\d+", forma):
+                        forma = ""
+                    prod = ("UniProt", acc, forma)
+                    hs = set(self.hgnc.por_uniprot.get(acc, set()))
                 elif col[0] == "RNAcentral":
-                    hs = self.hgnc.por_rnacentral.get(col[1].split("_")[0], set())
+                    prod = ("RNAcentral", col[1].split("_")[0], "")
+                    hs = set(self.hgnc.por_rnacentral.get(prod[1], set()))
                 else:
-                    hs = set()
-                if len(hs) == 1:
-                    h = next(iter(hs))
-                if h is None:
+                    c["gaf_fora_tipo_produto"] += 1
+                    continue
+                if not hs:
                     h, _ = self.hgnc.resolver(col[2])
-                if h is None:
+                    if h:
+                        hs = {h}
+                if not hs:
                     c["gaf_sem_hgnc"] += 1
                     continue
                 c["gaf_linhas_filtradas"] += 1
-                if h not in recorte:
+                if not hs & recorte:
                     continue
                 c["gaf_linhas_recorte"] += 1
                 go = self.go_alt.get(col[4], col[4])
@@ -774,8 +846,9 @@ class Instanciador:
                 if t is None or t["obs"] or t.get("ns") != "biological_process":
                     self.log.descarta("GAF", f"{col[1]} {col[4]}", "termo GO ausente/obsoleto no go-basic")
                     continue
-                chave = (h, go, col[6], col[5])
+                chave = (prod, go, col[6], col[5])
                 a = anot.setdefault(chave, {"cl": set()})
+                self.produtos[prod] |= hs
                 for m in re.finditer(r"occurs_in\((CL:\d+)\)", col[15]):
                     a["cl"].add(m.group(1))
         self.anotacoes = anot
@@ -804,13 +877,26 @@ class Instanciador:
             for pai in sorted(self.go[t]["pais"]):
                 if pai in self.processos:
                     g.add(p, lh("BiologicalProcess.subprocessOf"), nn("proc", pai.replace(":", "_")))
-        for (h, go, ev, ref), a in sorted(self.anotacoes.items()):
-            grupo = "gaf_qc2" if h in self.qc2 else "gaf_resto"
-            no = nn("annot", f"{h.replace(':', '_')}_{go.replace(':', '_')}_{curto(h, go, ev, ref)[:8]}")
-            g.individuo(no, "FunctionalAnnotation", f"{self.hgnc.simbolo[h]} {go} {ev}", grupo)
+        # duas chaves podem cair no mesmo produto (coluna 17 = isoforma canônica)
+        anot: dict[tuple, dict] = {}
+        for (prod, go, ev, ref), a in sorted(self.anotacoes.items()):
+            alvo = self.alvo(prod)
+            if alvo is None:
+                self.log.descarta("GAF", f"{'-'.join(x for x in prod[1:] if x)} {go}", "produto sem transcrito no Ensembl (anotação fora)")
+                continue
+            b = anot.setdefault((alvo, go, ev, ref), {"cl": set(), "genes": set(), "col17": False})
+            b["col17"] |= bool(re.fullmatch(r"[A-Z0-9]+-\d+", prod[2]))
+            b["cl"] |= a["cl"]
+            b["genes"] |= self.produtos[prod]
+        self.n["gaf_anotacoes_emitidas"] = len(anot)
+        for (alvo, go, ev, ref), a in sorted(anot.items(), key=lambda x: (x[0][0].value, *x[0][1:])):
+            grupo = "gaf_qc2" if a["genes"] & self.qc2 else "gaf_resto"
+            pid = alvo.value.rsplit("/", 1)[-1]
+            no = nn("annot", f"{pid}_{go.replace(':', '_')}_{curto(pid, go, ev, ref)[:8]}")
+            g.individuo(no, "FunctionalAnnotation", f"{self.rotulos.get(alvo.value, pid)} {go} {ev}", grupo)
             g.add(no, lh("FunctionalAnnotation.evidenceCode"), lit(ev), grupo)
             g.add(no, lh("FunctionalAnnotation.reference"), lit(ref), grupo)
-            g.add(no, lh("FunctionalAnnotation.annotatesGene"), self.gene(h), grupo)
+            g.add(no, lh("FunctionalAnnotation.annotatesProduct"), alvo, grupo)
             g.add(no, lh("FunctionalAnnotation.inProcess"), nn("proc", go.replace(":", "_")), grupo)
             g.add(no, lh("FunctionalAnnotation.annotatedIn"), fonte, grupo)
             for cl in sorted(a["cl"]):
@@ -821,6 +907,10 @@ class Instanciador:
                 g.add(no, lh("FunctionalAnnotation.basedOn"), self.estudo(pmid), grupo)
                 self.estudos[pmid]["fontes"].add("GAF")
                 self.n["gaf_baseada_em_estudo"] += 1
+            if isinstance(alvo, ox.NamedNode) and "-PRO_" in alvo.value:
+                self.n["gaf_em_cadeia"] += 1
+            elif a["col17"] and not self.iso.get(pid, {}).get("canonica"):
+                self.n["gaf_em_isoforma_nao_canonica"] += 1
 
     # ---------------- 7. M4 (3.4b)
     def medir_m4(self):
@@ -841,11 +931,12 @@ class Instanciador:
         com_cl = [k for k, a in anot.items() if a["cl"]]
         org = [k for k in anot if k[1] in organismo]
         padrao = lambda k: k[2] in EXPERIMENTAIS or k[2] == "IBA"  # noqa: E731
-        genes_qc3 = {k[0] for k in anot if k[0] in self.qc2}
-        genes_qc3_cl = {k[0] for k in com_cl if k[0] in self.qc2}
-        genes_qc3p = {k[0] for k in anot if k[0] in self.qc2 and padrao(k)}
-        genes_qc3p_cl = {k[0] for k in com_cl if k[0] in self.qc2 and padrao(k)}
-        qc2_anot = [k for k in anot if k[0] in self.qc2]
+        genes = lambda ks: {h for k in ks for h in self.produtos[k[0]] if h in self.qc2}  # noqa: E731
+        genes_qc3 = genes(anot)
+        genes_qc3_cl = genes(com_cl)
+        genes_qc3p = genes(k for k in anot if padrao(k))
+        genes_qc3p_cl = genes(k for k in com_cl if padrao(k))
+        qc2_anot = [k for k in anot if self.produtos[k[0]] & self.qc2]
         self.m4 = {
             "anotacoes_recorte": len(anot),
             "anotacoes_com_cl": len(com_cl),
@@ -860,6 +951,595 @@ class Instanciador:
             "genes_qc3_padrao": len(genes_qc3p),
             "genes_qc3_padrao_so_com_cl": len(genes_qc3p_cl),
         }
+
+    # ---------------- 7a. Cadeia molecular: gene -> transcrito -> isoforma -> cadeia (7.1)
+    def molecular(self):
+        info("UniProt e Ensembl (transcritos, isoformas e cadeias)...")
+        g, c = self.g, self.n
+        accs = {p[1] for p in self.produtos if p[0] == "UniProt"}
+        up = fontes_externas.proteinas_uniprot(accs, log=info, offline=self.offline)
+        self.iso: dict[str, dict] = {}       # isoforma -> {"acc", "canonica", "tx": {(ENST, ENSG)}}
+        self.canonica: dict[str, str] = {}   # acesso -> isoforma canônica
+        cadeias: dict[str, dict] = {}        # "acc-PRO_x" -> {"acc", "nome"}
+        self.cadeias_inteiras: dict[str, str] = {}   # cadeia = isoforma inteira -> acesso
+        nomes: dict[str, str] = {}
+        ensg = set()
+        for acc in sorted(accs):
+            d = up.get(acc) or {}
+            if not d:
+                self.log.descarta("UniProt", acc, "acesso obsoleto ou desconhecido no UniProt")
+                continue
+            nomes[acc] = d.get("nome") or acc
+            isos = [i for i in d["isoformas"] if i["id"].startswith(acc + "-")]
+            can = next((i["id"] for i in isos if i["canonica"]), isos[0]["id"]) if isos else acc
+            self.canonica[acc] = can
+            for i in ([i["id"] for i in isos] or [acc]):
+                self.iso[i] = {"acc": acc, "canonica": i == can, "tx": set()}
+            for x in d["ensembl"]:
+                i = x["isoforma"] or can
+                if i in self.iso and x["transcrito"]:
+                    self.iso[i]["tx"].add((x["transcrito"], x["gene"]))
+                    ensg.add(x["gene"])
+            for cd in d["cadeias"]:
+                if cd["inicio"] is None or cd["fim"] is None:
+                    self.log.descarta("UniProt", f"{acc}-{cd['id']}", "cadeia com posição incerta")
+                    continue
+                if cd["inicio"] == 1 and cd["fim"] == d["tamanho"]:
+                    c["cadeias_iguais_a_isoforma"] += 1       # sem corte: é a própria isoforma
+                    self.cadeias_inteiras[f"{acc}-{cd['id']}"] = acc
+                    continue
+                cadeias[f"{acc}-{cd['id']}"] = {"acc": acc, "nome": cd["nome"] or cd["id"], "tipo": cd["tipo"]}
+        ens_por_hgnc = {h: e for e, h in self.hgnc.por_ensembl.items()}
+        for h in self.recorte | {h for p, hs in self.produtos.items() if p[0] == "RNAcentral" for h in hs}:
+            if h in ens_por_hgnc:
+                ensg.add(ens_por_hgnc[h])
+        tx = fontes_externas.transcritos_ensembl(ensg, log=info, offline=self.offline)
+        info_tx: dict[str, tuple] = {}       # ENST -> (hgnc, biotipo, canônico)
+        for e, d in sorted(tx.items()):
+            h = self.hgnc.por_ensembl.get(e)
+            if not d or not h:
+                self.log.descarta("Ensembl", e, "gene sem transcritos no Ensembl ou sem hgncId")
+                continue
+            for t in d["transcritos"]:
+                info_tx[t["id"]] = (h, t["biotipo"], t["canonico"])
+        usados = {t for t, v in info_tx.items() if v[0] in self.recorte}
+        for i, v in self.iso.items():
+            v["ok"] = sorted(t for t, _ in v["tx"] if t in info_tx)
+            for t, _ in v["tx"]:
+                if t not in info_tx:
+                    self.log.descarta("UniProt", f"{i} {t}", "transcrito ausente do Ensembl atual")
+            if v["ok"]:
+                usados |= set(v["ok"])
+            elif v["canonica"] or v["tx"]:
+                self.log.descarta("UniProt", i, "isoforma sem transcrito no Ensembl (fora)")
+        # anotação sem forma (coluna 17 vazia) -> isoforma canônica; se o UniProt não liga
+        # a canônica a nenhum transcrito, a 1ª isoforma que tem transcrito (3.4c, M8)
+        self.representante: dict[str, str] = {}
+        for acc, can in self.canonica.items():
+            if self.iso[can]["ok"]:
+                self.representante[acc] = can
+            else:
+                outras = sorted(i for i, v in self.iso.items() if v["acc"] == acc and v["ok"])
+                if outras:
+                    self.representante[acc] = outras[0]
+                    c["acessos_canonica_sem_transcrito"] += 1
+        # RNAcentral -> transcrito canônico do gene (3.4c)
+        self.rna_tx: dict[str, str] = {}
+        for p, hs in self.produtos.items():
+            if p[0] != "RNAcentral":
+                continue
+            cands = sorted(t for t, v in info_tx.items() if v[0] in hs and v[2])
+            if len(cands) == 1:
+                self.rna_tx[p[1]] = cands[0]
+                usados.add(cands[0])
+            else:
+                self.log.descarta("RNAcentral", p[1], "sem transcrito canônico único", str(len(cands)))
+        # emissão
+        self.rotulos: dict[str, str] = {}
+        sim = lambda hs: "/".join(sorted(self.hgnc.simbolo[h] for h in hs))  # noqa: E731
+        self.genes_tx = {t: info_tx[t][0] for t in usados}
+        urs_por_tx = {t: u for u, t in self.rna_tx.items()}
+        for t in sorted(usados):
+            h, bio, can = info_tx[t]
+            no = nn("tx", t)
+            grupo = "prod_qc2" if h in self.qc2 else "prod_resto"
+            rot = f"{t} ({self.hgnc.simbolo[h]}, {bio})"
+            self.rotulos[no.value] = rot
+            g.individuo(no, "Transcript", rot, grupo)
+            g.add(no, lh("Transcript.ensemblId"), lit(t), grupo)
+            g.add(no, lh("Transcript.biotype"), lit(bio), grupo)
+            g.add(no, lh("Transcript.isCanonical"), ox.Literal("true" if can else "false", datatype=BOOLEANO), grupo)
+            if t in urs_por_tx:
+                g.add(no, lh("Transcript.rnacentralId"), lit(urs_por_tx[t]), grupo)
+            g.add(no, lh("Transcript.transcribedFrom"), self.gene(h), grupo)
+            c["transcritos"] += 1
+            c[f"transcritos_{'codificantes' if bio == 'protein_coding' else 'outros'}"] += 1
+        self.genes_iso: dict[str, set] = {}
+        for i, v in sorted(self.iso.items()):
+            if not v["ok"]:
+                continue
+            hs = {info_tx[t][0] for t in v["ok"]}
+            self.genes_iso[i] = hs
+            no = nn("prot", i)
+            grupo = "prod_qc2" if hs & self.qc2 else "prod_resto"
+            rot = f"{i} {nomes[v['acc']]} ({sim(hs)})"
+            self.rotulos[no.value] = rot
+            g.individuo(no, "ProteinIsoform", rot, grupo)
+            g.add(no, lh("Protein.uniprotId"), lit(i), grupo)
+            g.add(no, lh("ProteinIsoform.isCanonical"), ox.Literal("true" if v["canonica"] else "false", datatype=BOOLEANO), grupo)
+            for t in v["ok"]:
+                g.add(no, lh("ProteinIsoform.translatedFrom"), nn("tx", t), grupo)
+            c["isoformas"] += 1
+            if not v["canonica"]:
+                c["isoformas_nao_canonicas"] += 1
+            if len(hs) > 1:
+                c["isoformas_varios_genes"] += 1
+        self.cadeias = {}
+        for k, v in sorted(cadeias.items()):
+            can = self.canonica[v["acc"]]
+            if not self.iso.get(can, {}).get("ok"):
+                continue
+            self.cadeias[k] = v
+            hs = self.genes_iso[can]
+            no = nn("prot", k)
+            grupo = "prod_qc2" if hs & self.qc2 else "prod_resto"
+            rot = f"{v['nome']} ({k}, {sim(hs)})"
+            self.rotulos[no.value] = rot
+            g.individuo(no, "ProteinChain", rot, grupo)
+            g.add(no, lh("Protein.uniprotId"), lit(k), grupo)
+            g.add(no, lh("ProteinChain.name"), lit(v["nome"]), grupo)
+            g.add(no, lh("ProteinChain.cleavedFrom"), nn("prot", can), grupo)
+            c["cadeias"] += 1
+        c["proteinas_acessos"] = len(accs)
+        c["proteinas_com_varias_isoformas"] = sum(
+            1 for a in accs if sum(1 for i, v in self.iso.items() if v["acc"] == a and v.get("ok")) > 1)
+        c["genes_com_varios_transcritos"] = sum(
+            1 for h in self.recorte if sum(1 for t in usados if info_tx[t][0] == h) > 1)
+
+    def alvo(self, prod):
+        """Produto do GAF ou do Reactome -> nó (isoforma, cadeia ou transcrito) ou None."""
+        base, acc, forma = prod
+        if base == "RNAcentral":
+            t = self.rna_tx.get(acc)
+            return nn("tx", t) if t else None
+        if forma.startswith("PRO_"):
+            k = f"{acc}-{forma}"
+            if k in self.cadeias:
+                return nn("prot", k)
+            if k not in self.cadeias_inteiras:
+                return None
+            forma = ""        # a "cadeia" é a isoforma inteira, sem corte: vai para a isoforma
+        i = forma or self.representante.get(acc)
+        return nn("prot", i) if i and self.iso.get(i, {}).get("ok") else None
+
+    # ---------------- 7b. Reactome (3.8)
+    def reactome(self):
+        info("Reactome (vias dos produtos dos genes do recorte)...")
+        R = DADOS / "reactome"
+        nomes = {}
+        with open(R / "ReactomePathways.txt", encoding="utf-8") as f:
+            for l in f:
+                pid, nome, esp = l.rstrip("\n").split("\t")
+                if esp == "Homo sapiens":
+                    nomes[pid] = nome
+        pais = collections.defaultdict(set)
+        with open(R / "ReactomePathwaysRelation.txt", encoding="utf-8") as f:
+            for l in f:
+                pai, filho = l.rstrip("\n").split("\t")
+                if pai in nomes and filho in nomes:
+                    pais[filho].add(pai)
+        part = {}
+        with open(R / "UniProt2Reactome.txt", encoding="utf-8") as f:
+            for l in f:
+                col = l.rstrip("\n").split("\t")
+                if col[5] != "Homo sapiens":
+                    continue
+                acc = col[0].split("-")[0]
+                hs = self.hgnc.por_uniprot.get(acc, set())
+                if not hs & self.recorte:
+                    continue
+                if col[1] not in nomes:
+                    self.log.descarta("Reactome", f"{acc} {col[1]}", "via ausente do ReactomePathways.txt")
+                    continue
+                forma = col[0] if re.fullmatch(re.escape(acc) + r"-\d+", col[0]) else ""
+                prod = ("UniProt", acc, forma)
+                self.produtos[prod] |= hs
+                part[(prod, col[1], col[4])] = True
+        usadas = {k[1] for k in part}
+        vias, pilha = set(), list(usadas)
+        while pilha:
+            v = pilha.pop()
+            if v not in vias:
+                vias.add(v)
+                pilha.extend(pais.get(v, ()))
+        g = self.g
+        for v in sorted(vias):
+            no = nn("pway", v)
+            g.individuo(no, "Pathway", nomes[v])
+            g.add(no, lh("Pathway.reactomeId"), lit(v))
+            for pai in sorted(pais.get(v, ())):
+                g.add(no, lh("Pathway.subpathwayOf"), nn("pway", pai))
+        self.reactome_part, self.reactome_nomes = part, nomes
+        self.n["reactome_linhas"] = len(part)
+        self.n["reactome_vias_usadas"] = len(usadas)
+        self.n["reactome_vias"] = len(vias)
+        self.n["reactome_genes"] = len({h for (prod, _, _) in part for h in self.produtos[prod] if h in self.recorte})
+
+    def emitir_reactome(self):
+        g = self.g
+        fonte = nn("res", "Reactome")
+        feitas = set()
+        for (prod, v, ev) in sorted(self.reactome_part):
+            alvo = self.alvo(prod)
+            if alvo is None:
+                self.log.descarta("Reactome", f"{'-'.join(x for x in prod[1:] if x)} {v}", "produto sem transcrito no Ensembl (participação fora)")
+                continue
+            pid = alvo.value.rsplit("/", 1)[-1]
+            if (pid, v, ev) in feitas:
+                continue
+            feitas.add((pid, v, ev))
+            grupo = "reactome_qc2" if self.produtos[prod] & self.qc2 else "reactome_resto"
+            no = nn("ppart", f"{pid}_{v}_{ev}")
+            g.individuo(no, "PathwayParticipation", f"{self.rotulos.get(alvo.value, pid)} in {self.reactome_nomes[v]}", grupo)
+            g.add(no, lh("PathwayParticipation.evidenceCode"), lit(ev), grupo)
+            g.add(no, lh("PathwayParticipation.participant"), alvo, grupo)
+            g.add(no, lh("PathwayParticipation.inPathway"), nn("pway", v), grupo)
+            g.add(no, lh("PathwayParticipation.recordedIn"), fonte, grupo)
+        self.n["reactome_participacoes"] = len(feitas)
+
+    # ---------------- 7c. HCOP: ortólogos (3.8)
+    def hcop(self):
+        info("HCOP (ortólogos em 6 organismos modelo)...")
+        g = self.g
+        fonte = nn("res", "HCOP")
+        preds, mgenes = [], {}
+        for esp, aut in HCOP_ESPECIES.items():
+            org = self.organismo("HCOP", esp)
+            with gzip.open(DADOS / "hcop" / f"human_{esp}_hcop_fifteen_column.txt.gz", "rt", encoding="utf-8") as f:
+                next(f)
+                for l in f:
+                    c = l.rstrip("\n").split("\t")
+                    h = c[2]
+                    if h not in self.recorte:
+                        continue
+                    suporte = [x for x in c[14].split(",") if x]
+                    if len(suporte) < HCOP_SUPORTE_MIN:
+                        self.n["hcop_abaixo_suporte"] += 1
+                        continue
+                    alvo = next((x for x in (c[9], c[8], c[7]) if x and x != "-"), None)
+                    if alvo is None:
+                        self.log.descarta("HCOP", f"{h} {esp}", "ortólogo sem ID")
+                        continue
+                    if c[9] in ("", "-"):
+                        alvo = ("Ensembl:" if alvo == c[8] else "NCBIGene:") + alvo
+                    elif ":" not in alvo:
+                        alvo = f"{aut}:{alvo}"
+                    mg = mgenes.setdefault(alvo, {"symbol": c[11] if c[11] != "-" else alvo, "org": org, "humanos": set()})
+                    mg["humanos"].add(h)
+                    preds.append((h, alvo, len(suporte), esp))
+        for alvo, mg in sorted(mgenes.items()):
+            grupo = "hcop_qc2" if mg["humanos"] & self.qc2 else "hcop_resto"
+            no = nn("mgene", slug(alvo))
+            g.individuo(no, "ModelOrganismGene", mg["symbol"], grupo)
+            g.add(no, lh("ModelOrganismGene.symbol"), lit(mg["symbol"]), grupo)
+            g.add(no, lh("ModelOrganismGene.sourceId"), lit(alvo), grupo)
+            g.add(no, lh("ModelOrganismGene.ofOrganism"), mg["org"], grupo)
+        for h, alvo, sup, esp in sorted(set(preds)):
+            grupo = "hcop_qc2" if h in self.qc2 else "hcop_resto"
+            no = nn("ortho", f"{h.replace(':', '_')}_{slug(alvo)}")
+            g.individuo(no, "OrthologyPrediction", f"{self.hgnc.simbolo[h]} ~ {mgenes[alvo]['symbol']} ({esp})", grupo)
+            g.add(no, lh("OrthologyPrediction.supportCount"), dec(Decimal(sup)), grupo)
+            g.add(no, lh("OrthologyPrediction.humanGene"), self.gene(h), grupo)
+            g.add(no, lh("OrthologyPrediction.orthologGene"), nn("mgene", slug(alvo)), grupo)
+            g.add(no, lh("OrthologyPrediction.predictedIn"), fonte, grupo)
+            self.n[f"hcop_{esp}"] += 1
+        self.n["hcop_predicoes"] = len(set(preds))
+        self.n["hcop_genes_modelo"] = len(mgenes)
+        self.n["hcop_genes_humanos"] = len({p[0] for p in preds})
+
+    # ---------------- 7d. Open Genes: experimentos e doenças (3.8)
+    def opengenes_extra(self):
+        info("Open Genes (experimentos de tempo de vida e doenças)...")
+        g = self.g
+        fonte = nn("res", "OpenGenes")
+        sel = {it["symbol"]: h for h, it in self.og_por_hgnc.items() if h in self.recorte}
+        exps = fontes_externas.experimentos_opengenes(set(sel), log=info, offline=self.offline)
+        dois = {e["doi"].strip() for v in exps.values() for e in v
+                if not str(e.get("pmid") or "").strip() and (e.get("doi") or "").strip()}
+        d2p = fontes_externas.pmids_por_doi(dois, log=info, offline=self.offline)
+        # o mesmo experimento pode aparecer em mais de um gene (duplo nocaute etc.):
+        # um relator só, com targetsGene para cada gene
+        por_id: dict[str, dict] = {}
+        alvos = collections.defaultdict(set)
+        for sym in sorted(exps):
+            for e in exps[sym]:
+                por_id.setdefault(str(e["id"]), e)
+                alvos[str(e["id"])].add(sel[sym])
+        for eid in sorted(por_id, key=lambda x: int(x) if x.isdigit() else 0):
+            e, hs = por_id[eid], sorted(alvos[eid])
+            ident = f"OpenGenes:{eid}"
+            efeito = EFEITO_OPENGENES.get((e.get("interventionResultForLifespan") or "").strip())
+            if efeito is None:
+                self.log.descarta("OpenGenes", ident, "resultado não é efeito no tempo de vida", e.get("interventionResultForLifespan") or "")
+                continue
+            pmid = str(e.get("pmid") or "").strip() or d2p.get((e.get("doi") or "").strip(), "")
+            if not pmid:
+                self.log.descarta("OpenGenes", ident, "experimento sem PMID (nem por DOI)", e.get("doi") or "")
+                continue
+            org = self.organismo("OpenGenes", (e.get("modelOrganism") or "").strip())
+            if org is None:
+                self.log.descarta("OpenGenes", ident, "organismo fora da tabela", e.get("modelOrganism") or "")
+                continue
+            if not e["metodos"]:
+                self.log.descarta("OpenGenes", ident, "experimento sem método de intervenção")
+                continue
+            if not str(e.get("pmid") or "").strip():
+                self.n["og_exp_pmid_por_doi"] += 1
+            if len(hs) > 1:
+                self.n["og_exp_varios_genes"] += 1
+            no = nn("exp", f"OpenGenes_{eid}")
+            simbolos = "+".join(self.hgnc.simbolo[h] for h in hs)
+            g.individuo(no, "GeneIntervention", f"{simbolos} in {e['modelOrganism'].strip()} ({ident})")
+            g.add(no, lh("LifespanExperiment.sourceId"), lit(ident))
+            g.add(no, lh("LifespanExperiment.effect"), lh(f"LifespanEffect.{efeito}"))
+            media = e.get("lifespanMeanChangePercent")
+            if media is None:
+                media = e.get("lifespanMedianChangePercent")
+            if media is not None:
+                g.add(no, lh("LifespanExperiment.meanChangePercent"), dec(Decimal(str(media))))
+            if e.get("lifespanMaxChangePercent") is not None:
+                g.add(no, lh("LifespanExperiment.maxChangePercent"), dec(Decimal(str(e["lifespanMaxChangePercent"]))))
+            if (e.get("organismLine") or "").strip():
+                g.add(no, lh("LifespanExperiment.strain"), lit(e["organismLine"].strip()))
+            for m in e["metodos"]:
+                g.add(no, lh("GeneIntervention.interventionMethod"), lit(m))
+            for h in hs:
+                g.add(no, lh("GeneIntervention.targetsGene"), self.gene(h))
+            g.add(no, lh("LifespanExperiment.inOrganism"), org)
+            g.add(no, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
+            g.add(no, lh("AgeingEvidence.recordedIn"), fonte)
+            self.estudos[pmid]["fontes"].add("OpenGenes")
+            self.n["og_experimentos"] += 1
+            self.n[f"og_exp_{efeito}"] += 1
+        self.n["og_genes_consultados"] = len(sel)
+        # doenças
+        doencas = {}
+        for h, it in sorted(self.og_por_hgnc.items()):
+            if h not in self.recorte:
+                continue
+            for d in it.get("doencas", []):
+                if not d["icdCode"] or not d["name"]:
+                    self.log.descarta("OpenGenes", f"{it['symbol']} doença {d['id']}", "doença sem nome ou código CID")
+                    continue
+                doencas[d["id"]] = d
+                no = nn("dassoc", f"{h.replace(':', '_')}_OG_{d['id']}")
+                g.individuo(no, "DiseaseAssociation", f"{self.hgnc.simbolo[h]} ~ {d['name']}")
+                g.add(no, lh("DiseaseAssociation.involvesGene"), self.gene(h))
+                g.add(no, lh("DiseaseAssociation.withDisease"), nn("dis", f"OG_{d['id']}"))
+                g.add(no, lh("DiseaseAssociation.recordedIn"), fonte)
+                self.n["og_assoc_doenca"] += 1
+        for did, d in sorted(doencas.items()):
+            no = nn("dis", f"OG_{did}")
+            g.individuo(no, "Disease", d["name"])
+            g.add(no, lh("Disease.name"), lit(d["name"]))
+            g.add(no, lh("Disease.icdCode"), lit(d["icdCode"]))
+        self.n["og_doencas"] = len(doencas)
+
+    # ---------------- 7d2. Open Genes: mudanças com a idade e síndromes progeroides (3.8b)
+    def opengenes_pesquisas(self):
+        info("Open Genes (mudanças com a idade e síndromes progeroides)...")
+        g = self.g
+        fonte = nn("res", "OpenGenes")
+        sel = {it["symbol"]: h for h, it in self.og_por_hgnc.items() if h in self.recorte}
+        pes = fontes_externas.pesquisas_opengenes(set(sel), log=info, offline=self.offline)
+        dois = {(r.get("doi") or "").strip() for v in pes.values() for lst in v.values() for r in lst
+                if not str(r.get("pmid") or "").strip().isdigit() and (r.get("doi") or "").strip()}
+        d2p = fontes_externas.pmids_por_doi(dois, log=info, offline=self.offline)
+
+        def pmid_de(r):
+            p = str(r.get("pmid") or "").strip()
+            if p and not p.isdigit():          # ex.: "39,5" (erro de digitação na fonte)
+                self.log.descarta("OpenGenes", p, "PMID malformado (usado o DOI)", r.get("doi") or "")
+                p = ""
+            return p or d2p.get((r.get("doi") or "").strip(), "")
+
+        for sym in sorted(pes):
+            h = sel[sym]
+            for k, r in enumerate(pes[sym].get("ageRelatedChangesOfGene") or []):
+                ident = f"OpenGenes:{sym}:ageRelatedChange:{k}"
+                tipo = (r.get("changeType") or "").strip()
+                direcao = "Increased" if tipo.startswith("increased") else ("Decreased" if tipo.startswith("decreased") else None)
+                if direcao is None:
+                    self.log.descarta("OpenGenes", ident, "mudança sem direção", tipo)
+                    continue
+                pmid = pmid_de(r)
+                if not pmid:
+                    self.log.descarta("OpenGenes", ident, "registro sem PMID (nem por DOI)", r.get("doi") or "")
+                    continue
+                org = self.organismo("OpenGenes", (r.get("modelOrganism") or "").strip())
+                if org is None:
+                    self.log.descarta("OpenGenes", ident, "organismo fora da tabela", r.get("modelOrganism") or "")
+                    continue
+                amostra = (r.get("sample") or "").strip()
+                if not amostra:
+                    self.log.descarta("OpenGenes", ident, "mudança sem amostra")
+                    continue
+                no = nn("agechg", f"OG_{slug(sym)}_{k}")
+                g.individuo(no, "AgeRelatedExpressionChange", f"{self.hgnc.simbolo[h]} {tipo} with age in {amostra} ({r['modelOrganism'].strip()})")
+                g.add(no, lh("AgeRelatedExpressionChange.direction"), lh(f"ChangeDirection.{direcao}"))
+                g.add(no, lh("AgeRelatedExpressionChange.changeType"), lit(tipo))
+                if (r.get("expressionEvaluationBy") or "").strip():
+                    g.add(no, lh("AgeRelatedExpressionChange.measuredBy"), lit(r["expressionEvaluationBy"].strip()))
+                g.add(no, lh("AgeRelatedExpressionChange.sample"), lit(amostra))
+                g.add(no, lh("AgeRelatedExpressionChange.concernsGene"), self.gene(h))
+                g.add(no, lh("AgeRelatedExpressionChange.inOrganism"), org)
+                g.add(no, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
+                g.add(no, lh("AgeingEvidence.recordedIn"), fonte)
+                self.estudos[pmid]["fontes"].add("OpenGenes")
+                self.n["og_mudancas_idade"] += 1
+                self.n[f"og_mudanca_{direcao}"] += 1
+                self.genes_mudanca.add(h)
+            for k, r in enumerate(pes[sym].get("geneAssociatedWithProgeriaSyndromes") or []):
+                ident = f"OpenGenes:{sym}:progeria:{k}"
+                sindrome = (r.get("progeriaSyndrome") or "").strip()
+                pmid = pmid_de(r)
+                if not sindrome or not pmid:
+                    self.log.descarta("OpenGenes", ident, "síndrome sem nome ou sem PMID (nem por DOI)", r.get("doi") or "")
+                    continue
+                no = nn("progeroid", f"OG_{slug(sym)}_{k}")
+                g.individuo(no, "ProgeroidSyndromeAssociation", f"{self.hgnc.simbolo[h]} ~ {sindrome}")
+                g.add(no, lh("ProgeroidSyndromeAssociation.syndrome"), lit(sindrome))
+                g.add(no, lh("ProgeroidSyndromeAssociation.concernsGene"), self.gene(h))
+                g.add(no, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
+                g.add(no, lh("AgeingEvidence.recordedIn"), fonte)
+                self.estudos[pmid]["fontes"].add("OpenGenes")
+                self.n["og_progeroides"] += 1
+                self.genes_progeroides.add(h)
+
+    # ---------------- 7e. DrugAge (3.8)
+    def drugage(self):
+        info("DrugAge...")
+        g = self.g
+        fonte = nn("res", "DrugAge")
+        compostos = {}
+        with open(DADOS / "hagr" / "drugage" / "drugage.csv", encoding="utf-8", errors="replace") as f:
+            linhas = list(csv.DictReader(f))
+        for i, r in enumerate(linhas, start=2):        # nº da linha no CSV (a DrugAge não tem ID)
+            ident = f"DrugAge:{i}"
+            nome = r["compound_name"].strip()
+            org = self.organismo("DrugAge", r["species"].strip())
+            if org is None:
+                self.log.descarta("DrugAge", ident, "organismo fora da tabela", r["species"])
+                continue
+            media, maxima = r["avg_lifespan_change_percent"].strip(), r["max_lifespan_change_percent"].strip()
+            try:
+                vm = Decimal(media) if media else None
+                vx = Decimal(maxima) if maxima else None
+            except InvalidOperation:
+                self.log.descarta("DrugAge", ident, "variação ilegível", f"{media} / {maxima}")
+                continue
+            if vm is not None:
+                v, sig = vm, r["avg_lifespan_significance"].strip()
+            elif vx is not None:
+                v, sig = vx, r["max_lifespan_significance"].strip()
+            else:
+                self.log.descarta("DrugAge", ident, "sem variação do tempo de vida")
+                continue
+            efeito = "NoEffect" if sig == "NS" or v == 0 else ("Increases" if v > 0 else "Decreases")
+            pmid = r["pubmed_id"].strip()
+            if not pmid.isdigit():
+                self.log.descarta("DrugAge", ident, "sem PMID", pmid)
+                continue
+            chave = nome.lower()
+            compostos.setdefault(chave, nome)
+            no = nn("exp", f"DrugAge_{i}")
+            g.individuo(no, "CompoundIntervention", f"{nome} in {r['species'].strip()} ({ident})")
+            g.add(no, lh("LifespanExperiment.sourceId"), lit(ident))
+            g.add(no, lh("LifespanExperiment.effect"), lh(f"LifespanEffect.{efeito}"))
+            if vm is not None:
+                g.add(no, lh("LifespanExperiment.meanChangePercent"), dec(vm))
+            if vx is not None:
+                g.add(no, lh("LifespanExperiment.maxChangePercent"), dec(vx))
+            if r["strain"].strip():
+                g.add(no, lh("LifespanExperiment.strain"), lit(r["strain"].strip()))
+            if r["dosage"].strip():
+                g.add(no, lh("CompoundIntervention.dosage"), lit(r["dosage"].strip()))
+            g.add(no, lh("CompoundIntervention.testsCompound"), nn("comp", f"{slug(chave)}_{curto(chave)[:6]}"))
+            g.add(no, lh("LifespanExperiment.inOrganism"), org)
+            g.add(no, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
+            g.add(no, lh("AgeingEvidence.recordedIn"), fonte)
+            self.estudos[pmid]["fontes"].add("DrugAge")
+            self.n["drugage_experimentos"] += 1
+            self.n[f"drugage_{efeito}"] += 1
+        for chave, nome in sorted(compostos.items()):
+            no = nn("comp", f"{slug(chave)}_{curto(chave)[:6]}")
+            g.individuo(no, "Compound", nome)
+            g.add(no, lh("Compound.name"), lit(nome))
+        self.n["drugage_linhas"] = len(linhas)
+        self.n["drugage_compostos"] = len(compostos)
+
+    # ---------------- 7f. CellAge (3.8)
+    def cellage(self):
+        info("CellAge...")
+        g = self.g
+        fonte = nn("res", "CellAge")
+        efeitos = {"Induces", "Inhibits", "Unclear"}
+        with open(DADOS / "hagr" / "cellAge" / "cellage3.tsv", encoding="utf-8", errors="replace") as f:
+            linhas = [r for r in csv.DictReader(f, delimiter="\t") if (r.get("Gene symbol") or "").strip()]
+        for i, r in enumerate(linhas, start=2):
+            ident = f"CellAge:{i}"
+            h = self.normaliza("CellAge", r["Gene symbol"].strip(), r["Entrez ID"].strip())
+            if not h:
+                self.log.descarta("CellAge", ident, "gene sem hgncId", r["Gene symbol"])
+                continue
+            efeito = r["Senescence Effect"].strip()
+            pmid = r["Reference"].strip()
+            if efeito not in efeitos or not pmid.isdigit():
+                self.log.descarta("CellAge", ident, "efeito desconhecido ou sem PMID", f"{efeito} {pmid}")
+                continue
+            no = nn("senes", f"CellAge_{i}")
+            g.individuo(no, "SenescenceExperiment", f"{self.hgnc.simbolo[h]} {efeito.lower()} senescence ({ident})")
+            g.add(no, lh("SenescenceExperiment.effect"), lh(f"SenescenceEffect.{efeito}"))
+            g.add(no, lh("SenescenceExperiment.senescenceType"), lit(r["Type of senescence"].strip() or "Unclear"))
+            g.add(no, lh("SenescenceExperiment.inCancerCell"),
+                  ox.Literal("true" if r["Cancer Cell"].strip().lower() == "yes" else "false", datatype=BOOLEANO))
+            g.add(no, lh("SenescenceExperiment.concernsGene"), self.gene(h))
+            g.add(no, lh("StudyEvidence.reportedIn"), self.estudo(pmid))
+            g.add(no, lh("AgeingEvidence.recordedIn"), fonte)
+            self.estudos[pmid]["fontes"].add("CellAge")
+            self.n["cellage_evidencias"] += 1
+            self.n[f"cellage_{efeito}"] += 1
+            self.genes_cellage.add(h)
+        self.n["cellage_linhas"] = len(linhas)
+
+    # ---------------- 7g. HPA tecidos (3.8)
+    def hpa_tecidos(self):
+        info("HPA (expressão por tecido)...")
+        mapa = {r["tecido_hpa"]: r for r in ler_tsv(TABELAS / "hpa_uberon.tsv")}
+        fonte = nn("res", "HPA_tissue")
+        g = self.g
+        sem_map = set()
+        with open(DADOS / "hpa" / "rna_tissue_consensus.tsv", encoding="utf-8") as f:
+            next(f)
+            for l in f:
+                ens, sim, tecido, ntpm = l.rstrip("\n").split("\t")
+                self.n["hpat_linhas"] += 1
+                h = self.hgnc.por_ensembl.get(ens)
+                if h is None:
+                    h, _ = self.hgnc.resolver(sim)
+                if h is None or h not in self.recorte:
+                    continue
+                v = Decimal(ntpm)
+                if v < 1:
+                    continue
+                m = mapa.get(tecido)
+                if m is None:
+                    sem_map.add(tecido)
+                    continue
+                u = m["uberon_id"]
+                self.tecidos[u] = m["uberon_nome"]
+                grupo = "hpat_qc2" if h in self.qc2 else "hpat_resto"
+                e = nn("texpr", f"{h.replace(':', '_')}_{slug(tecido)}")
+                g.individuo(e, "TissueExpression", f"{self.hgnc.simbolo[h]} in {tecido} (HPA)", grupo)
+                g.add(e, lh("TissueExpression.nTPM"), dec(v), grupo)
+                g.add(e, lh("TissueExpression.expressesGene"), self.gene(h), grupo)
+                g.add(e, lh("TissueExpression.inTissue"), nn("tissue", u.replace(":", "_")), grupo)
+                g.add(e, lh("TissueExpression.measuredIn"), fonte, grupo)
+                self.n["hpat_expressoes"] += 1
+        for t in sorted(sem_map):
+            self.log.descarta("HPA_tissue", t, "tecido fora da tabela HPA->UBERON")
+
+    def emitir_tecidos_organismos(self):
+        g = self.g
+        for u, nome in sorted(self.tecidos.items()):
+            no = nn("tissue", u.replace(":", "_"))
+            g.individuo(no, "Tissue", nome)
+            g.add(no, lh("Tissue.uberonId"), lit(u))
+        for t, nome in sorted(self.organismos.items()):
+            no = nn("taxon", t.replace(":", "_"))
+            g.individuo(no, "Organism", nome)
+            g.add(no, lh("Organism.taxonId"), lit(t))
+            g.add(no, lh("Organism.name"), lit(nome))
 
     # ---------------- 8. HPA (3.5)
     def hpa(self):
@@ -964,8 +1644,9 @@ class Instanciador:
         tudo = self.cabecalho(INST_IRI, "Human Longevity: instances") + [x for v in t.values() for x in v]
         (SAIDA / "longevidadehumana-instancias.ttl").write_bytes(
             ox.serialize(tudo, format=ox.RdfFormat.TURTLE, prefixes=PREFIXOS))
-        amostra = (self.cabecalho(INST_IRI + "-amostra", "Human Longevity: sample (GAF and HPA only for the CQ2 genes)")
-                   + t["base"] + t["gaf_qc2"] + t["hpa_qc2"])
+        amostra = (self.cabecalho(INST_IRI + "-amostra", "Human Longevity: sample (GAF, HPA, Reactome and HCOP only for the CQ2 genes)")
+                   + t["base"] + t["gaf_qc2"] + t["hpa_qc2"] + t["prod_qc2"] + t["reactome_qc2"]
+                   + t["hcop_qc2"] + t["hpat_qc2"])
         (SAIDA / "longevidadehumana-amostra.ttl").write_bytes(
             ox.serialize(amostra, format=ox.RdfFormat.TURTLE, prefixes=PREFIXOS))
         self.n["triplas_total"] = len(tudo)
@@ -993,6 +1674,7 @@ class Instanciador:
         desc = collections.Counter()
         for (fonte, motivo), k in self.log.contagem.items():
             desc[(fonte, motivo)] += k
+        hcop_por_especie = ", ".join(f"{e}: {br(n['hcop_' + e])}" for e in HCOP_ESPECIES)
         lin = [
             "# Relatório da instanciação",
             "",
@@ -1018,10 +1700,31 @@ class Instanciador:
             f"| LongevityMap | genes (hgncId) | {len(self.genes_lm)} |",
             f"| LongevityMap | rsIDs anotados pelo VEP | {n['lm_rsids_vep']} de {len(self.lm_rsids)} |",
             f"| LongevityMap | registros com vários genes e variante sem rsID (par desconhecido) | {n['lm_registros_par_ambiguo']} |",
-            f"| GenAge | evidências | {n['genage_evidencias']} (com mais de um motivo: {n['genage_varios_motivos']}; símbolo antigo: {n['genage_simbolo_antigo']}) |",
-            f"| Open Genes | genes / evidências GenAge com hallmark / sem hallmark / gene fora do Open Genes | {n['og_genes']} / {n['genage_com_hallmark']} / {n['genage_sem_hallmark']} / {n['genage_fora_opengenes']} |",
-            f"| Open Genes | evidências com mais de um hallmark | {n['genage_varios_hallmarks']} |",
-            f"| Hallmarks | evidências por hallmark | {', '.join(f'{HALLMARKS[k][0]}: {self.n_hallmark[k]}' for k in HALLMARKS)} |",
+            f"| LongevityMap | gene candidato / genoma inteiro (PMID no GWAS Catalog) | {n['lm_CandidateGeneAssociation']} / {n['lm_GenomeWideAssociation']} |",
+            f"| GenAge | avaliações de curador | {n['genage_evidencias']} (com mais de um motivo: {n['genage_varios_motivos']}; símbolo antigo: {n['genage_simbolo_antigo']}) |",
+            f"| Open Genes | genes na base / avaliações de curador (genes do recorte) / com hallmark / sem hallmark | {n['og_genes']} / {n['og_avaliacoes']} / {n['og_aval_com_hallmark']} / {n['og_aval_sem_hallmark']} |",
+            f"| Open Genes | avaliações com mais de um hallmark / genes da GenAge fora do Open Genes | {n['og_aval_varios_hallmarks']} / {n['genage_fora_opengenes']} |",
+            f"| Hallmarks | avaliações do Open Genes por hallmark | {', '.join(f'{HALLMARKS[k][0]}: {self.n_hallmark[k]}' for k in HALLMARKS)} |",
+            f"| Open Genes | mudanças com a idade (aumenta / diminui) / genes | {n['og_mudancas_idade']} ({n['og_mudanca_Increased']} / {n['og_mudanca_Decreased']}) / {len(self.genes_mudanca)} |",
+            f"| Open Genes | associações com síndrome progeroide / genes | {n['og_progeroides']} / {len(self.genes_progeroides)} |",
+            f"| UniProt | acessos (GAF + Reactome) / isoformas (não canônicas) / cadeias e peptídeos | {n['proteinas_acessos']} / {n['isoformas']} ({n['isoformas_nao_canonicas']}) / {n['cadeias']} |",
+            f"| UniProt | acessos com mais de uma isoforma / isoformas de mais de um gene / cadeias iguais à isoforma (fora) | {n['proteinas_com_varias_isoformas']} / {n['isoformas_varios_genes']} / {n['cadeias_iguais_a_isoforma']} |",
+            f"| UniProt | acessos cuja canônica não tem transcrito (anotação vai para outra isoforma) | {n['acessos_canonica_sem_transcrito']} |",
+            f"| Ensembl | transcritos (codificantes / outros) / genes do recorte com mais de um | {br(n['transcritos'])} ({br(n['transcritos_codificantes'])} / {br(n['transcritos_outros'])}) / {n['genes_com_varios_transcritos']} |",
+            f"| Reactome | linhas / participações / vias anotadas / vias com ancestrais / genes do recorte | {br(n['reactome_linhas'])} / {br(n['reactome_participacoes'])} / {n['reactome_vias_usadas']} / {n['reactome_vias']} / {n['reactome_genes']} |",
+            f"| HCOP | predições (suporte ≥ {HCOP_SUPORTE_MIN}) / genes humanos / genes de organismo modelo | {br(n['hcop_predicoes'])} / {n['hcop_genes_humanos']} / {br(n['hcop_genes_modelo'])} |",
+            f"| HCOP | predições por organismo | {hcop_por_especie} |",
+            f"| HCOP | abaixo do suporte mínimo (fora) | {br(n['hcop_abaixo_suporte'])} |",
+            f"| Open Genes | genes do recorte consultados / experimentos / PMID achado pelo DOI | {n['og_genes_consultados']} / {n['og_experimentos']} / {n['og_exp_pmid_por_doi']} |",
+            f"| Open Genes | experimentos que aumentam / diminuem / sem efeito | {n['og_exp_Increases']} / {n['og_exp_Decreases']} / {n['og_exp_NoEffect']} |",
+            f"| Open Genes | experimentos com mais de um gene-alvo | {n['og_exp_varios_genes']} |",
+            f"| Open Genes | doenças / associações gene–doença (recorte) | {n['og_doencas']} / {n['og_assoc_doenca']} |",
+            f"| DrugAge | linhas / experimentos / compostos | {n['drugage_linhas']} / {n['drugage_experimentos']} / {n['drugage_compostos']} |",
+            f"| DrugAge | aumentam / diminuem / sem efeito | {n['drugage_Increases']} / {n['drugage_Decreases']} / {n['drugage_NoEffect']} |",
+            f"| CellAge | linhas / evidências / genes | {n['cellage_linhas']} / {n['cellage_evidencias']} / {len(self.genes_cellage)} |",
+            f"| CellAge | induz / inibe / incerto | {n['cellage_Induces']} / {n['cellage_Inhibits']} / {n['cellage_Unclear']} |",
+            f"| HPA tecidos | linhas / expressões no recorte (nTPM ≥ 1) / tecidos | {br(n['hpat_linhas'])} / {br(n['hpat_expressoes'])} / {len(self.tecidos)} |",
+            f"| Organismos | total (DrugAge, Open Genes, HCOP; inclui Homo sapiens) | {len(self.organismos)} |",
             f"| GWAS | associações | {n['gwas_associacoes']} (com parental longevity entre os traços: {n['gwas_parental']}; com mais de um traço: {n['gwas_varios_traits']}, que recebem o primeiro traço de longevidade listado) |",
             f"| GWAS | GCST / PMIDs | {n['gwas_gcst']} / {n['gwas_pmids']} |",
             f"| GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | {n['gwas_estudos_pop_derivada']} |",
@@ -1030,8 +1733,9 @@ class Instanciador:
             f"| QC2 | genes LongevityMap ∩ GenAge | {len(self.qc2)} |",
             f"| Recorte | genes LongevityMap ∪ GenAge | {len(self.recorte)} |",
             f"| GAF | linhas de processo (P) | {br(n['gaf_linhas_P'])} |",
-            f"| GAF | fora: NOT / upstream / ND / ComplexPortal / sem hgncId | {n['gaf_fora_NOT']} / {n['gaf_fora_upstream']} / {n['gaf_fora_ND']} / {n['gaf_fora_complexo']} / {n['gaf_sem_hgnc']} |",
-            f"| GAF | linhas no recorte / anotações (gene, termo, evidência, referência) | {br(n['gaf_linhas_recorte'])} / {br(n['gaf_anotacoes'])} |",
+            f"| GAF | fora: NOT / upstream / ND / ComplexPortal / outro tipo de produto / sem hgncId | {n['gaf_fora_NOT']} / {n['gaf_fora_upstream']} / {n['gaf_fora_ND']} / {n['gaf_fora_complexo']} / {n['gaf_fora_tipo_produto']} / {n['gaf_sem_hgnc']} |",
+            f"| GAF | linhas no recorte / anotações (produto, termo, evidência, referência) / instanciadas | {br(n['gaf_linhas_recorte'])} / {br(n['gaf_anotacoes'])} / {br(n['gaf_anotacoes_emitidas'])} |",
+            f"| GAF | anotações em cadeia / em isoforma não canônica (coluna 17) | {n['gaf_em_cadeia']} / {n['gaf_em_isoforma_nao_canonica']} |",
             f"| GAF | anotações com `basedOn` (PMID) | {br(n['gaf_baseada_em_estudo'])} |",
             f"| GO | termos anotados / processos instanciados (com ancestrais) | {br(n['go_termos_usados'])} / {br(n['go_processos'])} |",
             f"| HPA | linhas / expressões no recorte (nCPM ≥ 1) | {br(n['hpa_linhas'])} / {br(n['hpa_expressoes'])} |",
@@ -1069,10 +1773,20 @@ class Instanciador:
         self.vep_longevitymap()
         self.gaf()
         self.medir_m4()
+        self.reactome()
+        self.hcop()
+        self.opengenes_extra()
+        self.opengenes_pesquisas()
+        self.drugage()
+        self.cellage()
         self.hpa()
+        self.hpa_tecidos()
         self.emitir_variantes()
+        self.molecular()
         self.emitir_gaf()
+        self.emitir_reactome()
         self.emitir_celulas()
+        self.emitir_tecidos_organismos()
         self.emitir_estudos()
         self.emitir_genes()     # por último: reúne os genes citados por todos
         info("Gravando...")

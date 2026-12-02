@@ -1,5 +1,5 @@
 # QC5, detalhe: estudos (artigos, por PMID) relatados por mais de uma base.
-# Dataset relata Study é derivado dos relatores (obtainedIn, basedOn).
+# Dataset relata Study é derivado dos relatores (reportedIn, basedOn).
 PREFIX lh: <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 
 SELECT ?pubmedId ?title

@@ -65,10 +65,6 @@ LongevityMap	G547	gene sem hgncId	LOC105378228
 LongevityMap	G547	gene sem hgncId	LOC105372352
 LongevityMap	G547	gene sem hgncId	LOC105376622
 LongevityMap	G547	rsIDs colados, separados	rs3918188rs3918226 -> rs3918188 rs3918226
-OpenGenes	TGFB1	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
-OpenGenes	CTGF	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
-OpenGenes	ELN	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
-OpenGenes	EFEMP1	mecanismo sem hallmark correspondente	changes in the extracellular matrix structure
 GWAS	GCST006697:rs1510224	gene sobreposto sem hgncId (locatedIn)	ENSG00000290613
 GWAS	GCST009450:rs11250076	gene sobreposto sem hgncId (locatedIn)	ENSG00000258724
 GWAS	GCST009448:rs6063377	rsID fundido, usado o atual	rs1130146
@@ -91,3 +87,1025 @@ LongevityMap	rs3087784	rsID desconhecido no VEP (sem soType nem locatedIn)
 LongevityMap	rs37926683	rsID desconhecido no VEP (sem soType nem locatedIn)	
 GAF	Q6VVX0 GO:0036378	termo GO ausente/obsoleto no go-basic	
 GAF	Q6VVX0 GO:0036378	termo GO ausente/obsoleto no go-basic	
+OpenGenes	OpenGenes:90	experimento sem método de intervenção	
+OpenGenes	OpenGenes:110	experimento sem PMID (nem por DOI)	10.7554/eLife.00065.004
+OpenGenes	OpenGenes:111	experimento sem PMID (nem por DOI)	10.7554/eLife.00065.004
+OpenGenes	OpenGenes:229	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:265	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:266	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:267	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:268	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:269	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:271	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:279	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:280	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:281	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:282	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:283	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:287	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:339	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:489	experimento sem método de intervenção	
+OpenGenes	OpenGenes:502	experimento sem método de intervenção	
+OpenGenes	OpenGenes:506	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:626	experimento sem método de intervenção	
+OpenGenes	OpenGenes:634	experimento sem método de intervenção	
+OpenGenes	OpenGenes:692	experimento sem método de intervenção	
+OpenGenes	OpenGenes:705	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:706	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:736	experimento sem PMID (nem por DOI)	10.7554/eLife.00065.004
+OpenGenes	OpenGenes:867	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:909	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:912	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:958	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:968	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1033	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1034	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1117	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1120	experimento sem método de intervenção	
+OpenGenes	OpenGenes:1132	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1133	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1165	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1166	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1167	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1170	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1171	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1172	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1173	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1175	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1179	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1180	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1181	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1182	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1254	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1256	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1267	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1269	resultado não é efeito no tempo de vida	
+OpenGenes	OpenGenes:1273	resultado não é efeito no tempo de vida	
+OpenGenes	OpenGenes:1278	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1285	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1313	resultado não é efeito no tempo de vida	
+OpenGenes	OpenGenes:1355	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1381	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1463	experimento sem método de intervenção	
+OpenGenes	OpenGenes:1612	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:1691	experimento sem método de intervenção	
+OpenGenes	OpenGenes:1757	experimento sem método de intervenção	
+OpenGenes	OpenGenes:1861	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1862	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:1863	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:1864	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:1955	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:1956	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2043	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2044	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2045	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2046	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2047	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2048	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2049	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2050	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2051	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2052	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2053	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2054	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2055	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2095	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:2096	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2149	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2150	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2151	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2152	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2153	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2154	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2155	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2156	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2157	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2158	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2159	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2160	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2161	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2162	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2163	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2182	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2183	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2184	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2185	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2186	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2187	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2270	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2271	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2272	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2408	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2411	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2413	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2417	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2419	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2421	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2423	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2425	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2427	resultado não é efeito no tempo de vida	
+OpenGenes	OpenGenes:2428	resultado não é efeito no tempo de vida	
+OpenGenes	OpenGenes:2430	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2432	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2434	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2436	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2444	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2446	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2448	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2449	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2454	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2456	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2458	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2460	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2462	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2464	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2466	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2468	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2470	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2474	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2476	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2478	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2480	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2482	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2484	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2507	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2509	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2512	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2629	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2630	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2631	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2632	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2633	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:2634	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:2635	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:2636	resultado não é efeito no tempo de vida	no change under stress conditions
+OpenGenes	OpenGenes:2667	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2668	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2675	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2676	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2679	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2680	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2683	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2684	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2699	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2700	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2711	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2712	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2715	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2716	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2719	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2720	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2723	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2724	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2727	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2728	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2731	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2732	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2735	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2736	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2739	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2740	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2743	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2744	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2747	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2748	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2751	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2752	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2755	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2756	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2759	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2760	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2763	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2764	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2779	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2791	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2811	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2812	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2813	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2814	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2815	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2816	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2819	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2820	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2821	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2822	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2823	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2827	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2828	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2832	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2833	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2857	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2858	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2859	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2860	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2861	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2862	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2863	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2864	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2866	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2868	experimento sem método de intervenção	
+OpenGenes	OpenGenes:2870	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2872	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2874	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:2876	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2883	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:2966	experimento sem método de intervenção	
+OpenGenes	OpenGenes:3052	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:3053	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:3054	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3055	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3056	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:3057	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3058	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3059	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3060	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3061	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3062	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3063	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:3064	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:3071	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3072	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3073	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3074	resultado não é efeito no tempo de vida	improves survival under stress conditions
+OpenGenes	OpenGenes:3075	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	OpenGenes:3076	resultado não é efeito no tempo de vida	decreases survival under stress conditions
+OpenGenes	CFB doença 1518	doença sem nome ou código CID	
+OpenGenes	SLC6A3 doença 1529	doença sem nome ou código CID	
+OpenGenes	SNCA doença 1907	doença sem nome ou código CID	
+OpenGenes	BUB1B doença 224	doença sem nome ou código CID	
+OpenGenes	TTR doença 2034	doença sem nome ou código CID	
+OpenGenes	UCP2 doença 266	doença sem nome ou código CID	
+OpenGenes	C4A doença 1492	doença sem nome ou código CID	
+OpenGenes	ADIPOQ doença 327	doença sem nome ou código CID	
+OpenGenes	NLRP1 doença 1804	doença sem nome ou código CID	
+OpenGenes	TAS2R16 doença 1145	doença sem nome ou código CID	
+OpenGenes	BHLHE41 doença 959	doença sem nome ou código CID	
+OpenGenes	CYP1B1 doença 1166	doença sem nome ou código CID	
+OpenGenes	DRD4 doença 2031	doença sem nome ou código CID	
+OpenGenes	DRD4 doença 2032	doença sem nome ou código CID	
+OpenGenes	FCGR2A doença 987	doença sem nome ou código CID	
+OpenGenes	FGFR2 doença 1615	doença sem nome ou código CID	
+OpenGenes	G6PD doença 1401	doença sem nome ou código CID	
+OpenGenes	GPX1 doença 191	doença sem nome ou código CID	
+OpenGenes	HLA-B doença 1693	doença sem nome ou código CID	
+OpenGenes	HLA-DQA1 doença 1694	doença sem nome ou código CID	
+OpenGenes	HLA-DQB1 doença 951	doença sem nome ou código CID	
+OpenGenes	HLA-DQB1 doença 1694	doença sem nome ou código CID	
+OpenGenes	HLA-DRB1 doença 951	doença sem nome ou código CID	
+OpenGenes	HLA-DRB1 doença 953	doença sem nome ou código CID	
+OpenGenes	HP doença 1325	doença sem nome ou código CID	
+OpenGenes	HTR2A doença 1703	doença sem nome ou código CID	
+OpenGenes	HTR2A doença 1145	doença sem nome ou código CID	
+OpenGenes	IL1B doença 1305	doença sem nome ou código CID	
+OpenGenes	INS doença 66	doença sem nome ou código CID	
+OpenGenes	MDM2 doença 233	doença sem nome ou código CID	
+OpenGenes	MTTP doença 1786	doença sem nome ou código CID	
+OpenGenes	PPARG doença 281	doença sem nome ou código CID	
+OpenGenes	PRNP doença 1188	doença sem nome ou código CID	
+OpenGenes	OpenGenes:EGFR:ageRelatedChange:2	registro sem PMID (nem por DOI)	10.1182/blood-2018-99-119929
+OpenGenes	OpenGenes:ELN:ageRelatedChange:12	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:ELN:ageRelatedChange:25	registro sem PMID (nem por DOI)	10.1016/S0021-9258(18)68942-2
+OpenGenes	OpenGenes:EPS8:ageRelatedChange:0	mudança sem amostra	
+OpenGenes	OpenGenes:ERCC3:ageRelatedChange:1	registro sem PMID (nem por DOI)	10.1016/j.eurger.2013.07.320
+OpenGenes	39,5	PMID malformado (usado o DOI)	10.1016/j.jflm.2017.05.005
+OpenGenes	OpenGenes:FGF21:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1073%2Fpnas.1514511113
+OpenGenes	OpenGenes:FLT1:ageRelatedChange:0	mudança sem direção	alterations in alternative mRNA splicing
+OpenGenes	OpenGenes:FOXO1:ageRelatedChange:3	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:GPX1:ageRelatedChange:13	registro sem PMID (nem por DOI)	10.110.1111/acel.12502
+OpenGenes	OpenGenes:HSP90AA1:ageRelatedChange:3	mudança sem amostra	
+OpenGenes	OpenGenes:MAPK14:ageRelatedChange:12	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:0	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:1	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:2	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:3	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:4	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:5	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MSRA:ageRelatedChange:1	mudança sem amostra	
+OpenGenes	OpenGenes:MSRA:ageRelatedChange:2	mudança sem amostra	
+OpenGenes	OpenGenes:MSRA:ageRelatedChange:3	mudança sem amostra	
+OpenGenes	OpenGenes:NRG1:ageRelatedChange:0	mudança sem direção	alterations in alternative mRNA splicing
+OpenGenes	OpenGenes:PPARA:ageRelatedChange:4	registro sem PMID (nem por DOI)	10.1111%2Facel.13238
+OpenGenes	OpenGenes:PPARA:ageRelatedChange:5	registro sem PMID (nem por DOI)	10.1111%2Facel.13238
+OpenGenes	OpenGenes:PRKCA:ageRelatedChange:3	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:PRKCD:ageRelatedChange:2	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:PRKCD:ageRelatedChange:3	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:RAD51:ageRelatedChange:2	mudança sem amostra	
+OpenGenes	OpenGenes:RAD51:ageRelatedChange:3	mudança sem amostra	
+OpenGenes	OpenGenes:RAD51:ageRelatedChange:7	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:RET:ageRelatedChange:1	registro sem PMID (nem por DOI)	10.1002/(SICI)1097-4547(19990715)57:2<153::AID-JNR1>3.0.CO;2-A
+OpenGenes	OpenGenes:RPA1:progeria:0	síndrome sem nome ou sem PMID (nem por DOI)	10.1182/blood-2020-143006
+OpenGenes	OpenGenes:SERPINE1:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1016/0268-9499(92)90019-E
+OpenGenes	OpenGenes:SOCS2:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1210/en.140.8.3693
+OpenGenes	OpenGenes:SOD1:ageRelatedChange:7	mudança sem amostra	
+OpenGenes	OpenGenes:SP1:ageRelatedChange:2	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:TERT:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1002/(SICI)1520-6408(1996)18:2<173::AID-DVG10>3.0.CO;2-3
+OpenGenes	OpenGenes:UCP1:ageRelatedChange:0	organismo fora da tabela	goat
+DrugAge	DrugAge:133	sem variação do tempo de vida	
+DrugAge	DrugAge:610	sem variação do tempo de vida	
+DrugAge	DrugAge:672	sem variação do tempo de vida	
+DrugAge	DrugAge:729	sem variação do tempo de vida	
+DrugAge	DrugAge:940	sem variação do tempo de vida	
+DrugAge	DrugAge:941	sem variação do tempo de vida	
+DrugAge	DrugAge:1074	sem variação do tempo de vida	
+DrugAge	DrugAge:1079	sem variação do tempo de vida	
+DrugAge	DrugAge:1357	sem variação do tempo de vida	
+DrugAge	DrugAge:1358	sem variação do tempo de vida	
+DrugAge	DrugAge:1390	sem variação do tempo de vida	
+DrugAge	DrugAge:1422	sem variação do tempo de vida	
+DrugAge	DrugAge:1436	sem variação do tempo de vida	
+DrugAge	DrugAge:1437	sem variação do tempo de vida	
+DrugAge	DrugAge:1562	sem variação do tempo de vida	
+DrugAge	DrugAge:1563	sem variação do tempo de vida	
+DrugAge	DrugAge:1564	sem variação do tempo de vida	
+DrugAge	DrugAge:1565	sem variação do tempo de vida	
+DrugAge	DrugAge:1566	sem variação do tempo de vida	
+DrugAge	DrugAge:1567	sem variação do tempo de vida	
+DrugAge	DrugAge:1568	sem variação do tempo de vida	
+DrugAge	DrugAge:1569	sem variação do tempo de vida	
+DrugAge	DrugAge:1570	sem variação do tempo de vida	
+DrugAge	DrugAge:1571	sem variação do tempo de vida	
+DrugAge	DrugAge:1594	sem variação do tempo de vida	
+DrugAge	DrugAge:1669	sem variação do tempo de vida	
+DrugAge	DrugAge:2005	sem variação do tempo de vida	
+DrugAge	DrugAge:2242	sem variação do tempo de vida	
+DrugAge	DrugAge:2243	sem variação do tempo de vida	
+DrugAge	DrugAge:2244	sem variação do tempo de vida	
+DrugAge	DrugAge:2245	sem variação do tempo de vida	
+DrugAge	DrugAge:2246	sem variação do tempo de vida	
+DrugAge	DrugAge:2247	sem variação do tempo de vida	
+DrugAge	DrugAge:2248	sem variação do tempo de vida	
+DrugAge	DrugAge:2249	sem variação do tempo de vida	
+UniProt	P01375-PRO_0000417233	cadeia com posição incerta	
+UniProt	P01375-PRO_0000417234	cadeia com posição incerta	
+UniProt	P15692-PRO_0000458065	cadeia com posição incerta	
+UniProt	P15692-PRO_0000458066	cadeia com posição incerta	
+UniProt	P36969-PRO_0000013067	cadeia com posição incerta	
+UniProt	Q14CZ7-PRO_0000284715	cadeia com posição incerta	
+UniProt	Q99497-PRO_0000157849	cadeia com posição incerta	
+UniProt	Q9NTG7-PRO_0000032612	cadeia com posição incerta	
+UniProt	Q9UEF7-PRO_0000042244	cadeia com posição incerta	
+UniProt	Q9Y625-PRO_0000333851	cadeia com posição incerta	
+Ensembl	ENSG00000137345	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000204364	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000204490	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206305	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206320	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206340	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206372	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206383	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206428	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206439	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000206510	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000212866	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000215328	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000223852	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000223858	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000223952	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000224242	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000224501	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000224770	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000225412	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000225824	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000225845	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000226127	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000226560	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000226603	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000226858	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000228321	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000228849	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000229058	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000229597	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000229741	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000230108	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000230279	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000230514	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000230885	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000231268	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000231286	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000231408	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000231543	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000231555	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000231679	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000232062	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000232099	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000232641	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000232804	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000233209	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234096	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234258	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234475	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234623	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234669	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234729	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000234836	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000235017	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000235588	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000235696	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000235941	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000235985	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000236251	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000236561	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000236902	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000237405	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000237724	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000237727	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000237834	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000239741	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000239754	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000240008	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000240957	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000241253	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000241534	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000241822	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000242335	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000243003	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000243570	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000243804	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000257473	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000258635	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000259101	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000262111	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000273086	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000273092	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000273326	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000273505	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000273713	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000274036	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000274233	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000274327	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000275045	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000275176	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000275199	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000275211	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000275288	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276155	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276194	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276423	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276536	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276701	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276825	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276910	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000276996	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000277273	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000277956	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000278191	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000281877	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000282830	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000283447	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000283847	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000284099	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000284342	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000284426	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000284774	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000284792	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000284982	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000285025	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000285109	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000285250	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000285341	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000285479	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000285482	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000286905	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000288174	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000288217	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000289694	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000291796	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000291927	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000291972	gene sem transcritos no Ensembl ou sem hgncId	
+Ensembl	ENSG00000292286	gene sem transcritos no Ensembl ou sem hgncId	
+UniProt	A7E2Y1-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	L0R8F8-1 ENST00000637854	transcrito ausente do Ensembl atual	
+UniProt	L0R8F8-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	O43316-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	O43708-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	O43739-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	O60381-1 ENST00000638893	transcrito ausente do Ensembl atual	
+UniProt	O60381-1 ENST00000640195	transcrito ausente do Ensembl atual	
+UniProt	O60381-1 ENST00000638303	transcrito ausente do Ensembl atual	
+UniProt	O60930 ENST00000654051	transcrito ausente do Ensembl atual	
+UniProt	O60930 ENST00000658393	transcrito ausente do Ensembl atual	
+UniProt	O75907 ENST00000644790	transcrito ausente do Ensembl atual	
+UniProt	O95229-1 ENST00000318387	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000427888	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000424727	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000436692	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000455591	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000426239	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000433503	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000419411	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000419920	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000417261	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000399981	transcrito ausente do Ensembl atual	
+UniProt	P01112-1 ENST00000615062	transcrito ausente do Ensembl atual	
+UniProt	P01112-1 ENST00000631404	transcrito ausente do Ensembl atual	
+UniProt	P01112-1 ENST00000610977	transcrito ausente do Ensembl atual	
+UniProt	P01112-2 ENST00000631967	transcrito ausente do Ensembl atual	
+UniProt	P01112-2 ENST00000634098	transcrito ausente do Ensembl atual	
+UniProt	P01112-2 ENST00000616241	transcrito ausente do Ensembl atual	
+UniProt	P01286-1 ENST00000709405	transcrito ausente do Ensembl atual	
+UniProt	P01286-2 ENST00000709406	transcrito ausente do Ensembl atual	
+UniProt	P01374 ENST00000426845	transcrito ausente do Ensembl atual	
+UniProt	P01374 ENST00000454550	transcrito ausente do Ensembl atual	
+UniProt	P01374 ENST00000436519	transcrito ausente do Ensembl atual	
+UniProt	P01374 ENST00000412851	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000412275	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000420425	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000383496	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000376122	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000443707	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000448781	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000399675	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000418023	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000552745	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000383251	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000444296	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000399678	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000422950	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000416192	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000419914	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000399088	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000413089	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000424806	transcrito ausente do Ensembl atual	
+UniProt	P01920	isoforma sem transcrito no Ensembl (fora)	
+UniProt	P05549-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	P06681-1 ENST00000375510	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000413548	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000383362	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000416252	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000448206	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000411803	transcrito ausente do Ensembl atual	
+UniProt	P06681-2 ENST00000615380	transcrito ausente do Ensembl atual	
+UniProt	P06681-2 ENST00000618254	transcrito ausente do Ensembl atual	
+UniProt	P06681-2 ENST00000621558	transcrito ausente do Ensembl atual	
+UniProt	P06681-2 ENST00000612228	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000548995	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000551648	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000548973	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000549972	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000550682	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000551081	transcrito ausente do Ensembl atual	
+UniProt	P0C0L4-1 ENST00000383325	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000391555	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000430065	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000445736	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000391548	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000450744	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000433487	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000441618	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000400040	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000391555	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000430065	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000445736	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000391548	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000450744	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000433487	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000441618	transcrito ausente do Ensembl atual	
+UniProt	P10635-1 ENST00000612990	transcrito ausente do Ensembl atual	
+UniProt	P10636-2 ENST00000633047	transcrito ausente do Ensembl atual	
+UniProt	P10636-2 ENST00000628393	transcrito ausente do Ensembl atual	
+UniProt	P10636-5 ENST00000631447	transcrito ausente do Ensembl atual	
+UniProt	P10636-5 ENST00000620981	transcrito ausente do Ensembl atual	
+UniProt	P10636-5 ENST00000620818	transcrito ausente do Ensembl atual	
+UniProt	P10636-6 ENST00000626571	transcrito ausente do Ensembl atual	
+UniProt	P10636-6 ENST00000622728	transcrito ausente do Ensembl atual	
+UniProt	P10636-6 ENST00000622106	transcrito ausente do Ensembl atual	
+UniProt	P10636-7 ENST00000612872	transcrito ausente do Ensembl atual	
+UniProt	P10636-7 ENST00000632500	transcrito ausente do Ensembl atual	
+UniProt	P10636-7 ENST00000613360	transcrito ausente do Ensembl atual	
+UniProt	P10636-8 ENST00000620070	transcrito ausente do Ensembl atual	
+UniProt	P10636-8 ENST00000634049	transcrito ausente do Ensembl atual	
+UniProt	P10636-8 ENST00000621329	transcrito ausente do Ensembl atual	
+UniProt	P13501 ENST00000613606	transcrito ausente do Ensembl atual	
+UniProt	P13501 ENST00000618639	transcrito ausente do Ensembl atual	
+UniProt	P14174 ENST00000613839	transcrito ausente do Ensembl atual	
+UniProt	P14672-1 ENST00000673224	transcrito ausente do Ensembl atual	
+UniProt	P14672-2 ENST00000672821	transcrito ausente do Ensembl atual	
+UniProt	P21917 ENST00000611962	transcrito ausente do Ensembl atual	
+UniProt	P22676 ENST00000635371	transcrito ausente do Ensembl atual	
+UniProt	P27695 ENST00000708787	transcrito ausente do Ensembl atual	
+UniProt	P27695 ENST00000708794	transcrito ausente do Ensembl atual	
+UniProt	P27695 ENST00000708795	transcrito ausente do Ensembl atual	
+UniProt	P28331-1 ENST00000636505	transcrito ausente do Ensembl atual	
+UniProt	P28331-1 ENST00000635748	transcrito ausente do Ensembl atual	
+UniProt	P28331-3 ENST00000637631	transcrito ausente do Ensembl atual	
+UniProt	P28331-4 ENST00000637298	transcrito ausente do Ensembl atual	
+UniProt	P28331-5 ENST00000637990	transcrito ausente do Ensembl atual	
+UniProt	P34931 ENST00000383390	transcrito ausente do Ensembl atual	
+UniProt	P34931 ENST00000456772	transcrito ausente do Ensembl atual	
+UniProt	P34931 ENST00000417601	transcrito ausente do Ensembl atual	
+UniProt	P35680-1 ENST00000610754	transcrito ausente do Ensembl atual	
+UniProt	P35680-2 ENST00000633792	transcrito ausente do Ensembl atual	
+UniProt	P40763-1 ENST00000678044	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000639353	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000621353	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000640788	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000616188	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000612668	transcrito ausente do Ensembl atual	
+UniProt	P43629-2 ENST00000640111	transcrito ausente do Ensembl atual	
+UniProt	P43629-2 ENST00000639813	transcrito ausente do Ensembl atual	
+UniProt	P43694-1 ENST00000647274	transcrito ausente do Ensembl atual	
+UniProt	P43694-2 ENST00000643249	transcrito ausente do Ensembl atual	
+UniProt	P49589-1 ENST00000633248	transcrito ausente do Ensembl atual	
+UniProt	P49589-2 ENST00000632612	transcrito ausente do Ensembl atual	
+UniProt	P49589-3 ENST00000612826	transcrito ausente do Ensembl atual	
+UniProt	P50542-1 ENST00000672694	transcrito ausente do Ensembl atual	
+UniProt	P50542-1 ENST00000671993	transcrito ausente do Ensembl atual	
+UniProt	P50542-2 ENST00000672242	transcrito ausente do Ensembl atual	
+UniProt	P50542-3 ENST00000672776	transcrito ausente do Ensembl atual	
+UniProt	P50542-4 ENST00000672541	transcrito ausente do Ensembl atual	
+UniProt	P50613 ENST00000615305	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000440907	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000383474	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000414149	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000413349	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000425748	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000424944	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000416422	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000383473	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000415830	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000419376	transcrito ausente do Ensembl atual	
+UniProt	P59536 ENST00000646750	transcrito ausente do Ensembl atual	
+UniProt	P59541 ENST00000576640	transcrito ausente do Ensembl atual	
+UniProt	P59543 ENST00000570941	transcrito ausente do Ensembl atual	
+UniProt	P59551 ENST00000642941	transcrito ausente do Ensembl atual	
+UniProt	P60484-1 ENST00000644628	transcrito ausente do Ensembl atual	
+UniProt	P60484-1 ENST00000710385	transcrito ausente do Ensembl atual	
+UniProt	P60484-1 ENST00000710387	transcrito ausente do Ensembl atual	
+UniProt	P60953-2 ENST00000695856	transcrito ausente do Ensembl atual	
+UniProt	P60953-1 ENST00000695855	transcrito ausente do Ensembl atual	
+UniProt	P79483 ENST00000383126	transcrito ausente do Ensembl atual	
+UniProt	Q00613-1 ENST00000646252	transcrito ausente do Ensembl atual	
+UniProt	Q01959 ENST00000621716	transcrito ausente do Ensembl atual	
+UniProt	Q13085-1 ENST00000613687	transcrito ausente do Ensembl atual	
+UniProt	Q13085-2 ENST00000611803	transcrito ausente do Ensembl atual	
+UniProt	Q13085-3 ENST00000621312	transcrito ausente do Ensembl atual	
+UniProt	Q13085-4 ENST00000619487	transcrito ausente do Ensembl atual	
+UniProt	Q13501-1 ENST00000640444	transcrito ausente do Ensembl atual	
+UniProt	Q13501-1 ENST00000643389	transcrito ausente do Ensembl atual	
+UniProt	Q13888-1 ENST00000628423	transcrito ausente do Ensembl atual	
+UniProt	Q13888-1 ENST00000612581	transcrito ausente do Ensembl atual	
+UniProt	Q13888-1 ENST00000617228	transcrito ausente do Ensembl atual	
+UniProt	Q13888-1 ENST00000619997	transcrito ausente do Ensembl atual	
+UniProt	Q13936-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q13936-11 ENST00000643038	transcrito ausente do Ensembl atual	
+UniProt	Q13936-12 ENST00000644235	transcrito ausente do Ensembl atual	
+UniProt	Q13936-13 ENST00000647062	transcrito ausente do Ensembl atual	
+UniProt	Q13936-14 ENST00000643858	transcrito ausente do Ensembl atual	
+UniProt	Q13936-15 ENST00000643701	transcrito ausente do Ensembl atual	
+UniProt	Q13936-19 ENST00000710487	transcrito ausente do Ensembl atual	
+UniProt	Q13936-20 ENST00000644660	transcrito ausente do Ensembl atual	
+UniProt	Q13936-21 ENST00000646257	transcrito ausente do Ensembl atual	
+UniProt	Q13936-22 ENST00000643138	transcrito ausente do Ensembl atual	
+UniProt	Q13936-23 ENST00000644369	transcrito ausente do Ensembl atual	
+UniProt	Q13936-24 ENST00000645584	transcrito ausente do Ensembl atual	
+UniProt	Q13936-25 ENST00000647521	transcrito ausente do Ensembl atual	
+UniProt	Q13936-27 ENST00000645965	transcrito ausente do Ensembl atual	
+UniProt	Q13936-29 ENST00000642583	transcrito ausente do Ensembl atual	
+UniProt	Q13936-30 ENST00000644691	transcrito ausente do Ensembl atual	
+UniProt	Q13936-31 ENST00000644048	transcrito ausente do Ensembl atual	
+UniProt	Q13936-32 ENST00000644891	transcrito ausente do Ensembl atual	
+UniProt	Q13936-35 ENST00000710479	transcrito ausente do Ensembl atual	
+UniProt	Q13936-37 ENST00000647327	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000426138	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000451115	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000427822	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000436456	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000456918	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000447921	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000441804	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000412470	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000383279	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000441180	transcrito ausente do Ensembl atual	
+UniProt	Q15109-3 ENST00000449037	transcrito ausente do Ensembl atual	
+UniProt	Q15109-3 ENST00000432831	transcrito ausente do Ensembl atual	
+UniProt	Q15109-3 ENST00000383275	transcrito ausente do Ensembl atual	
+UniProt	Q15109-3 ENST00000453588	transcrito ausente do Ensembl atual	
+UniProt	Q15109-4 ENST00000551827	transcrito ausente do Ensembl atual	
+UniProt	Q15109-4 ENST00000550562	transcrito ausente do Ensembl atual	
+UniProt	Q15109-4 ENST00000551254	transcrito ausente do Ensembl atual	
+UniProt	Q15109-4 ENST00000547651	transcrito ausente do Ensembl atual	
+UniProt	Q15109-6 ENST00000548464	transcrito ausente do Ensembl atual	
+UniProt	Q15109-6 ENST00000551381	transcrito ausente do Ensembl atual	
+UniProt	Q15109-6 ENST00000549758	transcrito ausente do Ensembl atual	
+UniProt	Q15109-6 ENST00000547328	transcrito ausente do Ensembl atual	
+UniProt	Q15418-1 ENST00000629832	transcrito ausente do Ensembl atual	
+UniProt	Q15418-2 ENST00000628256	transcrito ausente do Ensembl atual	
+UniProt	Q15418-3 ENST00000631108	transcrito ausente do Ensembl atual	
+UniProt	Q15418-4 ENST00000628081	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000414889	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000440561	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000427289	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000430351	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000259891	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000359539	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000548017	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000457626	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383521	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000551175	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000551993	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000419309	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000438803	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000426782	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000448816	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000439884	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383631	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383630	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000420045	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400688	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000412760	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000432271	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000439634	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000553111	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000458179	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000550849	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000425145	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000415546	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000449096	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000452233	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000423895	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400691	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400669	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000442244	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000444674	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000417019	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000430264	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000447285	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400671	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000452744	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383525	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000547083	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000419274	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000442629	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000457090	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000442444	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000433500	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000428719	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000434177	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000383420	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000455632	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000446062	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000442105	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000453044	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000447811	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000430366	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000455955	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000428105	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000439683	transcrito ausente do Ensembl atual	
+UniProt	Q5VYK3-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q6V0I7-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q7RTR8 ENST00000619463	transcrito ausente do Ensembl atual	
+UniProt	Q7Z2E3-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q7Z553-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q8NDF8-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q8NH05	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q969S2-1 ENST00000710791	transcrito ausente do Ensembl atual	
+UniProt	Q969S2-1 ENST00000710793	transcrito ausente do Ensembl atual	
+UniProt	Q969S2-1 ENST00000710794	transcrito ausente do Ensembl atual	
+UniProt	Q969S2-3 ENST00000710792	transcrito ausente do Ensembl atual	
+UniProt	Q969S2-4 ENST00000710795	transcrito ausente do Ensembl atual	
+UniProt	Q9H227-1 ENST00000709220	transcrito ausente do Ensembl atual	
+UniProt	Q9H227-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9H227-2 ENST00000709221	transcrito ausente do Ensembl atual	
+UniProt	Q9H227-2	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9NU63-1 ENST00000547911	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000552987	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000549501	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000547542	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000552898	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000548001	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9NU63-2 ENST00000448114	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000437216	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000435906	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000383628	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000446005	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000416974	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9NU63-3 ENST00000548574	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000553137	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000549167	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000548337	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000552809	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000548769	transcrito ausente do Ensembl atual	
+UniProt	Q9NYW1 ENST00000573524	transcrito ausente do Ensembl atual	
+UniProt	Q9NYW1 ENST00000616297	transcrito ausente do Ensembl atual	
+UniProt	Q9NYW3 ENST00000574656	transcrito ausente do Ensembl atual	
+UniProt	Q9NYW3 ENST00000613239	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000445928	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000447918	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000549852	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000551669	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000422056	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000548717	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000416597	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000551686	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000548253	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-1 ENST00000552479	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-1 ENST00000550327	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-1 ENST00000550531	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-1 ENST00000551095	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9UIR0-4 ENST00000548832	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-4	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9UJ68-1 ENST00000645318	transcrito ausente do Ensembl atual	
+UniProt	Q9UJ68-2 ENST00000645254	transcrito ausente do Ensembl atual	
+UniProt	Q9UJ68-3 ENST00000643047	transcrito ausente do Ensembl atual	
+UniProt	Q9UJ68-4 ENST00000643332	transcrito ausente do Ensembl atual	
+UniProt	Q9Y243-1 ENST00000621586	transcrito ausente do Ensembl atual	
+UniProt	Q9Y243-2 ENST00000619536	transcrito ausente do Ensembl atual	
+UniProt	Q9Y243-2 ENST00000613395	transcrito ausente do Ensembl atual	
+UniProt	Q9Y2R2-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9Y471-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9Y4C0-1	isoforma sem transcrito no Ensembl (fora)	
+GAF	L0R8F8 GO:0000266	produto sem transcrito no Ensembl (anotação fora)	
+GAF	L0R8F8 GO:0032981	produto sem transcrito no Ensembl (anotação fora)	
+GAF	L0R8F8 GO:0070131	produto sem transcrito no Ensembl (anotação fora)	
+GAF	L0R8F8 GO:1902775	produto sem transcrito no Ensembl (anotação fora)	
+GAF	L0R8F8 GO:1902775	produto sem transcrito no Ensembl (anotação fora)	
+GAF	L0R8F8 GO:1902775	produto sem transcrito no Ensembl (anotação fora)	
+GAF	O15379-O15379-2 GO:0045892	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0002503	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0006955	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0006955	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0006959	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0019882	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0019886	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0019886	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0050778	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0050852	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P01920 GO:0050870	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P03372-P03372-3 GO:0045429	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P03372-P03372-3 GO:0051000	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P04629-P04629-4 GO:0045766	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P05549-P05549-2 GO:0000122	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P10275-P10275-4 GO:0045944	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P10909-P10909-4 GO:0043065	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P10909-P10909-4 GO:0097193	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P10909-P10909-4 GO:2001244	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P16871-P16871-4 GO:0001776	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P16871-P16871-4 GO:0042532	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P16871-P16871-4 GO:1902045	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P17676-P17676-2 GO:0002432	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P17676-P17676-2 GO:0035711	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P22001-P22001-2 GO:0071805	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0006915	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0030308	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0030308	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0030308	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0030578	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0045892	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0045930	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P29590-P29590-3 GO:0051726	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P36956-P36956-3 GO:0045944	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P36956-P36956-3 GO:1902895	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P37231-P37231-2 GO:0030522	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P37231-P37231-2 GO:0045444	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P37231-P37231-2 GO:0160274	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P49715-P49715-2 GO:2000144	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P49715-P49715-4 GO:0006360	produto sem transcrito no Ensembl (anotação fora)	
+GAF	P49916-P49916-3 GO:0097681	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q03468-Q03468-2 GO:0006281	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q08050-Q08050-4 GO:0010718	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q13936-Q13936-16 GO:0070588	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q13936-Q13936-26 GO:0070588	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q13936-Q13936-34 GO:0070588	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q7Z2E3-Q7Z2E3-1 GO:0000012	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q8N726-Q8N726-2 GO:0000422	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q8N726-Q8N726-2 GO:0050821	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q8N726-Q8N726-2 GO:0051882	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q8N726-Q8N726-2 GO:1903747	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q8NH05 GO:0007186	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q8NH05 GO:0050911	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0005975	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0006680	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0006680	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0006683	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0009313	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0016052	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0016139	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0046477	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0046479	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:0050821	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9H227 GO:1901805	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9Y471 GO:0030111	produto sem transcrito no Ensembl (anotação fora)	
+GAF	Q9Y471 GO:0046381	produto sem transcrito no Ensembl (anotação fora)	
+Reactome	P00390-P00390-2 R-HSA-2408550	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P00390-P00390-2 R-HSA-3299685	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P00390-P00390-2 R-HSA-499943	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P00390-P00390-2 R-HSA-5628897	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P00390-P00390-2 R-HSA-9818027	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-202424	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-202427	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-202430	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-202433	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-2132295	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-389948	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-877300	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-9938027	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P01920 R-HSA-9979719	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P03372-P03372-3 R-HSA-1257604	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P03372-P03372-3 R-HSA-2219530	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P03372-P03372-3 R-HSA-6811558	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P03372-P03372-3 R-HSA-9009391	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P04150-P04150-4 R-HSA-383280	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P04150-P04150-5 R-HSA-383280	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P04150-P04150-6 R-HSA-383280	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P04150-P04150-7 R-HSA-383280	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P04150-P04150-8 R-HSA-383280	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P04150-P04150-9 R-HSA-383280	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P05549-P05549-1 R-HSA-3232118	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P05549-P05549-1 R-HSA-8866904	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-109704	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-1257604	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-1839120	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-190370	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-2219530	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5654219	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5654687	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5654688	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5654689	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5654693	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5654726	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5655302	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-5673001	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P11362-P11362-19 R-HSA-6811558	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-109704	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-1257604	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-190377	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-2219530	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-5654221	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-5654695	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-5654699	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-5654700	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-5654727	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-5673001	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-6811558	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P21802-P21802-18 R-HSA-8851708	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P23443-P23443-2 R-HSA-166208	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-201556	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-2428933	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-2428933	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-5654688	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-5654699	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-5654704	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-5654719	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-5673001	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-9009391	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-9026519	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-9034864	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-9634597	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-9725370	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29353-P29353-3 R-HSA-9842663	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P29590-P29590-3 R-HSA-9920588	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36639-P36639-1 R-HSA-2393930	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36639-P36639-3 R-HSA-2393930	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36956-P36956-3 R-HSA-1655829	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36956-P36956-3 R-HSA-1655829	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36956-P36956-3 R-HSA-1989781	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36956-P36956-3 R-HSA-2426168	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36956-P36956-3 R-HSA-2426168	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36956-P36956-3 R-HSA-9029558	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36969-P36969-2 R-HSA-9018676	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36969-P36969-2 R-HSA-9018896	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36969-P36969-2 R-HSA-9020265	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P36969-P36969-2 R-HSA-9023661	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P37231-P37231-2 R-HSA-9841922	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P37231-P37231-2 R-HSA-9841922	produto sem transcrito no Ensembl (participação fora)	
+Reactome	P37231-P37231-2 R-HSA-9844594	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1227986	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1236394	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1236394	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1250196	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1250196	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1250342	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1250347	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1251985	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1253288	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1257604	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1963640	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-1963642	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-2219530	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-5673001	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-6785631	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-6811558	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-8847993	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-8863795	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-9620244	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-9664565	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q15303-Q15303-2 R-HSA-9665686	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q8NH05 R-HSA-381753	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q8NH05 R-HSA-381753	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q8NH05 R-HSA-9752946	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9H227 R-HSA-9840310	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-109704	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-1257604	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-190374	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-2219530	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5654219	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5654687	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5654688	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5654689	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5654693	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5654726	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-5673001	produto sem transcrito no Ensembl (participação fora)	
+Reactome	Q9UEF7-Q9UEF7-2 R-HSA-6811558	produto sem transcrito no Ensembl (participação fora)	

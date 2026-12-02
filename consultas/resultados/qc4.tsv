@@ -5,7 +5,6 @@ CL:0000071	blood vessel endothelial cell	6	6	SIRT1, TNF, PPARA, PPARG, HIF1A, VE
 CL:0000540	neuron	6	7	APOE, MTOR, TNF, IGF1R, IGF1, PSEN1
 CL:0002539	aortic smooth muscle cell	6	11	TNF, TGFB1, IGF1, INSR, INS, NFKB1
 CL:0002591	smooth muscle cell of the pulmonary artery	6	20	CDKN1A, SOD2, PPARGC1A, TGFB1, PPARG, HIF1A
-CL:0002608	hippocampal neuron	5	10	TNF, IGF1R, INSR, INS, CDKN2A
 CL:2000008	microvascular endothelial cell	5	12	TP53, TNF, EGF, HIF1A, VEGFA
 CL:2000044	brain microvascular endothelial cell	5	6	APOE, MAPK3, LEPR, LEP, EGFR
 CL:0000134	mesenchymal stem cell	4	6	TNF, TGFB1, EGFR, VEGFA
@@ -13,6 +12,7 @@ CL:0000235	macrophage	4	6	JAK2, MAPK3, PTPN11, PPARG
 CL:0000312	keratinocyte	4	4	TNF, AKT1, EGFR, NFKB1
 CL:0000359	vascular associated smooth muscle cell	4	6	TERT, TGFB1, IGF1, HIF1A
 CL:0002544	aortic endothelial cell	4	4	TERT, TERF2, SIRT1, TGFB1
+CL:0002608	hippocampal neuron	4	9	TNF, IGF1R, INSR, INS
 CL:0010012	cerebral cortex neuron	4	3	TP53, CLU, IGF1R, INSR
 CL:0000127	astrocyte	3	11	APOE, TNF, CLU
 CL:0002620	skin fibroblast	3	2	TGFB1, EGF, NFKB1

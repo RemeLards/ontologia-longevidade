@@ -1,13 +1,22 @@
 sourceA	sourceB	type	shared
+CellAge	GO Annotations (GAF)	Gene	171
+CellAge	GWAS Catalog	Gene	11
+CellAge	GenAge-Human	Gene	113
+CellAge	Human Protein Atlas (single cell type)	Gene	171
+CellAge	LongevityMap	Gene	109
 GO Annotations (GAF)	GWAS Catalog	Gene	45
 GO Annotations (GAF)	GenAge-Human	Gene	306
-GO Annotations (GAF)	Human Protein Atlas (single cell type)	Gene	890
-GO Annotations (GAF)	LongevityMap	Gene	731
+GO Annotations (GAF)	Human Protein Atlas (single cell type)	Gene	888
+GO Annotations (GAF)	LongevityMap	Gene	727
 GWAS Catalog	GenAge-Human	Gene	5
 GWAS Catalog	Human Protein Atlas (single cell type)	Gene	46
 GWAS Catalog	LongevityMap	Gene	52
 GenAge-Human	Human Protein Atlas (single cell type)	Gene	305
 GenAge-Human	LongevityMap	Gene	125
 Human Protein Atlas (single cell type)	LongevityMap	Gene	750
+CellAge	GO Annotations (GAF)	Study	11
+CellAge	Open Genes	Study	1
+DrugAge	Open Genes	Study	13
 GWAS Catalog	LongevityMap	Study	7
+LongevityMap	Open Genes	Study	1
 GWAS Catalog	LongevityMap	Variant	29

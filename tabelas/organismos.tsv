@@ -1,0 +1,75 @@
+fonte	nome_na_fonte	nome_cientifico	taxon_id	nota
+DrugAge	Acheta domesticus	Acheta domesticus	NCBITaxon:6997	
+DrugAge	Adineta vaga	Adineta vaga	NCBITaxon:104782	
+DrugAge	Aedes aegypti	Aedes aegypti	NCBITaxon:7159	
+DrugAge	Aedes albopictus	Aedes albopictus	NCBITaxon:7160	
+DrugAge	Aeolosoma viride	Aeolosoma viride	NCBITaxon:394736	
+DrugAge	Anastrepha ludens	Anastrepha ludens	NCBITaxon:28586	
+DrugAge	Anopheles stephensi	Anopheles stephensi	NCBITaxon:30069	
+DrugAge	Apis mellifera	Apis mellifera	NCBITaxon:7460	
+DrugAge	Asplanchna brightwelli	Asplanchna brightwellii	NCBITaxon:2005548	grafia da DrugAge sem o segundo i
+DrugAge	Bombyx mori	Bombyx mori	NCBITaxon:7091	
+DrugAge	Brachionus manjavacas	Brachionus manjavacas	NCBITaxon:667381	
+DrugAge	Caenorhabditis briggsae	Caenorhabditis briggsae	NCBITaxon:6238	
+DrugAge	Caenorhabditis elegans	Caenorhabditis elegans	NCBITaxon:6239	
+DrugAge	Caenorhabditis tropicalis	Caenorhabditis tropicalis	NCBITaxon:1561998	
+DrugAge	Canis lupus familiaris	Canis lupus familiaris	NCBITaxon:9615	
+DrugAge	Ceriodaphnia affinis	Ceriodaphnia	NCBITaxon:77671	aproximado: espécie ausente da NCBI Taxonomy, usado o gênero
+DrugAge	Daphnia pulex	Daphnia pulex	NCBITaxon:6669	
+DrugAge	Drosophila bipectinata	Drosophila bipectinata	NCBITaxon:42026	
+DrugAge	Drosophila kikkawai	Drosophila kikkawai	NCBITaxon:30033	
+DrugAge	Drosophila melanogaster	Drosophila melanogaster	NCBITaxon:7227	
+DrugAge	Drosophila mojavensis	Drosophila mojavensis	NCBITaxon:7230	
+DrugAge	Drosophila virilis	Drosophila virilis	NCBITaxon:7244	
+DrugAge	Mesocricetus auratus	Mesocricetus auratus	NCBITaxon:10036	
+DrugAge	Mus Musculus	Mus musculus	NCBITaxon:10090	
+DrugAge	Mus musculus	Mus musculus	NCBITaxon:10090	
+DrugAge	Musca Domestica	Musca domestica	NCBITaxon:7370	
+DrugAge	Musca domestica	Musca domestica	NCBITaxon:7370	
+DrugAge	Mytilina brevispina	Mytilina brevispina	NCBITaxon:2739562	
+DrugAge	Nothobranchius furzeri	Nothobranchius furzeri	NCBITaxon:105023	
+DrugAge	Nothobranchius guentheri	Nothobranchius guentheri	NCBITaxon:451738	
+DrugAge	Paramecium tetraurelia	Paramecium tetraurelia	NCBITaxon:5888	
+DrugAge	Philodina acuticornis	Philodina acuticornis	NCBITaxon:44582	
+DrugAge	Podospora anserina	Podospora anserina	NCBITaxon:2587412	
+DrugAge	Rattus Norvegicus	Rattus norvegicus	NCBITaxon:10116	
+DrugAge	Rattus norvegicus	Rattus norvegicus	NCBITaxon:10116	
+DrugAge	Saccharomyces cerevisiae	Saccharomyces cerevisiae	NCBITaxon:4932	
+DrugAge	Tribolium castaneum	Tribolium castaneum	NCBITaxon:7070	
+DrugAge	Zaprionus paravittiger	Zaprionus	NCBITaxon:7296	aproximado: espécie ausente da NCBI Taxonomy, usado o gênero
+HCOP	c.elegans	Caenorhabditis elegans	NCBITaxon:6239	
+HCOP	fruitfly	Drosophila melanogaster	NCBITaxon:7227	
+HCOP	mouse	Mus musculus	NCBITaxon:10090	
+HCOP	rat	Rattus norvegicus	NCBITaxon:10116	
+HCOP	s.cerevisiae	Saccharomyces cerevisiae	NCBITaxon:4932	
+HCOP	zebrafish	Danio rerio	NCBITaxon:7955	
+OpenGenes	acyrthosiphon pisum	Acyrthosiphon pisum	NCBITaxon:7029	
+OpenGenes	fish Nothobranchius guentheri	Nothobranchius guentheri	NCBITaxon:451738	
+OpenGenes	fly Drosophila melanogaster	Drosophila melanogaster	NCBITaxon:7227	
+OpenGenes	fungus Podospora anserina	Podospora anserina	NCBITaxon:2587412	
+OpenGenes	hamster	Mesocricetus auratus	NCBITaxon:10036	aproximado: o Open Genes diz só "hamster"; o de laboratório é o sírio
+OpenGenes	killifish	Nothobranchius furzeri	NCBITaxon:105023	
+OpenGenes	mouse	Mus musculus	NCBITaxon:10090	
+OpenGenes	rabbit	Oryctolagus cuniculus	NCBITaxon:9986	
+OpenGenes	rat	Rattus norvegicus	NCBITaxon:10116	
+OpenGenes	roundworm Caenorhabditis elegans	Caenorhabditis elegans	NCBITaxon:6239	
+OpenGenes	yeast	Saccharomyces cerevisiae	NCBITaxon:4932	
+OpenGenes	yeasts	Saccharomyces cerevisiae	NCBITaxon:4932	aproximado: o Open Genes diz só "yeasts"; a levedura de laboratório dos experimentos de longevidade é a S. cerevisiae
+OpenGenes	zebrafish	Danio rerio	NCBITaxon:7955	
+OpenGenes	human	Homo sapiens	NCBITaxon:9606	mudanças com a idade medidas em pessoas (2026-12-02)
+OpenGenes	fish Nothobranchius furzeri	Nothobranchius furzeri	NCBITaxon:105023	
+OpenGenes	rhesus monkey	Macaca mulatta	NCBITaxon:9544	
+OpenGenes	crab-eating macaque	Macaca fascicularis	NCBITaxon:9541	
+OpenGenes	chicken	Gallus gallus	NCBITaxon:9031	
+OpenGenes	aplysia	Aplysia	NCBITaxon:6499	aproximado: o Open Genes não diz a espécie; gênero
+OpenGenes	dog	Canis lupus familiaris	NCBITaxon:9615	
+OpenGenes	horse	Equus caballus	NCBITaxon:9796	
+OpenGenes	cow	Bos taurus	NCBITaxon:9913	
+OpenGenes	flatworm Macrostomum lignano	Macrostomum lignano	NCBITaxon:282301	
+OpenGenes	gerbil	Meriones unguiculatus	NCBITaxon:10047	aproximado: gerbo de laboratório (gerbo-da-mongólia)
+OpenGenes	pig	Sus scrofa	NCBITaxon:9823	
+OpenGenes	Cairina moschata	Cairina moschata	NCBITaxon:8855	
+OpenGenes	mole-rat	Heterocephalus glaber	NCBITaxon:10181	aproximado: rato-toupeira-pelado, o usado em estudos de envelhecimento
+OpenGenes	primates	Primates	NCBITaxon:9443	aproximado: só a ordem
+OpenGenes	birds	Aves	NCBITaxon:8782	aproximado: só a classe
+OpenGenes	axolotl	Ambystoma mexicanum	NCBITaxon:8296	

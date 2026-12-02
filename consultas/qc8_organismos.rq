@@ -1,0 +1,26 @@
+# QC8 (ponte com a QC7). Por organismo: experimentos genéticos em genes da QC2 (Open
+# Genes) e experimentos com compostos (DrugAge), e quantos aumentam o tempo de vida.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?organism ?taxonId
+       (COUNT(DISTINCT ?xg) AS ?geneExperimentsQC2)
+       (COUNT(DISTINCT ?xc) AS ?compoundExperiments)
+       (COUNT(DISTINCT ?xci) AS ?compoundExperimentsIncreasing)
+WHERE {
+  ?o a lh:Organism ; lh:Organism.name ?organism ; lh:Organism.taxonId ?taxonId .
+  OPTIONAL {
+    ?xg a lh:GeneIntervention ; lh:LifespanExperiment.inOrganism ?o ; lh:GeneIntervention.targetsGene ?g .
+    FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
+                    ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+                       lh:LongevityAssociation.evaluatesElement ?g }
+  }
+  OPTIONAL {
+    ?xc a lh:CompoundIntervention ; lh:LifespanExperiment.inOrganism ?o .
+    OPTIONAL { ?xc lh:LifespanExperiment.effect lh:LifespanEffect.Increases . BIND(?xc AS ?xci) }
+  }
+}
+GROUP BY ?organism ?taxonId
+HAVING (COUNT(DISTINCT ?xg) + COUNT(DISTINCT ?xc) > 0)
+ORDER BY DESC(?geneExperimentsQC2) DESC(?compoundExperiments)

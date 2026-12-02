@@ -11,11 +11,11 @@ SELECT ?symbol ?goId ?process
        (GROUP_CONCAT(DISTINCT ?ev; separator=", ") AS ?evidenceCodes)
        (COUNT(DISTINCT ?an) AS ?annotations)
 WHERE {
-  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+  ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
      lh:LongevityAssociation.evaluatesElement ?g .
   ?g a lh:Gene ; lh:Gene.symbol ?symbol .
-  FILTER EXISTS { ?e lh:AgeingEvidence.aboutGene ?g }
-  ?an lh:FunctionalAnnotation.annotatesGene ?g ;
+  FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge }
+  ?an lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ;
       lh:FunctionalAnnotation.inProcess ?p ;
       lh:FunctionalAnnotation.evidenceCode ?ev .
   FILTER(?ev IN ("EXP","IDA","IPI","IMP","IGI","IEP","HTP","HDA","HMP","HGI","HEP","IBA"))

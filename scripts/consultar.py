@@ -13,7 +13,9 @@ consultas/resultados/<consulta>.tsv.
 
 Validação (mundo fechado, que o raciocinador OWL não faz): para cada restrição de
 cardinalidade do modelo exportado (owl:cardinality, min, max, qualified,
-someValuesFrom), conta os valores de cada indivíduo da classe. Confere também o
+someValuesFrom), conta os valores de cada indivíduo da classe. Pula as restrições
+sobre eventos (Transcription, Translation...), que o modelo descreve mas as bases
+não registram (PROBLEMAS_JUNCAO.md, M8). Confere também o
 domínio e a imagem (range) de cada propriedade usada.
 """
 from __future__ import annotations
@@ -75,7 +77,15 @@ def validar(s: ox.Store) -> int:
           OPTIONAL { ?r owl:qualifiedCardinality ?qcard }
           OPTIONAL { ?r owl:someValuesFrom ?some }
         }"""))
-    print(f"\nValidação: {len(restricoes)} restrições de cardinalidade")
+    # Eventos (gufo:Event) não têm instâncias (M8): as bases registram o resultado do
+    # processo (transcribedFrom...), não o processo. Restrições sobre eles ficam de fora.
+    eventos = {x["c"] for x in s.query(pre + """PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?c WHERE { ?c rdfs:subClassOf+ gufo:Event }""")}
+    para_evento = {x["p"] for x in s.query(pre + "SELECT ?p ?r WHERE { ?p rdfs:range ?r }") if x["r"] in eventos}
+    pulei = [r for r in restricoes if r["c"] in eventos or r["p"] in para_evento]
+    restricoes = [r for r in restricoes if r not in pulei]
+    print(f"\nValidação: {len(restricoes)} restrições de cardinalidade "
+          f"({len(pulei)} sobre eventos não instanciados, puladas: {', '.join(sorted(valor(e) for e in eventos))})")
     for r in restricoes:
         c, p = r["c"], r["p"]
         n = r["card"] or r["qcard"]

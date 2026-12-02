@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "longevidadehumana::AgeRelatedExpressionChange",
+      "longevidadehumana::AgeingEvidence",
+      "longevidadehumana::AgeingHallmark",
+      "longevidadehumana::BiologicalProcess",
+      "longevidadehumana::CandidateGeneAssociation",
+      "longevidadehumana::Cell",
+      "longevidadehumana::ChangeDirection",
+      "longevidadehumana::Compound",
+      "longevidadehumana::CompoundIntervention",
+      "longevidadehumana::CuratorAssessment",
+      "longevidadehumana::Dataset",
+      "longevidadehumana::FunctionalAnnotation",
+      "longevidadehumana::GenAgeReason",
+      "longevidadehumana::GeneExpression",
+      "longevidadehumana::GeneIntervention",
+      "longevidadehumana::GeneProduct",
+      "longevidadehumana::GenomeWideAssociation",
+      "longevidadehumana::HallmarkCategory",
+      "longevidadehumana::InformationResource",
+      "longevidadehumana::LifespanEffect",
+      "longevidadehumana::LifespanExperiment",
+      "longevidadehumana::LongevityAssociation",
+      "longevidadehumana::Ontology",
+      "longevidadehumana::Organization",
+      "longevidadehumana::Pathway",
+      "longevidadehumana::PathwayParticipation",
+      "longevidadehumana::Population",
+      "longevidadehumana::PrimaryTranscript",
+      "longevidadehumana::ProgeroidSyndromeAssociation",
+      "longevidadehumana::Protein",
+      "longevidadehumana::ProteinChain",
+      "longevidadehumana::ProteinIsoform",
+      "longevidadehumana::ProteinProcessing",
+      "longevidadehumana::RNAProcessing",
+      "longevidadehumana::SenescenceEffect",
+      "longevidadehumana::SenescenceExperiment",
+      "longevidadehumana::Significance",
+      "longevidadehumana::Splicing",
+      "longevidadehumana::Study",
+      "longevidadehumana::StudyEvidence",
+      "longevidadehumana::Transcript",
+      "longevidadehumana::Transcription",
+      "longevidadehumana::Translation",
+      "longevidadehumana::Variant"
+    ]
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "longevidadehumana::GenomicElement": {
+      "x": 330,
+      "y": 0
+    },
+    "longevidadehumana::ModelOrganismGene": {
+      "x": 80,
+      "y": 180
+    },
+    "longevidadehumana::Gene": {
+      "x": 600,
+      "y": 180
+    },
+    "longevidadehumana::Organism": {
+      "x": -220,
+      "y": 380
+    },
+    "longevidadehumana::OrthologyPrediction": {
+      "x": 300,
+      "y": 380
+    },
+    "longevidadehumana::TissueExpression": {
+      "x": 640,
+      "y": 380
+    },
+    "longevidadehumana::Tissue": {
+      "x": 640,
+      "y": 560
+    },
+    "longevidadehumana::DiseaseAssociation": {
+      "x": 920,
+      "y": 380
+    },
+    "longevidadehumana::Disease": {
+      "x": 920,
+      "y": 560
+    }
+  },
+  "edges": {}
+}

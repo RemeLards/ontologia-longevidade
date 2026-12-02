@@ -26,7 +26,9 @@ longevidade, processos biológicos, tipos celulares e a **fonte de cada registro
 Todas as QCs têm caminho no modelo, e as decisões foram conferidas contra os dados
 reais.
 
-**Estado (2026-11-30):** o modelo valida no Tonto e exporta para gUFO (seção 6); a
+**Estado (2026-12-02):** hierarquia de evidências e parte molecular (seção 7d), a
+partir da revisão do modelo. **Estado (2026-12-01):** extensões fora da proposta (hallmarks, QC6; fontes novas,
+QC7–QC12; seções 7b e 7c). **Estado (2026-11-30):** o modelo valida no Tonto e exporta para gUFO (seção 6); a
 instanciação, as consultas SPARQL e o artigo estão feitos (seção 7). Falta a revisão dos
 autores (tabelas manuais, texto) e abrir no Protégé.
 
@@ -34,13 +36,16 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 
 | Parte | Elementos |
 |---|---|
-| Biologia | `category GenomicElement` → kinds `Gene`, `Variant`; kinds `BiologicalProcess`, `Cell` |
+| Biologia | `category GenomicElement` → kinds `Gene`, `Variant`, `ModelOrganismGene`; kinds `BiologicalProcess`, `Cell`, `Pathway`, `Tissue`, `Organism`, `Compound`, `Disease` |
+| Parte molecular (2026-12-02) | `category GeneProduct` → kinds `Transcript`, `Protein` (subkinds `ProteinIsoform`, `ProteinChain`); kind `PrimaryTranscript`; eventos `Transcription`, `RNAProcessing` (subkind `Splicing`), `Translation`, `ProteinProcessing` (não instanciados, M8) |
 | Proveniência | `Organization`; `category InformationResource` → kinds `Dataset`, `Ontology`; `Study`; `Population` |
-| Fatos (relatores) | `LongevityAssociation` (LongevityMap + GWAS), `AgeingEvidence` (GenAge), `FunctionalAnnotation` (GAF), `GeneExpression` (HPA) |
+| Evidências (relatores, 2026-12-02) | `AgeingEvidence` → `StudyEvidence` (desenho do estudo: `LongevityAssociation` → `CandidateGeneAssociation`/`GenomeWideAssociation`; `LifespanExperiment` → `GeneIntervention`/`CompoundIntervention`; `SenescenceExperiment`; `AgeRelatedExpressionChange`; `ProgeroidSyndromeAssociation`) e `CuratorAssessment` (GenAge, Open Genes) |
+| Outros fatos (relatores) | `FunctionalAnnotation` (GAF), `GeneExpression` (HPA), `PathwayParticipation` (Reactome), `OrthologyPrediction` (HCOP), `DiseaseAssociation` (Open Genes), `TissueExpression` (HPA tecidos) |
 | Hallmarks | kind `AgeingHallmark` (12 instâncias, López-Otín et al. 2023) |
-| Enums | `Significance`, `GenAgeReason`, `HallmarkCategory` |
-| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `explainedBy`, `describedIn`, `maintainedBy`, `usesVocabulary`, `observes`, `reports` |
-| Dependência histórica | `basedOn` (anotação → estudo) |
+| Enums | `Significance`, `GenAgeReason`, `HallmarkCategory`, `LifespanEffect`, `SenescenceEffect`, `ChangeDirection` |
+| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `explainedBy`, `describedIn`, `subpathwayOf`, `ofOrganism`, `maintainedBy`, `usesVocabulary`, `observes`, `reports` |
+| Dependência histórica | `basedOn` (anotação → estudo); `transcribedFrom`, `translatedFrom`, `cleavedFrom` (cadeia molecular) |
+| Participação e criação (eventos) | `templateIn`, `processedIn`, `translatedIn`, `cleavedIn`; `createdInTranscription`, `createdInProcessing`, `createdInTranslation`, `createdInCleavage` |
 
 **Regras seguidas em todo o modelo:**
 - todo relator media a base que afirma o fato;
@@ -64,11 +69,19 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | QC | Caminho no modelo | Fontes | Situação |
 |---|---|---|---|
 | QC1 genes e variantes associados | `LongevityAssociation —evaluatesElement→ Gene/Variant`, filtrando `significance = Significant` (e `trait`; `pValue` no GWAS) | LongevityMap, GWAS, SO (CONTEXT do GWAS; VEP na LongevityMap) | ✔ |
-| QC2 LongevityMap ∩ GenAge | Gene com `LongevityAssociation` **e** `AgeingEvidence` (gene fora da GenAge não tem evidência) | LongevityMap, GenAge, HGNC | ✔ 125 genes |
-| QC3 processos GO | `Gene ← FunctionalAnnotation → BiologicalProcess`, subindo por `subprocessOf*` | GO, GAF | ✔ 122/125 genes anotados |
+| QC2 LongevityMap ∩ GenAge | Gene com `LongevityAssociation` **e** `CuratorAssessment` da GenAge (gene fora da GenAge não tem avaliação) | LongevityMap, GenAge, HGNC | ✔ 125 genes |
+| QC3 processos GO | `Gene ← transcribedFrom ← Transcript (← translatedFrom ← ProteinIsoform (← cleavedFrom ← ProteinChain)) ← FunctionalAnnotation → BiologicalProcess`, subindo por `subprocessOf*` | GO, GAF | ✔ 122/125 genes anotados |
 | QC4 tipos celulares | (a) `FunctionalAnnotation —occursIn→ Cell`; (b) `Gene ← GeneExpression → Cell` | CL + GAF; HPA | ✔ (a) parcial: 46/125; (b) amplo |
-| QC5 resultados compartilhados | Mesmo gene, variante ou estudo em relatores de bases diferentes (`recordedIn`, `curatedBy`, `annotatedIn`, `measuredIn`) | todas | ✔ LongevityMap × GWAS: 29 rsIDs, 61 genes, 7 PMIDs |
-| QC6 hallmarks (nova, fora da proposta) | `AgeingEvidence —explainedBy→ AgeingHallmark` (opcional) | GenAge, Open Genes, López-Otín et al. 2023 | ✔ 103/125 genes da QC2 com hallmark (seção 7b) |
+| QC5 resultados compartilhados | Mesmo gene, variante ou estudo em relatores de bases diferentes (`recordedIn`, `annotatedIn`, `measuredIn`) | todas | ✔ LongevityMap × GWAS: 29 rsIDs, 61 genes, 7 PMIDs |
+| QC6 hallmarks (nova, fora da proposta) | `AgeingEvidence —explainedBy→ AgeingHallmark` (opcional); instanciado nas avaliações do Open Genes | Open Genes, López-Otín et al. 2023 | ✔ 103/125 genes da QC2 com hallmark (seções 7b, 7d) |
+| QC7 experimentos em organismo modelo (nova) | `Gene ← targetsGene ← GeneIntervention → inOrganism → Organism`; ortólogo por `OrthologyPrediction` | Open Genes, HCOP | ✔ 84/125 genes da QC2 (seção 7c) |
+| QC8 compostos que prolongam a vida (nova) | `Compound ← testsCompound ← CompoundIntervention → inOrganism` | DrugAge | ✔ 704 compostos com algum aumento |
+| QC9 doenças (nova) | `Gene ← involvesGene ← DiseaseAssociation → withDisease → Disease` | Open Genes | ✔ 77/125 genes |
+| QC10 tecidos (nova) | `Gene ← expressesGene ← TissueExpression → inTissue → Tissue` | HPA tecidos, UBERON | ✔ 122/125 genes |
+| QC11 vias (nova) | `Gene ← (cadeia molecular) ← GeneProduct ← participant ← PathwayParticipation → Pathway`, subindo por `subpathwayOf*` | Reactome | ✔ 27 vias de topo |
+| QC12 senescência (nova) | `Gene ← concernsGene ← SenescenceExperiment` (+ hallmark da QC6) | CellAge | ✔ 48/125 genes |
+| QC13 tipos de evidência (nova, 2026-12-02) | todos os subtipos de `AgeingEvidence` que envolvem o gene | LongevityMap, GWAS, Open Genes, CellAge, GenAge | ✔ 119/125 genes com evidência além de associação e curadoria |
+| QC14 do gene à proteína (nova, 2026-12-02) | `Gene ← transcribedFrom ← Transcript ← translatedFrom ← ProteinIsoform ← cleavedFrom ← ProteinChain`, com as anotações de cada nível | Ensembl, UniProt, GAF | ✔ 125 genes; 60 com cadeias, 67 com mais de uma isoforma |
 
 ## 5. O que falta, em ordem
 
@@ -83,6 +96,8 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | 6b | Decidir o M4 (`occursIn` como mediation?) com os números do recorte (`PROBLEMAS_JUNCAO.md` 3.4b) | **decidido**: continua relação comum (só 4% das anotações têm célula; seção 7) |
 | 7 | Uma consulta SPARQL por QC (`consultas/qc1.rq` … `qc5.rq`) | **feito**, com variações (`qc2_sem_putative`, `qc3_hierarquia`, `qc4_hpa`, `qc5_variantes`...); `scripts/consultar.py` |
 | 7b | Hallmarks do envelhecimento ligados à `AgeingEvidence` (QC6) | **feito** (2026-12-01): modelo, instâncias, `qc6.rq`; falta revisar `tabelas/opengenes_hallmarks.tsv` e levar ao artigo e ao diagrama |
+| 7c | Extensões com fontes novas (QC7–QC12) e M2 resolvido (`GeneProduct`) | **feito** (2026-12-01): modelo, instâncias, consultas; falta revisar `tabelas/organismos.tsv` e `tabelas/hpa_uberon.tsv` e levar ao artigo e ao diagrama |
+| 7d | Hierarquia de evidências e parte molecular (revisão do modelo) | **feito** (2026-12-02): modelo, instâncias, QC13 e QC14, 4 figuras, artigo (seção 7d); HermiT rodado (consistente); falta revisar as 17 linhas novas de `tabelas/organismos.tsv` |
 | 8 | Texto: classes, relações, limitações (M1–M3, P1–P2 e as notas *texto*) e exemplos de instanciação | **rascunho feito**: `paper/longevidade.tex` (CEUR-WS, inglês); falta revisão e os `TODO(autores)` |
 
 ## 6. Validação no Tonto (2026-11-27)
@@ -175,6 +190,56 @@ AgeingHallmark` (12 instâncias, `describedIn` o artigo de López-Otín et al. 2
 | Triplas | 1.089.140 (completo) |
 | Validação de mundo fechado | 40 restrições, 48 propriedades: sem erros |
 | QC1–QC5 | resultados idênticos aos da seção 7 |
-| Evidências da GenAge | 234 de 307 com hallmark (129 com mais de um); 73 sem |
+| Evidências da GenAge | 236 de 307 com hallmark (129 com mais de um); 71 sem. Números depois da correção da matriz extracelular (ver `PROBLEMAS_JUNCAO.md` 3.3b) |
 | QC6 (`qc6.rq`) | 103 dos 125 genes da QC2 com hallmark; mais frequentes: alterações epigenéticas (48), instabilidade genômica (40), sensoriamento de nutrientes (28) (`qc6_hallmarks.rq`) |
+
+## 7c. Extensões com fontes novas (2026-12-01)
+
+Modelo: seção 7 do `ontologia-nova.tonto`. Decisões, M2 (resolvido), M6 e M7 em
+`PROBLEMAS_JUNCAO.md`; regras de implementação em 3.8; fontes e referências [13]–[20] em
+`FONTES.md`.
+
+| Item | Resultado |
+|---|---|
+| Validação no Tonto | sem erros nem warnings; os mesmos 2 hints aceitos (`occursIn`, `explainedBy`) |
+| Triplas | 1.587.615 (completo), 461.970 (amostra) |
+| Validação de mundo fechado | 86 restrições, 95 propriedades, disjunções: **sem erros** |
+| QC1–QC6 | iguais, exceto: QC3 com contagens maiores no ERCC6, cujos dois produtos anotados (ERCC6 e a fusão com PGBD3) agora têm anotações separadas (M2); QC5 com a CellAge (até 171 genes em comum com o GAF, 113 com a GenAge, 109 com a LongevityMap) e 11 estudos CellAge × GAF e 12 Open Genes × DrugAge |
+| Produtos | 920 proteínas, 2 RNAs não codificantes |
+| Reactome | 6.945 participações, 1.495 vias anotadas (2.027 com ancestrais), 767 genes do recorte |
+| HCOP | 6.283 predições (suporte ≥ 2), 948 genes humanos, 5.541 genes de 6 organismos |
+| Open Genes | 1.645 experimentos (1.021 aumentam, 541 diminuem, 83 sem efeito; 120 com mais de um gene; 1.441 com PMID achado pelo DOI); 371 doenças, 542 associações |
+| DrugAge | 3.388 experimentos, 1.043 compostos, 1.813 com aumento |
+| CellAge | 949 evidências, 866 genes (417 induzem, 510 inibem) |
+| HPA tecidos | 37.746 expressões (nTPM ≥ 1), 51 tecidos UBERON |
+| Organismos | 38 táxons |
+| QC7 | 84 genes da QC2 com experimento; 14 combinações gene × organismo sem ortólogo no HCOP |
+| QC8 | 704 compostos com algum aumento; resveratrol (28 estudos), rapamicina (16), quercetina e metformina (11) |
+| QC9 | 77 genes da QC2 com doença; LMNA e TP53 com 12 cada |
+| QC10 | 122 genes da QC2; tecido de maior expressão mais comum: fígado e medula óssea (13 genes cada) |
+| QC11 | 27 vias de topo; *Signal Transduction* e *Disease* com 60 genes da QC2 cada |
+| QC12 | 48 genes da QC2 na CellAge (28 inibem, 18 induzem senescência); 14 deles têm o hallmark *cellular senescence* (QC6). Dos 16 genes da QC2 com esse hallmark, 14 estão na CellAge: a CellAge é mais ampla, não contraditória |
+
+## 7d. Hierarquia de evidências e parte molecular (2026-12-02)
+
+Revisão pedida depois de ver a ontologia: (1) uma proteína nem sempre é codificada
+direto por um gene; (2) incluir splicing, transcrição e tradução; (3) evidência de
+envelhecimento não é sempre sobre um gene, e o modelo estava preso ao formato do GWAS.
+Modelo: seções 6.1, 6.2 e 7.1 do `ontologia-nova.tonto`. Decisões, M2 refinado, M5
+revisto, M8 e M9 em `PROBLEMAS_JUNCAO.md`; regras em 3.4c e 3.8b; fontes e referências
+[21]–[23] em `FONTES.md`.
+
+| Item | Resultado |
+|---|---|
+| Validação no Tonto | sem erros; 1 warning aceito (`relator-mediates-one` em `AgeingEvidence`: os subtipos completam a 2ª mediação) e os 2 hints de antes |
+| Export gUFO | 988 linhas de Tonto → 1.814 linhas de Turtle; 53 classes (26 kinds, 13 subkinds, 3 categories, 5 eventos, 6 enums), 113 propriedades, 107 restrições, 189 elementos bilíngues |
+| Triplas | 1.828.752 (completo), 519.356 (amostra) |
+| Validação de mundo fechado | 95 restrições (12 sobre eventos puladas, M8), 113 propriedades, disjunções: **sem erros** |
+| Raciocinador (HermiT via ROBOT, 2026-12-02) | modelo + gUFO: consistente, sem classe insatisfatível; recortes fechados de APOE, FOXO3, TP53, SIRT1, IGF1R e APP (gene, transcritos, isoformas, cadeias, quem aponta para eles e o que esses apontam; 11.925 a 22.953 triplas, 3 a 5 min cada): consistentes; recorte da APOE com o gene tipado também como variante: inconsistente, como esperado. O grafo inteiro não foi raciocinado |
+| Evidências | 526 associações de gene candidato e 730 de genoma inteiro (22 delas da LongevityMap, regra M9); 772 avaliações de curador (307 GenAge, 465 Open Genes; 354 do Open Genes com hallmark); 1.745 mudanças com a idade (338 genes; 617 em humanos); 18 associações com síndrome progeroide (14 genes) |
+| Parte molecular | 28.590 transcritos (17.606 codificantes), 1.986 isoformas (1.085 não canônicas), 536 cadeias e peptídeos; 23.280 anotações GO (477 em cadeia, 153 em isoforma não canônica pela coluna 17); 72 anotações e 120 participações do Reactome saem por falta de transcrito no Ensembl (sobretudo HLA em haplótipos alternativos) |
+| QC1, QC2, QC7–QC12 | idênticas às de 2026-12-01 |
+| QC3–QC6 | QC3: 124 genes, 2.243 pares (antes 2.242); "DNA repair" 63/96 genes (antes 62/95). QC4: 44 genes no caminho GO + CL (antes 45: o CDKN2A perde as anotações da isoforma do ARF sem transcrito). QC5: LongevityMap × GAF 727 genes (antes 731); Open Genes × DrugAge 13 estudos (antes 12). QC6: 103 genes, mesmos números por hallmark |
+| QC13 (`qc13.rq`, `qc13_tipos.rq`) | 119 dos 125 genes têm evidência além de associação e curadoria; mudanças com a idade em 94, experimentos de tempo de vida em 84, senescência em 48, GWAS em 15, síndrome progeroide em 10; 10 genes com 6 dos 7 tipos (FOXO3, TP53, LMNA, WRN, SOD2...) |
+| QC14 (`qc14.rq`, `qc14_cadeias.rq`) | mediana de 28 transcritos por gene da QC2; 67 com mais de uma isoforma; 60 com cadeias; 9 com anotação em cadeia (INS, TNF, IL6...); fora da QC2, a β-amiloide 42 da APP tem 74 anotações próprias |
 

@@ -1,8 +1,34 @@
 pubmedId	title	sources	nSources
+10968795	Extension of life-span with superoxide dismutase/catalase mimetics.	Open Genes, DrugAge	2
+15328413	An accelerated assay for the identification of lifespan-extending interventions in Drosophila melanogaster.	Open Genes, DrugAge	2
+15657433	POT1 and TRF2 cooperate to maintain telomeric integrity.	GO Annotations (GAF), CellAge	2
+16405962	Impact of genetic variations in the WRN gene on age related pathologies and mortality.	Open Genes, LongevityMap	2
+16862142	Plasminogen activator inhibitor-1 is a critical downstream target of p53 in the induction of replicative senescence.	GO Annotations (GAF), CellAge	2
+16901784	A novel role for high-mobility group a proteins in cellular senescence and heterochromatin formation.	GO Annotations (GAF), CellAge	2
 17903295	Genetic correlates of longevity and selected age-related phenotypes: a genome-wide association study in the Framingham Study.	LongevityMap, GWAS Catalog	2
+19951988	WNT16B is a new marker of cellular senescence that regulates p53 activity and the phosphoinositide 3-kinase/AKT pathway.	GO Annotations (GAF), CellAge	2
 20304771	A meta-analysis of four genome-wide association studies of survival to age 90 years or older: the Cohorts for Heart and Aging Research in Genomic Epidemiology Consortium.	LongevityMap, GWAS Catalog	2
+20346071	Apurinic/apyrimidinic endonuclease 1, p53, and thioredoxin are linked in control of aging in C. elegans.	Open Genes, DrugAge	2
 21418511	Genome-wide association study identifies a single major locus contributing to survival into old age; the APOE locus revisited.	LongevityMap, GWAS Catalog	2
 21612516	Association study on long-living individuals from Southern Italy identifies rs10491334 in the CAMKIV gene that regulates survival proteins.	LongevityMap, GWAS Catalog	2
 21740922	A genome-wide association study confirms APOE as the major gene influencing survival in long-lived individuals.	LongevityMap, GWAS Catalog	2
 21782286	A genome-wide association study of aging.	LongevityMap, GWAS Catalog	2
+22117195	MageA2 restrains cellular senescence by targeting the function of PMLIV/p53 axis at the PML-NBs.	GO Annotations (GAF), CellAge	2
+24077178	Role of sirtuins in lifespan regulation is linked to methylation of nicotinamide.	Open Genes, DrugAge	2
 24688116	Genome-wide association meta-analysis of human longevity identifies a novel locus conferring survival beyond 90 years of age.	LongevityMap, GWAS Catalog	2
+25127866	D-beta-hydroxybutyrate extends lifespan in C. elegans.	Open Genes, DrugAge	2
+25465621	miR-543 and miR-590-3p regulate human mesenchymal stem cell aging via direct targeting of AIMP3/p18.	GO Annotations (GAF), CellAge	2
+25819580	Depletion of SIRT6 causes cellular senescence, DNA damage, and telomere dysfunction in human chondrocytes.	GO Annotations (GAF), CellAge	2
+26918946	Angiotensin Converting Enzyme (ACE) Inhibitor Extends Caenorhabditis elegans Life Span.	Open Genes, DrugAge	2
+27068460	Lithium Promotes Longevity through GSK3/NRF2-Dependent Hormesis.	Open Genes, DrugAge	2
+27091134	Intermittent Administration of Rapamycin Extends the Life Span of Female C57BL/6J Mice.	Open Genes, DrugAge	2
+27549339	Transient rapamycin treatment can increase lifespan and healthspan in middle-aged mice.	Open Genes, DrugAge	2
+28273461	Integrin Beta 3 Regulates Cellular Senescence by Activating the TGF-β Pathway.	Open Genes, CellAge	2
+29142209	Fbxo4-mediated degradation of Fxr1 suppresses tumorigenesis in head and neck squamous cell carcinoma.	GO Annotations (GAF), CellAge	2
+30519861	Late-onset administration of GDF11 extends life span and delays development of age-related markers in the annual fish Nothobranchius guentheri.	Open Genes, DrugAge	2
+30845140	Glycine promotes longevity in Caenorhabditis elegans in a methionine cycle-dependent fashion.	Open Genes, DrugAge	2
+32755011	Inhibition of Cdc42 activity extends lifespan and decreases circulating inflammatory cytokines in aged female C57BL/6 mice.	Open Genes, DrugAge	2
+32901024	The precursor of PI(3,4,5)P(3) alleviates aging by activating daf-18(Pten) and independent of daf-16.	Open Genes, DrugAge	2
+9054499	Oncogenic ras provokes premature cell senescence associated with accumulation of p53 and p16INK4a.	GO Annotations (GAF), CellAge	2
+9454332	Extension of life-span by introduction of telomerase into normal human cells.	GO Annotations (GAF), CellAge	2
+9765203	Premature senescence involving p53 and p16 is activated in response to constitutive MEK/MAPK mitogenic signaling.	GO Annotations (GAF), CellAge	2

@@ -1,0 +1,21 @@
+# QC8. Que compostos prolongam o tempo de vida, em quais organismos e em quantos estudos?
+# DrugAge. Efeito "Increases": variação média (ou máxima) > 0 e não marcada como NS.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?compound
+       (COUNT(DISTINCT ?x) AS ?experimentsIncreasing)
+       (COUNT(DISTINCT ?s) AS ?studies)
+       (MAX(?pct) AS ?maxMeanChangePercent)
+       (GROUP_CONCAT(DISTINCT ?organism; separator=", ") AS ?organisms)
+WHERE {
+  ?x a lh:CompoundIntervention ; lh:CompoundIntervention.testsCompound ?c ;
+     lh:LifespanExperiment.effect lh:LifespanEffect.Increases ;
+     lh:LifespanExperiment.inOrganism ?o ; lh:StudyEvidence.reportedIn ?s .
+  OPTIONAL { ?x lh:LifespanExperiment.meanChangePercent ?pct }
+  ?c lh:Compound.name ?compound .
+  ?o lh:Organism.name ?organism .
+}
+GROUP BY ?compound
+ORDER BY DESC(?studies) DESC(?experimentsIncreasing) ?compound

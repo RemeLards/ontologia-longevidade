@@ -1,0 +1,35 @@
+organism	taxonId	geneExperimentsQC2	compoundExperiments	compoundExperimentsIncreasing
+Drosophila melanogaster	NCBITaxon:7227	499	973	400
+Caenorhabditis elegans	NCBITaxon:6239	355	1577	990
+Mus musculus	NCBITaxon:10090	224	370	137
+Saccharomyces cerevisiae	NCBITaxon:4932	5	67	50
+Rattus norvegicus	NCBITaxon:10116	4	61	29
+Oryctolagus cuniculus	NCBITaxon:9986	1	0	0
+Zaprionus	NCBITaxon:7296	0	72	35
+Drosophila mojavensis	NCBITaxon:7230	0	52	50
+Anastrepha ludens	NCBITaxon:28586	0	25	2
+Asplanchna brightwellii	NCBITaxon:2005548	0	23	10
+Musca domestica	NCBITaxon:7370	0	16	2
+Caenorhabditis briggsae	NCBITaxon:6238	0	14	1
+Aedes aegypti	NCBITaxon:7159	0	13	10
+Brachionus manjavacas	NCBITaxon:667381	0	12	10
+Drosophila virilis	NCBITaxon:7244	0	12	12
+Philodina acuticornis	NCBITaxon:44582	0	11	5
+Aedes albopictus	NCBITaxon:7160	0	9	6
+Paramecium tetraurelia	NCBITaxon:5888	0	9	7
+Drosophila kikkawai	NCBITaxon:30033	0	8	8
+Acheta domesticus	NCBITaxon:6997	0	8	8
+Nothobranchius guentheri	NCBITaxon:451738	0	7	7
+Caenorhabditis tropicalis	NCBITaxon:1561998	0	7	5
+Drosophila bipectinata	NCBITaxon:42026	0	6	6
+Podospora anserina	NCBITaxon:2587412	0	6	4
+Aeolosoma viride	NCBITaxon:394736	0	5	5
+Mytilina brevispina	NCBITaxon:2739562	0	4	4
+Daphnia pulex	NCBITaxon:6669	0	4	0
+Adineta vaga	NCBITaxon:104782	0	4	2
+Mesocricetus auratus	NCBITaxon:10036	0	3	2
+Nothobranchius furzeri	NCBITaxon:105023	0	3	2
+Anopheles stephensi	NCBITaxon:30069	0	3	0
+Bombyx mori	NCBITaxon:7091	0	2	2
+Apis mellifera	NCBITaxon:7460	0	1	1
+Ceriodaphnia	NCBITaxon:77671	0	1	1

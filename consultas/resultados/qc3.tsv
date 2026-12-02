@@ -188,7 +188,7 @@ APOE	GO:1903002	positive regulation of lipid transport across blood-brain barrie
 APOE	GO:1905890	regulation of cellular response to very-low-density lipoprotein particle stimulus	IDA	1
 APOE	GO:1905906	regulation of amyloid fibril formation	IDA	1
 APOE	GO:2000822	regulation of behavioral fear response	IMP	1
-APTX	GO:0000012	single strand break repair	IMP, IDA, IBA	4
+APTX	GO:0000012	single strand break repair	IMP, IDA, IBA	3
 APTX	GO:0031647	regulation of protein stability	IMP	1
 ATM	GO:0000077	DNA damage checkpoint signaling	IDA, IBA	2
 ATM	GO:0000425	pexophagy	IDA	1
@@ -357,10 +357,9 @@ CDKN1A	GO:2000279	negative regulation of DNA biosynthetic process	IMP	1
 CDKN1A	GO:2000379	positive regulation of reactive oxygen species metabolic process	IMP	1
 CDKN2A	GO:0000122	negative regulation of transcription by RNA polymerase II	IDA	1
 CDKN2A	GO:0000209	protein polyubiquitination	IDA	1
-CDKN2A	GO:0000422	autophagy of mitochondrion	IMP	1
 CDKN2A	GO:0001953	negative regulation of cell-matrix adhesion	IMP	1
 CDKN2A	GO:0007265	Ras protein signal transduction	IEP	1
-CDKN2A	GO:0008285	negative regulation of cell population proliferation	IMP, IDA, IBA	6
+CDKN2A	GO:0008285	negative regulation of cell population proliferation	IDA, IMP, IBA	6
 CDKN2A	GO:0030308	negative regulation of cell growth	IDA	1
 CDKN2A	GO:0030575	nuclear body organization	EXP	1
 CDKN2A	GO:0031647	regulation of protein stability	IEP	1
@@ -373,9 +372,8 @@ CDKN2A	GO:0045892	negative regulation of DNA-templated transcription	IMP	1
 CDKN2A	GO:0045893	positive regulation of DNA-templated transcription	IDA	1
 CDKN2A	GO:0045944	positive regulation of transcription by RNA polymerase II	IDA	1
 CDKN2A	GO:0046825	regulation of protein export from nucleus	IMP	1
-CDKN2A	GO:0050821	protein stabilization	IMP, IDA	3
-CDKN2A	GO:0051726	regulation of cell cycle	IMP, IDA	4
-CDKN2A	GO:0051882	mitochondrial depolarization	IMP	1
+CDKN2A	GO:0050821	protein stabilization	IDA	2
+CDKN2A	GO:0051726	regulation of cell cycle	IDA, IMP	4
 CDKN2A	GO:0070534	protein K63-linked ubiquitination	IDA	1
 CDKN2A	GO:0090398	cellular senescence	IMP	2
 CDKN2A	GO:0090399	replicative senescence	IMP	1
@@ -383,7 +381,6 @@ CDKN2A	GO:0097190	apoptotic signaling pathway	IMP	1
 CDKN2A	GO:1900182	positive regulation of protein localization to nucleus	IDA	1
 CDKN2A	GO:1901798	positive regulation of signal transduction by p53 class mediator	IDA	1
 CDKN2A	GO:1902570	protein localization to nucleolus	EXP	1
-CDKN2A	GO:1903747	regulation of protein localization to mitochondrion	IMP	1
 CDKN2A	GO:1904666	regulation of ubiquitin protein ligase activity	IPI	1
 CDKN2A	GO:1990000	amyloid fibril formation	IMP, IDA	2
 CDKN2A	GO:2000045	regulation of G1/S transition of mitotic cell cycle	IDA, IBA	2
@@ -436,7 +433,6 @@ CLU	GO:0032436	positive regulation of proteasomal ubiquitin-dependent protein ca
 CLU	GO:0032760	positive regulation of tumor necrosis factor production	IDA	1
 CLU	GO:0042127	regulation of cell population proliferation	IMP	1
 CLU	GO:0042981	regulation of apoptotic process	IBA	1
-CLU	GO:0043065	positive regulation of apoptotic process	IMP	1
 CLU	GO:0045429	positive regulation of nitric oxide biosynthetic process	IDA	1
 CLU	GO:0045916	negative regulation of complement activation	IDA	2
 CLU	GO:0048260	positive regulation of receptor-mediated endocytosis	IGI	1
@@ -445,7 +441,6 @@ CLU	GO:0051131	chaperone-mediated protein complex assembly	IDA	1
 CLU	GO:0051788	response to misfolded protein	IDA	1
 CLU	GO:0061518	microglial cell proliferation	IDA	1
 CLU	GO:0061740	protein targeting to lysosome involved in chaperone-mediated autophagy	IDA	1
-CLU	GO:0097193	intrinsic apoptotic signaling pathway	IDA	1
 CLU	GO:0097242	amyloid-beta clearance	IDA	1
 CLU	GO:1900221	regulation of amyloid-beta clearance	IDA	1
 CLU	GO:1902230	negative regulation of intrinsic apoptotic signaling pathway in response to DNA damage	IMP	1
@@ -456,7 +451,6 @@ CLU	GO:1903573	negative regulation of response to endoplasmic reticulum stress	I
 CLU	GO:1903660	negative regulation of complement-dependent cytotoxicity	IDA	2
 CLU	GO:1905907	negative regulation of amyloid fibril formation	IDA	1
 CLU	GO:2000060	positive regulation of ubiquitin-dependent protein catabolic process	IMP	1
-CLU	GO:2001244	positive regulation of intrinsic apoptotic signaling pathway	IMP	1
 CNR1	GO:0007188	adenylate cyclase-modulating G protein-coupled receptor signaling pathway	IDA	1
 CNR1	GO:0007189	adenylate cyclase-activating G protein-coupled receptor signaling pathway	IBA	1
 CNR1	GO:0038171	cannabinoid signaling pathway	IDA	1
@@ -580,7 +574,7 @@ ERCC4	GO:0000712	resolution of meiotic recombination intermediates	IBA	1
 ERCC4	GO:0000723	telomere maintenance	IMP, IGI	2
 ERCC4	GO:0000724	double-strand break repair via homologous recombination	IMP, IBA	2
 ERCC4	GO:0006281	DNA repair	IMP, IGI	2
-ERCC4	GO:0006289	nucleotide-excision repair	IMP, IDA	6
+ERCC4	GO:0006289	nucleotide-excision repair	IDA, IMP	7
 ERCC4	GO:0006303	double-strand break repair via nonhomologous end joining	IMP	1
 ERCC4	GO:0006312	mitotic recombination	IBA	1
 ERCC4	GO:0009411	response to UV	IMP	1
@@ -600,7 +594,6 @@ ERCC5	GO:0043066	negative regulation of apoptotic process	IMP	1
 ERCC6	GO:0000012	single strand break repair	IDA	1
 ERCC6	GO:0000077	DNA damage checkpoint signaling	IMP	1
 ERCC6	GO:0002230	positive regulation of defense response to virus by host	IMP	1
-ERCC6	GO:0006281	DNA repair	IMP	1
 ERCC6	GO:0006283	transcription-coupled nucleotide-excision repair	IMP, IDA, IBA	8
 ERCC6	GO:0006284	base-excision repair	IMP	1
 ERCC6	GO:0006979	response to oxidative stress	IDA	1
@@ -611,7 +604,7 @@ ERCC6	GO:0031175	neuron projection development	IMP	1
 ERCC6	GO:0032784	regulation of DNA-templated transcription elongation	IDA	1
 ERCC6	GO:0032786	positive regulation of DNA-templated transcription, elongation	IDA	1
 ERCC6	GO:0033141	positive regulation of peptidyl-serine phosphorylation of STAT protein	IMP	1
-ERCC6	GO:0045739	positive regulation of DNA repair	IMP, IGI	2
+ERCC6	GO:0045739	positive regulation of DNA repair	IMP, IGI	4
 ERCC6	GO:0045945	positive regulation of transcription by RNA polymerase III	IDA	1
 ERCC6	GO:0071168	protein localization to chromatin	IDA	1
 ERCC6	GO:0097680	double-strand break repair via classical nonhomologous end joining	IDA	1
@@ -637,10 +630,8 @@ ESR1	GO:0032355	response to estradiol	IDA	1
 ESR1	GO:0043124	negative regulation of canonical NF-kappaB signal transduction	IDA	2
 ESR1	GO:0043401	steroid hormone receptor signaling pathway	IMP	1
 ESR1	GO:0043627	response to estrogen	IDA	1
-ESR1	GO:0045429	positive regulation of nitric oxide biosynthetic process	IDA	1
 ESR1	GO:0045893	positive regulation of DNA-templated transcription	IDA	1
 ESR1	GO:0045944	positive regulation of transcription by RNA polymerase II	IDA	6
-ESR1	GO:0051000	positive regulation of nitric-oxide synthase activity	IDA	1
 ESR1	GO:0051123	RNA polymerase II preinitiation complex assembly	IDA	1
 ESR1	GO:0071168	protein localization to chromatin	IMP	1
 ESR1	GO:0071391	cellular response to estrogen stimulus	IBA	1
@@ -895,57 +886,67 @@ HRAS	GO:0098696	regulation of neurotransmitter receptor localization to postsyna
 HRAS	GO:1900029	positive regulation of ruffle assembly	IDA	1
 HRAS	GO:2000630	positive regulation of miRNA metabolic process	IDA	1
 HSPA1A	GO:0000122	negative regulation of transcription by RNA polymerase II	IDA	1
-HSPA1A	GO:0006402	mRNA catabolic process	IDA	1
+HSPA1A	GO:0006402	mRNA catabolic process	IDA	2
 HSPA1A	GO:0006986	response to unfolded protein	IDA	1
-HSPA1A	GO:0008285	negative regulation of cell population proliferation	IMP	1
-HSPA1A	GO:0010628	positive regulation of gene expression	IMP	1
-HSPA1A	GO:0030308	negative regulation of cell growth	IMP	1
+HSPA1A	GO:0008285	negative regulation of cell population proliferation	IMP	2
+HSPA1A	GO:0010628	positive regulation of gene expression	IMP	2
+HSPA1A	GO:0030308	negative regulation of cell growth	IMP	2
 HSPA1A	GO:0030512	negative regulation of transforming growth factor beta receptor signaling pathway	IMP	1
 HSPA1A	GO:0030968	endoplasmic reticulum unfolded protein response	IDA	1
-HSPA1A	GO:0031396	regulation of protein ubiquitination	IDA	1
-HSPA1A	GO:0031397	negative regulation of protein ubiquitination	IDA	1
-HSPA1A	GO:0032436	positive regulation of proteasomal ubiquitin-dependent protein catabolic process	IDA, IBA	2
-HSPA1A	GO:0032757	positive regulation of interleukin-8 production	IMP	1
+HSPA1A	GO:0031396	regulation of protein ubiquitination	IDA	2
+HSPA1A	GO:0031397	negative regulation of protein ubiquitination	IDA	2
+HSPA1A	GO:0032436	positive regulation of proteasomal ubiquitin-dependent protein catabolic process	IBA, IDA	3
+HSPA1A	GO:0032757	positive regulation of interleukin-8 production	IMP	2
 HSPA1A	GO:0033120	positive regulation of RNA splicing	IDA	1
-HSPA1A	GO:0034605	cellular response to heat	IDA	2
+HSPA1A	GO:0034605	cellular response to heat	IDA	3
 HSPA1A	GO:0034620	cellular response to unfolded protein	IMP	1
-HSPA1A	GO:0042026	protein refolding	IMP, IDA, IBA	4
-HSPA1A	GO:0043066	negative regulation of apoptotic process	IMP	1
-HSPA1A	GO:0043123	positive regulation of canonical NF-kappaB signal transduction	IMP	1
-HSPA1A	GO:0045648	positive regulation of erythrocyte differentiation	IMP	1
-HSPA1A	GO:0046034	ATP metabolic process	IDA	1
+HSPA1A	GO:0042026	protein refolding	IMP, IDA, IBA	8
+HSPA1A	GO:0043066	negative regulation of apoptotic process	IMP	2
+HSPA1A	GO:0043123	positive regulation of canonical NF-kappaB signal transduction	IMP	2
+HSPA1A	GO:0045648	positive regulation of erythrocyte differentiation	IMP	2
+HSPA1A	GO:0046034	ATP metabolic process	IDA	2
 HSPA1A	GO:0050821	protein stabilization	IDA	1
 HSPA1A	GO:0051131	chaperone-mediated protein complex assembly	IDA	1
-HSPA1A	GO:0070370	cellular heat acclimation	IMP	1
-HSPA1A	GO:0070434	positive regulation of nucleotide-binding oligomerization domain containing 2 signaling pathway	IMP	1
-HSPA1A	GO:0090063	positive regulation of microtubule nucleation	IMP	1
-HSPA1A	GO:0090084	negative regulation of inclusion body assembly	IDA	2
+HSPA1A	GO:0070370	cellular heat acclimation	IMP	2
+HSPA1A	GO:0070434	positive regulation of nucleotide-binding oligomerization domain containing 2 signaling pathway	IMP	2
+HSPA1A	GO:0090063	positive regulation of microtubule nucleation	IMP	2
+HSPA1A	GO:0090084	negative regulation of inclusion body assembly	IDA	4
 HSPA1A	GO:1901029	negative regulation of mitochondrial outer membrane permeabilization involved in apoptotic signaling pathway	IDA	1
-HSPA1A	GO:1901673	regulation of mitotic spindle assembly	IMP	1
+HSPA1A	GO:1901673	regulation of mitotic spindle assembly	IMP	2
 HSPA1A	GO:1902236	negative regulation of endoplasmic reticulum stress-induced intrinsic apoptotic signaling pathway	IDA	2
-HSPA1A	GO:1903265	positive regulation of tumor necrosis factor-mediated signaling pathway	IMP	1
-HSPA1A	GO:2001240	negative regulation of extrinsic apoptotic signaling pathway in absence of ligand	IMP	1
-HSPA1B	GO:0006402	mRNA catabolic process	IDA	1
-HSPA1B	GO:0008285	negative regulation of cell population proliferation	IMP	1
-HSPA1B	GO:0010628	positive regulation of gene expression	IMP	1
-HSPA1B	GO:0030308	negative regulation of cell growth	IMP	1
-HSPA1B	GO:0031396	regulation of protein ubiquitination	IDA	1
-HSPA1B	GO:0031397	negative regulation of protein ubiquitination	IDA	1
-HSPA1B	GO:0032436	positive regulation of proteasomal ubiquitin-dependent protein catabolic process	IBA	1
-HSPA1B	GO:0032757	positive regulation of interleukin-8 production	IMP	1
-HSPA1B	GO:0034605	cellular response to heat	IDA	1
-HSPA1B	GO:0042026	protein refolding	IMP, IDA, IBA	4
-HSPA1B	GO:0043066	negative regulation of apoptotic process	IMP	1
-HSPA1B	GO:0043123	positive regulation of canonical NF-kappaB signal transduction	IMP	1
-HSPA1B	GO:0045648	positive regulation of erythrocyte differentiation	IMP	1
-HSPA1B	GO:0046034	ATP metabolic process	IDA	1
-HSPA1B	GO:0070370	cellular heat acclimation	IMP	1
-HSPA1B	GO:0070434	positive regulation of nucleotide-binding oligomerization domain containing 2 signaling pathway	IMP	1
-HSPA1B	GO:0090063	positive regulation of microtubule nucleation	IMP	1
-HSPA1B	GO:0090084	negative regulation of inclusion body assembly	IDA	2
-HSPA1B	GO:1901673	regulation of mitotic spindle assembly	IMP	1
-HSPA1B	GO:1903265	positive regulation of tumor necrosis factor-mediated signaling pathway	IMP	1
-HSPA1B	GO:2001240	negative regulation of extrinsic apoptotic signaling pathway in absence of ligand	IMP	1
+HSPA1A	GO:1903265	positive regulation of tumor necrosis factor-mediated signaling pathway	IMP	2
+HSPA1A	GO:2001240	negative regulation of extrinsic apoptotic signaling pathway in absence of ligand	IMP	2
+HSPA1B	GO:0000122	negative regulation of transcription by RNA polymerase II	IDA	1
+HSPA1B	GO:0006402	mRNA catabolic process	IDA	2
+HSPA1B	GO:0006986	response to unfolded protein	IDA	1
+HSPA1B	GO:0008285	negative regulation of cell population proliferation	IMP	2
+HSPA1B	GO:0010628	positive regulation of gene expression	IMP	2
+HSPA1B	GO:0030308	negative regulation of cell growth	IMP	2
+HSPA1B	GO:0030512	negative regulation of transforming growth factor beta receptor signaling pathway	IMP	1
+HSPA1B	GO:0030968	endoplasmic reticulum unfolded protein response	IDA	1
+HSPA1B	GO:0031396	regulation of protein ubiquitination	IDA	2
+HSPA1B	GO:0031397	negative regulation of protein ubiquitination	IDA	2
+HSPA1B	GO:0032436	positive regulation of proteasomal ubiquitin-dependent protein catabolic process	IBA, IDA	3
+HSPA1B	GO:0032757	positive regulation of interleukin-8 production	IMP	2
+HSPA1B	GO:0033120	positive regulation of RNA splicing	IDA	1
+HSPA1B	GO:0034605	cellular response to heat	IDA	3
+HSPA1B	GO:0034620	cellular response to unfolded protein	IMP	1
+HSPA1B	GO:0042026	protein refolding	IMP, IDA, IBA	8
+HSPA1B	GO:0043066	negative regulation of apoptotic process	IMP	2
+HSPA1B	GO:0043123	positive regulation of canonical NF-kappaB signal transduction	IMP	2
+HSPA1B	GO:0045648	positive regulation of erythrocyte differentiation	IMP	2
+HSPA1B	GO:0046034	ATP metabolic process	IDA	2
+HSPA1B	GO:0050821	protein stabilization	IDA	1
+HSPA1B	GO:0051131	chaperone-mediated protein complex assembly	IDA	1
+HSPA1B	GO:0070370	cellular heat acclimation	IMP	2
+HSPA1B	GO:0070434	positive regulation of nucleotide-binding oligomerization domain containing 2 signaling pathway	IMP	2
+HSPA1B	GO:0090063	positive regulation of microtubule nucleation	IMP	2
+HSPA1B	GO:0090084	negative regulation of inclusion body assembly	IDA	4
+HSPA1B	GO:1901029	negative regulation of mitochondrial outer membrane permeabilization involved in apoptotic signaling pathway	IDA	1
+HSPA1B	GO:1901673	regulation of mitotic spindle assembly	IMP	2
+HSPA1B	GO:1902236	negative regulation of endoplasmic reticulum stress-induced intrinsic apoptotic signaling pathway	IDA	2
+HSPA1B	GO:1903265	positive regulation of tumor necrosis factor-mediated signaling pathway	IMP	2
+HSPA1B	GO:2001240	negative regulation of extrinsic apoptotic signaling pathway in absence of ligand	IMP	2
 IGF1	GO:0008283	cell population proliferation	IMP, IBA	3
 IGF1	GO:0008284	positive regulation of cell population proliferation	IMP, IDA, IBA	5
 IGF1	GO:0008286	insulin receptor signaling pathway	IDA	1
@@ -1038,7 +1039,7 @@ IL6	GO:0002384	hepatic immune response	IDA	1
 IL6	GO:0002639	positive regulation of immunoglobulin production	IDA	1
 IL6	GO:0002675	positive regulation of acute inflammatory response	IDA	1
 IL6	GO:0006954	inflammatory response	IDA, IBA	2
-IL6	GO:0007259	cell surface receptor signaling pathway via JAK-STAT	IMP, IDA	2
+IL6	GO:0007259	cell surface receptor signaling pathway via JAK-STAT	IMP, IDA	3
 IL6	GO:0008284	positive regulation of cell population proliferation	IMP, IGI, IDA	4
 IL6	GO:0010573	vascular endothelial growth factor production	IDA	1
 IL6	GO:0010574	regulation of vascular endothelial growth factor production	IDA	1
@@ -1071,7 +1072,7 @@ IL6	GO:0051384	response to glucocorticoid	IDA	1
 IL6	GO:0051607	defense response to virus	IDA	1
 IL6	GO:0060252	positive regulation of glial cell proliferation	IDA	1
 IL6	GO:0070092	regulation of glucagon secretion	IDA	1
-IL6	GO:0070102	interleukin-6-mediated signaling pathway	IMP, IDA, IBA	11
+IL6	GO:0070102	interleukin-6-mediated signaling pathway	IMP, IDA, IBA	12
 IL6	GO:0070301	cellular response to hydrogen peroxide	IDA	1
 IL6	GO:0072540	T-helper 17 cell lineage commitment	IDA	1
 IL6	GO:0090091	positive regulation of extracellular matrix disassembly	IMP	1
@@ -1096,7 +1097,7 @@ INS	GO:0038060	nitric oxide-cGMP-mediated signaling	IDA	1
 INS	GO:0042060	wound healing	IDA	1
 INS	GO:0042177	negative regulation of protein catabolic process	IDA	1
 INS	GO:0042311	vasodilation	IDA	1
-INS	GO:0042593	glucose homeostasis	IMP, IDA, IBA	3
+INS	GO:0042593	glucose homeostasis	IMP, IBA, IDA	4
 INS	GO:0043123	positive regulation of canonical NF-kappaB signal transduction	IDA	1
 INS	GO:0043410	positive regulation of MAPK cascade	IDA	2
 INS	GO:0045725	positive regulation of glycogen biosynthetic process	IDA	1
@@ -1233,13 +1234,13 @@ LEPR	GO:0033210	leptin-mediated signaling pathway	IDA	1
 LEPR	GO:0051049	regulation of transport	IDA	1
 LEPR	GO:0097696	cell surface receptor signaling pathway via STAT	IDA	1
 LMNA	GO:0006303	double-strand break repair via nonhomologous end joining	IMP	1
-LMNA	GO:0006998	nuclear envelope organization	IMP, IDA, IBA	6
+LMNA	GO:0006998	nuclear envelope organization	IDA, IBA, IMP	6
 LMNA	GO:0007097	nuclear migration	IBA	1
-LMNA	GO:0007517	muscle organ development	IMP	1
+LMNA	GO:0007517	muscle organ development	IMP	2
 LMNA	GO:0008104	intracellular protein localization	IMP	1
 LMNA	GO:0008285	negative regulation of cell population proliferation	IMP	1
 LMNA	GO:0031507	heterochromatin formation	IBA	1
-LMNA	GO:0032204	regulation of telomere maintenance	IMP	1
+LMNA	GO:0032204	regulation of telomere maintenance	IMP	2
 LMNA	GO:0051664	nuclear pore localization	IBA	1
 LMNA	GO:0071456	cellular response to hypoxia	IEP	1
 LMNA	GO:0090435	protein localization to nuclear envelope	IBA	1
@@ -1603,13 +1604,13 @@ PSEN1	GO:0010628	positive regulation of gene expression	IGI	2
 PSEN1	GO:0010629	negative regulation of gene expression	IGI	2
 PSEN1	GO:0010975	regulation of neuron projection development	IMP	1
 PSEN1	GO:0016485	protein processing	IMP, IGI, IDA, IBA	5
-PSEN1	GO:0031293	membrane protein intracellular domain proteolysis	IDA	1
+PSEN1	GO:0031293	membrane protein intracellular domain proteolysis	IDA	2
 PSEN1	GO:0032469	endoplasmic reticulum calcium ion homeostasis	IMP, IGI	2
 PSEN1	GO:0032760	positive regulation of tumor necrosis factor production	IGI	1
 PSEN1	GO:0034205	amyloid-beta formation	IMP, IGI, IDA, IBA	5
 PSEN1	GO:0035556	intracellular signal transduction	IMP	1
 PSEN1	GO:0042982	amyloid precursor protein metabolic process	IDA	1
-PSEN1	GO:0042987	amyloid precursor protein catabolic process	IMP, IGI, IDA	4
+PSEN1	GO:0042987	amyloid precursor protein catabolic process	IMP, IGI, IDA	5
 PSEN1	GO:0043066	negative regulation of apoptotic process	IDA	1
 PSEN1	GO:0045821	positive regulation of glycolytic process	IGI	1
 PSEN1	GO:0045893	positive regulation of DNA-templated transcription	IMP	1
@@ -2039,7 +2040,7 @@ TNF	GO:0060252	positive regulation of glial cell proliferation	IGI, IDA	2
 TNF	GO:0060557	positive regulation of vitamin D biosynthetic process	IDA	1
 TNF	GO:0061044	negative regulation of vascular wound healing	IDA	1
 TNF	GO:0061048	negative regulation of branching involved in lung morphogenesis	IDA	1
-TNF	GO:0071222	cellular response to lipopolysaccharide	IDA	1
+TNF	GO:0071222	cellular response to lipopolysaccharide	IDA	2
 TNF	GO:0071316	cellular response to nicotine	IDA	1
 TNF	GO:0071479	cellular response to ionizing radiation	IDA	1
 TNF	GO:0071803	positive regulation of podosome assembly	IDA	1
@@ -2139,7 +2140,7 @@ VEGFA	GO:0001525	angiogenesis	IDA	2
 VEGFA	GO:0001569	branching involved in blood vessel morphogenesis	IMP	2
 VEGFA	GO:0001666	response to hypoxia	IDA, IBA	2
 VEGFA	GO:0001934	positive regulation of protein phosphorylation	IDA	1
-VEGFA	GO:0001938	positive regulation of endothelial cell proliferation	IDA	6
+VEGFA	GO:0001938	positive regulation of endothelial cell proliferation	IDA	7
 VEGFA	GO:0002040	sprouting angiogenesis	IBA	1
 VEGFA	GO:0002042	cell migration involved in sprouting angiogenesis	IDA	1
 VEGFA	GO:0002092	positive regulation of receptor internalization	IDA	1
@@ -2162,7 +2163,7 @@ VEGFA	GO:0035924	cellular response to vascular endothelial growth factor stimulu
 VEGFA	GO:0036324	vascular endothelial growth factor receptor-2 signaling pathway	IMP	1
 VEGFA	GO:0038033	positive regulation of endothelial cell chemotaxis by VEGF-activated vascular endothelial growth factor receptor signaling pathway	IDA	1
 VEGFA	GO:0038084	vascular endothelial growth factor signaling pathway	IMP, IDA, IBA	7
-VEGFA	GO:0038091	positive regulation of cell proliferation by VEGF-activated platelet derived growth factor receptor signaling pathway	IDA	1
+VEGFA	GO:0038091	positive regulation of cell proliferation by VEGF-activated platelet derived growth factor receptor signaling pathway	IDA	3
 VEGFA	GO:0038190	VEGF-activated neuropilin signaling pathway	IMP	1
 VEGFA	GO:0043066	negative regulation of apoptotic process	IMP	2
 VEGFA	GO:0043117	positive regulation of vascular permeability	IDA	2
@@ -2174,10 +2175,10 @@ VEGFA	GO:0045944	positive regulation of transcription by RNA polymerase II	IMP, 
 VEGFA	GO:0048010	vascular endothelial growth factor receptor signaling pathway	IMP, IDA, IBA	9
 VEGFA	GO:0050918	positive chemotaxis	IDA	1
 VEGFA	GO:0050927	positive regulation of positive chemotaxis	IDA	2
-VEGFA	GO:0050930	induction of positive chemotaxis	IDA, IBA	2
+VEGFA	GO:0050930	induction of positive chemotaxis	IBA, IDA	2
 VEGFA	GO:0051894	positive regulation of focal adhesion assembly	IDA	1
 VEGFA	GO:0051897	positive regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction	IMP, IGI, IDA	5
-VEGFA	GO:0060754	positive regulation of mast cell chemotaxis	IDA, IBA	2
+VEGFA	GO:0060754	positive regulation of mast cell chemotaxis	IBA, IDA	2
 VEGFA	GO:0061042	vascular wound healing	IMP	1
 VEGFA	GO:0070374	positive regulation of ERK1 and ERK2 cascade	IMP, IDA	2
 VEGFA	GO:0071456	cellular response to hypoxia	IMP	1

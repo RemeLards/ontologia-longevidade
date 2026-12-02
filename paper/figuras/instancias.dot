@@ -1,0 +1,54 @@
+digraph instancias {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.2, ranksep=0.5, pad=0.1, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15, penwidth=1];
+  edge [fontname="Helvetica", fontsize=13, arrowsize=0.8, penwidth=1.2];
+  "APOE" [label="APOE :\nGene", fillcolor="#ffc0c5"];
+  "rs429358" [label="rs429358 :\nVariant", fillcolor="#ffc0c5"];
+  "LM_G480" [label="LM_G480 :\nCandidateGeneAssociation", fillcolor="#b9f2a8"];
+  "GWAS_GCST009890" [label="GWAS_GCST009890 :\nGenomeWideAssociation", fillcolor="#b9f2a8"];
+  "PMID_21498624" [label="PMID_21498624 :\nStudy", fillcolor="#ffc0c5"];
+  "European" [label="European :\nPopulation", fillcolor="#ffc0c5"];
+  "LongevityMap" [label="LongevityMap :\nDataset", fillcolor="#ffc0c5"];
+  "GenAge_138" [label="GenAge_138 :\nCuratorAssessment", fillcolor="#b9f2a8"];
+  "OpenGenes_APOE" [label="OpenGenes_APOE :\nCuratorAssessment", fillcolor="#b9f2a8"];
+  "AlteredIntercellularCommunication" [label="AlteredIntercellularCommunication :\nAgeingHallmark\n(altered intercellular communication)", fillcolor="#ffc0c5"];
+  "OpenGenes_1402" [label="OpenGenes_1402 :\nGeneIntervention", fillcolor="#b9f2a8"];
+  "Mus_musculus" [label="Mus_musculus :\nOrganism", fillcolor="#ffc0c5"];
+  "APOE~Apoe" [label="APOE~Apoe :\nOrthologyPrediction", fillcolor="#b9f2a8"];
+  "Apoe" [label="Apoe :\nModelOrganismGene", fillcolor="#ffc0c5"];
+  "ENST00000252486" [label="ENST00000252486 :\nTranscript", fillcolor="#ffc0c5"];
+  "P02649" [label="P02649 :\nProteinIsoform", fillcolor="#ffc0c5"];
+  "P02649-PRO_0000001987" [label="P02649-PRO_0000001987 :\nProteinChain", fillcolor="#ffc0c5"];
+  "annotation_GO_0006641" [label="annotation_GO_0006641 :\nFunctionalAnnotation", fillcolor="#b9f2a8"];
+  "GO_0006641" [label="GO_0006641 :\nBiologicalProcess\n(triglyceride metabolic process)", fillcolor="#ffc0c5"];
+  { rank=same; "LM_G480"; "GWAS_GCST009890"; }
+  { rank=same; "LongevityMap"; "OpenGenes_APOE"; "GenAge_138"; "rs429358"; }
+  { rank=same; "PMID_21498624"; "AlteredIntercellularCommunication"; "APOE"; }
+  { rank=same; "European"; "APOE~Apoe"; "OpenGenes_1402"; "ENST00000252486"; }
+  { rank=same; "Apoe"; "Mus_musculus"; "P02649"; }
+  { rank=same; "P02649-PRO_0000001987"; "annotation_GO_0006641"; }
+  { rank=same; "GO_0006641"; }
+  "rs429358" -> "APOE" [label="locatedIn", style=dotted];
+  "LM_G480" -> "LongevityMap" [label="recordedIn", style=solid];
+  "LM_G480" -> "European" [label="observedIn", style=solid];
+  "LM_G480" -> "PMID_21498624" [label="reportedIn", style=solid];
+  "LM_G480" -> "rs429358" [label="evaluatesElement", style=solid];
+  "LM_G480" -> "APOE" [label="evaluatesElement", style=solid];
+  "GWAS_GCST009890" -> "European" [label="observedIn", style=solid];
+  "GWAS_GCST009890" -> "rs429358" [label="evaluatesElement", style=solid];
+  "PMID_21498624" -> "European" [label="observes", style=dotted];
+  "LongevityMap" -> "PMID_21498624" [label="reports", style=dotted];
+  "GenAge_138" -> "APOE" [label="aboutGene", style=solid];
+  "OpenGenes_APOE" -> "AlteredIntercellularCommunication" [label="explainedBy", style=dotted];
+  "OpenGenes_APOE" -> "APOE" [label="aboutGene", style=solid];
+  "OpenGenes_1402" -> "Mus_musculus" [label="inOrganism", style=solid];
+  "APOE" -> "OpenGenes_1402" [label="targetsGene", style=solid, dir=back];
+  "APOE~Apoe" -> "Apoe" [label="orthologGene", style=solid];
+  "APOE" -> "APOE~Apoe" [label="humanGene", style=solid, dir=back];
+  "Apoe" -> "Mus_musculus" [label="ofOrganism", style=dotted];
+  "APOE" -> "ENST00000252486" [label="transcribedFrom", style=dashed, dir=back];
+  "ENST00000252486" -> "P02649" [label="translatedFrom", style=dashed, dir=back];
+  "P02649" -> "P02649-PRO_0000001987" [label="cleavedFrom", style=dashed, dir=back];
+  "annotation_GO_0006641" -> "GO_0006641" [label="inProcess", style=solid];
+  "P02649" -> "annotation_GO_0006641" [label="annotatesProduct", style=solid, dir=back];
+}

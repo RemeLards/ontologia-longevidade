@@ -5,7 +5,42 @@
     "showExternalReferences": true,
     "showDatatypes": true,
     "showGensets": true,
-    "derivedMaterialMode": "both"
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "longevidadehumana::AgeRelatedExpressionChange",
+      "longevidadehumana::AgeingHallmark",
+      "longevidadehumana::CandidateGeneAssociation",
+      "longevidadehumana::ChangeDirection",
+      "longevidadehumana::Compound",
+      "longevidadehumana::CompoundIntervention",
+      "longevidadehumana::Disease",
+      "longevidadehumana::DiseaseAssociation",
+      "longevidadehumana::GeneIntervention",
+      "longevidadehumana::GenomeWideAssociation",
+      "longevidadehumana::HallmarkCategory",
+      "longevidadehumana::LifespanEffect",
+      "longevidadehumana::LifespanExperiment",
+      "longevidadehumana::ModelOrganismGene",
+      "longevidadehumana::Organism",
+      "longevidadehumana::OrthologyPrediction",
+      "longevidadehumana::Pathway",
+      "longevidadehumana::PathwayParticipation",
+      "longevidadehumana::PrimaryTranscript",
+      "longevidadehumana::ProgeroidSyndromeAssociation",
+      "longevidadehumana::Protein",
+      "longevidadehumana::ProteinChain",
+      "longevidadehumana::ProteinIsoform",
+      "longevidadehumana::ProteinProcessing",
+      "longevidadehumana::RNAProcessing",
+      "longevidadehumana::SenescenceEffect",
+      "longevidadehumana::SenescenceExperiment",
+      "longevidadehumana::Splicing",
+      "longevidadehumana::Tissue",
+      "longevidadehumana::TissueExpression",
+      "longevidadehumana::Transcript",
+      "longevidadehumana::Transcription",
+      "longevidadehumana::Translation"
+    ]
   },
   "display": {
     "taxonomyOnly": false,
@@ -34,10 +69,6 @@
     "groupByPackage": false
   },
   "nodes": {
-    "longevidadehumana::RegiaoGenomica": {
-      "x": 728,
-      "y": 16
-    },
     "longevidadehumana::Gene": {
       "x": 592,
       "y": 168
@@ -79,28 +110,20 @@
       "y": 328
     },
     "longevidadehumana::Significance": {
-      "x": -88,
-      "y": -88
+      "x": -480,
+      "y": -90
     },
     "longevidadehumana::LongevityAssociation": {
       "x": 144,
-      "y": -32
-    },
-    "longevidadehumana::AssociacaoDeGene": {
-      "x": 504,
-      "y": 16
-    },
-    "longevidadehumana::AssociacaoDeVariante": {
-      "x": 960,
-      "y": -136
+      "y": -40
     },
     "longevidadehumana::GenAgeReason": {
-      "x": -88,
-      "y": 32
+      "x": -480,
+      "y": 40
     },
     "longevidadehumana::AgeingEvidence": {
-      "x": 208,
-      "y": 528
+      "x": -260,
+      "y": -340
     },
     "longevidadehumana::FunctionalAnnotation": {
       "x": 848,
@@ -113,6 +136,18 @@
     "longevidadehumana::GenomicElement": {
       "x": 712,
       "y": -16
+    },
+    "longevidadehumana::GeneProduct": {
+      "x": 900,
+      "y": 300
+    },
+    "longevidadehumana::StudyEvidence": {
+      "x": -100,
+      "y": -200
+    },
+    "longevidadehumana::CuratorAssessment": {
+      "x": 480,
+      "y": -210
     }
   },
   "edges": {}

@@ -40,7 +40,17 @@ log). Por isso saíram `Gene.entrezId`, `Study.sourceId` e os dois `SemInformaca
 | `Study` = artigo, `pubmedId [1]` | PMID em 550/550 registros da LongevityMap e 708/708 do GWAS. Os GCST do mesmo artigo (9 dos 28 PMIDs têm vários) viram um Estudo; o GCST vai no `sourceId` da associação |
 | `LongevityAssociation.trait [1]` | 442 das 708 associações do GWAS são longevidade **dos pais** (EFO_0007796); a LongevityMap recebe OBA_VT0005372 (*life span*) |
 | `LongevityAssociation.pValue [0..1]` | O GWAS traz o p-valor (todas ≤ 1e-5); a LongevityMap não |
-| `AgeingHallmark` (kind, 12 instâncias) e `AgeingEvidence explainedBy [0..*] AgeingHallmark` (2026-12-01) | Hallmarks de López-Otín et al. 2023 (PMID 36599349, `describedIn`). Instâncias, como os termos GO: a lista muda entre versões (9 em 2013, 12 em 2023). `[0..*]`: o hallmark nem sempre é conhecido e um gene pode agir em vários. Relação comum, como `occursIn` (opcional não pode ser `@mediation`) |
+| ~~`category GeneProduct` → kinds `Protein`, `NoncodingRNA`; `GeneProduct encodedBy [1..*] Gene`~~ (2026-12-01; substituído em 2026-12-02, linha seguinte) | Resolvia o M2 com um atalho: a proteína "codificada" direto pelo gene |
+| **Parte molecular** (2026-12-02): `category GeneProduct` → kinds `Transcript` (Ensembl) e `Protein` (UniProt), com subkinds `ProteinIsoform` e `ProteinChain`; eventos `Transcription`, `RNAProcessing` (subkind `Splicing`), `Translation`, `ProteinProcessing`, com `@participation` e `@creation`; `PrimaryTranscript`; atalhos `@historicalDependence` `Transcript transcribedFrom [1] Gene`, `ProteinIsoform translatedFrom [1..*] Transcript`, `ProteinChain cleavedFrom [1] ProteinIsoform` | Uma proteína nem sempre sai direto do gene: splicing alternativo (isoformas), corte em cadeias (β-amiloide da APP, cadeias A e B da insulina), proteína quimérica (ERCC6–PGBD3) e a mesma proteína vinda de vários genes (HSP70-1A, de HSPA1A e HSPA1B). Dependência histórica, não existencial: a proteína continua depois que o mRNA é degradado. O lncRNA é o próprio transcrito maduro, por isso `NoncodingRNA` saiu (2 RNAs no recorte, agora em `Transcript.rnacentralId`). Os eventos não têm instâncias (M8) |
+| **Hierarquia de evidências** (2026-12-02): relator `AgeingEvidence` (media `Dataset`, `explainedBy` hallmark) com genset disjunto e completo `StudyEvidence` (media `Study`) / `CuratorAssessment` (media `Gene`); `StudyEvidence` dividida pelo desenho do estudo: `LongevityAssociation` (subkinds `CandidateGeneAssociation`, `GenomeWideAssociation`), `LifespanExperiment`, `SenescenceExperiment`, `AgeRelatedExpressionChange`, `ProgeroidSyndromeAssociation` | Antes `AgeingEvidence` era só a curadoria da GenAge (sempre sobre um gene) e as evidências de verdade ficavam em relatores soltos. Agora o alvo depende do tipo (variante, gene, composto) e o hallmark vale para qualquer tipo. A divisão segue o desenho do estudo, não a base. Estudo × curador segue o ECO (evidência de estudo × *curator inference*). O Tonto avisa `relator-mediates-one` em `AgeingEvidence` (só media `Dataset`): os subtipos completam a segunda mediação, e o genset é completo |
+| `Pathway` (instâncias do Reactome), `subpathwayOf` e relator `PathwayParticipation` (produto × via) | Como a GO: termos como instâncias e a hierarquia como relação comum. O Reactome anota proteínas (UniProt), por isso o relator media `GeneProduct` |
+| `Organism` (táxon NCBI como instância), `ModelOrganismGene specializes GenomicElement`, relator `OrthologyPrediction` (HCOP, com `supportCount`) | Ortologia é predição de uma fonte, com grau de apoio: relator, não relação comum |
+| Relator `LifespanExperiment` com subkinds `GeneIntervention` (Open Genes) e `CompoundIntervention` (DrugAge), genset disjunto e completo | Atributos e mediações comuns (organismo, estudo, base, efeito, variação %) no relator geral; o alvo (gene ou composto) no subkind. O Tonto aceita `@mediation` em subkind de relator |
+| `Compound` identificado pelo nome | A DrugAge não traz ChEBI nem PubChem |
+| `Disease` (instâncias do Open Genes, com `icdCode`) e relator `DiseaseAssociation` | O código CID às vezes é uma faixa (F30-F39), por isso não é a identidade |
+| `Tissue` (UBERON) e relator `TissueExpression` (nTPM), separado de `GeneExpression` | Outra medida (nTPM, não nCPM) e outro tipo de lugar (tecido, não célula) |
+| `SenescenceExperiment` (CellAge; era `SenescenceEvidence`) com `effect`, `senescenceType`, `inCancerCell` | Cada linha da CellAge cita um PMID: é `StudyEvidence` (2026-12-02) |
+| `AgeingHallmark` (kind, 12 instâncias) e `AgeingEvidence explainedBy [0..*] AgeingHallmark` (2026-12-01; desde 2026-12-02 na evidência geral e instanciado nas avaliações do Open Genes, M5) | Hallmarks de López-Otín et al. 2023 (PMID 36599349, `describedIn`). Instâncias, como os termos GO: a lista muda entre versões (9 em 2013, 12 em 2023). `[0..*]`: o hallmark nem sempre é conhecido e um gene pode agir em vários. Relação comum, como `occursIn` (opcional não pode ser `@mediation`) |
 
 ---
 
@@ -51,11 +61,16 @@ Só o que é escolha de modelo. O resto aparece na implementação (seção 3).
 | # | Problema | Onde |
 |---|---|---|
 | M1 | **Termos GO e CL são instâncias**, não classes. Na UFO, processo é evento e tipo celular é tipo, mas aqui viram indivíduos para os relatores apontarem para eles | `BiologicalProcess`, `Cell` |
-| M2 | **"Gene participa do processo" abrevia "o produto do gene participa"**. O GAF anota proteínas e RNAs, não genes | `FunctionalAnnotation` |
+| M2 | ~~"Gene participa do processo" abrevia "o produto do gene participa"~~. **Resolvido em 2026-12-01** (a anotação media `GeneProduct`) e **refinado em 2026-12-02**: o produto é a isoforma ou a cadeia, ligada ao gene pela cadeia molecular (7.1 do modelo). As consultas sobem por `annotatesProduct/(cleavedFrom?)/(translatedFrom?)/transcribedFrom`. A coluna 17 do GAF diz a forma anotada (isoforma ou cadeia); sem ela, a anotação vai para a isoforma canônica do UniProt, o que é uma convenção nossa (a anotação sem forma vale para os produtos do gene em geral) | `FunctionalAnnotation`, `GeneProduct` |
 | M3 | **"Longevidade" reúne traços diferentes**: longevidade própria (LongevityMap, *life span*), dos pais (*parental longevity*, 62% do GWAS), *healthspan* e idade ao morrer. O atributo `trait` (termo EFO/OBA) distingue; declarar no texto quais traços contam | `LongevityAssociation` |
 | M4 | **Decidido em 2026-11-30: `occursIn` continua opcional** (relação comum). Medido no recorte: 4,0% das anotações têm célula (6,0% nos genes da QC2), e exigir célula derrubaria a QC3 de 124 para 45 genes (`instancias/relatorio.md`). Pergunta original: `occursIn` opcional ou `@mediation`? Biologicamente, o processo ocorre em alguma célula. Hoje é relação comum `[0..*]`, porque o relator é o **registro** do GAF, que existe sem célula (só cerca de 3% das linhas de processo têm `occurs_in`), e porque há processos de organismo (GO:0007568 *aging*, GO:0008340 *determination of adult lifespan*). **Decidir depois do recorte** (3.4b) | `FunctionalAnnotation occursIn Cell` |
 
-| M5 | **A ligação evidência → hallmark não vem da GenAge** (2026-12-01). A GenAge não diz o hallmark; ele vem do Open Genes (mecanismos atribuídos ao gene via termos GO) e da nossa tabela mecanismo → hallmark (3.3b). A relação comum `explainedBy` não registra essa fonte, o que foge da regra "todo fato media a base que o afirma". Alternativa, se a fonte precisar aparecer no grafo: um relator `HallmarkAttribution` mediando `AgeingEvidence` (ou `Gene`), `AgeingHallmark` e `Dataset` (Open Genes) | `AgeingEvidence explainedBy AgeingHallmark` |
+| M5 | **De onde vem o hallmark.** Até 2026-12-01 a evidência da GenAge recebia os hallmarks que o Open Genes atribui ao gene, o que juntava duas fontes num fato só. **Desde 2026-12-02** o hallmark fica na avaliação de curador do próprio Open Genes (`CuratorAssessment` registrada no Open Genes), que é quem atribui os mecanismos; a fonte aparece pelo `recordedIn` da avaliação. Continua derivado: o Open Genes atribui o mecanismo por termos GO e a nossa tabela liga mecanismo a hallmark (3.3b). Nenhuma fonte atual diz o hallmark de um estudo ou experimento, então `explainedBy` nas `StudyEvidence` fica sem instâncias (o modelo permite) | `AgeingEvidence explainedBy AgeingHallmark` |
+
+| M6 | **Gene humano e gene de outra espécie são kinds diferentes** (`Gene`, `ModelOrganismGene`): a identidade vem de autoridades diferentes (HGNC; MGI, RGD, ZFIN, FlyBase, WormBase, SGD). E o **Open Genes registra o experimento no gene humano**, embora o manipulado seja o ortólogo no organismo modelo: `GeneIntervention targetsGene Gene` abrevia isso. O ortólogo sai de `OrthologyPrediction` no mesmo organismo (QC7) | `ModelOrganismGene`, `GeneIntervention` |
+| M8 | **Os processos moleculares não são instanciados** (2026-12-02). Transcrição, processamento de RNA (splicing), tradução e corte de proteína são eventos (UFO-B) no modelo, mas nenhuma base registra um evento: registram o resultado ("o transcrito ENST… é do gene", "a isoforma P05067-4 é traduzida do ENST…"). Ficam no modelo para dar sentido às dependências históricas instanciadas (`transcribedFrom`, `translatedFrom`, `cleavedFrom`), que resumem a cadeia de eventos; o pré-mRNA (`PrimaryTranscript`) também não é instanciado. A validação de mundo fechado pula as restrições sobre eventos. Além disso, transcritos, isoformas e cadeias são tipos de sequência tratados como indivíduos, como os genes (M1) | `Transcription`, `RNAProcessing`, `Translation`, `ProteinProcessing`, `PrimaryTranscript` |
+| M9 | **Desenho do estudo na LongevityMap** (2026-12-02). A LongevityMap mistura estudos de gene candidato e GWAS sem dizer qual. Regra: o registro é `GenomeWideAssociation` quando o artigo (PMID) está no GWAS Catalog, que só cataloga GWAS; senão, `CandidateGeneAssociation`. Um artigo de GWAS pode ter também uma análise de gene candidato, que a regra classifica como GWAS | `CandidateGeneAssociation`, `GenomeWideAssociation` |
+| M7 | **"Longevidade" nos experimentos é tempo de vida do organismo modelo**, em geral médio ou mediano (`meanChangePercent`) ou máximo (`maxChangePercent`); não é a mesma coisa que os traços humanos do M3 | `LifespanExperiment` |
 
 As simplificações do módulo de pesquisa (população e estudo como kind)
 estão em `modulos/pesquisa/src/PROBLEMAS.md`.
@@ -137,8 +152,8 @@ algumas viram uma frase de limitação no texto (marcadas com *texto*).
 
 ### 3.3 GenAge
 
-- Uma `AgeingEvidence` por gene, com `reason` separado por vírgula (64 genes
-  têm mais de um).
+- Uma `CuratorAssessment` por gene (era `AgeingEvidence` até 2026-12-01), com
+  `reason` separado por vírgula (64 genes têm mais de um).
 - Genes da LongevityMap ausentes da GenAge (cerca de 759) **não** recebem evidência.
   Na QC2, "tem evidência" é `FILTER EXISTS { ?e :aboutGene ?g }`.
 - *texto*: a GenAge é curadoria seletiva (307 genes). A QC2 mede concordância entre
@@ -152,18 +167,101 @@ algumas viram uma frase de limitação no texto (marcadas com *texto*).
   hallmarks "analíticos" de Lemoine, mais *disabled macroautophagy* e dois de Pun et al.,
   atribuídos ao gene por termos GO (Rafikova et al. 2024, *NAR* 52:D950).
 - **Mecanismo → hallmark de 2023:** tabela manual `tabelas/opengenes_hallmarks.tsv`
-  (23 mecanismos; 7 exatos, 14 agrupados, 1 aproximado, 1 sem correspondência).
-  *changes in the extracellular matrix structure* não é um dos 12 e fica sem ligação
-  (vai para o log). Mecanismo novo, fora da tabela, também vai para o log.
-- **Gene:** `ncbiId` (Entrez) → HGNC; senão, o símbolo (3.1). A evidência da GenAge
-  recebe os hallmarks do seu gene.
-- **Números (2026-12-01):** 234 das 307 evidências com hallmark (129 com mais de um);
-  73 sem (24 genes fora do Open Genes, os outros sem mecanismo). Na QC2, 103 dos 125.
+  (23 mecanismos; 7 exatos, 16 agrupados). Conferido no artigo de 2023 (2026-12-01):
+  mtDNA e lâmina nuclear estão em instabilidade genômica, retrotransposons em alterações
+  epigenéticas e o dano à matriz extracelular em alterações da comunicação intercelular
+  (a 1ª versão da tabela deixava a matriz extracelular sem hallmark). O texto do artigo
+  confirma os integrativos; a divisão entre primários e antagonistas vem da Figura 1
+  dele. Mecanismo novo, fora da tabela, vai para o log.
+- **Gene:** `ncbiId` (Entrez) → HGNC; senão, o símbolo (3.1). Desde 2026-12-02 cada
+  gene do recorte que o Open Genes tem vira uma `CuratorAssessment` registrada no Open
+  Genes, explicada pelos hallmarks dos seus mecanismos (M5). A avaliação da GenAge não
+  recebe mais hallmark.
+- **Números (2026-12-01):** ver `instancias/relatorio.md` e AVALIACAO_MODELO.md 7b.
   Nenhuma evidência em *dysbiosis* (o Open Genes não tem o mecanismo).
 - `Open Genes usesVocabulary GO` é instanciado (a atribuição usa a GO).
 - *texto*: a ligação é derivada (M5), por gene, e herda a cobertura da GO.
 - *texto*: licença dos dados do Open Genes não declarada (o código é MPL-2.0); citar o
   artigo.
+
+### 3.8 Extensões de 2026-12-01 (fora da proposta)
+
+Recorte: as fontes grandes (Reactome, HCOP, HPA tecidos, experimentos e doenças do
+Open Genes) entram só para os 1.003 genes da LongevityMap e da GenAge. DrugAge e CellAge
+entram inteiras (são pequenas e curadas, como a GenAge). Números atuais em
+`instancias/relatorio.md`.
+
+- **Produtos (M2), até 2026-12-01:** acesso UniProt canônico ou RNAcentral, ligado ao
+  gene pela HGNC (`encodedBy`). Substituído pela cadeia molecular (3.4c).
+- **Reactome:** `UniProt2Reactome.txt` (nível mais baixo, só *Homo sapiens*); vias
+  anotadas mais os ancestrais pelo `ReactomePathwaysRelation.txt`. O código de evidência
+  (TAS ou IEA) fica no relator.
+- **HCOP:** 6 organismos (camundongo, rato, peixe-zebra, mosca, verme, levedura). Fica a
+  predição com **pelo menos 2 recursos** (`HCOP_SUPORTE_MIN`); com 3, o corte usual,
+  caem FOXO1/FOXO3/FOXO4 → *daf-16*, o par clássico da longevidade. O ID do gene de
+  organismo modelo é o da autoridade (MGI:, RGD:, ZFIN:, FlyBase, WormBase, SGD:);
+  sem ele, o Ensembl ou o NCBI Gene.
+- **Organismos:** `tabelas/organismos.tsv` (nome na fonte → nome científico → táxon
+  NCBI, consultado no esearch da NCBI Taxonomy). Aproximados: *Zaprionus paravittiger*
+  e *Ceriodaphnia affinis* (espécies ausentes da NCBI → gênero) e o "hamster" do Open
+  Genes (→ *Mesocricetus auratus*).
+- **Open Genes, experimentos:** `researches.increaseLifespan` da ficha de cada gene.
+  Entram os resultados sobre tempo de vida (aumenta/diminui, inclusive em animais com
+  tempo de vida alterado); os de **sobrevivência sob estresse** saem (log). Estudo = PMID;
+  sem PMID, o DOI é convertido no PubMed (esearch `[doi]`); sem nenhum dos dois, sai.
+  `meanChangePercent` = variação da média, ou da mediana quando não há média.
+- **Open Genes, doenças:** campo `diseases` da busca (nome e CID-10), só genes do recorte.
+- **DrugAge:** uma linha = um `CompoundIntervention`; `sourceId` = `DrugAge:<linha>`
+  (a base não tem ID). Efeito: pela variação média (ou máxima, se não houver média);
+  `NS` na significância → `NoEffect`. O composto é identificado pelo nome em minúsculas.
+- **CellAge:** `cellage3.tsv`, uma linha = um `SenescenceExperiment` (era `SenescenceEvidence`), com o PMID da linha.
+  O tipo celular/linhagem não está nesse arquivo: a evidência não aponta para `Cell`.
+- **HPA tecidos:** `rna_tissue_consensus.tsv`, nTPM ≥ 1; 51 tecidos → UBERON pela
+  tabela `tabelas/hpa_uberon.tsv` (todos exatos; 9 com nome diferente na UBERON, ex.:
+  *heart muscle* → *cardiac muscle tissue*). Como na CL, `HPA_tissue usesVocabulary
+  UBERON` não é instanciado: o mapeamento é nosso.
+- *texto*: as extensões respondem a QCs novas (QC7–QC12), fora da proposta; cada uma
+  traz uma fonte nova (FONTES.md [13]–[20]).
+
+### 3.8b Evidências e parte molecular (2026-12-02)
+
+- **LongevityMap, desenho do estudo (M9):** PMID no GWAS Catalog inteiro (qualquer
+  traço, não só o recorte de longevidade) → `GenomeWideAssociation`; senão,
+  `CandidateGeneAssociation`. O GWAS Catalog entra todo como `GenomeWideAssociation`.
+- **Open Genes, avaliações de curador:** uma por gene do recorte que o Open Genes tem
+  (`sourceId` = símbolo no Open Genes), com os hallmarks (3.3b).
+- **Open Genes, mudanças com a idade:** `researches.ageRelatedChangesOfGene` da ficha
+  de cada gene (cache `opengenes_pesquisas.json`). Direção pelo início de `changeType`
+  (*increased…*/*decreased…*); a amostra fica como texto (não há termo UBERON). O
+  organismo passa pela `tabelas/organismos.tsv` (inclui *Homo sapiens* e aproximações
+  marcadas na coluna nota). PMID como nos experimentos (DOI → PubMed).
+- **Open Genes, síndromes progeroides:** `researches.geneAssociatedWithProgeriaSyndromes`;
+  a síndrome fica como texto (a API não dá código CID). Os registros de associação
+  genética do Open Genes (`geneAssociatedWithLongevityEffects`) não entram: repetem a
+  LongevityMap e o GWAS Catalog.
+
+### 3.4c Cadeia molecular (UniProt + Ensembl, 2026-12-02)
+
+- **Proteínas:** os acessos do GAF e do Reactome, consultados no UniProt (REST, JSON;
+  cache `uniprot.json`): isoformas (`ALTERNATIVE PRODUCTS`), referências cruzadas ao
+  Ensembl (transcrito, gene e, quando há várias isoformas, qual) e as features `Chain`
+  e `Peptide`.
+- **Isoforma:** ID do UniProt (`P05067-1`); entrada de uma isoforma só usa o acesso
+  (`P02649`). Referência ao Ensembl sem isoforma → isoforma canônica. Isoforma sem
+  transcrito no Ensembl atual sai (log).
+- **Cadeia:** `Chain`/`Peptide` com `featureId` (PRO_…), exceto as que cobrem a isoforma
+  inteira (1 até o fim): essas não foram cortadas, são a própria isoforma. As posições
+  são da isoforma canônica, por isso `cleavedFrom` aponta para ela.
+- **Transcritos:** Ensembl REST `POST /lookup/id?expand=1` (cache
+  `ensembl_transcritos.json`): todos os transcritos dos genes do recorte, mais os que
+  as isoformas citam. Gene do transcrito: ENSG → HGNC. `isCanonical` = canônico do
+  Ensembl (MANE Select quando há).
+- **GAF → produto:** coluna 17 (`UniProtKB:P05067-4` → isoforma;
+  `UniProtKB:P05067-PRO_0000000092` → cadeia); vazia → isoforma canônica. RNAcentral →
+  transcrito canônico do gene (só 2 RNAs no recorte). Anotação cujo produto não se
+  resolve sai (log). Duas linhas que caem no mesmo produto (coluna 17 igual à canônica)
+  viram uma anotação só.
+- **Reactome → produto:** a coluna 1 já pode ser a isoforma (`P12345-2`).
 
 ### 3.4 GAF (anotações GO)
 

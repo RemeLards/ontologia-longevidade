@@ -13,17 +13,31 @@
 //     intergênica, anotação sem estudo, haplótipo sem rsID). Falta de dado de uma
 //     base se resolve no script (normaliza, deriva ou descarta), não no modelo.
 //
-// Caminhos das questões de competência:
+// Caminhos das questões de competência (produto -> gene: P2G, ver abaixo):
 //   QC1  Gene/Variant <- evaluatesElement <- LongevityAssociation (significancia)
-//   QC2  Gene avaliado numa LongevityAssociation E com AgeingEvidence
-//        (gene fora da GenAge simplesmente não tem evidência: FILTER EXISTS no SPARQL)
-//   QC3  Gene <- FunctionalAnnotation -> BiologicalProcess
+//   QC2  Gene avaliado numa LongevityAssociation E com CuratorAssessment da GenAge
+//        (gene fora da GenAge simplesmente não tem avaliação: FILTER EXISTS no SPARQL)
+//   QC3  Gene <- P2G <- GeneProduct <- FunctionalAnnotation -> BiologicalProcess
 //   QC4  (a) BiologicalProcess <- FunctionalAnnotation -> occursIn -> Cell      (GO + CL)
-//        (b) BiologicalProcess <- FunctionalAnnotation -> Gene <- GeneExpression -> Cell (HPA)
-//   QC5  qualquer relator -> recordedIn/curatedBy/annotatedIn/measuredIn -> Dataset
+//        (b) BiologicalProcess <- FunctionalAnnotation -> GeneProduct -> P2G -> Gene
+//            <- GeneExpression -> Cell (HPA)
+//   QC5  qualquer relator -> recordedIn/annotatedIn/measuredIn/predictedIn -> Dataset
 //        (LongevityMap x GWAS: 29 rsIDs, 61 genes e 7 PMIDs em comum)
-//   QC6  Gene <- aboutGene <- AgeingEvidence -> explainedBy -> AgeingHallmark
-//        (OPTIONAL no SPARQL: evidência sem hallmark conhecido também aparece)
+//   QC6  Gene <- aboutGene <- CuratorAssessment -> explainedBy -> AgeingHallmark
+//        (OPTIONAL no SPARQL: avaliação sem hallmark conhecido também aparece)
+//   Extensões de 2026-12-01 e 2026-12-02 (seção 7, fora da proposta):
+//   QC7  Gene <- targetsGene <- GeneIntervention -> inOrganism -> Organism
+//        (+ OrthologyPrediction: o ortólogo do gene naquele organismo)
+//   QC8  Compound <- testsCompound <- CompoundIntervention -> inOrganism -> Organism
+//   QC9  Gene <- involvesGene <- DiseaseAssociation -> withDisease -> Disease
+//   QC10 Gene <- expressesGene <- TissueExpression -> inTissue -> Tissue
+//   QC11 Gene <- P2G <- GeneProduct <- PathwayParticipation -> Pathway
+//   QC12 Gene <- concernsGene <- SenescenceExperiment (efeito na senescência)
+//   QC13 Gene -> todos os tipos de AgeingEvidence que o envolvem (perfil de evidência)
+//   QC14 Gene <- transcribedFrom <- Transcript <- translatedFrom <- ProteinIsoform
+//        <- cleavedFrom <- ProteinChain (o que é anotado em cada nível)
+//   P2G (produto -> gene), no SPARQL:
+//        (lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom
 //
 // Documentação: AVALIACAO_MODELO.md (estado geral)
 //               modulos/biologia/src/FONTES_FORA_DA_PROPOSTA.md
@@ -81,9 +95,10 @@ kind Variant {
 }
 
 // Incompleto: outros elementos (promotores, enhancers) podem entrar depois.
+// ModelOrganismGene (seção 7.3) também é disjunto: gene de outra espécie.
 disjoint genset GenomicElementTypes {
     general GenomicElement
-    specifics Gene, Variant
+    specifics Gene, Variant, ModelOrganismGene
 }
 
 // Relação comum: decorre só da posição. 0..* (variantes intergênicas, genes sobrepostos).
@@ -235,7 +250,50 @@ relation Dataset [0..*] -- reports -- [0..*] Study
 // 6. JUNÇÃO: OS FATOS (relatores que ligam biologia e pesquisa)       [novo]
 // ===========================================================================
 
-// --- 6.1 LongevityMap: associação com longevidade -------------------------
+// --- 6.1 Evidências de envelhecimento (hierarquia, 2026-12-01) ---------------
+// Uma evidência é um registro de uma base que liga algo ao envelhecimento ou à
+// longevidade. Não é sempre sobre um gene: pode ser sobre uma variante (GWAS),
+// um composto (DrugAge) ou um gene manipulado em outro organismo. O que a
+// evidência liga depende do tipo, por isso cada subtipo media o seu alvo.
+// Duas divisões, como no Evidence & Conclusion Ontology (ECO):
+//   StudyEvidence      relatada num estudo (artigo): associação, experimento, observação
+//   CuratorAssessment  juízo de curador de uma base (GenAge, Open Genes), sem estudo único
+// Os subtipos de StudyEvidence seguem o desenho do estudo, não a base de origem.
+/// @label:pt-br EvidenciaEnvelhecimento
+/// @label:en AgeingEvidence
+relator AgeingEvidence {
+    /// @label:pt-br registradaEm
+    /// @label:en recordedIn
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+}
+
+/// @label:pt-br EvidenciaDeEstudo
+/// @label:en StudyEvidence
+subkind StudyEvidence specializes AgeingEvidence {
+    /// @label:pt-br relatadaEm
+    /// @label:en reportedIn
+    @mediation [0..*] -- reportedIn -- [1] (const) Study
+}
+
+disjoint complete genset AgeingEvidenceKinds {
+    general AgeingEvidence
+    specifics StudyEvidence, CuratorAssessment
+}
+
+// Desenho do estudo. Os cinco subtipos vêm de fontes diferentes:
+//   LongevityAssociation         LongevityMap, GWAS Catalog      (observacional, humanos)
+//   LifespanExperiment           Open Genes, DrugAge             (intervenção em organismo)
+//   SenescenceExperiment         CellAge                         (intervenção em células)
+//   AgeRelatedExpressionChange   Open Genes                      (observacional, idade)
+//   ProgeroidSyndromeAssociation Open Genes                      (clínico, mendeliano)
+// Completo para as fontes atuais; incompleto no domínio (ex.: randomização mendeliana).
+disjoint genset StudyDesigns {
+    general StudyEvidence
+    specifics LongevityAssociation, LifespanExperiment, SenescenceExperiment,
+              AgeRelatedExpressionChange, ProgeroidSyndromeAssociation
+}
+
+// --- 6.1a Associação genética com longevidade (LongevityMap, GWAS) ----------
 
 // Os 2 registros da LongevityMap sem significância não entram (vão para o log).
 /// @label:pt-br Significancia
@@ -249,15 +307,14 @@ enum Significance {
     NotSignificant
 }
 
-// Um registro da LongevityMap ou do GWAS Catalog (filtrado para longevidade):
-// resultado de um estudo, em uma ou mais populações, sobre um ou mais genes/variantes.
-// Media a category GenomicElement: cada registro avalia ao menos um elemento, mas
-// não necessariamente um gene nem uma variante. Se é gene ou variante, diz o kind.
+// Resultado de um estudo de associação, em uma ou mais populações, sobre um ou mais
+// genes/variantes. Media a category GenomicElement: cada registro avalia ao menos um
+// elemento, mas não necessariamente um gene nem uma variante.
 //   LongevityMap (550): 432 gene + variante | 116 só gene | 2 só variante
 //   GWAS (708): avalia a variante; o gene vem pela posição (locatedIn)
 /// @label:pt-br AssociacaoLongevidade
 /// @label:en LongevityAssociation
-relator LongevityAssociation {
+subkind LongevityAssociation specializes StudyEvidence {
     /// @label:pt-br idNaFonte
     /// @label:en sourceId
     sourceId: const string [1]                // LongevityMap: coluna id (ex.: G481);
@@ -277,18 +334,29 @@ relator LongevityAssociation {
     /// @label:pt-br avaliaElemento
     /// @label:en evaluatesElement
     @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement
-    /// @label:pt-br obtidaEm
-    /// @label:en obtainedIn
-    @mediation [0..*] -- obtainedIn -- [1] (const) Study
     /// @label:pt-br observadaEm
     /// @label:en observedIn
     @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
-    /// @label:pt-br registradaEm
-    /// @label:en recordedIn
-    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
 }
 
-// --- 6.2 GenAge: evidência de envelhecimento -------------------------------
+// Gene candidato: testa genes escolhidos antes (hipótese). Genômica ampla (GWAS):
+// testa o genoma todo, sem hipótese, com correção para múltiplos testes.
+// A LongevityMap mistura os dois e não diz qual: o registro é GWAS quando o artigo
+// (PMID) está no GWAS Catalog, que só cataloga GWAS (PROBLEMAS_JUNCAO.md 3.2c).
+/// @label:pt-br AssociacaoGeneCandidato
+/// @label:en CandidateGeneAssociation
+subkind CandidateGeneAssociation specializes LongevityAssociation
+
+/// @label:pt-br AssociacaoGenomaInteiro
+/// @label:en GenomeWideAssociation
+subkind GenomeWideAssociation specializes LongevityAssociation
+
+disjoint complete genset AssociationDesigns {
+    general LongevityAssociation
+    specifics CandidateGeneAssociation, GenomeWideAssociation
+}
+
+// --- 6.2 Avaliação de curador (GenAge, Open Genes) ---------------------------
 
 // Coluna "why" da GenAge (um gene pode ter vários motivos).
 /// @label:pt-br MotivoGenAge
@@ -323,24 +391,23 @@ enum GenAgeReason {
     Human
 }
 
-// Curadoria: "este gene tem relação com envelhecimento, por estes motivos".
-// Sem Study: a fonte citada é a própria GenAge.
-// Só os 307 genes da GenAge têm evidência; gene ausente da GenAge não tem nenhuma.
-/// @label:pt-br EvidenciaEnvelhecimento
-/// @label:en AgeingEvidence
-relator AgeingEvidence {
+// "Este gene tem relação com o envelhecimento": o curador da base pesa as evidências
+// e decide. Sem Study: a fonte citada é a própria base (ECO: curator inference).
+// GenAge: com os motivos (Human, Model, Cell...), que nomeiam os tipos de evidência
+// que o curador usou. Open Genes: sem motivos, mas com os mecanismos de envelhecimento
+// do gene, que viram hallmarks (explainedBy, 6.2b).
+/// @label:pt-br AvaliacaoDeCurador
+/// @label:en CuratorAssessment
+subkind CuratorAssessment specializes AgeingEvidence {
     /// @label:pt-br idNaFonte
     /// @label:en sourceId
-    sourceId: const string [1]                // coluna GenAge ID
+    sourceId: const string [1]                // GenAge ID; no Open Genes, o símbolo do gene
     /// @label:pt-br motivo
     /// @label:en reason
-    reason: GenAgeReason [1..*]
+    reason: GenAgeReason [0..*]               // só a GenAge registra motivos
     /// @label:pt-br sobreGene
     /// @label:en aboutGene
     @mediation [0..*] -- aboutGene -- [1] (const) Gene
-    /// @label:pt-br curadaPor
-    /// @label:en curatedBy
-    @mediation [0..*] -- curatedBy -- [1] (const) Dataset
 }
 
 // --- 6.2b Hallmarks do envelhecimento (López-Otín et al. 2023) --------------
@@ -378,19 +445,25 @@ kind AgeingHallmark {
 /// @label:en describedIn
 relation AgeingHallmark [0..*] -- describedIn -- [1..*] Study
 
-// Hallmark que explica por que o gene da evidência tem relação com o envelhecimento.
-// [0..*]: nem sempre se sabe (gene sem mecanismo conhecido) e um gene pode agir em
-// vários hallmarks (ex.: TP53). Relação comum, como occursIn: opcional não pode ser
-// @mediation (mínimo 1). A GenAge não diz o hallmark: a ligação vem do Open Genes
-// (mecanismos atribuídos via termos GO) e da tabela tabelas/opengenes_hallmarks.tsv
-// (PROBLEMAS_JUNCAO.md 3.3b).
+// Hallmark que explica a evidência. Fica na evidência geral: vale para qualquer tipo.
+// [0..*]: nem sempre se sabe e uma evidência pode envolver vários hallmarks (ex.: TP53).
+// Relação comum, como occursIn: opcional não pode ser @mediation (mínimo 1).
+// Instâncias (2026-12-01): só nas avaliações do Open Genes, que atribui mecanismos de
+// envelhecimento a cada gene (via termos GO); a tabela tabelas/opengenes_hallmarks.tsv
+// liga mecanismo a hallmark (PROBLEMAS_JUNCAO.md 3.3b). Nenhuma fonte atual diz o
+// hallmark de um estudo, de um experimento ou da entrada da GenAge.
 /// @label:pt-br explicadaPor
 /// @label:en explainedBy
 relation AgeingEvidence [0..*] -- explainedBy -- [0..*] AgeingHallmark
 
 // --- 6.3 GAF: anotação funcional (gene participa de processo) --------------
 
-// Uma linha do goa_human.gaf (aspecto P, sem qualificador NOT).
+// Uma linha do goa_human.gaf (aspecto P, sem qualificador NOT). Anota o PRODUTO
+// (proteína ou RNA, colunas 1-2 do GAF), não o gene (M2, resolvido em 2026-12-01).
+// Desde 2026-12-02 o produto é o nível certo (7.1): a coluna 17 do GAF diz a isoforma
+// ou a cadeia (ex.: P05067-PRO_0000000092, β-amiloide 42); sem ela, a anotação vai
+// para a isoforma canônica do UniProt; RNAcentral vai para o transcrito canônico.
+// O caminho até o gene passa pela cadeia molecular (P2G, cabeçalho).
 /// @label:pt-br AnotacaoFuncional
 /// @label:en FunctionalAnnotation
 relator FunctionalAnnotation {
@@ -400,9 +473,9 @@ relator FunctionalAnnotation {
     /// @label:pt-br referencia
     /// @label:en reference
     reference: const string [1]       // PMID:... ou GO_REF:... (método)
-    /// @label:pt-br anotaGene
-    /// @label:en annotatesGene
-    @mediation [0..*] -- annotatesGene -- [1] (const) Gene
+    /// @label:pt-br anotaProduto
+    /// @label:en annotatesProduct
+    @mediation [0..*] -- annotatesProduct -- [1] (const) GeneProduct
     /// @label:pt-br emProcesso
     /// @label:en inProcess
     @mediation [0..*] -- inProcess -- [1] (const) BiologicalProcess
@@ -438,4 +511,479 @@ relator GeneExpression {
     /// @label:pt-br medidaEm
     /// @label:en measuredIn
     @mediation [0..*] -- measuredIn -- [1] (const) Dataset
+}
+
+// ===========================================================================
+// 7. EXTENSÕES (2026-12-01, fora da proposta)                         [novo]
+// Fontes novas: UniProt/RNAcentral (via HGNC e GAF), Reactome, HCOP (HGNC),
+// Open Genes, DrugAge, CellAge (HAGR), HPA tecidos + UBERON.
+// Mesmas regras: todo relator media a base; termos (vias, tecidos, táxons,
+// doenças) entram como instâncias (M1); recorte nos genes da LongevityMap e da
+// GenAge para as fontes grandes (PROBLEMAS_JUNCAO.md 3.8).
+// ===========================================================================
+
+// --- 7.1 Do gene à proteína: parte molecular (2026-12-02) --------------------
+// Substitui o atalho GeneProduct -- encodedBy -- Gene (versão de 2026-12-01).
+// Uma proteína nem sempre sai "direto" de um gene: o gene é transcrito num pré-mRNA,
+// o pré-mRNA é processado (splicing) num transcrito maduro, o transcrito é traduzido
+// numa isoforma e a isoforma pode ser cortada em cadeias menores. Exemplos do recorte:
+//   APP   -> 63 transcritos -> isoformas P05067-1..-11 -> cadeia "Amyloid-beta protein 42"
+//   INS   -> pré-pró-insulina P01308 -> cadeias A e B (peptídeos PRO_0000015819/21)
+//   ERCC6 -> splicing alternativo que inclui o transposon PGBD3 -> proteína quimérica P0DP91
+//   HSPA1A, HSPA1B -> a mesma isoforma P0DMV8-1 traduzida de transcritos dos dois genes
+//
+// Processos (UFO-B, event): estão no modelo para dizer o que as dependências
+// significam, mas não têm instâncias (M8): nenhuma base registra um evento de
+// transcrição, só o resultado ("este transcrito vem deste gene"). O pré-mRNA também
+// não é instanciado (as bases só têm transcritos maduros). A validação de mundo
+// fechado (scripts/consultar.py) pula as restrições sobre eventos.
+//
+// Instâncias: as dependências históricas (transcribedFrom, translatedFrom, cleavedFrom),
+// que resumem a cadeia de eventos. Histórica, não existencial: a proteína continua a
+// existir depois que o mRNA é degradado.
+// Os produtos (transcritos, isoformas e cadeias) são tipos de sequência tratados como
+// indivíduos, como os genes (M1): "o transcrito ENST00000252486", não uma molécula.
+
+/// @label:pt-br ProdutoGenico
+/// @label:en GeneProduct
+category GeneProduct of functional-complexes
+
+/// @label:pt-br TranscritoPrimario
+/// @label:en PrimaryTranscript
+kind PrimaryTranscript
+
+// Transcrito maduro (Ensembl ENST): codificante (traduzido) ou não codificante
+// (lncRNA etc., que já é o produto final). Splicing alternativo = vários transcritos
+// do mesmo gene.
+/// @label:pt-br Transcrito
+/// @label:en Transcript
+kind Transcript specializes GeneProduct {
+    /// @label:pt-br ensemblId
+    /// @label:en ensemblId
+    ensemblId: const string [1]        // ex.: ENST00000252486 (sem a versão)
+    /// @label:pt-br biotipo
+    /// @label:en biotype
+    biotype: string [1]                // protein_coding, lncRNA, retained_intron, nonsense_mediated_decay...
+    /// @label:pt-br canonico
+    /// @label:en isCanonical
+    isCanonical: boolean [1]           // canônico do Ensembl (MANE Select quando há)
+    /// @label:pt-br rnacentralId
+    /// @label:en rnacentralId
+    rnacentralId: const string [0..1]  // RNA não codificante anotado no GAF pelo RNAcentral
+}
+
+// Polipeptídeo, identificado pelo UniProt. Dois subtipos pela origem.
+/// @label:pt-br Proteina
+/// @label:en Protein
+kind Protein specializes GeneProduct {
+    /// @label:pt-br uniprotId
+    /// @label:en uniprotId
+    uniprotId: const string [1]        // isoforma: P05067-1 (ou P02649 se só há uma);
+                                       // cadeia: P05067-PRO_0000000092
+}
+
+// Produto direto da tradução de um transcrito.
+/// @label:pt-br IsoformaProteica
+/// @label:en ProteinIsoform
+subkind ProteinIsoform specializes Protein {
+    /// @label:pt-br canonica
+    /// @label:en isCanonical
+    isCanonical: boolean [1]           // isoforma canônica do UniProt (a sequência exibida)
+}
+
+// Produto do corte de uma isoforma (cadeia madura, peptídeo): CHAIN e PEPTIDE do
+// UniProt que não cobrem a isoforma inteira.
+/// @label:pt-br CadeiaProteica
+/// @label:en ProteinChain
+subkind ProteinChain specializes Protein {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]                   // ex.: Amyloid-beta protein 42
+}
+
+disjoint complete genset ProteinOrigins {
+    general Protein
+    specifics ProteinIsoform, ProteinChain
+}
+
+disjoint complete genset GeneProductTypes {
+    general GeneProduct
+    specifics Transcript, Protein
+}
+
+/// @label:pt-br Transcricao
+/// @label:en Transcription
+event Transcription
+
+// Splicing, adição do cap e da cauda poli-A; para transcritos sem íntron, só as duas
+// últimas. GO:0006396 (RNA processing); o splicing é um subtipo (GO:0008380).
+/// @label:pt-br ProcessamentoDeRNA
+/// @label:en RNAProcessing
+event RNAProcessing
+
+/// @label:pt-br Splicing
+/// @label:en Splicing
+subkind Splicing specializes RNAProcessing
+
+/// @label:pt-br Traducao
+/// @label:en Translation
+event Translation
+
+// Proteólise que gera cadeias (GO:0016485 protein processing).
+/// @label:pt-br ProcessamentoDeProteina
+/// @label:en ProteinProcessing
+event ProteinProcessing
+
+/// @label:pt-br moldeEm
+/// @label:en templateIn
+@participation relation Gene (const) [1] -- templateIn -- [0..*] (const) Transcription
+/// @label:pt-br criadoNaTranscricao
+/// @label:en createdInTranscription
+@creation relation PrimaryTranscript (const) [1] -- createdInTranscription -- [1] (const) Transcription
+/// @label:pt-br processadoEm
+/// @label:en processedIn
+@participation relation PrimaryTranscript (const) [1] -- processedIn -- [0..*] (const) RNAProcessing
+/// @label:pt-br criadoNoProcessamento
+/// @label:en createdInProcessing
+@creation relation Transcript (const) [1] -- createdInProcessing -- [1] (const) RNAProcessing
+/// @label:pt-br traduzidoEm
+/// @label:en translatedIn
+@participation relation Transcript (const) [1] -- translatedIn -- [0..*] (const) Translation
+/// @label:pt-br criadaNaTraducao
+/// @label:en createdInTranslation
+@creation relation ProteinIsoform (const) [1] -- createdInTranslation -- [1] (const) Translation
+/// @label:pt-br clivadaEm
+/// @label:en cleavedIn
+@participation relation ProteinIsoform (const) [1] -- cleavedIn -- [0..*] (const) ProteinProcessing
+/// @label:pt-br criadaNoCorte
+/// @label:en createdInCleavage
+@creation relation ProteinChain (const) [1] -- createdInCleavage -- [1] (const) ProteinProcessing
+
+// Atalhos instanciados. transcribedFrom resume Transcription + RNAProcessing.
+// [1]: um transcrito do Ensembl pertence a um gene (os de leitura contínua têm gene próprio).
+/// @label:pt-br transcritoDe
+/// @label:en transcribedFrom
+@historicalDependence relation Transcript (addOnly) [0..*] -- transcribedFrom -- [1] (const) Gene
+
+// [1..*]: transcritos diferentes podem dar a mesma sequência, até de genes diferentes
+// (HSPA1A e HSPA1B; a histona H4 vem de 14 genes).
+// Fonte: referências cruzadas UniProt -> Ensembl (com a isoforma, quando há mais de uma).
+/// @label:pt-br traduzidaDe
+/// @label:en translatedFrom
+@historicalDependence relation ProteinIsoform (addOnly) [0..*] -- translatedFrom -- [1..*] (const) Transcript
+
+// As posições das cadeias no UniProt são da isoforma canônica.
+/// @label:pt-br clivadaDe
+/// @label:en cleavedFrom
+@historicalDependence relation ProteinChain (addOnly) [0..*] -- cleavedFrom -- [1] (const) ProteinIsoform
+
+// --- 7.2 Vias (Reactome) -----------------------------------------------------
+
+// Cada via do Reactome (ex.: R-HSA-165159 "MTOR signalling") é uma instância.
+/// @label:pt-br Via
+/// @label:en Pathway
+kind Pathway {
+    /// @label:pt-br reactomeId
+    /// @label:en reactomeId
+    reactomeId: const string [1]
+}
+
+// Hierarquia do Reactome (ReactomePathwaysRelation.txt), como subprocessOf da GO.
+/// @label:pt-br subviaDe
+/// @label:en subpathwayOf
+relation Pathway [0..*] -- subpathwayOf -- [0..*] Pathway
+
+// Uma linha do UniProt2Reactome (nível mais baixo da via; os níveis de cima
+// vêm por subpathwayOf).
+/// @label:pt-br ParticipacaoEmVia
+/// @label:en PathwayParticipation
+relator PathwayParticipation {
+    /// @label:pt-br codigoEvidencia
+    /// @label:en evidenceCode
+    evidenceCode: const string [1]     // TAS (curado) ou IEA (inferido por ortologia)
+    /// @label:pt-br participante
+    /// @label:en participant
+    @mediation [0..*] -- participant -- [1] (const) GeneProduct
+    /// @label:pt-br naVia
+    /// @label:en inPathway
+    @mediation [0..*] -- inPathway -- [1] (const) Pathway
+    /// @label:pt-br registradaEm
+    /// @label:en recordedIn
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+}
+
+// --- 7.3 Organismos e ortólogos (HCOP) ---------------------------------------
+
+// Cada táxon é uma instância (NCBI Taxonomy). Homo sapiens só entra como organismo
+// das mudanças com a idade medidas em pessoas (7.8); Gene é sempre humano.
+/// @label:pt-br Organismo
+/// @label:en Organism
+kind Organism {
+    /// @label:pt-br taxonId
+    /// @label:en taxonId
+    taxonId: const string [1]          // ex.: NCBITaxon:10090 (Mus musculus)
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]                   // nome científico
+}
+
+// Gene de outra espécie. Kind separado de Gene (M6): a identidade vem de outra
+// autoridade (MGI, RGD, ZFIN, FlyBase, WormBase, SGD), não da HGNC.
+/// @label:pt-br GeneOrganismoModelo
+/// @label:en ModelOrganismGene
+kind ModelOrganismGene specializes GenomicElement {
+    /// @label:pt-br simbolo
+    /// @label:en symbol
+    symbol: string [1]
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]         // ex.: MGI:88057, FBgn0000017, WBGene00000898
+}
+
+/// @label:pt-br deOrganismo
+/// @label:en ofOrganism
+relation ModelOrganismGene [0..*] -- ofOrganism -- [1] Organism
+
+// Predição de ortologia do HCOP: gene humano x gene de outra espécie, com o número
+// de recursos (Ensembl, NCBI, OMA, PANTHER...) que concordam.
+/// @label:pt-br PredicaoOrtologia
+/// @label:en OrthologyPrediction
+relator OrthologyPrediction {
+    /// @label:pt-br suporte
+    /// @label:en supportCount
+    supportCount: const number [1]
+    /// @label:pt-br geneHumano
+    /// @label:en humanGene
+    @mediation [0..*] -- humanGene -- [1] (const) Gene
+    /// @label:pt-br geneOrtologo
+    /// @label:en orthologGene
+    @mediation [0..*] -- orthologGene -- [1] (const) ModelOrganismGene
+    /// @label:pt-br preditaEm
+    /// @label:en predictedIn
+    @mediation [0..*] -- predictedIn -- [1] (const) Dataset
+}
+
+// --- 7.4 Experimentos de tempo de vida (Open Genes, DrugAge) ----------------
+
+/// @label:pt-br EfeitoNoTempoDeVida
+/// @label:en LifespanEffect
+enum LifespanEffect {
+    /// @label:pt-br Aumenta
+    /// @label:en Increases
+    Increases,
+    /// @label:pt-br Diminui
+    /// @label:en Decreases
+    Decreases,
+    /// @label:pt-br SemEfeito
+    /// @label:en NoEffect
+    NoEffect
+}
+
+// Uma intervenção num grupo de animais de um organismo, com o efeito no tempo de
+// vida. Genética (Open Genes) ou com composto (DrugAge). Evidência de estudo (6.1).
+/// @label:pt-br ExperimentoTempoDeVida
+/// @label:en LifespanExperiment
+subkind LifespanExperiment specializes StudyEvidence {
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]
+    /// @label:pt-br efeito
+    /// @label:en effect
+    effect: const LifespanEffect [1]
+    /// @label:pt-br variacaoMediaPct
+    /// @label:en meanChangePercent
+    meanChangePercent: const number [0..1]    // variação do tempo de vida médio (ou mediano) em %
+    /// @label:pt-br variacaoMaximaPct
+    /// @label:en maxChangePercent
+    maxChangePercent: const number [0..1]     // variação do tempo de vida máximo em %
+    /// @label:pt-br linhagem
+    /// @label:en strain
+    strain: const string [0..1]               // nem todo experimento informa a linhagem
+    /// @label:pt-br emOrganismo
+    /// @label:en inOrganism
+    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+}
+
+// O Open Genes registra o experimento no gene HUMANO, embora o manipulado seja o
+// ortólogo no organismo (M6). O ortólogo sai de OrthologyPrediction (mesmo organismo).
+/// @label:pt-br IntervencaoGenetica
+/// @label:en GeneIntervention
+subkind GeneIntervention specializes LifespanExperiment {
+    /// @label:pt-br metodo
+    /// @label:en interventionMethod
+    interventionMethod: const string [1..*]   // ex.: gene knockout, gene overexpression
+    /// @label:pt-br alvoGene
+    /// @label:en targetsGene
+    @mediation [0..*] -- targetsGene -- [1..*] (const) Gene   // [1..*]: duplo nocaute etc.
+}
+
+/// @label:pt-br IntervencaoComComposto
+/// @label:en CompoundIntervention
+subkind CompoundIntervention specializes LifespanExperiment {
+    /// @label:pt-br dose
+    /// @label:en dosage
+    dosage: const string [0..1]
+    /// @label:pt-br testaComposto
+    /// @label:en testsCompound
+    @mediation [0..*] -- testsCompound -- [1] (const) Compound
+}
+
+disjoint complete genset LifespanExperimentTypes {
+    general LifespanExperiment
+    specifics GeneIntervention, CompoundIntervention
+}
+
+// Composto do DrugAge, identificado pelo nome (a DrugAge não traz ChEBI/PubChem).
+/// @label:pt-br Composto
+/// @label:en Compound
+kind Compound {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]
+}
+
+// --- 7.5 Doenças (Open Genes) ------------------------------------------------
+
+// Cada doença do Open Genes é uma instância, com o código CID-10 (às vezes uma faixa).
+/// @label:pt-br Doenca
+/// @label:en Disease
+kind Disease {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]
+    /// @label:pt-br codigoCID
+    /// @label:en icdCode
+    icdCode: const string [1]          // ex.: G30.0; F30-F39 (faixa)
+}
+
+/// @label:pt-br AssociacaoDoenca
+/// @label:en DiseaseAssociation
+relator DiseaseAssociation {
+    /// @label:pt-br envolveGene
+    /// @label:en involvesGene
+    @mediation [0..*] -- involvesGene -- [1] (const) Gene
+    /// @label:pt-br comDoenca
+    /// @label:en withDisease
+    @mediation [0..*] -- withDisease -- [1] (const) Disease
+    /// @label:pt-br registradaEm
+    /// @label:en recordedIn
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+}
+
+// --- 7.6 Tecidos (HPA tissue consensus + UBERON) -----------------------------
+
+/// @label:pt-br Tecido
+/// @label:en Tissue
+kind Tissue {
+    /// @label:pt-br uberonId
+    /// @label:en uberonId
+    uberonId: const string [1]         // ex.: UBERON:0002107 (liver)
+}
+
+// Recorte: genes da LongevityMap/GenAge e nTPM >= 1 (como GeneExpression).
+/// @label:pt-br ExpressaoTecidual
+/// @label:en TissueExpression
+relator TissueExpression {
+    /// @label:pt-br nTPM
+    /// @label:en nTPM
+    nTPM: const number [1]             // unidade do HPA para tecido: normalized TPM
+    /// @label:pt-br expressaGene
+    /// @label:en expressesGene
+    @mediation [0..*] -- expressesGene -- [1] (const) Gene
+    /// @label:pt-br emTecido
+    /// @label:en inTissue
+    @mediation [0..*] -- inTissue -- [1] (const) Tissue
+    /// @label:pt-br medidaEm
+    /// @label:en measuredIn
+    @mediation [0..*] -- measuredIn -- [1] (const) Dataset
+}
+
+// --- 7.7 Senescência celular (CellAge) ---------------------------------------
+
+/// @label:pt-br EfeitoSenescencia
+/// @label:en SenescenceEffect
+enum SenescenceEffect {
+    /// @label:pt-br Induz
+    /// @label:en Induces
+    Induces,
+    /// @label:pt-br Inibe
+    /// @label:en Inhibits
+    Inhibits,
+    /// @label:pt-br Incerto
+    /// @label:en Unclear
+    Unclear
+}
+
+// Uma linha da CellAge: o gene, manipulado em células, induz ou inibe senescência.
+// Evidência de estudo (6.1): intervenção em células.
+/// @label:pt-br ExperimentoSenescencia
+/// @label:en SenescenceExperiment
+subkind SenescenceExperiment specializes StudyEvidence {
+    /// @label:pt-br efeito
+    /// @label:en effect
+    effect: const SenescenceEffect [1]
+    /// @label:pt-br tipoSenescencia
+    /// @label:en senescenceType
+    senescenceType: const string [1]   // Replicative, Stress-induced, Oncogene-induced, Unclear
+    /// @label:pt-br emCelulaCancerosa
+    /// @label:en inCancerCell
+    inCancerCell: const boolean [1]
+    /// @label:pt-br sobreGene
+    /// @label:en concernsGene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene
+}
+
+// --- 7.8 Mudança com a idade (Open Genes) -------------------------------------
+
+/// @label:pt-br DirecaoDaMudanca
+/// @label:en ChangeDirection
+enum ChangeDirection {
+    /// @label:pt-br Aumenta
+    /// @label:en Increased
+    Increased,
+    /// @label:pt-br Diminui
+    /// @label:en Decreased
+    Decreased
+}
+
+// Comparação entre animais (ou pessoas) jovens e velhos: a expressão ou a atividade
+// do gene muda com a idade. Evidência observacional de estudo (6.1).
+// Como em LifespanExperiment, o Open Genes registra no gene humano mesmo quando o
+// organismo é outro (M6).
+/// @label:pt-br MudancaComAIdade
+/// @label:en AgeRelatedExpressionChange
+subkind AgeRelatedExpressionChange specializes StudyEvidence {
+    /// @label:pt-br direcao
+    /// @label:en direction
+    direction: const ChangeDirection [1]
+    /// @label:pt-br tipoDeMudanca
+    /// @label:en changeType
+    changeType: const string [1]       // ex.: decreased gene expression, increased level of activated protein
+    /// @label:pt-br medidaPor
+    /// @label:en measuredBy
+    measuredBy: const string [0..1]    // mRNA, protein, number of cells expressing the gene
+    /// @label:pt-br amostra
+    /// @label:en sample
+    sample: const string [1]           // texto livre do Open Genes (ex.: liver, hippocampus)
+    /// @label:pt-br sobreGene
+    /// @label:en concernsGene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene
+    /// @label:pt-br emOrganismo
+    /// @label:en inOrganism
+    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+}
+
+// --- 7.9 Síndromes progeroides (Open Genes) ------------------------------------
+
+// Mutação no gene causa uma síndrome de envelhecimento precoce (ex.: WRN e síndrome
+// de Werner, LMNA e progéria de Hutchinson-Gilford). Evidência clínica de estudo (6.1).
+/// @label:pt-br AssociacaoSindromeProgeroide
+/// @label:en ProgeroidSyndromeAssociation
+subkind ProgeroidSyndromeAssociation specializes StudyEvidence {
+    /// @label:pt-br sindrome
+    /// @label:en syndrome
+    syndrome: const string [1]         // nome no Open Genes (sem código CID na API)
+    /// @label:pt-br sobreGene
+    /// @label:en concernsGene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene
 }

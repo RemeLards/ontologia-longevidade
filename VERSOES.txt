@@ -39,3 +39,19 @@ dados/gwas/gwas-catalog-associations_ontology-annotated-full.zip  https://ftp.eb
 dados/gwas/gwas-catalog-studies.tsv  https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-studies.tsv  81719053 bytes  sha256=1caa7c1c537efc23
 dados/gwas/gwas-catalog-ancestry.tsv  https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-ancestry.tsv  53801810 bytes  sha256=80c021c61a5b0296
 dados/gwas/gwas-efo-trait-mappings.tsv  https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-efo-trait-mappings.tsv  19481277 bytes  sha256=f124b50053ec4803
+# Download em 2026-12-01T18:28Z
+dados/hagr/drugage.zip  https://genomics.senescence.info/drugs/dataset.zip  45365 bytes  sha256=d12f59717de60a20
+dados/hagr/cellAge.zip  https://genomics.senescence.info/cells/cellAge.zip  21540 bytes  sha256=943506acb3715a8d
+dados/hpa/rna_tissue_consensus.tsv.zip  https://www.proteinatlas.org/download/tsv/rna_tissue_consensus.tsv.zip  5293680 bytes  sha256=1238e89fb1094c03
+dados/reactome/UniProt2Reactome.txt  https://reactome.org/download/current/UniProt2Reactome.txt  43219161 bytes  sha256=e16cf600292fc592
+dados/reactome/ReactomePathways.txt  https://reactome.org/download/current/ReactomePathways.txt  1596703 bytes  sha256=b8103a50d625ffb6
+dados/reactome/ReactomePathwaysRelation.txt  https://reactome.org/download/current/ReactomePathwaysRelation.txt  635604 bytes  sha256=aa3609ee85244289
+dados/hcop/human_mouse_hcop_fifteen_column.txt.gz  https://storage.googleapis.com/public-download-files/hcop/human_mouse_hcop_fifteen_column.txt.gz  3454647 bytes  sha256=0cfb78e4eb273751
+dados/hcop/human_rat_hcop_fifteen_column.txt.gz  https://storage.googleapis.com/public-download-files/hcop/human_rat_hcop_fifteen_column.txt.gz  2755682 bytes  sha256=cac18278fd4da21a
+dados/hcop/human_zebrafish_hcop_fifteen_column.txt.gz  https://storage.googleapis.com/public-download-files/hcop/human_zebrafish_hcop_fifteen_column.txt.gz  3989159 bytes  sha256=27ecc24d3742c2d4
+dados/hcop/human_fruitfly_hcop_fifteen_column.txt.gz  https://storage.googleapis.com/public-download-files/hcop/human_fruitfly_hcop_fifteen_column.txt.gz  1590274 bytes  sha256=b65e5030e0fdbfa4
+dados/hcop/human_c.elegans_hcop_fifteen_column.txt.gz  https://storage.googleapis.com/public-download-files/hcop/human_c.elegans_hcop_fifteen_column.txt.gz  1508678 bytes  sha256=c51290ed9026080b
+dados/hcop/human_s.cerevisiae_hcop_fifteen_column.txt.gz  https://storage.googleapis.com/public-download-files/hcop/human_s.cerevisiae_hcop_fifteen_column.txt.gz  570971 bytes  sha256=f935e67dc7103b12
+ontologias-geneticas/uberon-basic.obo  https://purl.obolibrary.org/obo/uberon/basic.obo  12161460 bytes  sha256=1f119822dc2dfd7a
+# Download em 2026-12-02T12:21Z
+dados/ensembl/transcritos.tsv  https://jun2026.archive.ensembl.org/biomart (consulta: gene, transcrito, biotipo, canônico)  32129443 bytes  sha256=78e8ec1843f47e77

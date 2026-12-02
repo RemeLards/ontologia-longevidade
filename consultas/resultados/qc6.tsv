@@ -113,7 +113,7 @@ TERC	7
 TERF1	105	genomic instability, telomere attrition	Primary
 TERF2	116	cellular senescence, genomic instability, telomere attrition	Antagonistic, Primary
 TERT	8	cellular senescence, genomic instability, mitochondrial dysfunction, telomere attrition	Antagonistic, Primary
-TGFB1	91	chronic inflammation, epigenetic alterations, loss of proteostasis	Integrative, Primary
+TGFB1	91	altered intercellular communication, chronic inflammation, epigenetic alterations, loss of proteostasis	Integrative, Primary
 TNF	86	chronic inflammation, epigenetic alterations	Integrative, Primary
 TP53	6	altered intercellular communication, cellular senescence, disabled macroautophagy, epigenetic alterations, genomic instability, mitochondrial dysfunction, stem cell exhaustion	Integrative, Antagonistic, Primary
 UCP1	258	epigenetic alterations	Primary

@@ -1,8 +1,9 @@
 # QC6. Quais hallmarks do envelhecimento (López-Otín et al. 2023) explicam a evidência
 # de envelhecimento dos genes da QC2 (LongevityMap ∩ GenAge)?
-# OPTIONAL: o hallmark nem sempre é conhecido (gene fora do Open Genes ou sem
-# mecanismo); esses genes aparecem com ?hallmarks vazio. Ligação via Open Genes e
-# tabelas/opengenes_hallmarks.tsv (PROBLEMAS_JUNCAO.md 3.3b).
+# O hallmark vem da avaliação de curador do Open Genes (mecanismos do gene ->
+# tabelas/opengenes_hallmarks.tsv, PROBLEMAS_JUNCAO.md 3.3b). OPTIONAL: o hallmark nem
+# sempre é conhecido (gene fora do Open Genes ou sem mecanismo); esses genes aparecem
+# com ?hallmarks vazio. A coluna ?genAgeId é a avaliação da GenAge que põe o gene na QC2.
 PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 
@@ -10,12 +11,13 @@ SELECT ?symbol ?genAgeId
        (GROUP_CONCAT(DISTINCT ?nome; separator=", ") AS ?hallmarks)
        (GROUP_CONCAT(DISTINCT ?cat; separator=", ") AS ?categories)
 WHERE {
-  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+  ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
      lh:LongevityAssociation.evaluatesElement ?g .
   ?g a lh:Gene ; lh:Gene.symbol ?symbol .
-  ?e lh:AgeingEvidence.aboutGene ?g ; lh:AgeingEvidence.sourceId ?genAgeId .
+  ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge ;
+     lh:CuratorAssessment.sourceId ?genAgeId .
   OPTIONAL {
-    ?e lh:AgeingEvidence.explainedBy ?h .
+    ?o lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.explainedBy ?h .
     ?h lh:AgeingHallmark.name ?nome ; lh:AgeingHallmark.hallmarkCategory ?c .
     BIND(STRAFTER(STR(?c), "HallmarkCategory.") AS ?cat)
   }

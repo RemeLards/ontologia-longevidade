@@ -2,7 +2,7 @@ mecanismo_opengenes	hallmark	correspondencia	nota
 nuclear DNA instability	GenomicInstability	exata
 mitochondrial DNA instability	GenomicInstability	agrupada	López-Otín et al. tratam mutações do mtDNA dentro de instabilidade genômica
 nuclear architecture impairment	GenomicInstability	agrupada	defeitos da lâmina nuclear estão em instabilidade genômica no artigo
-transposon activity	EpigeneticAlterations	aproximada	ativação de retrotransposons por perda de repressão epigenética; também citada em instabilidade genômica. Nenhum gene do Open Genes tem este mecanismo (download de 2026-12-01)
+transposon activity	EpigeneticAlterations	agrupada	seção "Derepression of retrotransposons" de alterações epigenéticas; também citada em instabilidade genômica. Nenhum gene do Open Genes tem este mecanismo (download de 2026-12-01)
 telomere attrition	TelomereAttrition	exata
 alterations in DNA methylation	EpigeneticAlterations	agrupada
 alterations in histone modifications	EpigeneticAlterations	agrupada
@@ -21,4 +21,4 @@ senescent cells accumulation	CellularSenescence	exata
 stem cell exhaustion	StemCellExhaustion	exata
 intercellular communication impairment	AlteredIntercellularCommunication	exata
 sterile inflammation	ChronicInflammation	exata	inflammaging
-changes in the extracellular matrix structure		nenhuma	não é um dos 12 hallmarks de 2023: a evidência fica sem ligação por este mecanismo
+changes in the extracellular matrix structure	AlteredIntercellularCommunication	agrupada	López-Otín et al. 2023 tratam o dano à matriz extracelular dentro de alterações da comunicação intercelular

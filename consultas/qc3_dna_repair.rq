@@ -9,7 +9,7 @@ SELECT ?target
        (COUNT(DISTINCT ?g) AS ?genesWithSubprocesses)
 WHERE {
   VALUES ?target { proc:GO_0006281 }
-  ?an lh:FunctionalAnnotation.annotatesGene ?g ; lh:FunctionalAnnotation.inProcess ?p .
+  ?an lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ; lh:FunctionalAnnotation.inProcess ?p .
   ?p lh:BiologicalProcess.subprocessOf* ?target .
   BIND(IF(?p = ?target, ?g, ?unbound) AS ?gDirect)   # ?unbound nunca tem valor
 }

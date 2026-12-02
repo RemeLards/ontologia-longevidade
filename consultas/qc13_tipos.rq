@@ -1,0 +1,35 @@
+# QC13 (resumo). Para cada tipo de evidência: registros, genes envolvidos e genes da QC2.
+# StudyEvidence (relatada num estudo) x CuratorAssessment (juízo do curador da base).
+PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?evidenceType
+       (COUNT(DISTINCT ?x) AS ?records)
+       (COUNT(DISTINCT ?g) AS ?genes)
+       (COUNT(DISTINCT ?q) AS ?genesQC2)
+       (GROUP_CONCAT(DISTINCT ?source; separator=", ") AS ?sources)
+WHERE {
+  VALUES ?t { lh:CandidateGeneAssociation lh:GenomeWideAssociation lh:GeneIntervention
+              lh:CompoundIntervention lh:SenescenceExperiment lh:AgeRelatedExpressionChange
+              lh:ProgeroidSyndromeAssociation lh:CuratorAssessment }
+  ?x a ?t ; lh:AgeingEvidence.recordedIn/lh:Dataset.name ?source .
+  BIND(STRAFTER(STR(?t), "#") AS ?evidenceType)
+  OPTIONAL {
+    { ?x lh:LongevityAssociation.evaluatesElement ?g . ?g a lh:Gene }
+    UNION { ?x lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?g }
+    UNION { ?x lh:GeneIntervention.targetsGene ?g }
+    UNION { ?x lh:SenescenceExperiment.concernsGene ?g }
+    UNION { ?x lh:AgeRelatedExpressionChange.concernsGene ?g }
+    UNION { ?x lh:ProgeroidSyndromeAssociation.concernsGene ?g }
+    UNION { ?x lh:CuratorAssessment.aboutGene ?g }
+    OPTIONAL {
+      { SELECT DISTINCT ?g WHERE {
+          ?a lh:AgeingEvidence.recordedIn res:LongevityMap ; lh:LongevityAssociation.evaluatesElement ?g .
+          ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge . } }
+      BIND(?g AS ?q)
+    }
+  }
+}
+GROUP BY ?evidenceType
+ORDER BY DESC(?records)

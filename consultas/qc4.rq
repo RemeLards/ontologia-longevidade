@@ -14,13 +14,13 @@ SELECT ?clId ?cell
 WHERE {
   {
     SELECT DISTINCT ?g WHERE {
-      ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
          lh:LongevityAssociation.evaluatesElement ?g .
-      ?e lh:AgeingEvidence.aboutGene ?g .
+      ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
     }
   }
   ?g lh:Gene.symbol ?symbol .
-  ?an lh:FunctionalAnnotation.annotatesGene ?g ;
+  ?an lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ;
       lh:FunctionalAnnotation.inProcess ?p ;
       lh:FunctionalAnnotation.occursIn ?c .
   ?c lh:Cell.clId ?clId .

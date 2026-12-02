@@ -12,10 +12,10 @@ SELECT ?type ?label ?path
        (MIN(?p) AS ?minPValue)
        (GROUP_CONCAT(DISTINCT ?so; separator=" ") AS ?soTypes)
 WHERE {
-  ?a a lh:LongevityAssociation ;
+  ?a a/rdfs:subClassOf* lh:LongevityAssociation ;
      lh:LongevityAssociation.significance lh:Significance.Significant ;
      lh:LongevityAssociation.evaluatesElement ?evaluated ;
-     lh:LongevityAssociation.recordedIn/lh:Dataset.name ?source .
+     lh:AgeingEvidence.recordedIn/lh:Dataset.name ?source .
   OPTIONAL { ?a lh:LongevityAssociation.pValue ?p }
   {
     ?evaluated a lh:Gene .

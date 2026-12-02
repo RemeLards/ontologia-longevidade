@@ -5,10 +5,10 @@ PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resour
 
 SELECT DISTINCT ?symbol ?hgncId
 WHERE {
-  ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+  ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
      lh:LongevityAssociation.evaluatesElement ?g .
   ?g a lh:Gene ; lh:Gene.symbol ?symbol ; lh:Gene.hgncId ?hgncId .
-  ?e lh:AgeingEvidence.aboutGene ?g ; lh:AgeingEvidence.reason ?m .
+  ?e lh:CuratorAssessment.aboutGene ?g ; lh:CuratorAssessment.reason ?m .
   FILTER(?m != lh:GenAgeReason.Putative)
 }
 ORDER BY ?symbol

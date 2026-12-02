@@ -12,12 +12,12 @@ SELECT ?rsId
        (COUNT(DISTINCT ?aG) AS ?associationsGWAS)
 WHERE {
   ?v a lh:Variant ; lh:Variant.rsId ?rsId .
-  ?aL lh:LongevityAssociation.recordedIn res:LongevityMap ;
+  ?aL lh:AgeingEvidence.recordedIn res:LongevityMap ;
       lh:LongevityAssociation.evaluatesElement ?v ;
       lh:LongevityAssociation.sourceId ?idLM ;
       lh:LongevityAssociation.significance ?s .
   BIND(STRAFTER(STR(?s), "Significance.") AS ?sigLM)
-  ?aG lh:LongevityAssociation.recordedIn res:GWAS ;
+  ?aG lh:AgeingEvidence.recordedIn res:GWAS ;
       lh:LongevityAssociation.evaluatesElement ?v .
   OPTIONAL { ?aG lh:LongevityAssociation.pValue ?p }
   OPTIONAL { ?v lh:Variant.locatedIn/rdfs:label ?gene }

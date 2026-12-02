@@ -1,0 +1,18 @@
+# QC9. A que doenças os genes da QC2 estão associados (Open Genes, com o código CID-10)?
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?symbol (COUNT(DISTINCT ?d) AS ?diseases)
+       (GROUP_CONCAT(DISTINCT CONCAT(?disease, " [", ?icd, "]"); separator="; ") AS ?diseaseList)
+WHERE {
+  { SELECT DISTINCT ?g ?symbol WHERE {
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?g a lh:Gene ; lh:Gene.symbol ?symbol .
+      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
+  ?da lh:DiseaseAssociation.involvesGene ?g ; lh:DiseaseAssociation.withDisease ?d .
+  ?d lh:Disease.name ?disease ; lh:Disease.icdCode ?icd .
+}
+GROUP BY ?symbol
+ORDER BY DESC(?diseases) ?symbol

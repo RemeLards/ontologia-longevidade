@@ -4,6 +4,11 @@
 # anotação ou expressão); nas associações do GWAS, também pela variante localizada
 # no gene. Variant: avaliada por associações das duas bases. Study: relatado pelas
 # duas (Dataset relata Study). Detalhe em qc5_variantes.rq e qc5_estudos.rq.
+# Das extensões de 2026-12-01 só a CellAge entra: as outras (Reactome, HCOP, HPA
+# tecidos, Open Genes, inclusive as avaliações de curador do Open Genes) são
+# recortadas nos genes da LongevityMap e da GenAge, e a interseção com elas seria a
+# do próprio recorte.
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 PREFIX lh: <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 
 SELECT ?sourceA ?sourceB ?type (COUNT(DISTINCT ?x) AS ?shared)
@@ -11,23 +16,26 @@ WHERE {
   {
     SELECT DISTINCT ?f ?x ?type WHERE {
       {
-        ?r lh:LongevityAssociation.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
+        ?r lh:AgeingEvidence.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
         ?x a lh:Gene .
       } UNION {
-        ?r lh:LongevityAssociation.recordedIn ?f ;
+        ?r lh:AgeingEvidence.recordedIn ?f ;
            lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?x .
       } UNION {
-        ?r lh:AgeingEvidence.curatedBy ?f ; lh:AgeingEvidence.aboutGene ?x .
+        ?r lh:AgeingEvidence.recordedIn ?f ; lh:CuratorAssessment.aboutGene ?x .
+        FILTER(?f != res:OpenGenes)
       } UNION {
-        ?r lh:FunctionalAnnotation.annotatedIn ?f ; lh:FunctionalAnnotation.annotatesGene ?x .
+        ?r lh:FunctionalAnnotation.annotatedIn ?f ; lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?x .
       } UNION {
         ?r lh:GeneExpression.measuredIn ?f ; lh:GeneExpression.expressesGene ?x .
+      } UNION {
+        ?r lh:AgeingEvidence.recordedIn ?f ; lh:SenescenceExperiment.concernsGene ?x .
       }
       BIND("Gene" AS ?type)
     }
   } UNION {
     SELECT DISTINCT ?f ?x ?type WHERE {
-      ?r lh:LongevityAssociation.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
+      ?r lh:AgeingEvidence.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
       ?x a lh:Variant .
       BIND("Variant" AS ?type)
     }
@@ -41,15 +49,16 @@ WHERE {
   {
     SELECT DISTINCT ?f2 ?x ?type WHERE {
       {
-        ?r lh:LongevityAssociation.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
+        ?r lh:AgeingEvidence.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
         ?x a lh:Gene .
       } UNION {
-        ?r lh:LongevityAssociation.recordedIn ?f2 ;
+        ?r lh:AgeingEvidence.recordedIn ?f2 ;
            lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?x .
       } UNION {
-        ?r lh:AgeingEvidence.curatedBy ?f2 ; lh:AgeingEvidence.aboutGene ?x .
+        ?r lh:AgeingEvidence.recordedIn ?f2 ; lh:CuratorAssessment.aboutGene ?x .
+        FILTER(?f2 != res:OpenGenes)
       } UNION {
-        ?r lh:FunctionalAnnotation.annotatedIn ?f2 ; lh:FunctionalAnnotation.annotatesGene ?x .
+        ?r lh:FunctionalAnnotation.annotatedIn ?f2 ; lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?x .
       } UNION {
         ?r lh:GeneExpression.measuredIn ?f2 ; lh:GeneExpression.expressesGene ?x .
       }
@@ -57,7 +66,7 @@ WHERE {
     }
   } UNION {
     SELECT DISTINCT ?f2 ?x ?type WHERE {
-      ?r lh:LongevityAssociation.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
+      ?r lh:AgeingEvidence.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
       ?x a lh:Variant .
       BIND("Variant" AS ?type)
     }

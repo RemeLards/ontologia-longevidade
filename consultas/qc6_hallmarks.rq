@@ -1,28 +1,34 @@
-# QC6 (resumo). Quantas evidências da GenAge cada hallmark explica, para toda a GenAge
-# e para os genes da QC2. Hallmark sem evidência (ex.: dysbiosis) aparece com 0.
-# A última linha (?hallmark vazio) conta as evidências sem hallmark conhecido.
+# QC6 (resumo). Quantos genes cada hallmark explica, entre os genes do recorte que o
+# Open Genes avalia e entre os genes da QC2. Hallmark sem gene (ex.: dysbiosis)
+# aparece com 0. A última linha (?hallmark vazio) conta os genes avaliados pelo Open
+# Genes sem hallmark conhecido. O hallmark fica na evidência geral (AgeingEvidence):
+# hoje só as avaliações do Open Genes o têm.
 PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 
 SELECT ?category ?hallmark
-       (COUNT(DISTINCT ?e) AS ?evidencesGenAge)
-       (COUNT(DISTINCT IF(BOUND(?a), ?e, ?nada)) AS ?evidencesQC2)
+       (COUNT(DISTINCT ?g) AS ?genesOpenGenes)
+       (COUNT(DISTINCT IF(BOUND(?q), ?g, ?nada)) AS ?genesQC2)
 WHERE {
   {
     ?h a lh:AgeingHallmark ; lh:AgeingHallmark.name ?hallmark ;
        lh:AgeingHallmark.hallmarkCategory ?c .
     BIND(STRAFTER(STR(?c), "HallmarkCategory.") AS ?category)
     OPTIONAL {
-      ?e lh:AgeingEvidence.explainedBy ?h ; lh:AgeingEvidence.aboutGene ?g .
-      OPTIONAL { ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
-                    lh:LongevityAssociation.evaluatesElement ?g }
+      ?e lh:AgeingEvidence.explainedBy ?h ; lh:CuratorAssessment.aboutGene ?g .
+      OPTIONAL { ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+                    lh:LongevityAssociation.evaluatesElement ?g .
+                 ?ga lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
+                 BIND(?g AS ?q) }
     }
   } UNION {
-    ?e a lh:AgeingEvidence ; lh:AgeingEvidence.aboutGene ?g .
+    ?e lh:AgeingEvidence.recordedIn res:OpenGenes ; lh:CuratorAssessment.aboutGene ?g .
     FILTER NOT EXISTS { ?e lh:AgeingEvidence.explainedBy ?x }
-    OPTIONAL { ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
-                  lh:LongevityAssociation.evaluatesElement ?g }
+    OPTIONAL { ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+                  lh:LongevityAssociation.evaluatesElement ?g .
+               ?ga lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
+               BIND(?g AS ?q) }
   }
 }
 GROUP BY ?category ?hallmark
-ORDER BY DESC(BOUND(?category)) ?category DESC(?evidencesGenAge)
+ORDER BY DESC(BOUND(?category)) ?category DESC(?genesOpenGenes)

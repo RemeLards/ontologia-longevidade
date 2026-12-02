@@ -1,0 +1,19 @@
+# QC11 (detalhe). Vias do Reactome (nível mais baixo, como anotadas) de cada gene da QC2.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?symbol (COUNT(DISTINCT ?p) AS ?pathways)
+       (GROUP_CONCAT(DISTINCT ?pathway; separator="; ") AS ?pathwayList)
+WHERE {
+  { SELECT DISTINCT ?g ?symbol WHERE {
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?g a lh:Gene ; lh:Gene.symbol ?symbol .
+      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
+  ?pp lh:PathwayParticipation.participant/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ;
+      lh:PathwayParticipation.inPathway ?p .
+  ?p rdfs:label ?pathway .
+}
+GROUP BY ?symbol
+ORDER BY DESC(?pathways) ?symbol

@@ -1,0 +1,52 @@
+tecido_hpa	uberon_id	uberon_nome	correspondencia	nota
+adipose tissue	UBERON:0001013	adipose tissue	exata	
+adrenal gland	UBERON:0002369	adrenal gland	exata	
+amygdala	UBERON:0001876	amygdala	exata	
+appendix	UBERON:0001154	vermiform appendix	exata	nome UBERON: vermiform appendix
+basal ganglia	UBERON:0010011	collection of basal ganglia	exata	nome UBERON: collection of basal ganglia
+blood vessel	UBERON:0001981	blood vessel	exata	
+bone marrow	UBERON:0002371	bone marrow	exata	
+breast	UBERON:0000310	breast	exata	
+cerebellum	UBERON:0002037	cerebellum	exata	
+cerebral cortex	UBERON:0000956	cerebral cortex	exata	
+cervix	UBERON:0000002	uterine cervix	exata	nome UBERON: uterine cervix
+choroid plexus	UBERON:0001886	choroid plexus	exata	
+colon	UBERON:0001155	colon	exata	
+duodenum	UBERON:0002114	duodenum	exata	
+endometrium	UBERON:0001295	endometrium	exata	
+epididymis	UBERON:0001301	epididymis	exata	
+esophagus	UBERON:0001043	esophagus	exata	
+fallopian tube	UBERON:0003889	fallopian tube	exata	
+gallbladder	UBERON:0002110	gallbladder	exata	
+heart muscle	UBERON:0001133	cardiac muscle tissue	exata	nome UBERON: cardiac muscle tissue
+hippocampal formation	UBERON:0002421	hippocampal formation	exata	
+hypothalamus	UBERON:0001898	hypothalamus	exata	
+kidney	UBERON:0002113	kidney	exata	
+liver	UBERON:0002107	liver	exata	
+lung	UBERON:0002048	lung	exata	
+lymph node	UBERON:0000029	lymph node	exata	
+midbrain	UBERON:0001891	midbrain	exata	
+ovary	UBERON:0000992	ovary	exata	
+pancreas	UBERON:0001264	pancreas	exata	
+parathyroid gland	UBERON:0001132	parathyroid gland	exata	
+pituitary gland	UBERON:0000007	pituitary gland	exata	
+placenta	UBERON:0001987	placenta	exata	
+prostate	UBERON:0002367	prostate gland	exata	nome UBERON: prostate gland
+rectum	UBERON:0001052	rectum	exata	
+retina	UBERON:0000966	retina	exata	
+salivary gland	UBERON:0001044	saliva-secreting gland	exata	nome UBERON: saliva-secreting gland
+seminal vesicle	UBERON:0000998	seminal vesicle	exata	
+skeletal muscle	UBERON:0001134	skeletal muscle tissue	exata	nome UBERON: skeletal muscle tissue
+skin	UBERON:0000014	zone of skin	exata	nome UBERON: zone of skin
+small intestine	UBERON:0002108	small intestine	exata	
+smooth muscle	UBERON:0001135	smooth muscle tissue	exata	nome UBERON: smooth muscle tissue
+spinal cord	UBERON:0002240	spinal cord	exata	
+spleen	UBERON:0002106	spleen	exata	
+stomach	UBERON:0000945	stomach	exata	
+testis	UBERON:0000473	testis	exata	
+thymus	UBERON:0002370	thymus	exata	
+thyroid gland	UBERON:0002046	thyroid gland	exata	
+tongue	UBERON:0001723	tongue	exata	
+tonsil	UBERON:0002372	tonsil	exata	
+urinary bladder	UBERON:0001255	urinary bladder	exata	
+vagina	UBERON:0000996	vagina	exata	

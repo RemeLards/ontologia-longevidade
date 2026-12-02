@@ -1,0 +1,24 @@
+# QC14 (detalhe). Cadeias e isoformas não canônicas dos genes do recorte que têm
+# anotação GO própria (coluna 17 do GAF): o processo é atribuído à forma processada,
+# não ao gene (ex.: β-amiloide 42, cortada da APP).
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?symbol ?level ?product
+       (COUNT(DISTINCT ?an) AS ?annotations)
+       (GROUP_CONCAT(DISTINCT ?process; separator="; ") AS ?processes)
+WHERE {
+  {
+    ?x a lh:ProteinChain ; lh:ProteinChain.cleavedFrom/lh:ProteinIsoform.translatedFrom/lh:Transcript.transcribedFrom ?g .
+    BIND("chain" AS ?level)
+  } UNION {
+    ?x a lh:ProteinIsoform ; lh:ProteinIsoform.isCanonical false ;
+       lh:ProteinIsoform.translatedFrom/lh:Transcript.transcribedFrom ?g .
+    BIND("non-canonical isoform" AS ?level)
+  }
+  ?an lh:FunctionalAnnotation.annotatesProduct ?x ; lh:FunctionalAnnotation.inProcess/rdfs:label ?process .
+  ?x rdfs:label ?product .
+  ?g lh:Gene.symbol ?symbol .
+}
+GROUP BY ?symbol ?level ?product
+ORDER BY DESC(?annotations) ?symbol

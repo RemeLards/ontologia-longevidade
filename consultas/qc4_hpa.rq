@@ -19,10 +19,10 @@ WHERE {
     SELECT DISTINCT ?g WHERE {
       VALUES ?target { proc:GO_0006281 }
       ?p lh:BiologicalProcess.subprocessOf* ?target .
-      ?an lh:FunctionalAnnotation.inProcess ?p ; lh:FunctionalAnnotation.annotatesGene ?g .
-      ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+      ?an lh:FunctionalAnnotation.inProcess ?p ; lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g .
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
          lh:LongevityAssociation.evaluatesElement ?g .
-      ?e lh:AgeingEvidence.aboutGene ?g .
+      ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
     }
   }
   ?x lh:GeneExpression.expressesGene ?g ;

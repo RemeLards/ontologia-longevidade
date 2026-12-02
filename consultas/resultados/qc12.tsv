@@ -1,0 +1,49 @@
+symbol	senescenceEffects	senescenceTypes	cellAgeRecords	hallmarkSenescence
+AKT1	Induces	Oncogene-induced	1	false
+APEX1	Inhibits	Replicative	1	false
+ATM	Inhibits	Replicative	1	true
+ATR	Induces	Oncogene-induced	1	true
+BRCA1	Inhibits	Stress-induced	1	false
+CDKN1A	Induces	Oncogene-induced, Stress-induced, Replicative	3	true
+CDKN2A	Induces	Oncogene-induced, Stress-induced, Replicative	3	false
+CDKN2B	Induces	Replicative	1	true
+CLU	Inhibits	Stress-induced	1	false
+EGFR	Inhibits	Unclear	1	false
+ERBB2	Induces	Oncogene-induced	1	false
+ERCC1	Inhibits	Unclear	1	true
+ESR1	Inhibits	Oncogene-induced	1	false
+FGFR1	Induces	Stress-induced	1	false
+FOXO1	Induces	Unclear	1	false
+FOXO3	Inhibits	Unclear	1	false
+FOXO4	Induces	Oncogene-induced	1	false
+HIF1A	Inhibits	Stress-induced	1	false
+HMGB1	Inhibits	Unclear	1	false
+HRAS	Induces	Oncogene-induced	1	true
+HSPA1A	Inhibits	Unclear	1	false
+IGFBP3	Induces	Stress-induced	1	false
+IL6	Induces	Stress-induced, Oncogene-induced	2	false
+JAK2	Induces	Unclear	1	false
+KL	Inhibits	Replicative	1	false
+LMNA	Unclear	Unclear	1	true
+MDM2	Inhibits	Unclear	1	false
+MTOR	Inhibits	Stress-induced	1	false
+NBN	Inhibits	Stress-induced	1	false
+PARP1	Inhibits	Unclear	1	false
+PDPK1	Induces	Unclear	1	false
+PIK3CA	Unclear	Oncogene-induced	1	false
+PON1	Inhibits	Unclear	1	false
+PPARG	Induces	Replicative	1	false
+PPARGC1A	Inhibits	Stress-induced	1	false
+PRKDC	Inhibits	Stress-induced	1	false
+RECQL4	Inhibits	Unclear	1	false
+SERPINE1	Induces	Replicative	1	true
+SIRT1	Inhibits	Unclear	1	true
+SIRT3	Inhibits	Stress-induced	1	false
+SIRT6	Inhibits	Replicative	1	true
+SOD1	Inhibits	Unclear	1	false
+SOD2	Induces	Unclear	1	false
+TERF2	Inhibits	Replicative	1	true
+TERT	Inhibits	Replicative	1	true
+TP53	Induces	Oncogene-induced, Stress-induced, Replicative	3	true
+VEGFA	Inhibits	Replicative	1	false
+WRN	Inhibits	Oncogene-induced	1	true

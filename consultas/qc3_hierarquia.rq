@@ -9,12 +9,12 @@ SELECT ?goId ?process (COUNT(DISTINCT ?g) AS ?cq2Genes)
 WHERE {
   {
     SELECT DISTINCT ?g WHERE {
-      ?a lh:LongevityAssociation.recordedIn res:LongevityMap ;
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
          lh:LongevityAssociation.evaluatesElement ?g .
-      ?e lh:AgeingEvidence.aboutGene ?g .
+      ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
     }
   }
-  ?an lh:FunctionalAnnotation.annotatesGene ?g ;
+  ?an lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ;
       lh:FunctionalAnnotation.inProcess ?p0 ;
       lh:FunctionalAnnotation.evidenceCode ?ev .
   FILTER(?ev IN ("EXP","IDA","IPI","IMP","IGI","IEP","HTP","HDA","HMP","HGI","HEP","IBA"))
