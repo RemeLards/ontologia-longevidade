@@ -640,25 +640,30 @@ minutos, e há um modo \texttt{--offline}.}
 % ======================================================================== pipeline
 \begin{frame}{A lógica do pipeline}
 \centering
-\begin{tikzpicture}[node distance=0.5cm,etapa/.append style={anchor=center,text width=2.75cm,minimum height=2.3cm}]
-  \node[etapa] (a) {\textbf{1. Recorte}\\[2pt]LongevityMap e GenAge
-    $\Rightarrow$ \num{999} genes};
-  \node[etapa,right=of a] (b) {\textbf{2. Fontes do recorte}\\[2pt]
-    GWAS, VEP, GAF, Reactome, HCOP, Open Genes, DrugAge, CellAge, HPA};
-  \node[etapa,right=of b] (c) {\textbf{3. Produtos}\\[2pt]
-    Ensembl e UniProt: transcrito, isoforma, cadeia; depois as anotações};
-  \node[etapa,right=of c] (d) {\textbf{4. Entidades}\\[2pt]
-    genes, estudos, células, tecidos e táxons, emitidos uma vez no fim};
+\begin{tikzpicture}[node distance=0.5cm,etapa/.append style={anchor=center,text width=2.75cm,minimum height=4.1cm}]
+  \node[etapa] (a) {\textbf{1. Bases de \mbox{longevidade}}\\[2pt]LongevityMap e GenAge
+    $\Rightarrow$ \num{999} genes\\[4pt]
+    \textcolor{destaque}{os genes que guiam as etapas seguintes}};
+  \node[etapa,right=of a] (b) {\textbf{2. Buscar dados dos genes}\\[2pt]
+    GWAS, VEP, GAF, Reactome, HCOP, Open Genes, \mbox{DrugAge}, \mbox{CellAge}, HPA\\[4pt]
+    \textcolor{destaque}{só os citados na etapa 1}};
+  \node[etapa,right=of b] (c) {\textbf{3. Buscar \mbox{transcritos} e \mbox{proteínas}}\\[2pt]
+    Ensembl, UniProt\\[4pt]
+    \textcolor{destaque}{só os citados na etapa 2}};
+  \node[etapa,right=of c] (d) {\textbf{4. Buscar genes, artigos, células, tecidos e táxons}\\[2pt]
+    HGNC, PubMed, Cell Ontology, Uberon, NCBI Taxonomy\\[4pt]
+    \textcolor{destaque}{só os citados nas etapas 1 a 3, uma vez cada}};
   \draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
-\end{tikzpicture}
+\end{tikzpicture}\par
 \vspace{1.2em}
-
-\footnotesize Bases grandes entram \alert{só para os 999 genes do recorte} · cada fonte é um
-módulo (\texttt{etl/fontes/}) · todo descarte vai para um log, com o motivo
+\caixa{Cada etapa só incorpora o que se liga ao que já está no grafo.\\
+É isso que permite rodar o pipeline inteiro num notebook.}
 \note{\textbf{0:45.} A ordem importa. Primeiro as fontes que definem o recorte de genes;
 depois as que dependem dele; os produtos gênicos só depois de ler todos os do GAF e do
 Reactome; e as entidades compartilhadas (gene, estudo) no fim, quando todos os que as citam
-já passaram. Linhas sem identificador na fonte (DrugAge, CellAge) recebem um hash do
+já passaram. Como cada etapa só traz o que se liga ao que já entrou, as bases grandes não
+entram inteiras (do HPA, por exemplo, ficam 145 mil de 4,1 milhões de linhas), e o pipeline
+roda num notebook. Linhas sem identificador na fonte (DrugAge, CellAge) recebem um hash do
 conteúdo, para uma linha nova numa versão futura não renomear as outras.}
 \end{frame}
 
@@ -685,10 +690,6 @@ conteúdo, para uma linha nova numa versão futura não renomear as outras.}
   sem variação do tempo de vida \fora{35}}}
 {\base{CellAge}{949 evidências}{%
   tudo entra; 695 genes fora do recorte ficam sem anotações}}
-\vspace{6pt}
-
-\scriptsize\textcolor{cinza}{IL8 $\to$ CXCL8 · AD2 $\to$ APOE: 62 nomes de gene sem HGNC
-ficam fora (quase todos \texttt{LOC} e \texttt{LINC})}
 \note{\textbf{1:00.} Cada base passa pelos seus filtros e, antes de entrar, pela identidade
 comum: é ela que faz duas bases falarem do mesmo gene, da mesma variante ou do mesmo artigo.
 Na HGNC, a ordem é: identificador Entrez ou Ensembl (2.431 nomes), símbolo atual (789),
@@ -776,39 +777,25 @@ aproximados); 3 estudos do GWAS sem ancestralidade são do Framingham, segundo o
 
 % ======================================================================== resultados
 \begin{frame}{Resultado}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.28\textwidth}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.4\textwidth}
 \centering
-{\huge\num{1,83 mi}}\\[2pt]\small triplas\\[10pt]
-{\Large\num{256 mil}}\\[2pt]\small indivíduos\\[10pt]
-\scriptsize 16 bases + 4 serviços web\\
-amostra (QC2): 526 mil triplas
+{\huge\num{1,83 mi}}\\[2pt]\small triplas
 \end{column}
-\begin{column}{0.7\textwidth}
-\scriptsize
-\begin{tabular}{@{}l r @{\hspace{1.2em}} l r@{}}
+\begin{column}{0.56\textwidth}
+\small
+\begin{tabular}{@{}l r@{}}
 \toprule
-\multicolumn{2}{@{}l}{\textbf{Evidências}} & \multicolumn{2}{l@{}}{\textbf{Anotações}} \\
-\midrule
-Associações (LM + GWAS) & 1.256 & Anotações GO & 23.242 \\
-Avaliações de curador & 771 & Expressão (célula) & 107.744 \\
-Experimentos com gene & 1.645 & Expressão (tecido) & 37.542 \\
-Experimentos com composto & 3.388 & Participação em via & 6.990 \\
-Senescência & 949 & Ortologia & 6.257 \\
-Mudança com a idade & 1.744 & & \\
-\midrule
-\multicolumn{2}{@{}l}{\textbf{Entidades}} & & \\
-\midrule
-Genes humanos & 2.160 & Transcritos & 28.469 \\
-Variantes & 3.602 & Isoformas / cadeias & 1.978 / 533 \\
-Publicações & 7.912 & Processos GO & 7.610 \\
+Genes do recorte (LongevityMap $\cup$ GenAge) & 999 \\
+Variantes & 3.602 \\
+Estudos & 2.469 \\
 \bottomrule
 \end{tabular}
 \end{column}
 \end{columns}
-\vspace{1em}
+\vspace{1.5em}
 
-\centering\footnotesize Validação: Tonto sem erros · HermiT sem inconsistência ·
+\centering\small Validação: Tonto sem erros · HermiT sem inconsistência ·
 cardinalidades conferidas em \alert{mundo fechado}
 \note{\textbf{0:45.} O grafo completo tem 82 MB de Turtle. A validação em mundo fechado
 existe porque o raciocinador, em mundo aberto, não acha uma mediação que falta: o script lê

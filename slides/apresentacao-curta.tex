@@ -1,0 +1,932 @@
+% Apresentação — Ontologias e Grafos de Conhecimento, Mestrado em Informática (UFES)
+% VERSÃO CURTA (15 min): cópia de apresentacao.tex só com os slides 1–10, 19–22, 26–29 e
+% 31–38 da numeração original (rodapé). Alterações no original não chegam aqui sozinhas.
+% Compilar: make curta      (slides: apresentacao-curta.pdf)
+% Diagramas do modelo: desenhados pelo Tonto Visualizer (node slides/diagramas.cjs -> figuras/).
+% Números: instancias/relatorio.md, instancias/log/, consultas/resultados/ e
+% paper/longevidade.tex (rodada de 2026-12-03).
+% Estrutura: 1 introdução · 2 o que já existe · 3 a ontologia (um pacote por vez) ·
+%            4 ETL · 5 consultas das 5 QCs.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\ifdefined\comnotas
+  \setbeameroption{show only notes}
+\fi
+
+\usetheme[progressbar=frametitle,sectionpage=progressbar,numbering=fraction,block=fill]{metropolis}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{portuges.ldf}{\usepackage[brazil]{babel}}{}  % texlive-lang-portuguese
+\usepackage{lmodern}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{appendixnumberbeamer}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,fit,calc}
+\graphicspath{{figuras/}{../paper/figuras/}}
+
+% ---------------------------------------------------------------- cores
+\definecolor{azul}{HTML}{1F3A5F}
+\definecolor{destaque}{HTML}{C0392B}
+\definecolor{cinza}{HTML}{6B7280}
+\definecolor{verde}{HTML}{2E7D32}
+
+\setbeamercolor{frametitle}{bg=azul,fg=white}
+\setbeamercolor{progress bar}{fg=destaque,bg=azul!25}
+\setbeamercolor{alerted text}{fg=destaque}
+\setbeamercolor{title separator}{fg=destaque}
+\setbeamercolor{block title}{bg=azul!12,fg=azul}
+\setbeamercolor{block body}{bg=azul!4}
+\setbeamercolor{block title alerted}{bg=destaque!15,fg=destaque}
+\setbeamercolor{block body alerted}{bg=destaque!5}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{itemize items}{\textcolor{destaque}{\small$\blacktriangleright$}}
+
+% ---------------------------------------------------------------- comandos
+\newcommand{\num}[1]{\textbf{\textcolor{azul}{#1}}}
+\newcommand{\reg}[1]{{\ttfamily\scriptsize #1}}   % registro de uma base
+\newcommand{\rotulo}[1]{{\tiny\bfseries\textcolor{cinza}{\MakeUppercase{#1}}}}
+% classes à esquerda, instâncias à direita: {fig classes}{largura}{fig instâncias}{largura}{frase}
+\newcommand{\lado}[5]{%
+  \begin{columns}[c,onlytextwidth]
+  \begin{column}{#2\textwidth}\centering\rotulo{Classes}\\[3pt]
+    \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{#1}\end{column}
+  \begin{column}{#4\textwidth}\centering\rotulo{Instâncias}\\[3pt]
+    \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{#3}\end{column}
+  \end{columns}\vspace{8pt}\centering\footnotesize #5}
+% uma figura no slide: {rótulo}{fig}{altura}{frase}
+\newcommand{\so}[4]{\centering\rotulo{#1}\\[3pt]
+  \includegraphics[width=\textwidth,height=#3\textheight,keepaspectratio]{#2}\\[8pt]
+  \footnotesize #4\par}
+\newcommand{\qc}[2]{{\small\textbf{\textcolor{azul}{#1}} \emph{#2}}\par\vspace{6pt}}
+\newcommand{\caixa}[1]{\begin{beamercolorbox}[sep=5pt,center]{block body alerted}\small #1\end{beamercolorbox}}
+
+\tikzset{
+  passo/.style={draw=azul,fill=azul!6,rounded corners=2pt,align=center,font=\footnotesize,
+    inner sep=3pt,text width=2.3cm,minimum height=1.35cm},
+  etapa/.style={draw=azul,fill=azul!6,rounded corners=2pt,align=left,font=\scriptsize,
+    inner sep=4pt,text width=2.55cm,minimum height=2.3cm,anchor=north},
+  mol/.style={draw=azul,fill=azul!6,rounded corners=2pt,align=center,font=\footnotesize,
+    inner sep=3pt,text width=1.95cm,minimum height=1.1cm},
+  ex/.style={font=\tiny\ttfamily,text=cinza,align=center},
+  seta/.style={-{Stealth[length=2.2mm]},thick,azul},
+  rotseta/.style={font=\tiny,text=destaque,midway,above},
+  base/.style={draw=azul,fill=azul!6,rounded corners=2pt,align=left,
+    font=\scriptsize\hyphenpenalty10000\relax,inner sep=3pt,text width=4.85cm},
+  centro/.style={align=center,font=\scriptsize,text width=2.75cm},
+}
+% uma base no diagrama de filtros: {nome}{o que chega ao grafo}{filtros}
+\newcommand{\base}[3]{\textbf{#1}\hfill\textcolor{azul}{$\to$ #2}\\[1pt]#3}
+\newcommand{\fora}[1]{\textcolor{destaque}{$-$#1}}
+% o diagrama: {3 bases à esquerda}{identidade}{3 bases à direita}
+\newcommand{\filtros}[7]{%
+\begin{tikzpicture}
+  \node[base,anchor=north east] (l1) at (-1.8,2.3) {#1};
+  \node[base,below=0.18cm of l1.south east,anchor=north east] (l2) {#2};
+  \node[base,below=0.18cm of l2.south east,anchor=north east] (l3) {#3};
+  \node[base,anchor=north west] (r1) at (1.8,2.3) {#5};
+  \node[base,below=0.18cm of r1.south west,anchor=north west] (r2) {#6};
+  \node[base,below=0.18cm of r2.south west,anchor=north west] (r3) {#7};
+  \coordinate (o) at (0,0);
+  \coordinate (m) at ($(o |- l1.north)!0.5!(o |- l3.south)$);
+  \node[centro,anchor=south] (id) at ([yshift=-1mm]m) {#4};
+  \node[draw=destaque,fill=destaque!8,rounded corners=3pt,font=\small\bfseries,
+    minimum width=2.2cm,minimum height=0.8cm,below=0.35cm of id] (g) {Grafo};
+  \draw[seta] (id) -- (g);
+  \node[draw=azul,dashed,rounded corners=4pt,inner sep=0pt,minimum width=2.95cm,
+    fit=(id)(g)(o |- l1.north)(o |- l3.south)(o |- r3.south)] (c) {};
+  \foreach \n in {l1,l2,l3} \draw[seta] (\n.east) -- (\n.east -| c.west);
+  \foreach \n in {r1,r2,r3} \draw[seta] (\n.west) -- (\n.west -| c.east);
+\end{tikzpicture}}
+
+\lstdefinelanguage{sparql}{
+  morekeywords={SELECT,DISTINCT,WHERE,FILTER,EXISTS,OPTIONAL,UNION,GROUP,BY,ORDER,DESC,
+    COUNT,BIND,AS,IN,VALUES,a},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]"}
+\lstset{basicstyle=\ttfamily\scriptsize,keywordstyle=\color{azul}\bfseries,
+  commentstyle=\color{cinza},stringstyle=\color{destaque},columns=fullflexible,
+  keepspaces=true,showstringspaces=false,aboveskip=2pt,belowskip=2pt}
+
+% ---------------------------------------------------------------- título
+\title[Ontologia de referência para a longevidade humana]{Uma ontologia de referência\\para a genética da longevidade humana}
+\subtitle{OntoUML/UFO, gUFO e um grafo de conhecimento}
+\author{Rafael Fracalossi Freitas e Breno Uliana De Angelo}
+\institute{Ontologias e Grafos de Conhecimento\\Mestrado em Informática — UFES}
+\date{Dezembro de 2026}
+
+\begin{document}
+
+% ======================================================================== título
+\maketitle
+\note{\textbf{0:15.} Apresentar a dupla e o tema em uma frase. Roteiro: o que é o
+envelhecimento, o que já existe, a ontologia pacote por pacote, como os dados entraram e
+como respondemos às cinco questões.}
+
+% ************************************************************************
+\section{Envelhecimento, genoma e o caminho molecular}
+
+% ======================================================================== envelhecimento
+\begin{frame}{O que é o envelhecimento}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{6pt}
+  \item perda progressiva das funções do organismo, com mais doença e mais risco de morrer
+  \item \textbf{longevidade}: quanto tempo se vive; uma parte vem dos genes
+  \item como se estuda:
+  \begin{itemize}\footnotesize
+    \item comparar o DNA de quem vive muito (centenários) com o de controles
+    \item mudar um gene num verme, numa mosca ou num camundongo e medir o tempo de vida
+  \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize\textbf{Os 12 \emph{hallmarks} do envelhecimento}\\
+\textcolor{cinza}{\scriptsize López-Otín et al., 2023}\\[4pt]
+\scriptsize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{dano} & instabilidade genômica, encurtamento dos telômeros, alterações
+epigenéticas, perda da proteostase, autofagia deficiente \\[2pt]
+\textbf{resposta} & sensores de nutrientes desregulados, disfunção mitocondrial,
+senescência celular \\[2pt]
+\textbf{integração} & exaustão das células-tronco, comunicação intercelular alterada,
+inflamação crônica, disbiose \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\note{\textbf{0:45.} Bem básico. Envelhecer é perder função; longevidade é o tempo de vida
+e tem um componente genético. Duas formas de estudar: associação em humanos (centenários
+contra controles) e experimento em organismos modelo (nocautear um gene e medir o tempo de
+vida). Os hallmarks organizam os mecanismos em 12 categorias e em três grupos: o dano
+primário, a resposta a ele e o que acontece quando a resposta não dá conta.}
+\end{frame}
+
+% ======================================================================== genoma
+\begin{frame}{O genoma: genes e variantes}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % cromossomo
+  \draw[line width=5pt,azul!25,line cap=round] (0,0) -- (11,0);
+  \node[font=\scriptsize,text=cinza,anchor=north west] at (0,-0.2) {DNA (cromossomo 19)};
+  % gene
+  \fill[azul] (3.5,-0.22) rectangle (7.5,0.22);
+  \node[font=\footnotesize\bfseries,text=white] at (4.9,0) {gene APOE};
+  \draw[decorate,decoration={brace,amplitude=4pt},azul] (3.5,0.34) -- (7.5,0.34)
+    node[midway,above=4pt,font=\scriptsize,text=azul] {\textbf{gene}: trecho do DNA com uma identidade (HGNC:613)};
+  % variantes
+  \draw[destaque,very thick] (6.3,-0.4) -- (6.3,0.26);
+  \draw[destaque,very thick] (7.0,-0.4) -- (7.0,0.26);
+  \node[font=\tiny\ttfamily,text=destaque,anchor=north east] at (6.35,-0.42) {rs429358};
+  \node[font=\tiny\ttfamily,text=destaque,anchor=north west] at (6.95,-0.42) {rs7412};
+  \node[font=\scriptsize,text=destaque,align=left,anchor=north west] at (7.9,-0.3)
+    {\textbf{variante}: uma posição em que\\as pessoas diferem (SNP, ``rsID'')};
+\end{tikzpicture}
+\vspace{1.2em}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\footnotesize
+\begin{itemize}\setlength\itemsep{3pt}
+  \item ~20 mil genes codificam proteínas
+  \item cada gene tem um nome oficial (HGNC), mas as bases usam nomes antigos
+  \item uma variante pode cair dentro de um gene, ou entre genes
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\footnotesize Os alelos $\varepsilon$2, $\varepsilon$3 e $\varepsilon$4 do APOE são
+\textbf{combinações} de duas variantes:\\[4pt]
+\scriptsize
+\begin{tabular}{@{}l c c@{}}
+\toprule
+& rs429358 & rs7412 \\
+\midrule
+$\varepsilon$2 & T & T \\
+$\varepsilon$3 & T & C \\
+$\varepsilon$4 & \alert{C} & C \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\note{\textbf{0:45.} Gene é um trecho do DNA; a identidade vem da HGNC (HGNC:613). Variante
+é uma posição em que as pessoas diferem; a identidade vem do dbSNP (rsID). O APOE é o fio
+condutor da apresentação: o alelo $\varepsilon$4 aumenta o risco de Alzheimer e é o achado
+mais repetido nos estudos de longevidade. Os alelos são combinações de duas variantes; a
+LongevityMap registra ``E2/E3/E4'', que não tem rsID.}
+\end{frame}
+
+% ======================================================================== caminho molecular
+\begin{frame}{Do gene à função: o caminho molecular}
+\centering
+\begin{tikzpicture}[node distance=1.12cm,mol/.append style={text width=1.58cm}]
+  \node[mol] (g) {\textbf{Gene}\\DNA\\[1pt]{\tiny\ttfamily\textcolor{cinza}{APOE}}};
+  \node[mol,right=of g] (t) {\textbf{Transcrito}\\RNA\\[1pt]{\tiny\ttfamily\textcolor{cinza}{ENST00000252486}}};
+  \node[mol,right=of t] (i) {\textbf{Isoforma}\\proteína\\[1pt]{\tiny\ttfamily\textcolor{cinza}{P02649}}};
+  \node[mol,right=of i] (c) {\textbf{Cadeia}\\madura\\[1pt]{\tiny\ttfamily\textcolor{cinza}{resíduos 19--317}}};
+  \node[mol,right=of c,fill=destaque!8,draw=destaque] (p) {\textbf{Processo}\\biológico\\[1pt]{\tiny\textcolor{cinza}{metab. de triglicerídeos}}};
+  \draw[seta] (g) -- node[rotseta] {transcrição} (t);
+  \draw[seta] (t) -- node[rotseta] {tradução} (i);
+  \draw[seta] (i) -- node[rotseta] {clivagem} (c);
+  \draw[seta] (c) -- node[rotseta] {participa} (p);
+  % onde
+  \node[mol,below=1.0cm of p,fill=white] (cel) {\textbf{Célula}\\hepatócito};
+  \node[mol,left=of cel,fill=white] (tec) {\textbf{Tecido}\\fígado};
+  \node[mol,left=of tec,fill=white] (org) {\textbf{Organismo}\\\emph{H.~sapiens}};
+  \draw[seta,dashed] (p) -- node[font=\tiny,text=destaque,right] {ocorre em} (cel);
+  \draw[seta,dashed] (cel) -- node[rotseta] {parte de} (tec);
+  \draw[seta,dashed] (tec) -- node[rotseta] {parte de} (org);
+\end{tikzpicture}
+\vspace{0.8em}
+
+\footnotesize Um gene pode dar vários transcritos e várias isoformas (\emph{splicing}):
+as bases de função anotam a \alert{proteína}, não o gene.
+\note{\textbf{0:45.} O dogma central em uma linha: o gene é transcrito em RNA, o RNA é
+traduzido em proteína, a proteína pode ser cortada numa cadeia madura, e é ela que participa
+dos processos, dentro de células, que formam tecidos. Importa para a ontologia porque a GO
+e o Reactome anotam a isoforma ou a cadeia, não o gene: para voltar ao gene é preciso
+percorrer esse caminho. A APP, por exemplo, tem 8 isoformas e 15 cadeias.}
+\end{frame}
+
+% ************************************************************************
+\section{O que já existe}
+
+% ======================================================================== ontologias
+\begin{frame}[fragile]{Ontologias de referência}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.44\textwidth}
+\footnotesize Termos com identificador e hierarquia,\\distribuídos em OBO:\\[4pt]
+\begin{lstlisting}[basicstyle=\ttfamily\tiny,frame=single,rulecolor=\color{azul!40},
+  backgroundcolor=\color{azul!4}]
+[Term]
+id: GO:0006281
+name: DNA repair
+namespace: biological_process
+is_a: GO:0006259 ! DNA metabolic process
+is_a: GO:0006974 ! DNA damage response
+\end{lstlisting}
+\end{column}
+\begin{column}{0.52\textwidth}
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Gene Ontology} (GO) & processos biológicos \\
+\textbf{Cell Ontology} (CL) & tipos celulares \\
+\textbf{Sequence Ontology} (SO) & tipos de variante \\
+\textbf{Uberon} & tecidos \\
+\textbf{NCBI Taxonomy} & espécies \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+
+\footnotesize Dizem \alert{o que é} um processo ou uma célula,\\mas não quais genes
+participam dele.
+\end{column}
+\end{columns}
+\note{\textbf{0:45.} Termos com id, nome e pai (is\_a, part\_of), num DAG, no formato OBO.
+GO: 48 mil termos; CL: 3,9 mil; SO: 2,6 mil. Usamos a versão ``basic'', sem relações entre
+ontologias. Nenhuma delas fala de longevidade nem de genes: são o vocabulário, não os
+fatos.}
+\end{frame}
+
+% ======================================================================== bases de longevidade
+\begin{frame}{Bases de conhecimento sobre longevidade}
+\footnotesize
+\textbf{LongevityMap} — associações de estudos (gene candidato e GWAS)\\
+\reg{G454, significant, Danish, "rs429358,rs7412", APOE, 23051975}
+\vspace{0.6em}
+
+\textbf{GenAge-Human} — genes ligados ao envelhecimento, por curadoria\\
+\reg{138, APOE, apolipoprotein E, 348, APOE\_HUMAN, human\_link}
+\vspace{0.6em}
+
+\textbf{GWAS Catalog} — associações genômicas com $p$-valor e traço (EFO)\\
+\reg{GCST006697, rs429358, APOE, 1E-74, parental longevity (EFO\_0007796)}
+\vspace{0.6em}
+
+\textbf{Open Genes · DrugAge · CellAge} — experimentos: gene ou composto
+$\to$ efeito no tempo de vida ou na senescência\\
+\reg{APOE, mouse, C57BL/6J, gene knockout, decreases lifespan, 10.1096/fj.01-0463com}
+\vspace{1em}
+
+\small Tabelas sem um modelo comum: cada uma tem seu identificador e sua ideia de
+``associação''.
+\note{\textbf{1:00.} Mostrar \emph{como} cada base registra o APOE: um CSV de registros
+(significativo ou não, população em texto livre), uma lista curada com o motivo, uma tabela
+de associações com p-valor e traço EFO. As três primeiras são da proposta; Open Genes,
+DrugAge e CellAge vieram depois, com os experimentos em organismos modelo.}
+\end{frame}
+
+% ======================================================================== bases de anotação
+\begin{frame}{Bases de anotação e identidade}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\textbf{GO Annotations (GAF)} — produto do gene $\to$ termo GO\\
+\reg{UniProtKB P02649 APOE involved\_in GO:0006641 PMID:3771793 IMP}
+\vspace{0.7em}
+
+\textbf{Human Protein Atlas} — expressão por célula e tecido\\
+\reg{ENSG00000130203 APOE hepatocytes 10246.2}
+\vspace{0.7em}
+
+\textbf{Reactome} — proteína $\to$ via metabólica\\
+\reg{P02649 R-HSA-8964058 HDL remodeling}
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{HGNC} — nome oficial e identificador de cada gene\\
+\reg{HGNC:613 APOE \dots\ prev\_symbol: AD2}
+\vspace{0.7em}
+
+\textbf{Ensembl · UniProt} — transcritos, isoformas, cadeias
+\vspace{0.7em}
+
+\textbf{HCOP} — ortólogos em 6 organismos modelo\\
+\reg{APOE \textrightarrow\ Apoe (Mus musculus), 12 fontes}
+\end{column}
+\end{columns}
+\vspace{1em}
+
+\centering\small Cada fato tem uma \alert{fonte}, uma \alert{evidência} e às vezes um
+\alert{estudo}: queremos isso no modelo.
+\note{\textbf{0:45.} O GAF conecta os genes à GO: cada linha diz produto, termo, código de
+evidência (IMP) e referência. O HPA dá a expressão. A HGNC resolve os símbolos antigos: é
+o eixo da integração. Ensembl e UniProt dão o caminho gene $\to$ proteína do slide
+anterior; o HCOP liga o gene humano ao do camundongo.}
+\end{frame}
+
+% ======================================================================== artigos
+\begin{frame}{Repositório de artigos: PubMed}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{6pt}
+  \item todo resultado vem de um \textbf{artigo}, identificado pelo PMID
+  \item as bases citam o PMID (LongevityMap, GWAS, GAF, DrugAge, CellAge) ou o DOI
+  (Open Genes)
+  \item API \textbf{E-utilities}: título do artigo e conversão DOI $\to$ PMID
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[node distance=0.35cm]
+  \node[passo,text width=3.6cm,minimum height=0.9cm] (a) {\textbf{PMID 23051975}\\\scriptsize artigo};
+  \node[passo,font=\scriptsize,text width=1.9cm,minimum height=0.8cm,below left=0.9cm and -1.55cm of a] (lm) {LongevityMap};
+  \node[passo,font=\scriptsize,text width=1.9cm,minimum height=0.8cm,below right=0.9cm and -1.55cm of a] (gw) {GWAS Catalog};
+  \draw[seta] (lm) -- node[font=\tiny,left] {cita} (a);
+  \draw[seta] (gw) -- node[font=\tiny,right] {cita} (a);
+\end{tikzpicture}
+\vspace{6pt}
+
+\footnotesize\num{7.912} artigos no grafo\\
+\num{1.441} de 1.645 experimentos do Open Genes\\ganharam PMID pelo DOI
+\end{column}
+\end{columns}
+\vspace{1em}
+
+\centering\footnotesize O PMID é o que permite dizer que duas bases falam \alert{do mesmo
+estudo} (QC5).
+\note{\textbf{0:40.} O PubMed não é uma base de longevidade, é o repositório dos artigos.
+Usamos as E-utilities para o título e para converter os DOIs do Open Genes em PMID. O
+artigo não é o estudo: o artigo descreve o estudo, e essa separação aparece no pacote
+pesquisa.}
+\end{frame}
+
+% ======================================================================== problema
+\begin{frame}{O problema}
+\centering\small
+\emph{``O gene APOE está associado à longevidade''} — dito por três bases, de três jeitos:
+\vspace{1em}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.32\textwidth}\centering
+\textbf{LongevityMap}\\[2pt]\footnotesize registro ``significativo'',\\sem $p$-valor
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\textbf{GenAge}\\[2pt]\footnotesize gene escolhido\\por um curador
+\end{column}
+\begin{column}{0.32\textwidth}\centering
+\textbf{GWAS Catalog}\\[2pt]\footnotesize $p = 10^{-74}$, mas para a\\longevidade \emph{dos pais}
+\end{column}
+\end{columns}
+\vspace{1.5em}
+
+\caixa{Para cruzar as bases é preciso dizer \alert{o que} é cada fato e \alert{quem} o afirma.}
+\note{\textbf{0:40.} As três bases dizem ``associado'', mas são três fatos diferentes: um
+registro binário, uma curadoria e um GWAS com outro traço. Não existe hoje um modelo que
+junte isso com a proveniência.}
+\end{frame}
+
+% ======================================================================== objetivo e QCs
+\begin{frame}{Objetivo e questões de competência}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.36\textwidth}
+\small\textbf{Objetivo}
+\begin{itemize}\footnotesize
+  \item ontologia de referência fundamentada na \textbf{UFO}
+  \item modelo em \textbf{OntoUML} (Tonto), exportado para OWL (\textbf{gUFO})
+  \item instanciada com dados reais e consultada em \textbf{SPARQL}
+\end{itemize}
+\end{column}
+\begin{column}{0.6\textwidth}
+\small\textbf{Questões de competência}\\[4pt]
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{7.0cm}@{}}
+\textbf{QC1} & Quais genes e variantes estão associados à longevidade humana? \\[2pt]
+\textbf{QC2} & Quais genes estão na LongevityMap \emph{e} na GenAge? \\[2pt]
+\textbf{QC3} & A que processos biológicos (GO) esses genes se ligam? \\[2pt]
+\textbf{QC4} & Quais tipos celulares (CL) se ligam a esses processos? \\[2pt]
+\textbf{QC5} & Que resultados as diferentes fontes compartilham? \\
+\end{tabular}
+\end{column}
+\end{columns}
+\note{\textbf{0:40.} As cinco QCs da proposta guiam o resto. As que vieram com as extensões
+ficam para o final, se sobrar tempo.}
+\end{frame}
+
+% ************************************************************************
+\section{A nossa ontologia}
+
+% ======================================================================== pacotes
+\begin{frame}{Visão geral: pacotes}
+\centering\includegraphics[width=\textwidth,height=0.84\textheight,keepaspectratio]{pacotes}
+\note{\textbf{0:45.} Diagrama de pacotes do Tonto: cada pacote é um arquivo e as setas são
+os \texttt{use}. Duas ideias atravessam tudo. (1) Uma associação, uma anotação ou um
+experimento é um relator: tem atributos próprios e pode se repetir para o mesmo gene; e
+todo relator media a base de onde veio, então a proveniência faz parte do modelo. (2) Os
+termos das ontologias viram indivíduos de tipos de alta ordem, para os relatores apontarem
+para eles. Vamos seguir o caminho da introdução: do gene ao processo, depois quem diz o quê.}
+\end{frame}
+
+% ======================================================================== evidencias
+\begin{frame}{Pacote \texttt{evidencias} · classes}
+\centering\includegraphics[height=0.84\textheight]{pkg-evidencias}
+\note{\textbf{1:00.} O coração do modelo. Uma associação da LongevityMap ou do GWAS é um
+relator: tem atributos próprios (significância, traço, p-valor) e pode se repetir para o
+mesmo gene. Todo relator media a base (recordedIn). Estudo é evento, por isso reportedIn é
+dependência histórica, não mediação. Avaliação de curador separada de evidência de estudo,
+como no ECO. Que Gene e Variant são assuntos de evidência é declarado aqui, num genset, e
+não no genoma: assim genoma não depende de evidencias e os pacotes não têm ciclo.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{evidencias} · instâncias}
+\centering\includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{inst-evidencias}
+\vspace{1pt}
+
+\scriptsize
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}r l@{}}
+\texttt{significance} & Significant, Suggestive ($5\times10^{-8} < p \le 10^{-5}$), NotSignificant \\
+\texttt{reason} & Functional, Putative, Mammal, Downstream, Upstream, Model, Cell, HumanLink, Human \\
+\texttt{trait} & parental longevity, life span, healthspan, age at death \\
+\end{tabular}
+\note{\textbf{0:45.} Dois registros de cada base. LongevityMap: o mesmo gene, significativo
+num estudo e não no outro; o segundo avalia o haplótipo E2/E3/E4. GWAS Catalog: a mesma
+variante com dois traços, longevidade dos pais e healthspan, cada um com o seu p-valor.
+GenAge: curadoria com motivos; o FOXO3 tem dois. Embaixo, os valores de cada atributo.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{evidencias} · experimentos}
+\so{Classes}{pkg-evidencias-completo}{0.62}{}
+\note{\textbf{0:20.} Experimentos de tempo de vida (Open Genes, DrugAge), senescência
+(CellAge), mudanças com a idade e síndromes progeroides: todos subtipos de evidência de
+estudo. Como formam uma hierarquia, dá para perguntar ``que tipos de evidência apoiam este
+gene''.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{evidencias} · experimentos (instâncias)}
+\so{Instâncias}{inst-evidencias-ext}{0.6}{Nocaute do gene em camundongos encurta a vida
+(Open Genes).}
+\note{\textbf{0:15.} Um experimento do Open Genes: nocaute do Apoe em camundongos, com efeito
+``diminui'' no tempo de vida.}
+\end{frame}
+
+% ************************************************************************
+\section{Das bases ao grafo: ETL}
+
+% ======================================================================== ferramentas
+\begin{frame}{Ferramentas}
+\centering
+\begin{tikzpicture}[node distance=0.4cm,passo/.append style={text width=2.0cm,minimum height=1.1cm}]
+  \node[passo] (m) {\textbf{Modelo}\\Tonto};
+  \node[passo,right=of m] (o) {\textbf{OWL}\\gUFO, Turtle};
+  \node[passo,right=of o] (e) {\textbf{ETL}\\Python};
+  \node[passo,right=of e] (g) {\textbf{Grafo}\\Turtle};
+  \node[passo,right=of g] (q) {\textbf{Consultas}\\SPARQL};
+  \draw[seta] (m) -- (o); \draw[seta] (o) -- (e); \draw[seta] (e) -- (g); \draw[seta] (g) -- (q);
+\end{tikzpicture}
+\vspace{1em}
+
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+\textbf{Tonto} + Node.js & valida o modelo e exporta para gUFO, pelo servidor da própria
+extensão (\texttt{exportar\_gufo.mjs}) \\
+\textbf{pyoxigraph} & termos RDF, gravação em Turtle e o banco SPARQL em memória \\
+\textbf{requests} & APIs REST: Ensembl VEP e BioMart, PubMed, Open Genes, UniProt
+(respostas em cache) \\
+biblioteca padrão & \texttt{csv}, \texttt{gzip}; um leitor de OBO próprio para GO, CL, SO e
+Uberon \\
+\textbf{HermiT} & consistência do modelo e de recortes do grafo \\
+\bottomrule
+\end{tabular}
+\note{\textbf{0:45.} Poucas dependências: o Python só usa pyoxigraph e requests; o resto é
+biblioteca padrão. O OBO é texto simples e um leitor de 40 linhas basta. O export usa o
+servidor da extensão Tonto, então dá o mesmo resultado que o comando do VS Code. As
+respostas das APIs ficam em cache: a 1ª rodada leva cerca de 1 h, as seguintes poucos
+minutos, e há um modo \texttt{--offline}.}
+\end{frame}
+
+% ======================================================================== pipeline
+\begin{frame}{A lógica do pipeline}
+\centering
+\begin{tikzpicture}[node distance=0.5cm,etapa/.append style={anchor=center,text width=2.75cm,minimum height=4.1cm}]
+  \node[etapa] (a) {\textbf{1. Bases de \mbox{longevidade}}\\[2pt]LongevityMap e GenAge
+    $\Rightarrow$ \num{999} genes\\[4pt]
+    \textcolor{destaque}{os genes que guiam as etapas seguintes}};
+  \node[etapa,right=of a] (b) {\textbf{2. Buscar dados dos genes}\\[2pt]
+    GWAS, VEP, GAF, Reactome, HCOP, Open Genes, \mbox{DrugAge}, \mbox{CellAge}, HPA\\[4pt]
+    \textcolor{destaque}{só os citados na etapa 1}};
+  \node[etapa,right=of b] (c) {\textbf{3. Buscar \mbox{transcritos} e \mbox{proteínas}}\\[2pt]
+    Ensembl, UniProt\\[4pt]
+    \textcolor{destaque}{só os citados na etapa 2}};
+  \node[etapa,right=of c] (d) {\textbf{4. Buscar genes, artigos, células, tecidos e táxons}\\[2pt]
+    HGNC, PubMed, Cell Ontology, Uberon, NCBI Taxonomy\\[4pt]
+    \textcolor{destaque}{só os citados nas etapas 1 a 3, uma vez cada}};
+  \draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
+\end{tikzpicture}\par
+\vspace{1.2em}
+\caixa{Cada etapa só incorpora o que se liga ao que já está no grafo.\\
+É isso que permite rodar o pipeline inteiro num notebook.}
+\note{\textbf{0:45.} A ordem importa. Primeiro as fontes que definem o recorte de genes;
+depois as que dependem dele; os produtos gênicos só depois de ler todos os do GAF e do
+Reactome; e as entidades compartilhadas (gene, estudo) no fim, quando todos os que as citam
+já passaram. Como cada etapa só traz o que se liga ao que já entrou, as bases grandes não
+entram inteiras (do HPA, por exemplo, ficam 145 mil de 4,1 milhões de linhas), e o pipeline
+roda num notebook. Linhas sem identificador na fonte (DrugAge, CellAge) recebem um hash do
+conteúdo, para uma linha nova numa versão futura não renomear as outras.}
+\end{frame}
+
+% ======================================================================== filtros: longevidade
+\begin{frame}{Das bases ao grafo: bases de longevidade}
+\centering
+\filtros
+{\base{LongevityMap}{548 associações}{%
+  alelos ligados ao gene errado (6)\\
+  sem significância \fora{2}\\
+  gene sem HGNC \fora{63}}}
+{\base{GenAge}{307 avaliações}{%
+  tudo entra (4 símbolos antigos)}}
+{\base{GWAS Catalog}{708 associações}{%
+  só traços de longevidade\\
+  ``aging'' (relógios epigenéticos) \fora{391}\\
+  rsID fundido $\to$ rsID atual (4)}}
+{\textbf{identidade comum}\\[2pt]HGNC $\to$ gene\\rsID $\to$ variante\\PMID $\to$ artigo}
+{\base{Open Genes}{1.645 experimentos}{%
+  só efeito no tempo de vida \fora{157}\\
+  sem método de intervenção \fora{82}\\
+  sem PMID nem DOI \fora{14}}}
+{\base{DrugAge}{3.388 experimentos}{%
+  sem variação do tempo de vida \fora{35}}}
+{\base{CellAge}{949 evidências}{%
+  tudo entra; 695 genes fora do recorte ficam sem anotações}}
+\note{\textbf{1:00.} Cada base passa pelos seus filtros e, antes de entrar, pela identidade
+comum: é ela que faz duas bases falarem do mesmo gene, da mesma variante ou do mesmo artigo.
+Na HGNC, a ordem é: identificador Entrez ou Ensembl (2.431 nomes), símbolo atual (789),
+símbolo anterior (25) e apelido (3), esses dois só se forem únicos; 62 ficam fora. A
+GenAge sozinha tem 4 símbolos antigos: sem isso a QC2 perderia genes. O GWAS de 2026 mapeia
+391 associações só para ``aging'': são relógios epigenéticos, que medem envelhecimento, não
+longevidade. No Open Genes, sobrevivência a estresse não é tempo de vida.}
+\end{frame}
+
+% ======================================================================== filtros: anotação
+\begin{frame}{Das bases ao grafo: bases de anotação}
+\centering
+\filtros
+{\base{GAF (GO)}{23.242 anotações}{%
+  linhas do recorte: 23.631 de 204.919\\
+  fora NOT, \emph{upstream}, ND e complexos}}
+{\base{Reactome}{6.990 participações}{%
+  só genes do recorte\\
+  produto sem transcrito \fora{120}}}
+{\base{Ensembl · UniProt}{31 mil produtos}{%
+  só produtos citados nas anotações\\
+  cadeia igual à isoforma \fora{541}}}
+{\textbf{identidade comum}\\[2pt]HGNC $\to$ gene\\Ensembl $\to$ transcrito\\UniProt $\to$ proteína\\ontologias $\to$ termo}
+{\base{HPA}{145 mil medidas}{%
+  só genes do recorte, de 4,1 mi linhas\\
+  expressão $\ge 1$ nCPM / nTPM}}
+{\base{HCOP}{6.257 ortólogos}{%
+  ortólogo de 1 fonte só \fora{6.927}\\
+  exigir 3 perderia FOXO3 $\to$ \emph{daf-16}}}
+{\base{PubMed}{7.912 artigos}{%
+  título de cada PMID citado\\
+  DOI $\to$ PMID: 1.441 de 1.645}}
+\note{\textbf{1:00.} As bases de anotação são enormes e quase não são filtradas por
+qualidade: o principal filtro é o recorte. Do GAF saem as linhas de processo dos 999 genes,
+sem negações, sem anotações \emph{upstream}, sem ``sem dados'' (ND) e sem as do ComplexPortal.
+Do Ensembl e da UniProt só entram os produtos que alguma anotação cita. O limiar usual do
+HCOP (3 fontes) jogaria fora o par FOXO3--daf-16, o gene de longevidade mais conhecido do
+C.\ elegans. Aqui a identidade inclui os termos: tipos celulares e tecidos do HPA vão para
+CL e Uberon por tabela.}
+\end{frame}
+
+% ======================================================================== resultados
+\begin{frame}{Resultado}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.4\textwidth}
+\centering
+{\huge\num{1,83 mi}}\\[2pt]\small triplas
+\end{column}
+\begin{column}{0.56\textwidth}
+\small
+\begin{tabular}{@{}l r@{}}
+\toprule
+Genes do recorte (LongevityMap $\cup$ GenAge) & 999 \\
+Variantes & 3.602 \\
+Estudos & 2.469 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{1.5em}
+
+\centering\small Validação: Tonto sem erros · HermiT sem inconsistência ·
+cardinalidades conferidas em \alert{mundo fechado}
+\note{\textbf{0:45.} O grafo completo tem 82 MB de Turtle. A validação em mundo fechado
+existe porque o raciocinador, em mundo aberto, não acha uma mediação que falta: o script lê
+as restrições do OWL e conta os valores de cada indivíduo. Ela pegou um erro de modelagem:
+experimentos com dois genes violavam um máximo de 1 em targetsGene.}
+\end{frame}
+
+% ************************************************************************
+\section{Respondendo às questões}
+
+% ======================================================================== implementação das consultas
+\begin{frame}{Como as consultas foram implementadas}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\footnotesize
+\begin{itemize}\setlength\itemsep{6pt}
+  \item grafo carregado em memória por \textbf{Oxigraph}
+  \item uma consulta \textbf{SPARQL} por QC
+  \item resultados salvos em \textbf{TSV}
+  \item nos slides: sem os \texttt{PREFIX} e sem as colunas de rótulo; o texto completo
+  está em \texttt{consultas/qc\textit{N}.rq}
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\footnotesize\textbf{O que o modelo permite usar}\\[3pt]
+\scriptsize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\texttt{recordedIn} & a fonte de cada fato \\
+\texttt{subClassOf*} & a hierarquia das evidências \\
+\texttt{subprocessOf*} & a hierarquia da GO \\
+caminho com \texttt{?} & proteína $\to$ isoforma $\to$ transcrito $\to$ gene \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\note{\textbf{0:40.} As consultas são texto puro, versionadas, e o script as roda contra o
+grafo inteiro (cerca de 25 s cada) ou contra a amostra. Os quatro recursos da tabela são o
+que o modelo oferece: a proveniência, as hierarquias e o caminho molecular.}
+\end{frame}
+
+% ======================================================================== QC1
+\begin{frame}[fragile]{QC1 · genes e variantes associados}
+\qc{QC1}{Quais genes e variantes estão associados à longevidade humana?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.6\textwidth}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\scriptsize]
+SELECT ?t (COUNT(DISTINCT ?el) AS ?n) WHERE {
+  ?a a/rdfs:subClassOf* lh:LongevityAssociation ;
+     lh:LongevityAssociation.significance
+         lh:Significance.Significant ;
+     lh:LongevityAssociation.evaluatesElement ?x .
+  { ?x a lh:HumanGene .                  # gene
+    BIND(?x AS ?el) BIND("gene" AS ?t) }
+  UNION { ?x a lh:Variant .              # variante
+    BIND(?x AS ?el) BIND("variante" AS ?t) }
+  UNION { ?x lh:Variant.locatedIn ?el .  # gene
+    BIND("gene" AS ?t) }
+}
+GROUP BY ?t
+\end{lstlisting}
+\end{column}
+\begin{column}{0.36\textwidth}
+\small Associações \textbf{significativas}\\[6pt]
+\num{453} genes\\[2pt]
+\num{706} variantes\\[8pt]
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item o GWAS avalia só a variante: o gene vem por \texttt{locatedIn}
+  \item APOE: 45 associações pela variante, 24 direto
+  \item só 6 variantes significativas nas duas fontes
+\end{itemize}
+\end{column}
+\end{columns}
+\note{\textbf{0:45.} A subclasse cobre gene candidato e GWAS de uma vez. O UNION separa os
+dois caminhos até o gene. A consulta completa também lista as fontes e o menor p-valor; como
+a LongevityMap não tem p-valor, o MIN precisa de COALESCE: um valor ausente dentro do agregado anula o
+agregado inteiro.}
+\end{frame}
+
+% ======================================================================== QC2
+\begin{frame}[fragile]{QC2 · na LongevityMap \emph{e} na GenAge}
+\qc{QC2}{Quais genes estão na LongevityMap \emph{e} na GenAge?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.64\textwidth}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\scriptsize]
+SELECT DISTINCT ?symbol WHERE {
+  ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+     lh:LongevityAssociation.evaluatesElement ?g .
+  ?g lh:Gene.symbol ?symbol .
+  FILTER EXISTS {
+    ?e lh:CuratorAssessment.aboutGene ?g ;
+       lh:AgeingEvidence.recordedIn res:GenAge }
+}
+\end{lstlisting}
+\end{column}
+\begin{column}{0.32\textwidth}
+\num{125} genes\\[6pt]
+\footnotesize
+\begin{itemize}\setlength\itemsep{2pt}
+  \item 108 sem os ``putativos'' da GenAge
+  \item a fonte \alert{entra na consulta}: \texttt{recordedIn}
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{1em}
+
+\centering\footnotesize Esses 125 genes são o ponto de partida das QC3, QC4 e das questões
+extras.
+\note{\textbf{0:40.} Sem a proveniência no modelo, a QC2 não teria como ser escrita: ``estar
+na GenAge'' é ``ter uma avaliação de curador registrada na GenAge''.}
+\end{frame}
+
+% ======================================================================== QC3
+\begin{frame}[fragile]{QC3 · processos biológicos}
+\qc{QC3}{A que processos biológicos (GO) esses genes se ligam?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.58\textwidth}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
+SELECT ?p (COUNT(DISTINCT ?g) AS ?genes) WHERE {
+  { SELECT DISTINCT ?g WHERE {      # genes da QC2
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?e lh:AgeingEvidence.recordedIn res:GenAge ;
+         lh:CuratorAssessment.aboutGene ?g . } }
+  ?an lh:FunctionalAnnotation.annotatesProduct
+        /(lh:ProteinChain.cleavedFrom?)
+        /(lh:ProteinIsoform.translatedFrom?)
+        /lh:Transcript.transcribedFrom ?g ;
+      lh:FunctionalAnnotation.inProcess ?p0 ;
+      lh:FunctionalAnnotation.evidenceCode ?ev .
+  FILTER(?ev IN ("EXP","IDA","IPI","IMP","IGI","IEP",
+                 "HTP","HDA","HMP","HGI","HEP","IBA"))
+  ?p0 lh:BiologicalProcess.subprocessOf* ?p .
+}
+GROUP BY ?p ORDER BY DESC(?genes)
+\end{lstlisting}
+\end{column}
+\begin{column}{0.38\textwidth}
+\num{124} dos 125 genes\\
+\footnotesize 2.243 pares gene--processo (anotação direta)\\[6pt]
+\textbf{Subindo a hierarquia:}\\[2pt]
+\scriptsize
+\begin{tabular}{@{}l r@{}}
+regulação da apoptose & 46 \\
+reparo de DNA & 33 \\
+resposta à insulina & 20 \\
+\end{tabular}\\[6pt]
+\footnotesize \emph{DNA repair}: 62 genes direto,\\\alert{95} com os subprocessos
+\end{column}
+\end{columns}
+\note{\textbf{0:50.} A anotação aponta para a cadeia, a isoforma ou o transcrito; os
+``?'' tornam cada passo opcional, e a consulta chega ao gene em qualquer caso. Evidência
+experimental mais IBA. A hierarquia da GO é o que mostra os temas comuns; sem ela, ``DNA
+repair'' perde um terço dos genes (62 contra 95, no recorte todo).}
+\end{frame}
+
+% ======================================================================== QC4
+\begin{frame}[fragile]{QC4 · tipos celulares: dois caminhos}
+\qc{QC4}{Quais tipos celulares (CL) se ligam a esses processos?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.56\textwidth}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
+SELECT ?c (COUNT(DISTINCT ?g) AS ?genes) WHERE {
+  { SELECT DISTINCT ?g WHERE {      # genes da QC2
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?e lh:AgeingEvidence.recordedIn res:GenAge ;
+         lh:CuratorAssessment.aboutGene ?g . } }
+  ?an lh:FunctionalAnnotation.annotatesProduct
+        /(lh:ProteinChain.cleavedFrom?)
+        /(lh:ProteinIsoform.translatedFrom?)
+        /lh:Transcript.transcribedFrom ?g ;
+      lh:FunctionalAnnotation.inProcess ?p .
+  # + o trecho (a) ou (b) ao lado
+}
+GROUP BY ?c ORDER BY DESC(?genes)
+\end{lstlisting}
+\end{column}
+\begin{column}{0.41\textwidth}
+\small\textbf{(a) curado: GO + CL}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
+?an lh:FunctionalAnnotation.occursIn ?c .
+\end{lstlisting}
+\footnotesize \num{44} genes, \num{72} tipos celulares; o mais frequente, endotélio da veia
+umbilical (11), é um sistema experimental\\[6pt]
+\small\textbf{(b) expressão: HPA}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
+?p lh:BiologicalProcess.subprocessOf*
+     proc:GO_0006281 .       # DNA repair
+?x lh:GeneExpression.expressesGene ?g ;
+   lh:GeneExpression.inCell ?c ;
+   lh:GeneExpression.nCPM ?ncpm .
+FILTER(?ncpm >= 100)
+\end{lstlisting}
+\footnotesize mais expressos em progenitores (granulócito-monócito 14, eritroide 13)
+\end{column}
+\end{columns}
+\vspace{0.6em}
+
+\caixa{(a) diz \alert{onde o processo foi observado}; (b) diz \alert{onde o gene é expresso}.}
+\note{\textbf{0:45.} O caminho curado é parcial: só 4\% das anotações têm célula. O da
+expressão alcança todos os tipos, mas responde outra pergunta. Para reparo de DNA, os
+tipos com mais genes acima de 100 nCPM são todos de células que proliferam, o que faz
+sentido biológico.}
+\end{frame}
+
+% ======================================================================== QC5
+\begin{frame}[fragile]{QC5 · o que as fontes compartilham}
+\qc{QC5}{Que resultados as diferentes fontes compartilham?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
+SELECT ?fA ?fB ?tipo (COUNT(DISTINCT ?x) AS ?n)
+WHERE {
+  ?r1 lh:AgeingEvidence.recordedIn ?fA ;
+      lh:LongevityAssociation.evaluatesElement
+        /(lh:Variant.locatedIn?)
+      | lh:CuratorAssessment.aboutGene ?x .
+  ?r2 lh:AgeingEvidence.recordedIn ?fB ;
+      lh:LongevityAssociation.evaluatesElement
+        /(lh:Variant.locatedIn?)
+      | lh:CuratorAssessment.aboutGene ?x .
+  ?x a ?tipo .
+  VALUES ?tipo { lh:HumanGene lh:Variant }
+  FILTER(STR(?fA) < STR(?fB))
+}
+GROUP BY ?fA ?fB ?tipo
+\end{lstlisting}
+\end{column}
+\begin{column}{0.51\textwidth}
+\scriptsize
+\begin{tabular}{@{}l r@{}}
+\toprule
+Fontes & Em comum \\
+\midrule
+LongevityMap e GWAS & 29 variantes, 52 genes, 7 artigos \\
+LongevityMap e GenAge & 125 genes \\
+GWAS e GenAge & 5 genes \\
+DrugAge e Open Genes & 13 artigos \\
+\bottomrule
+\end{tabular}\\[6pt]
+artigos: o mesmo padrão, por \texttt{Dataset.reports} e
+\texttt{Publication.describes}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+
+\footnotesize Das 29 variantes comuns, a LongevityMap marca 20 como significativas, mas só
+\alert{6} atingem $p \le 5\times10^{-8}$ no GWAS Catalog.
+\note{\textbf{0:45.} Como todo fato media a sua base, ``o que duas bases compartilham'' vira
+uma consulta comum, o mesmo padrão duas vezes. O resultado mais interessante: a
+LongevityMap chama de significativo o que o GWAS Catalog lista como sugestivo. O grafo em
+torno do APOE está no backup.}
+\end{frame}
+
+% ======================================================================== conclusão
+\begin{frame}{Conclusão}
+\begin{itemize}\setlength\itemsep{8pt}
+  \item ontologia de referência na UFO em que \alert{cada fato carrega a sua fonte}
+  \item 9 pacotes, do gene à proteína, ao processo e à evidência
+  \item grafo de 1,8 milhão de triplas, construído a partir de 16 bases e 4 serviços, com as
+  correções registradas
+  \item as 5 QCs da proposta respondidas em SPARQL
+\end{itemize}
+\vspace{2em}
+\centering{\Large\textbf{Obrigado!}}\\[4pt]
+\footnotesize\texttt{github.com/RemeLards/ontologia-longevidade}
+\note{\textbf{0:30.} Fechar com a ideia central: tratar cada fato como relator tornou a
+proveniência parte do modelo, e é ela que responde a QC2 e a QC5. Se sobrar tempo, seguir
+para as questões extras.}
+\end{frame}
+
+\end{document}
