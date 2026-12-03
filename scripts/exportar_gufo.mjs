@@ -12,7 +12,7 @@
 // Não precisa abrir o VS Code: basta a extensão estar instalada.
 //
 // Uso:  node scripts/exportar_gufo.mjs [arquivo.tonto]
-//       padrão: ontologia-tonto/src/ontologia-nova.tonto
+//       padrão: ontologia-tonto/src/longevidade-humana.tonto
 // Saída: ontologia-tonto/generated/<nome da ontologia>.ttl
 import { spawn } from "node:child_process";
 import { readdirSync, existsSync } from "node:fs";
@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = resolve(aqui, "..");
 const workspace = join(raiz, "ontologia-tonto");
-const modelo = relative(workspace, resolve(process.argv[2] ?? join(workspace, "src/ontologia-nova.tonto")));
+const modelo = relative(workspace, resolve(process.argv[2] ?? join(workspace, "src/longevidade-humana.tonto")));
 
 // Acha a versão mais nova da extensão Tonto
 const pastas = [join(homedir(), ".vscode/extensions"), join(homedir(), ".vscode-server/extensions")];

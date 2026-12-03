@@ -7,11 +7,11 @@
 - `referencias.bib`: referências conferidas no PubMed e no Crossref.
 - `figuras/*.pdf` (e `.svg`): as quatro figuras do modelo, desenhadas pelo Tonto
   Visualizer a partir do `.tonto`, uma por vista em `ontologia-tonto/src/views/`:
-  - `modelo` (Figura 1, núcleo): `ontologia-nova.tontoview`;
-  - `modelo-evidencias` (Figura 2: tipos de evidência e hallmarks): `ontologia-nova.evidencias.tontoview`;
+  - `modelo` (Figura 1, núcleo): `longevidade-humana.tontoview`;
+  - `modelo-evidencias` (Figura 2: tipos de evidência e hallmarks): `longevidade-humana.evidencias.tontoview`;
   - `modelo-molecular` (Figura 3: gene → transcrito → isoforma → cadeia, com os
-    eventos): `ontologia-nova.molecular.tontoview`;
-  - `modelo-organismos` (Figura 4: ortólogos, doenças e tecidos): `ontologia-nova.organismos.tontoview`.
+    eventos): `longevidade-humana.molecular.tontoview`;
+  - `modelo-organismos` (Figura 4: ortólogos, doenças e tecidos): `longevidade-humana.organismos.tontoview`.
 
   Cada vista esconde parte das classes (`content.hidden`); as Figuras 2 a 4 escondem
   `Dataset`, que a Figura 1 já mostra (a 2 esconde também `Population`). Para mudar uma figura, arrume o diagrama no VS

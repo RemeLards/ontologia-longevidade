@@ -30,7 +30,7 @@ const Module = require("module");
 const { execFileSync } = require("child_process");
 
 const raiz = path.resolve(__dirname, "..");
-const modelo = path.join(raiz, "ontologia-tonto/src/ontologia-nova.tonto");   // cabeçalho + lista de pacotes
+const modelo = path.join(raiz, "ontologia-tonto/src/longevidade-humana.tonto");   // cabeçalho + lista de pacotes
 const pacotes = path.join(raiz, "ontologia-tonto/src/pacotes");
 const vistas = path.join(raiz, "ontologia-tonto/src/views");
 const saida = path.join(raiz, "paper/figuras");
@@ -40,10 +40,10 @@ const pedidas = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 
 // figura (arquivo em paper/figuras) -> vista. As classes escondidas ficam na vista.
 const FIGURAS = {
-  "modelo": "ontologia-nova.tontoview",                    // núcleo: genes, fatos, proveniência
-  "modelo-evidencias": "ontologia-nova.evidencias.tontoview",              // tipos de evidência de envelhecimento e hallmarks
-  "modelo-molecular": "ontologia-nova.molecular.tontoview",                // gene -> transcrito -> isoforma -> cadeia (eventos)
-  "modelo-organismos": "ontologia-nova.organismos.tontoview",              // ortólogos, doenças e tecidos
+  "modelo": "longevidade-humana.tontoview",                    // núcleo: genes, fatos, proveniência
+  "modelo-evidencias": "longevidade-humana.evidencias.tontoview",              // tipos de evidência de envelhecimento e hallmarks
+  "modelo-molecular": "longevidade-humana.molecular.tontoview",                // gene -> transcrito -> isoforma -> cadeia (eventos)
+  "modelo-organismos": "longevidade-humana.organismos.tontoview",              // ortólogos, doenças e tecidos
 };
 
 function acharExtensao() {

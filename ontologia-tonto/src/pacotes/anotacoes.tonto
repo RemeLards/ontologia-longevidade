@@ -17,7 +17,7 @@ use pesquisa
 // diz a isoforma ou a cadeia (ex.: P05067-PRO_0000000092, β-amiloide 42); sem ela, a
 // anotação vai para a isoforma canônica do UniProt; RNAcentral vai para o transcrito
 // canônico. O caminho até o gene passa pela cadeia molecular (P2G, cabeçalho de
-// ontologia-nova.tonto).
+// longevidade-humana.tonto).
 /// @label:pt-br AnotacaoFuncional
 /// @label:en FunctionalAnnotation
 relator FunctionalAnnotation {

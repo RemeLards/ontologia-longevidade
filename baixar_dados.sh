@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baixa as fontes da Ontologia de Longevidade (ontologia-tonto/src/ontologia-nova.tonto).
+# Baixa as fontes da Ontologia de Longevidade (ontologia-tonto/src/longevidade-humana.tonto).
 #   ./dados/                 bases com instâncias (HAGR, GO annotations, HGNC, HPA, GWAS)
 #   ./ontologias-geneticas/  ontologias reutilizadas (GO, CL, SO; ECO e HANCESTRO opcionais)
 #

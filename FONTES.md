@@ -8,7 +8,7 @@ baixados e 1,3 GB descompactados), com estas opções:
 - `-f`: baixa de novo.
 
 As versões baixadas ficam registradas em `VERSOES.txt`. O modelo é
-`ontologia-tonto/src/ontologia-nova.tonto`.
+`ontologia-tonto/src/longevidade-humana.tonto`.
 
 ## Usadas pelo modelo (download padrão)
 

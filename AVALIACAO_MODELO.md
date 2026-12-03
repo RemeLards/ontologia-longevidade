@@ -1,6 +1,6 @@
 # Avaliação do modelo
 
-Modelo avaliado: `ontologia-tonto/src/ontologia-nova.tonto` (ontologia
+Modelo avaliado: `ontologia-tonto/src/longevidade-humana.tonto` (ontologia
 `longevidadehumana`), em 2026-11-26. Desde 2026-12-02 esse arquivo só tem o cabeçalho e a
 lista de pacotes; as declarações estão em `ontologia-tonto/src/pacotes/` (um arquivo por assunto).
 
