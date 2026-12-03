@@ -1,0 +1,12 @@
+digraph molecular {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "APP" [label=<<b>APP</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "ENST00000346798" [label=<<b>ENST00000346798</b> : Transcript>, fillcolor="#ffc0c5"];
+  "P05067-1" [label=<<b>P05067-1</b> : ProteinIsoform>, fillcolor="#ffc0c5"];
+  "P05067-PRO_0000000092" [label=<<b>P05067-PRO_0000000092</b> : ProteinChain<br/><font point-size="12">name = Amyloid-beta protein 42</font>>, fillcolor="#ffc0c5"];
+  "APP" -> "ENST00000346798" [label=" transcribedFrom", style=dashed, dir=back];
+  "ENST00000346798" -> "P05067-1" [label=" translatedFrom", style=dashed, dir=back];
+  "P05067-1" -> "P05067-PRO_0000000092" [label=" cleavedFrom", style=dashed, dir=back];
+}

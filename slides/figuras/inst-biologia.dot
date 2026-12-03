@@ -1,0 +1,16 @@
+digraph biologia {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "GO_0006641" [label=<<b>GO_0006641</b> : BiologicalProcess<br/><font point-size="12">triglyceride metabolic process</font>>, fillcolor="#ffc0c5"];
+  "GO_0006639" [label=<<b>GO_0006639</b> : BiologicalProcess<br/><font point-size="12">acylglycerol metabolic process</font>>, fillcolor="#ffc0c5"];
+  "CL_0000182" [label=<<b>CL_0000182</b> : CellType<br/><font point-size="12">hepatocyte</font>>, fillcolor="#ffc0c5"];
+  "UBERON_0002107" [label=<<b>UBERON_0002107</b> : Tissue<br/><font point-size="12">liver</font>>, fillcolor="#ffc0c5"];
+  "R-HSA-8964058" [label=<<b>R-HSA-8964058</b> : Pathway<br/><font point-size="12">HDL remodeling</font>>, fillcolor="#ffc0c5"];
+  "R-HSA-8963899" [label=<<b>R-HSA-8963899</b> : Pathway<br/><font point-size="12">Plasma lipoprotein remodeling</font>>, fillcolor="#ffc0c5"];
+  { rank=same; "GO_0006639"; "R-HSA-8963899"; }
+  { rank=same; "GO_0006641"; "R-HSA-8964058"; }
+  { rank=same; "CL_0000182"; "UBERON_0002107"; }
+  "GO_0006639" -> "GO_0006641" [label=" subprocessOf", style=dotted, dir=back];
+  "R-HSA-8963899" -> "R-HSA-8964058" [label=" subpathwayOf", style=dotted, dir=back];
+}

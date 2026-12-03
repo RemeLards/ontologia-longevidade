@@ -1,40 +1,40 @@
 {
   "nodes": {
     "package:hallmarks": {
-      "x": 0,
-      "y": 0
-    },
-    "package:evidencias": {
-      "x": 330,
-      "y": 0
-    },
-    "package:organismos": {
-      "x": 660,
-      "y": 0
-    },
-    "package:doencas": {
-      "x": 0,
-      "y": 170
-    },
-    "package:genoma": {
-      "x": 330,
-      "y": 170
-    },
-    "package:pesquisa": {
-      "x": 660,
-      "y": 170
-    },
-    "package:molecular": {
-      "x": 0,
-      "y": 340
+      "x": 324,
+      "y": 218
     },
     "package:anotacoes": {
-      "x": 330,
-      "y": 340
+      "x": 324,
+      "y": 68
+    },
+    "package:evidencias": {
+      "x": 324,
+      "y": 368
+    },
+    "package:doencas": {
+      "x": 1046,
+      "y": 368
+    },
+    "package:molecular": {
+      "x": 804,
+      "y": 218
+    },
+    "package:organismos": {
+      "x": 324,
+      "y": 518
+    },
+    "package:pesquisa": {
+      "x": 85,
+      "y": 518
+    },
+    "package:genoma": {
+      "x": 1047,
+      "y": 518
     },
     "package:biologia": {
-      "x": 660,
-      "y": 340
+      "x": 566,
+      "y": 368
     }
   },
   "edges": {}

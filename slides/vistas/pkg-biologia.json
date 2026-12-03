@@ -1,0 +1,33 @@
+{
+  "nodes": {
+    "biologia::CellType": {
+      "x": 12,
+      "y": 134
+    },
+    "biologia::BiologicalProcess": {
+      "x": 9,
+      "y": 386
+    },
+    "biologia::Tissue": {
+      "x": 147,
+      "y": 134
+    },
+    "biologia::Pathway": {
+      "x": 256,
+      "y": 386
+    },
+    "biologia::ProcessOccurrence": {
+      "x": 131,
+      "y": 244
+    },
+    "biologia::Cell": {
+      "x": 12,
+      "y": 12
+    },
+    "biologia::AnatomicalStructure": {
+      "x": 141,
+      "y": 12
+    }
+  },
+  "edges": {}
+}

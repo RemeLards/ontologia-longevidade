@@ -1,20 +1,20 @@
 {
   "nodes": {
-    "evidencias::EvidenceSubject": {
-      "x": 110,
-      "y": 10
+    "genoma::Gene": {
+      "x": 46,
+      "y": 176
     },
     "genoma::GenomicElement": {
-      "x": 110,
-      "y": 140
+      "x": 180,
+      "y": 19
     },
-    "genoma::Gene": {
-      "x": 10,
-      "y": 290
+    "genoma::HumanGene": {
+      "x": 38,
+      "y": 336
     },
     "genoma::Variant": {
-      "x": 230,
-      "y": 290
+      "x": 330,
+      "y": 160
     }
   },
   "edges": {}

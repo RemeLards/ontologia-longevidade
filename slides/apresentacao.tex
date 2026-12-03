@@ -43,6 +43,26 @@
 % ---------------------------------------------------------------- comandos
 \newcommand{\num}[1]{\textbf{\textcolor{azul}{#1}}}
 \newcommand{\reg}[1]{{\ttfamily\scriptsize #1}}   % registro de uma base
+\newcommand{\rotulo}[1]{{\tiny\bfseries\textcolor{cinza}{\MakeUppercase{#1}}}}
+% classes à esquerda, instâncias à direita: {fig classes}{largura}{fig instâncias}{largura}{frase}
+\newcommand{\lado}[5]{%
+  \begin{columns}[c,onlytextwidth]
+  \begin{column}{#2\textwidth}\centering\rotulo{Classes}\\[3pt]
+    \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{#1}\end{column}
+  \begin{column}{#4\textwidth}\centering\rotulo{Instâncias}\\[3pt]
+    \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{#3}\end{column}
+  \end{columns}\vspace{8pt}\centering\footnotesize #5}
+% classes em cima, instâncias embaixo: {fig classes}{altura}{fig instâncias}{altura}{frase}
+\newcommand{\empilhado}[5]{%
+  \centering\rotulo{Classes}\\[2pt]
+  \includegraphics[width=\textwidth,height=#2\textheight,keepaspectratio]{#1}\\[4pt]
+  \rotulo{Instâncias}\\[2pt]
+  \includegraphics[width=\textwidth,height=#4\textheight,keepaspectratio]{#3}\\[3pt]
+  \footnotesize #5}
+% uma figura no slide: {rótulo}{fig}{altura}{frase}
+\newcommand{\so}[4]{\centering\rotulo{#1}\\[3pt]
+  \includegraphics[width=\textwidth,height=#3\textheight,keepaspectratio]{#2}\\[8pt]
+  \footnotesize #4\par}
 \newcommand{\caixa}[1]{\begin{beamercolorbox}[sep=5pt,center]{block body alerted}\small #1\end{beamercolorbox}}
 
 \tikzset{
@@ -211,98 +231,74 @@ símbolos antigos: é o eixo da integração.}
 \centering\includegraphics[height=0.74\textheight]{pacotes}
 \vspace{0.5em}
 
-\footnotesize Para as 5 QCs, nesta ordem: \textbf{evidencias} $\to$ \textbf{genoma} $\to$
+\footnotesize Para as 5 QCs, nesta ordem: \textbf{evidencias} (com \textbf{genoma}) $\to$
 \textbf{pesquisa} $\to$ \textbf{biologia} e \textbf{anotacoes}\\
 \textcolor{cinza}{Extensões, no final: molecular, organismos, hallmarks, doencas}
-\note{\textbf{0:45.} Diagrama de pacotes gerado pelo Tonto: cada pacote é um arquivo e as
+\note{\textbf{0:30.} Diagrama de pacotes gerado pelo Tonto: cada pacote é um arquivo e as
 setas são os \texttt{use}. Vamos olhar os pacotes nesta ordem.}
 \end{frame}
 
 % ======================================================================== evidencias
-\begin{frame}{Pacote \texttt{evidencias}}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{0.66\textwidth}
-\centering\includegraphics[width=\textwidth]{pkg-evidencias}
-\end{column}
-\begin{column}{0.32\textwidth}
-\footnotesize
-\begin{itemize}\setlength\itemsep{6pt}
-  \item cada fato é um \textbf{relator}
-  \item que media a \alert{base} que o afirma (\texttt{recordedIn})
-  \item estudo $\times$ curador
-\end{itemize}
-\end{column}
-\end{columns}
-\note{\textbf{1:15.} O coração do modelo. Uma associação da LongevityMap ou do GWAS é um
+\begin{frame}{Pacote \texttt{evidencias} · classes}
+\centering\includegraphics[height=0.84\textheight]{pkg-evidencias}
+\note{\textbf{1:05.} O coração do modelo. Uma associação da LongevityMap ou do GWAS é um
 relator: tem atributos próprios (significância, traço, p-valor) e pode se repetir para
-o mesmo gene. Todo relator media a base: proveniência faz parte do modelo. Estudo é
-evento, por isso reportedIn é dependência histórica, não mediação. Avaliação de curador
-(GenAge) separada de evidência de estudo, como no ECO.}
+o mesmo gene. Todo relator media a base (recordedIn): proveniência faz parte do modelo.
+Estudo é evento, por isso reportedIn é dependência histórica, não mediação. Avaliação de
+curador separada de evidência de estudo, como no ECO. Os assuntos genômicos vêm do pacote
+genoma: Gene e Variant são dois kinds porque a identidade vem de autoridades diferentes
+(HGNC, rsID); a categoria GenomicElement deixa uma associação avaliar ``gene ou variante''.
+Que eles são assuntos de evidência é declarado aqui, num genset, e não no genoma: assim
+genoma não depende de evidencias e os pacotes não têm ciclo.}
 \end{frame}
 
-% ======================================================================== genoma
-\begin{frame}{Pacote \texttt{genoma}}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{0.45\textwidth}
-\centering\includegraphics[height=0.72\textheight]{pkg-genoma}
-\end{column}
-\begin{column}{0.52\textwidth}
-\footnotesize
-\begin{itemize}\setlength\itemsep{6pt}
-  \item \textbf{Gene} e \textbf{Variant}: identidades diferentes (HGNC, rsID)
-  \item a categoria deixa uma associação avaliar ``gene ou variante''
-\end{itemize}
-\end{column}
-\end{columns}
-\note{\textbf{0:30.} Dois kinds porque a identidade vem de autoridades diferentes. Um
-registro da LongevityMap pode avaliar só o gene (116) ou só a variante; o GWAS avalia a
-variante, e o gene vem por locatedIn.}
+\begin{frame}{Pacote \texttt{evidencias} · instâncias}
+\centering\includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{inst-evidencias}
+\vspace{1pt}
+
+\scriptsize
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}r l@{}}
+\texttt{significance} & Significant, Suggestive ($5\times10^{-8} < p \le 10^{-5}$), NotSignificant \\
+\texttt{reason} & Functional, Putative, Mammal, Downstream, Upstream, Model, Cell, HumanLink, Human \\
+\texttt{trait} & parental longevity, life span, healthspan, age at death \\
+\end{tabular}
+\note{\textbf{0:45.} Dois registros de cada base. LongevityMap: o mesmo gene, significativo
+num estudo e não no outro; o segundo avalia o haplótipo E2/E3/E4, que não tem rsID.
+GWAS Catalog: a mesma variante com dois traços, longevidade dos pais e healthspan, cada
+um com o seu p-valor. GenAge: curadoria com motivos; o FOXO3 tem dois. Embaixo, os
+valores que cada atributo pode ter.}
 \end{frame}
 
-% ======================================================================== pesquisa
 \begin{frame}{Pacote \texttt{pesquisa}}
-\begin{columns}[c,onlytextwidth]
-\begin{column}{0.55\textwidth}
-\centering\includegraphics[width=\textwidth]{pkg-pesquisa}
-\end{column}
-\begin{column}{0.42\textwidth}
-\footnotesize
-\begin{itemize}\setlength\itemsep{6pt}
-  \item \textbf{Dataset} e \textbf{Ontology}: as fontes
-  \item \textbf{Study} é um \emph{evento}
-  \item \textbf{Population} é um \emph{coletivo} de pessoas
-\end{itemize}
-\end{column}
-\end{columns}
-\note{\textbf{0:30.} A proveniência: quem mantém a base, que estudo relatou o fato, em
-que população. Person não tem instâncias, mas existe no domínio: a ontologia descreve o
-domínio, não as lacunas dos dados.}
+\lado{pkg-pesquisa}{0.52}{inst-pesquisa}{0.44}{A HAGR mantém a LongevityMap, que relata um estudo
+descrito num artigo; dele participou uma coorte de europeus.}
+\note{\textbf{0:25.} Fontes, publicações, estudos, coortes e populações. O artigo
+(Publication, com o PMID) não é o estudo: Study é evento, e o artigo o descreve; a revisão
+dos hallmarks é publicação sem estudo. Quem participa do estudo é a coorte (Cohort), as
+pessoas recrutadas de uma população; antes ``Italian'' participava de 41 estudos, agora são
+41 coortes. No GWAS a coorte tem tamanho. Person não tem instâncias: a ontologia descreve
+o domínio, não as lacunas dos dados.}
 \end{frame}
 
-% ======================================================================== biologia + anotacoes
-\begin{frame}{Pacotes \texttt{biologia} e \texttt{anotacoes}}
-\centering\includegraphics[width=0.82\textwidth]{pkg-anotacoes}
-\vspace{0.4em}
+\begin{frame}{Pacote \texttt{biologia} · classes}
+\so{Classes}{pkg-biologia}{0.6}{}
+\note{\textbf{0:20.} M1: no OBO os termos são classes; aqui são indivíduos de tipos de alta ordem, para os relatores apontarem para eles. ``DNA repair'' é um tipo de processo, como ``hepatocyte'' é um tipo de célula: BiologicalProcess e Pathway são instanciados pelas ocorrências (ProcessOccurrence), CellType por Cell, Tissue por AnatomicalStructure. Nenhuma base lista essas instâncias.}
+\end{frame}
 
-\footnotesize
-\begin{columns}[T,onlytextwidth]
-\begin{column}{0.48\textwidth}
-\begin{itemize}
-  \item termos GO e CL viram \textbf{indivíduos}
-  \item \textbf{CellType} é tipo de alta ordem
-\end{itemize}
-\end{column}
-\begin{column}{0.48\textwidth}
-\begin{itemize}
-  \item \textbf{FunctionalAnnotation} (GAF) e \textbf{GeneExpression} (HPA): dois caminhos
-    até a célula
-\end{itemize}
-\end{column}
-\end{columns}
-\note{\textbf{1:00.} Termos GO como indivíduos para os relatores apontarem para eles
-(na UFO um processo seria evento: é um achatamento consciente). A célula: occursIn ficou
-opcional porque só 4\% das anotações têm célula; exigir derrubaria a QC3 de 124 para 45
-genes. Medimos antes de decidir.}
+\begin{frame}{Pacote \texttt{biologia} · instâncias}
+\so{Instâncias}{inst-biologia}{0.55}{Termos da GO, CL, Uberon e Reactome viram indivíduos de tipos de alta ordem; a hierarquia vira relação.}
+\note{\textbf{0:15.} Um processo GO com o pai, uma via do Reactome com a via-mãe, um tipo celular e um tecido.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{anotacoes} · classes}
+\so{Classes}{pkg-anotacoes}{0.5}{}
+\note{\textbf{0:20.} Os fatos que ligam genes e produtos aos termos: anotação GO (GAF), expressão por célula (HPA), por tecido e participação em via. Cada um media a sua base.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{anotacoes} · instâncias}
+\so{Instâncias}{inst-anotacoes}{0.6}{O GAF anota a proteína do APOE num processo GO; o HPA mede a expressão do gene em hepatócitos.}
+\note{\textbf{0:20.} A anotação GO tem código de evidência (IDA). occursIn ficou opcional porque só 4\% das anotações têm célula; exigir derrubaria a QC3 de 124 para 45 genes.}
 \end{frame}
 
 % ************************************************************************
@@ -332,8 +328,8 @@ aberto, não acha uma mediação que falta. HermiT rodado de novo em 02/12 no mo
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.4\textwidth}
 \small\textbf{QC1} · associados à longevidade\\[6pt]
-\num{711} genes e \num{1.192} variantes\\[2pt]
-\footnotesize 20 variantes nas duas fontes
+\num{453} genes e \num{706} variantes\\[2pt]
+\footnotesize 6 variantes nas duas fontes
 \end{column}
 \begin{column}{0.56\textwidth}
 \small\textbf{QC2} · na LongevityMap \emph{e} na GenAge\\[6pt]
@@ -399,23 +395,48 @@ vira uma consulta comum. O grafo completo em torno do APOE está no backup.}
 \section{O modelo expandido}
 
 % ======================================================================== novas evidências
-\begin{frame}{Mais tipos de evidência}
-\centering\includegraphics[width=\textwidth]{pkg-evidencias-completo}
-\vspace{0.6em}
-
-\footnotesize Novas fontes: Open Genes, DrugAge e CellAge
-\note{\textbf{0:45.} Novas fontes (Open Genes, DrugAge, CellAge) trouxeram experimentos de
-tempo de vida, senescência, mudanças com a idade e síndromes progeroides, todos como
-subtipos de evidência de estudo. Os hallmarks do envelhecimento explicam qualquer
-evidência.}
+\begin{frame}{Pacote \texttt{evidencias} · novos tipos}
+\so{Classes}{pkg-evidencias-completo}{0.62}{}
+\note{\textbf{0:20.} Experimentos de tempo de vida (Open Genes, DrugAge), senescência (CellAge), mudanças com a idade e síndromes progeroides, todos subtipos de evidência de estudo; o hallmark explica qualquer evidência.}
 \end{frame}
 
-% ======================================================================== molecular
-\begin{frame}{Do gene à proteína}
-\centering\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{pkg-molecular}
-\note{\textbf{0:45.} A GO e o Reactome anotam a isoforma ou a cadeia, não o gene. A APP
-tem 8 isoformas e 15 cadeias (uma delas o beta-amiloide). Os eventos ficam no modelo,
-mas não são instanciados: as bases registram o resultado (dependências históricas).}
+\begin{frame}{Pacote \texttt{evidencias} · novos tipos (instâncias)}
+\so{Instâncias}{inst-evidencias-ext}{0.6}{Nocaute do gene em camundongos encurta a vida (Open Genes).}
+\note{\textbf{0:15.} Um experimento do Open Genes: nocaute do Apoe em camundongos, com efeito ``diminui'' no tempo de vida.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{molecular} · classes}
+\so{Classes}{pkg-molecular}{0.75}{}
+\note{\textbf{0:20.} A GO e o Reactome anotam a isoforma ou a cadeia, não o gene. Os eventos ficam no modelo mas não são instanciados: as bases registram o resultado (dependências históricas).}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{molecular} · instâncias}
+\so{Instâncias}{inst-molecular}{0.2}{O $\beta$-amiloide 42 é uma cadeia cortada da proteína da APP.}
+\note{\textbf{0:15.} Gene, transcrito, isoforma e a cadeia madura. A APP tem 8 isoformas e 15 cadeias.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{organismos}}
+\lado{pkg-organismos}{0.5}{inst-organismos}{0.46}{O HCOP prevê o \emph{Apoe} de camundongo como
+ortólogo do APOE (12 fontes concordam).}
+\note{\textbf{0:15.} Gene é de qualquer espécie (subkinds HumanGene e
+ModelOrganismGene, que só diferem na autoridade do identificador). \emph{Mus musculus} é um
+Taxon, tipo de alta ordem cujas instâncias são os organismos. Ortologia é predição de uma
+fonte, com grau de apoio: relator.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{hallmarks}}
+\lado{pkg-hallmarks}{0.34}{inst-hallmarks}{0.62}{O Open Genes explica a evidência sobre o APOE
+por um dos 12 hallmarks do envelhecimento.}
+\note{\textbf{0:15.} Hallmarks de López-Otín et al. 2023, como indivíduos de um tipo de
+alta ordem (a lista muda entre versões): ``instabilidade genômica'' é um tipo de processo,
+instanciado pelas ocorrências. A fonte é uma revisão: Publication, não Study.}
+\end{frame}
+
+\begin{frame}{Pacote \texttt{doencas}}
+\lado{pkg-doencas}{0.36}{inst-doencas}{0.6}{O APOE se associa, entre outras, à doença de
+Alzheimer 2.}
+\note{\textbf{0:15.} Relação direta, sem relator: o Open Genes não diz o tipo da
+associação (causa, risco, marcador). DiseaseType é tipo de alta ordem, como CellType.}
 \end{frame}
 
 % ======================================================================== novas QCs
@@ -477,7 +498,7 @@ Material extra
 \scriptsize
 \begin{tabular}{@{}l p{12.6cm}@{}}
 \toprule
-M1 & termos GO, CL, Reactome, Uberon, táxons, doenças e hallmarks são indivíduos; CL como tipo de alta ordem \\
+M1 & termos GO, CL, Reactome, Uberon, NCBI Taxonomy, doenças e hallmarks são indivíduos de tipos de alta ordem; as instâncias deles (ocorrências, células, organismos) não são listadas \\
 M3 & ``longevidade'' reúne traços diferentes (própria, dos pais, \emph{healthspan}, idade ao morrer): atributo \texttt{trait} \\
 M4 & \texttt{occursIn} opcional: só 4\% das anotações têm célula \\
 M5 & o hallmark vem só do Open Genes \\
@@ -494,15 +515,15 @@ M9 & desenho do estudo na LongevityMap: GWAS se o artigo está no GWAS Catalog \
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\textwidth}
 \begin{itemize}\footnotesize
-  \item 1.818.356 triplas, 253 mil indivíduos
-  \item 57 classes, 115 propriedades, 109 restrições
+  \item 1.828.518 triplas, 256 mil indivíduos
+  \item 63 classes, 120 propriedades, 117 restrições
   \item 16 bases baixadas e 4 serviços web
   \item 1.003 genes no recorte (LongevityMap $\cup$ GenAge)
 \end{itemize}
 \end{column}
 \begin{column}{0.48\textwidth}
 \begin{itemize}\footnotesize
-  \item 94 restrições conferidas em mundo fechado, sem erros
+  \item 98 restrições conferidas em mundo fechado, sem erros
   \item HermiT (ROBOT): modelo + gUFO consistente; recortes de 6 genes consistentes
   \item mais lento: 25 s por consulta no grafo inteiro (Oxigraph)
 \end{itemize}

@@ -1,0 +1,37 @@
+{
+  "nodes": {
+    "pesquisa::Dataset": {
+      "x": 446,
+      "y": 8
+    },
+    "genoma::Gene": {
+      "x": 106,
+      "y": 176
+    },
+    "genoma::GenomicElement": {
+      "x": 100,
+      "y": 29
+    },
+    "genoma::HumanGene": {
+      "x": 206,
+      "y": 356
+    },
+    "organismos::Taxon": {
+      "x": 436,
+      "y": 358
+    },
+    "organismos::Organism": {
+      "x": 736,
+      "y": 379
+    },
+    "organismos::ModelOrganismGene": {
+      "x": 12,
+      "y": 356
+    },
+    "organismos::OrthologyPrediction": {
+      "x": 418,
+      "y": 176
+    }
+  },
+  "edges": {}
+}

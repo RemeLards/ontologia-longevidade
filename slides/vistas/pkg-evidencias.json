@@ -1,40 +1,40 @@
 {
   "nodes": {
-    "evidencias::AgeingEvidence": {
-      "x": 280,
-      "y": 10
+    "pesquisa::Study": {
+      "x": 10,
+      "y": 300
     },
     "pesquisa::Dataset": {
       "x": 10,
       "y": 140
     },
-    "evidencias::StudyEvidence": {
-      "x": 210,
-      "y": 150
-    },
-    "evidencias::CuratorAssessment": {
-      "x": 430,
-      "y": 140
+    "genoma::Gene": {
+      "x": 600,
+      "y": 470
     },
     "evidencias::EvidenceSubject": {
       "x": 680,
       "y": 150
     },
-    "pesquisa::Study": {
-      "x": 10,
-      "y": 300
-    },
-    "evidencias::LongevityAssociation": {
-      "x": 190,
-      "y": 290
-    },
     "genoma::GenomicElement": {
       "x": 680,
       "y": 300
     },
-    "pesquisa::Population": {
-      "x": 10,
+    "genoma::Variant": {
+      "x": 820,
       "y": 470
+    },
+    "evidencias::AgeingEvidence": {
+      "x": 280,
+      "y": 10
+    },
+    "evidencias::StudyEvidence": {
+      "x": 210,
+      "y": 150
+    },
+    "evidencias::LongevityAssociation": {
+      "x": 190,
+      "y": 290
     },
     "evidencias::CandidateGeneAssociation": {
       "x": 170,
@@ -44,9 +44,13 @@
       "x": 400,
       "y": 470
     },
-    "genoma::Gene": {
-      "x": 680,
-      "y": 450
+    "evidencias::CuratorAssessment": {
+      "x": 430,
+      "y": 140
+    },
+    "pesquisa::Cohort": {
+      "x": 10,
+      "y": 503
     }
   },
   "edges": {}

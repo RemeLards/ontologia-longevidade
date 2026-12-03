@@ -1,32 +1,40 @@
 {
   "nodes": {
-    "pesquisa::Study": {
-      "x": 181,
-      "y": 268
+    "pesquisa::Publication": {
+      "x": 470,
+      "y": 158
     },
     "pesquisa::Dataset": {
-      "x": 346,
-      "y": 140
+      "x": 36,
+      "y": 158
     },
     "pesquisa::InformationResource": {
-      "x": 326,
-      "y": 12
+      "x": 126,
+      "y": 19
     },
-    "pesquisa::Population": {
-      "x": 30,
-      "y": 140
+    "pesquisa::Study": {
+      "x": 256,
+      "y": 349
+    },
+    "pesquisa::Cohort": {
+      "x": 506,
+      "y": 328
     },
     "pesquisa::Organization": {
-      "x": 188,
-      "y": 140
+      "x": 446,
+      "y": 6
     },
     "pesquisa::Ontology": {
-      "x": 382,
-      "y": 268
+      "x": 256,
+      "y": 158
     },
     "pesquisa::Person": {
-      "x": 12,
-      "y": 268
+      "x": 526,
+      "y": 539
+    },
+    "pesquisa::Population": {
+      "x": 766,
+      "y": 436
     }
   },
   "edges": {}

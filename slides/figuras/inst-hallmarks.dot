@@ -1,0 +1,15 @@
+digraph hallmarks {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "OpenGenes_APOE" [label=<<b>OpenGenes_APOE</b> : CuratorAssessment>, fillcolor="#b9f2a8"];
+  "APOE" [label=<<b>APOE</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "hallmark" [label=<<b>hallmark</b> : AgeingHallmark<br/><font point-size="12">name = altered intercellular communication</font><br/><font point-size="12">hallmarkCategory = Integrative</font>>, fillcolor="#ffc0c5"];
+  "PMID_36599349" [label=<<b>PMID_36599349</b> : Publication>, fillcolor="#ffc0c5"];
+  { rank=same; "OpenGenes_APOE"; }
+  { rank=same; "APOE"; "hallmark"; }
+  { rank=same; "PMID_36599349"; }
+  "OpenGenes_APOE" -> "hallmark" [label=" explainedBy", style=dotted];
+  "OpenGenes_APOE" -> "APOE" [label=" aboutGene", style=solid];
+  "hallmark" -> "PMID_36599349" [label=" describedIn", style=dotted];
+}

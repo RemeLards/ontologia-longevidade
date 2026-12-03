@@ -1,40 +1,48 @@
 {
   "nodes": {
     "anotacoes::FunctionalAnnotation": {
-      "x": 491,
-      "y": 12
-    },
-    "pesquisa::Study": {
-      "x": 586,
-      "y": 289
+      "x": 374,
+      "y": 179
     },
     "biologia::CellType": {
-      "x": 17,
-      "y": 155
+      "x": 586,
+      "y": 349
     },
     "anotacoes::GeneExpression": {
-      "x": 170,
-      "y": 12
+      "x": 391,
+      "y": 519
+    },
+    "anotacoes::TissueExpression": {
+      "x": 145,
+      "y": 519
+    },
+    "anotacoes::PathwayParticipation": {
+      "x": 134,
+      "y": 179
     },
     "molecular::GeneProduct": {
-      "x": 724,
-      "y": 155
+      "x": 276,
+      "y": 9
     },
     "biologia::BiologicalProcess": {
-      "x": 501,
-      "y": 155
+      "x": 504,
+      "y": 9
     },
     "pesquisa::Dataset": {
-      "x": 333,
-      "y": 155
+      "x": 276,
+      "y": 349
     },
     "genoma::Gene": {
-      "x": 175,
-      "y": 155
+      "x": 276,
+      "y": 689
     },
-    "biologia::Cell": {
-      "x": 12,
-      "y": 12
+    "biologia::Tissue": {
+      "x": 36,
+      "y": 689
+    },
+    "biologia::Pathway": {
+      "x": 36,
+      "y": 9
     }
   },
   "edges": {}

@@ -1,0 +1,38 @@
+digraph evidencias {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "LongevityMap" [label=<<b>LongevityMap</b> : Dataset>, fillcolor="#ffc0c5"];
+  "GWAS Catalog" [label=<<b>GWAS Catalog</b> : Dataset>, fillcolor="#ffc0c5"];
+  "GenAge" [label=<<b>GenAge</b> : Dataset>, fillcolor="#ffc0c5"];
+  "LM_G480" [label=<<b>LM_G480</b> : CandidateGeneAssociation<br/><font point-size="12">significance = Significant</font>>, fillcolor="#b9f2a8"];
+  "LM_G535" [label=<<b>LM_G535</b> : CandidateGeneAssociation<br/><font point-size="12">significance = NotSignificant</font>>, fillcolor="#b9f2a8"];
+  "GWAS_GCST009890" [label=<<b>GWAS_GCST009890</b> : GenomeWideAssociation<br/><font point-size="12">pValue = 3e-83</font><br/><font point-size="12">trait = EFO_0007796 (parental longevity)</font>>, fillcolor="#b9f2a8"];
+  "GWAS_GCST011100" [label=<<b>GWAS_GCST011100</b> : GenomeWideAssociation<br/><font point-size="12">pValue = 1e-126</font><br/><font point-size="12">trait = EFO_0009762 (healthspan)</font>>, fillcolor="#b9f2a8"];
+  "GenAge_138" [label=<<b>GenAge_138</b> : CuratorAssessment<br/><font point-size="12">reason = HumanLink</font>>, fillcolor="#b9f2a8"];
+  "GenAge_123" [label=<<b>GenAge_123</b> : CuratorAssessment<br/><font point-size="12">reason = HumanLink, Model</font>>, fillcolor="#b9f2a8"];
+  "rs429358" [label=<<b>rs429358</b> : Variant>, fillcolor="#ffc0c5"];
+  "E2/E3/E4" [label=<<b>E2/E3/E4</b> : Variant>, fillcolor="#ffc0c5"];
+  "APOE" [label=<<b>APOE</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "FOXO3" [label=<<b>FOXO3</b> : HumanGene>, fillcolor="#ffc0c5"];
+  { rank=same; "LongevityMap"; "GWAS Catalog"; "GenAge"; }
+  { rank=same; "LM_G480"; "LM_G535"; "GWAS_GCST009890"; "GWAS_GCST011100"; "GenAge_138"; "GenAge_123"; }
+  { rank=same; "rs429358"; "E2/E3/E4"; }
+  { rank=same; "APOE"; "FOXO3"; }
+  "LongevityMap" -> "LM_G480" [label=" recordedIn", style=solid, dir=back];
+  "LM_G480" -> "rs429358" [label=" evaluatesElement", style=solid];
+  "LM_G480" -> "APOE" [label=" evaluatesElement", style=solid];
+  "LongevityMap" -> "LM_G535" [label=" recordedIn", style=solid, dir=back];
+  "LM_G535" -> "E2/E3/E4" [label=" evaluatesElement", style=solid];
+  "LM_G535" -> "APOE" [label=" evaluatesElement", style=solid];
+  "GWAS Catalog" -> "GWAS_GCST009890" [label=" recordedIn", style=solid, dir=back];
+  "GWAS_GCST009890" -> "rs429358" [label=" evaluatesElement", style=solid];
+  "GWAS Catalog" -> "GWAS_GCST011100" [label=" recordedIn", style=solid, dir=back];
+  "GWAS_GCST011100" -> "rs429358" [label=" evaluatesElement", style=solid];
+  "GenAge" -> "GenAge_138" [label=" recordedIn", style=solid, dir=back];
+  "GenAge_138" -> "APOE" [label=" aboutGene", style=solid];
+  "GenAge" -> "GenAge_123" [label=" recordedIn", style=solid, dir=back];
+  "GenAge_123" -> "FOXO3" [label=" aboutGene", style=solid];
+  "rs429358" -> "APOE" [label=" locatedIn", style=dotted];
+  "E2/E3/E4" -> "APOE" [label=" locatedIn", style=dotted];
+}

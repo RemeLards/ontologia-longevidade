@@ -1,0 +1,18 @@
+digraph organismos {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "APOE ~ Apoe" [label=<<b>APOE ~ Apoe</b> : OrthologyPrediction<br/><font point-size="12">supportCount = 12</font>>, fillcolor="#b9f2a8"];
+  "APOE" [label=<<b>APOE</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "Apoe" [label=<<b>Apoe</b> : ModelOrganismGene>, fillcolor="#ffc0c5"];
+  "Mus musculus" [label=<<b>Mus musculus</b> : Taxon<br/><font point-size="12">taxonId = NCBITaxon:10090</font>>, fillcolor="#ffc0c5"];
+  "HCOP" [label=<<b>HCOP</b> : Dataset>, fillcolor="#ffc0c5"];
+  { rank=same; "HCOP"; }
+  { rank=same; "APOE ~ Apoe"; }
+  { rank=same; "APOE"; "Apoe"; }
+  { rank=same; "Mus musculus"; }
+  "HCOP" -> "APOE ~ Apoe" [label=" predictedIn", style=solid, dir=back];
+  "APOE ~ Apoe" -> "Apoe" [label=" orthologGene", style=solid];
+  "APOE ~ Apoe" -> "APOE" [label=" humanGene", style=solid];
+  "Apoe" -> "Mus musculus" [label=" ofTaxon", style=dotted];
+}

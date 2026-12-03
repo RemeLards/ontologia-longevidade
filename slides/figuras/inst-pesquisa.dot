@@ -1,0 +1,26 @@
+digraph pesquisa {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "HAGR" [label=<<b>HAGR</b> : Organization>, fillcolor="#ffc0c5"];
+  "LongevityMap" [label=<<b>LongevityMap</b> : Dataset>, fillcolor="#ffc0c5"];
+  "artigo PMID_21498624" [label=<<b>artigo PMID_21498624</b> : Publication<br/><font point-size="12">pubmedId = 21498624</font>>, fillcolor="#ffc0c5"];
+  "estudo PMID_21498624" [label=<<b>estudo PMID_21498624</b> : Study>, fillcolor="#ffc0c5"];
+  "coorte" [label=<<b>coorte</b> : Cohort<br/><font point-size="12">name = European, PMID 21498624</font>>, fillcolor="#ffc0c5"];
+  "European" [label=<<b>European</b> : Population>, fillcolor="#ffc0c5"];
+  "NHGRI-EBI" [label=<<b>NHGRI-EBI</b> : Organization>, fillcolor="#ffc0c5"];
+  "GWAS Catalog" [label=<<b>GWAS Catalog</b> : Dataset>, fillcolor="#ffc0c5"];
+  "SO" [label=<<b>SO</b> : Ontology>, fillcolor="#ffc0c5"];
+  { rank=same; "HAGR"; "NHGRI-EBI"; }
+  { rank=same; "LongevityMap"; "artigo PMID_21498624"; "GWAS Catalog"; }
+  { rank=same; "estudo PMID_21498624"; "SO"; }
+  { rank=same; "coorte"; }
+  { rank=same; "European"; }
+  "LongevityMap" -> "estudo PMID_21498624" [label=" reports", style=dotted];
+  "HAGR" -> "LongevityMap" [label=" maintainedBy", style=dotted, dir=back];
+  "artigo PMID_21498624" -> "estudo PMID_21498624" [label=" describes", style=dashed];
+  "coorte" -> "European" [label=" recruitedFrom", style=dotted];
+  "estudo PMID_21498624" -> "coorte" [label=" participatedIn", style=dotted, dir=back];
+  "GWAS Catalog" -> "SO" [label=" usesVocabulary", style=dotted];
+  "NHGRI-EBI" -> "GWAS Catalog" [label=" maintainedBy", style=dotted, dir=back];
+}

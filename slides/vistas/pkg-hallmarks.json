@@ -1,0 +1,21 @@
+{
+  "nodes": {
+    "pesquisa::Publication": {
+      "x": 84,
+      "y": 301
+    },
+    "biologia::ProcessOccurrence": {
+      "x": 180,
+      "y": 12
+    },
+    "evidencias::AgeingEvidence": {
+      "x": 12,
+      "y": 12
+    },
+    "hallmarks::AgeingHallmark": {
+      "x": 33,
+      "y": 137
+    }
+  },
+  "edges": {}
+}

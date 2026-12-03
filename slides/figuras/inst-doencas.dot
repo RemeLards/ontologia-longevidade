@@ -1,0 +1,12 @@
+digraph doencas {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "APOE" [label=<<b>APOE</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "OG_182" [label=<<b>OG_182</b> : DiseaseType<br/><font point-size="12">Alzheimer disease 2</font>>, fillcolor="#ffc0c5"];
+  "OG_141" [label=<<b>OG_141</b> : DiseaseType<br/><font point-size="12">Macular degeneration, age-related</font>>, fillcolor="#ffc0c5"];
+  { rank=same; "APOE"; }
+  { rank=same; "OG_182"; "OG_141"; }
+  "APOE" -> "OG_182" [label=" associatedWithDisease", style=dotted];
+  "APOE" -> "OG_141" [label=" associatedWithDisease", style=dotted];
+}

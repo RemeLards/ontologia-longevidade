@@ -1,0 +1,22 @@
+digraph anotacoes {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "anotação GO" [label=<<b>anotação GO</b> : FunctionalAnnotation<br/><font point-size="12">evidenceCode = IDA</font>>, fillcolor="#b9f2a8"];
+  "P02649" [label=<<b>P02649</b> : ProteinIsoform>, fillcolor="#ffc0c5"];
+  "GO_0006641" [label=<<b>GO_0006641</b> : BiologicalProcess<br/><font point-size="12">triglyceride metabolic process</font>>, fillcolor="#ffc0c5"];
+  "GAF" [label=<<b>GAF</b> : Dataset>, fillcolor="#ffc0c5"];
+  "expressão" [label=<<b>expressão</b> : GeneExpression<br/><font point-size="12">nCPM = 10246.2</font>>, fillcolor="#b9f2a8"];
+  "APOE" [label=<<b>APOE</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "CL_0000182" [label=<<b>CL_0000182</b> : CellType<br/><font point-size="12">hepatocyte</font>>, fillcolor="#ffc0c5"];
+  "HPA" [label=<<b>HPA</b> : Dataset>, fillcolor="#ffc0c5"];
+  { rank=same; "GAF"; "HPA"; }
+  { rank=same; "anotação GO"; "expressão"; }
+  { rank=same; "P02649"; "GO_0006641"; "APOE"; "CL_0000182"; }
+  "GAF" -> "anotação GO" [label=" annotatedIn", style=solid, dir=back];
+  "anotação GO" -> "GO_0006641" [label=" inProcess", style=solid];
+  "anotação GO" -> "P02649" [label=" annotatesProduct", style=solid];
+  "HPA" -> "expressão" [label=" measuredIn", style=solid, dir=back];
+  "expressão" -> "CL_0000182" [label=" inCell", style=solid];
+  "expressão" -> "APOE" [label=" expressesGene", style=solid];
+}

@@ -1,0 +1,17 @@
+{
+  "nodes": {
+    "genoma::Gene": {
+      "x": 16,
+      "y": 6
+    },
+    "doencas::DiseaseType": {
+      "x": 185,
+      "y": 188
+    },
+    "doencas::Disease": {
+      "x": 376,
+      "y": 19
+    }
+  },
+  "edges": {}
+}

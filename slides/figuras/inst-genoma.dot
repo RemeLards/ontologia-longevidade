@@ -1,0 +1,14 @@
+digraph genoma {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "APOE" [label=<<b>APOE</b> : HumanGene<br/><font point-size="12">hgncId = HGNC:613</font>>, fillcolor="#ffc0c5"];
+  "rs429358" [label=<<b>rs429358</b> : Variant<br/><font point-size="12">soType = SO:0001583</font>>, fillcolor="#ffc0c5"];
+  "rs7412" [label=<<b>rs7412</b> : Variant<br/><font point-size="12">soType = SO:0001583</font>>, fillcolor="#ffc0c5"];
+  "E2/E3/E4" [label=<<b>E2/E3/E4</b> : Variant<br/><font point-size="12">sourceLabel = E2/E3/E4</font>>, fillcolor="#ffc0c5"];
+  { rank=same; "rs429358"; "rs7412"; "E2/E3/E4"; }
+  { rank=same; "APOE"; }
+  "rs429358" -> "APOE" [label=" locatedIn", style=dotted];
+  "rs7412" -> "APOE" [label=" locatedIn", style=dotted];
+  "E2/E3/E4" -> "APOE" [label=" locatedIn", style=dotted];
+}

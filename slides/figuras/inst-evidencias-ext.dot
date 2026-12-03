@@ -1,0 +1,18 @@
+digraph evidencias_ext {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.45, pad=0.05, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, penwidth=1, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, arrowsize=0.8, penwidth=1.2];
+  "OpenGenes_1402" [label=<<b>OpenGenes_1402</b> : GeneIntervention<br/><font point-size="12">interventionMethod = gene knockout</font><br/><font point-size="12">effect = Decreases</font>>, fillcolor="#b9f2a8"];
+  "APOE" [label=<<b>APOE</b> : HumanGene>, fillcolor="#ffc0c5"];
+  "Mus musculus" [label=<<b>Mus musculus</b> : Taxon>, fillcolor="#ffc0c5"];
+  "Open Genes" [label=<<b>Open Genes</b> : Dataset>, fillcolor="#ffc0c5"];
+  "PMID_11726538" [label=<<b>PMID_11726538</b> : Study>, fillcolor="#ffc0c5"];
+  { rank=same; "Open Genes"; }
+  { rank=same; "OpenGenes_1402"; }
+  { rank=same; "APOE"; "Mus musculus"; "PMID_11726538"; }
+  "Open Genes" -> "OpenGenes_1402" [label=" recordedIn", style=solid, dir=back];
+  "OpenGenes_1402" -> "PMID_11726538" [label=" reportedIn", style=dashed];
+  "OpenGenes_1402" -> "Mus musculus" [label=" inTaxon", style=solid];
+  "OpenGenes_1402" -> "APOE" [label=" targetsGene", style=solid];
+  "Open Genes" -> "PMID_11726538" [label=" reports", style=dotted];
+}
