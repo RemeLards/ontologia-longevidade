@@ -167,7 +167,30 @@ disjoint genset GenomicElementTypes {
     specifics Gene, Variant
 }
 
-// Relação comum: decorre só da posição. 0..* (variantes intergênicas, genes sobrepostos).
+// Relação comum: decorre só da posição. 0..* nas duas pontas: variante intergênica não
+// está em nenhum gene (888 das 3.602), genes se sobrepõem, e um gene pode não ter variante
+// nas fontes. Geral (Gene): a variante de cada organismo fica no gene do mesmo organismo,
+// o que os subtipos abaixo restringem.
 /// @label:pt-br localizadaEm
 /// @label:en locatedIn
-relation Variant [0..*] -- locatedIn -- [0..*] Gene
+relation Variant [0..*] -- locatedIn -- [0..*] (genes) Gene
+
+// Variante do genoma humano (GRCh38). Como HumanGene/ModelOrganismGene: a origem é
+// rígida. Hoje todas as variantes são humanas (LongevityMap e GWAS Catalog); uma
+// variante de outro organismo (ex.: daf-2 em C. elegans) entraria como outro subtipo.
+/// @label:pt-br VarianteHumana
+/// @label:en HumanVariant
+subkind HumanVariant specializes Variant {
+    // Redefinição: uma variante humana só está em gene humano (um gene de outro
+    // organismo não tem posição no GRCh38). No OWL: Variant.locatedIn only HumanGene.
+    // [0..*] dos dois lados (sem isso o Tonto assume [1..*] do lado da variante).
+    /// @label:pt-br localizadaEmGeneHumano
+    /// @label:en locatedInHumanGene
+    [0..*] -- locatedInHumanGene -- [0..*] (humanGenes redefines genes) HumanGene specializes Variant.locatedIn
+}
+
+// Incompleto: variantes de outros organismos (ModelOrganismVariant) podem entrar depois.
+disjoint genset VariantOrigins {
+    general Variant
+    specifics HumanVariant
+}

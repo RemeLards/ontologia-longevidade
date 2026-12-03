@@ -35,8 +35,8 @@
   },
   "nodes": {
     "pesquisa::Organization": {
-      "x": 12,
-      "y": 214
+      "x": 200,
+      "y": -8
     },
     "pesquisa::InformationResource": {
       "x": 421,
@@ -51,8 +51,8 @@
       "y": 216
     },
     "pesquisa::Person": {
-      "x": 116,
-      "y": 451
+      "x": 72,
+      "y": 384
     },
     "pesquisa::Population": {
       "x": 227,
@@ -61,6 +61,10 @@
     "pesquisa::Study": {
       "x": 314,
       "y": 451
+    },
+    "pesquisa::Publication": {
+      "x": 408,
+      "y": 528
     }
   },
   "edges": {}

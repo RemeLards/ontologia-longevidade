@@ -22,6 +22,9 @@ def variantes(ctx: Contexto):
         no = no_variante(chave)
         desc = sorted(v["descricoes"])
         g.individuo(no, "Variant", v["rs"] or desc[0])
+        # Origem: LongevityMap e GWAS Catalog só têm variantes humanas (GRCh38), e o
+        # locatedIn vai para genes humanos (HGNC); a redefinição exige isso da HumanVariant.
+        g.add(no, TIPO, lh("HumanVariant"))
         for sub in (v["alteracao"], v["consequencia"]):     # subkinds (fontes/variacao.py)
             if sub:
                 g.add(no, TIPO, lh(sub))

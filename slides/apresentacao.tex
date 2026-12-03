@@ -466,18 +466,21 @@ para eles. Vamos seguir o caminho da introdução: do gene ao processo, depois q
 E2/E3/E4, que as combina e não tem rsID.}
 \note{\textbf{0:30.} O pacote de base: não usa nenhum outro. Gene e Variant são dois kinds
 porque a identidade vem de autoridades diferentes (HGNC, rsID); a categoria GenomicElement
-junta os dois, para uma associação poder avaliar ``gene ou variante''. A variante fica no
-gene pela posição (locatedIn, relação comum). O haplótipo E2/E3/E4 da LongevityMap entra
-como variante sem rsID, só com o rótulo da fonte.}
+junta os dois, para uma associação poder avaliar ``gene ou variante''. A origem é subtipo
+nos dois: HumanGene e ModelOrganismGene; HumanVariant. A variante fica no gene pela posição
+(locatedIn, relação comum, [0..*]: 888 variantes são intergênicas), e a HumanVariant
+redefine essa ponta para HumanGene. O haplótipo E2/E3/E4 da LongevityMap entra como
+variante sem rsID, só com o rótulo da fonte.}
 \end{frame}
 
 % ======================================================================== molecular
 \begin{frame}{Pacote \texttt{molecular} · classes}
 \so{Classes}{pkg-molecular}{0.75}{}
-\note{\textbf{0:25.} O caminho molecular da introdução, em OntoUML: transcrito, isoforma e
-cadeia, cada um com a sua identidade. Transcrição, splicing, tradução e clivagem são
-eventos: ficam no modelo mas não são instanciados, porque as bases registram o resultado
-(as dependências históricas transcribedFrom, translatedFrom, cleavedFrom).}
+\note{\textbf{0:25.} O caminho molecular da introdução, em dois níveis, como tipo celular e
+célula: transcrito, isoforma e cadeia são tipos de molécula (alta ordem), que é o que o
+Ensembl e o UniProt registram; as moléculas os instanciam e participam dos eventos
+(transcrição, splicing, tradução, clivagem), que ficam no modelo sem instâncias.
+transcribedFrom, translatedFrom e cleavedFrom ligam os tipos.}
 \end{frame}
 
 \begin{frame}{Pacote \texttt{molecular} · instâncias}
@@ -1212,8 +1215,8 @@ M9 & desenho do estudo na LongevityMap: GWAS se o artigo está no GWAS Catalog \
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\textwidth}
 \begin{itemize}\footnotesize
-  \item 1.828.518 triplas, 256 mil indivíduos
-  \item 63 classes, 120 propriedades, 117 restrições
+  \item 1.839.010 triplas, 256 mil indivíduos
+  \item 77 classes, 121 propriedades, 118 restrições
   \item 16 bases baixadas e 4 serviços web
   \item 999 genes no recorte (LongevityMap $\cup$ GenAge)
 \end{itemize}

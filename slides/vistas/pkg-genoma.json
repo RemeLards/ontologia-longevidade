@@ -15,6 +15,10 @@
     "genoma::Variant": {
       "x": 330,
       "y": 160
+    },
+    "genoma::HumanVariant": {
+      "x": 156,
+      "y": 269
     }
   },
   "edges": {}

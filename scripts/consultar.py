@@ -20,7 +20,7 @@ eventos (Transcription, Translation...), que o modelo descreve mas as bases não
 (PROBLEMAS_JUNCAO.md, M8), e Person, Cell, Disease, Organism, AnatomicalStructure e as moléculas (RNAMolecule,
 ProteinMolecule...), que existem no domínio mas nenhuma base lista (SEM_INSTANCIAS). Confere também o
 domínio e a imagem (range) de cada propriedade usada, as disjunções (também as herdadas),
-os gensets completos e se todo indivíduo tem um tipo sortal (category não se instancia
+os gensets completos, as restrições "só com" (allValuesFrom) e se todo indivíduo tem um tipo sortal (category não se instancia
 direto). Regras de domínio fora do modelo: identificadores externos únicos e hierarquia
 de processos sem ciclo.
 """
@@ -84,7 +84,7 @@ def validar(s: ox.Store) -> int:
     pre = f"PREFIX owl: <{OWL}> PREFIX rdfs: <{RDFS}> PREFIX lh: <{LH}>\n"
     erros = 0
     restricoes = list(s.query(pre + """
-        SELECT ?c ?p ?inv ?card ?min ?max ?qcard ?qmin ?qmax ?oc ?some WHERE {
+        SELECT ?c ?p ?inv ?card ?min ?max ?qcard ?qmin ?qmax ?oc ?some ?todos WHERE {
           ?c rdfs:subClassOf ?r . ?r a owl:Restriction ; owl:onProperty ?p .
           FILTER(STRSTARTS(STR(?c), STR(lh:)))
           OPTIONAL { ?p owl:inverseOf ?inv }                 # restrição sobre a inversa
@@ -96,9 +96,10 @@ def validar(s: ox.Store) -> int:
           OPTIONAL { ?r owl:maxQualifiedCardinality ?qmax }
           OPTIONAL { ?r owl:onClass ?oc }
           OPTIONAL { ?r owl:someValuesFrom ?some }
+          OPTIONAL { ?r owl:allValuesFrom ?todos }            # "só com": conferida à parte
         }"""))
     sem_limite = [r for r in restricoes
-                  if not any(r[k] for k in ("card", "min", "max", "qcard", "qmin", "qmax", "some"))]
+                  if not any(r[k] for k in ("card", "min", "max", "qcard", "qmin", "qmax", "some", "todos"))]
     for r in sem_limite:     # tipo de restrição que a validação não sabe ler: avisa, não engole
         erros += 1
         print(f"  ERRO restrição não reconhecida: {valor(r['c'])} {valor(r['p'])}")
@@ -125,7 +126,9 @@ def validar(s: ox.Store) -> int:
         return r["oc"] or (r["some"] if isinstance(r["some"], ox.NamedNode) else None)
     pulei = [r for r in restricoes if r["c"] in nao_instanciadas or r["p"] in para_vazia
              or r["inv"] in para_vazia or alvo(r) in nao_instanciadas]
-    restricoes = [r for r in restricoes if r not in pulei and r not in sem_limite]
+    so_com = [r for r in restricoes if r["todos"] and not any(
+        r[k] for k in ("card", "min", "max", "qcard", "qmin", "qmax", "some"))]
+    restricoes = [r for r in restricoes if r not in pulei and r not in sem_limite and r not in so_com]
     print(f"\nValidação: {len(restricoes)} restrições de cardinalidade "
           f"({len(pulei)} sobre classes sem instâncias por desenho, puladas: "
           f"{', '.join(sorted(valor(e) for e in nao_instanciadas))})")
@@ -216,6 +219,21 @@ def validar(s: ox.Store) -> int:
             erros += 1
             ex = ", ".join(valor(ox.NamedNode(x)) for x in sorted(sem)[:3])
             print(f"  ERRO genset completo: {ex} é {valor(ox.NamedNode(c))} sem nenhum subtipo")
+    # "só com" (owl:allValuesFrom, vem de uma ponta redefinida no Tonto): todo valor da
+    # propriedade (e das subpropriedades) é da classe. Ex.: HumanVariant usa
+    # Variant.locatedIn só com HumanGene.
+    for x in s.query(pre + """SELECT ?c ?p ?todos WHERE {
+            ?c rdfs:subClassOf ?r . ?r owl:onProperty ?p ; owl:allValuesFrom ?todos .
+            FILTER(isIRI(?p) && STRSTARTS(STR(?c), STR(lh:))) }"""):
+        c, p, todos = x["c"], x["p"], x["todos"]
+        q = f"""SELECT ?x ?o WHERE {{ ?x a/<{RDFS}subClassOf>* {c} . ?x ?sp ?o .
+                  ?sp <{RDFS}subPropertyOf>* {p} .
+                  FILTER NOT EXISTS {{ ?o a/<{RDFS}subClassOf>* {todos} }} }} LIMIT 3"""
+        ruins = list(s.query(q))
+        if ruins:
+            erros += 1
+            ex = ", ".join(f"{valor(y['x'])} → {valor(y['o'])}" for y in ruins)
+            print(f"  ERRO só com: {valor(c)} {valor(p)} só aceita {valor(todos)}: {ex}")
     # UFO: category não tem instância direta; todo indivíduo instancia um tipo sortal (kind e
     # seus subtipos, evento, type, enum). Acusa quem só tem tipos que são category.
     q = pre + """PREFIX gufo: <http://purl.org/nemo/gufo#>

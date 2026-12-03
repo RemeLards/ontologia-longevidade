@@ -64,7 +64,6 @@
       "pesquisa::Cohort",
       "biologia::ProcessOccurrence",
       "pesquisa::Publication",
-      "genoma::HumanGene",
       "organismos::Taxon",
       "evidencias::LifespanBackground",
       "molecular::RNAMolecule",
@@ -173,8 +172,12 @@
       "y": 146
     },
     "genoma::HumanGene": {
-      "x": -261,
-      "y": 146
+      "x": 300,
+      "y": 150
+    },
+    "genoma::HumanVariant": {
+      "x": 900,
+      "y": 150
     }
   },
   "edges": {}

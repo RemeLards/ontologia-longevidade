@@ -715,6 +715,15 @@ longevidadehumana:NoncodingVariant a owl:Class, gufo:SubKind ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf longevidadehumana:Variant .
 
+longevidadehumana:HumanVariant a owl:Class, gufo:SubKind ;
+    rdfs:label "VarianteHumana"@pt-br, "HumanVariant"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf
+        longevidadehumana:Variant,
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Variant.locatedIn ;
+          owl:allValuesFrom longevidadehumana:HumanGene ] .
+
 longevidadehumana:HallmarkCategory a owl:Class, gufo:AbstractIndividualType ;
     rdfs:label "CategoriaHallmark"@pt-br, "HallmarkCategory"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -1823,6 +1832,13 @@ longevidadehumana:Variant.locatedIn a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:Variant ;
     rdfs:range longevidadehumana:Gene .
+
+longevidadehumana:HumanVariant.locatedInHumanGene a owl:ObjectProperty ;
+    rdfs:label "localizadaEmGeneHumano"@pt-br, "locatedInHumanGene"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:HumanVariant ;
+    rdfs:range longevidadehumana:HumanGene ;
+    rdfs:subPropertyOf longevidadehumana:Variant.locatedIn .
 
 longevidadehumana:AgeingHallmark.describedIn a owl:ObjectProperty ;
     rdfs:label "descritoEm"@pt-br, "describedIn"@en ;

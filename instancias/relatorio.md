@@ -41,7 +41,7 @@ Gerado por `scripts/instanciar.py` em 2026-12-03. Não editar: rodar de novo.
 | `Transcript` | 28.469 |
 | `Variant` | 3.602 |
 
-Triplas: 1.835.408 no arquivo completo, 533.453 na amostra.
+Triplas: 1.839.010 no arquivo completo, 537.055 na amostra.
 
 ## Fontes
 

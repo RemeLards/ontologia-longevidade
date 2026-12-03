@@ -63,8 +63,8 @@
       "y": 40
     },
     "biologia::BiologicalProcess": {
-      "x": 870,
-      "y": 499
+      "x": 976,
+      "y": 496
     },
     "pesquisa::Dataset": {
       "x": 236,
@@ -81,6 +81,10 @@
     "biologia::Pathway": {
       "x": 434,
       "y": 499
+    },
+    "pesquisa::Publication": {
+      "x": 808,
+      "y": 480
     }
   },
   "edges": {}

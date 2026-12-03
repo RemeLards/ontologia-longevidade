@@ -446,3 +446,37 @@ partiram de `db7f60b`, antes da divisão do ETL em `scripts/etl/` e da revisão 
 | Variantes | 3.433 SNV, 44 Indel, 125 sem tipo (eram 127: correções da revisão); consequências iguais |
 | Validação de mundo fechado | 98 restrições (19 puladas por desenho), 120 propriedades, disjunções, gensets completos, identificadores: **sem erros**; consultas idênticas |
 | HermiT | **pendente**: o de 7f é do modelo de antes do merge; ROBOT não está instalado nesta máquina |
+
+**Rodada de 2026-12-03 (tarde), modelo mesclado (parte molecular em dois níveis).**
+Reinstanciação do zero: arquivos idênticos ao commit; validação 98 restrições sem erros;
+27 consultas idênticas. Testes de quebra (26 casos): 21 pegos; brecha corrigida no modelo:
+`Variant locatedIn` passou de `Gene` para `HumanGene` (variante humana "num gene de
+peixe-zebra" passava). Aceitas e documentadas: ortologia mediando `Gene` (decisão do
+relator, regra no script), molécula solta (instanciação vira `rdf:type` no gUFO, sem
+restrição), gene sem subtipo (genset `GeneOrigins` incompleto). Todas as 3.602 variantes
+são humanas (LongevityMap e GWAS Catalog; 3.413 mapeadas no GRCh38, 24 retiradas).
+
+| HermiT (ROBOT 1.9.6) | Resultado |
+|---|---|
+| modelo + gUFO | consistente, nenhuma classe insatisfatível |
+| recorte APOE (6.552 triplas) | consistente, 64 s |
+| recorte APP (7.441; 63 transcritos, 8 isoformas, 15 cadeias) | consistente, 71 s |
+| recorte TP53 (19.669) | consistente, 172 s |
+| negativo: variante do APOE em gene de peixe-zebra | inconsistente, 1 s |
+| negativo: rs429358 (SNV) também Frameshift | inconsistente, 1 s |
+
+Consultas: nenhuma com linhas duplicadas; campos vazios conferidos (opcionais legítimos:
+genes sem hallmark, ortólogo ausente no HCOP, variação média não publicada); qc6 × qc6_hallmarks
+consistentes (22 genes da QC2 sem hallmark = 17 avaliados pelo Open Genes + 5 fora dele).
+
+**HumanVariant (2026-12-03).** `Variant locatedIn` voltou a apontar para `Gene` (geral, [0..*]
+nas duas pontas: 888 das 3.602 variantes não estão em gene nenhum). Novo `subkind HumanVariant`
+(genset `VariantOrigins`, disjunto e incompleto, como `GeneOrigins`) redefine a ponta:
+`[0..*] -- locatedInHumanGene -- [0..*] (humanGenes redefines genes) HumanGene`. No OWL vira
+`HumanVariant ⊑ ∀ Variant.locatedIn.HumanGene`; os dados continuam em `Variant.locatedIn`, então
+as consultas não mudam. Cuidado: sem `[0..*]` explícito do lado da variante, o Tonto assume
+`[1..*]` e o OWL passa a exigir que todo gene humano tenha variante. O script marca as 3.602
+como `HumanVariant`; o validador ganhou a regra "só com" (`allValuesFrom`). Resultados: Tonto
+0 erros, 0 warnings, 9 hints; 1.839.010 triplas; validação sem erros (98 restrições, 121
+propriedades); 27 consultas idênticas; teste de quebra (variante em gene de peixe-zebra) pego
+pelo validador e pelo HermiT; HermiT modelo + gUFO e recorte do APOE consistentes.
