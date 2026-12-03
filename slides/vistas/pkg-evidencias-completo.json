@@ -1,0 +1,57 @@
+{
+  "nodes": {
+    "evidencias::AgeingEvidence": {
+      "x": 470,
+      "y": 10
+    },
+    "hallmarks::AgeingHallmark": {
+      "x": 860,
+      "y": 10
+    },
+    "evidencias::StudyEvidence": {
+      "x": 330,
+      "y": 150
+    },
+    "evidencias::CuratorAssessment": {
+      "x": 760,
+      "y": 150
+    },
+    "evidencias::LongevityAssociation": {
+      "x": 20,
+      "y": 300
+    },
+    "evidencias::LifespanExperiment": {
+      "x": 290,
+      "y": 300
+    },
+    "evidencias::SenescenceExperiment": {
+      "x": 540,
+      "y": 300
+    },
+    "evidencias::AgeRelatedExpressionChange": {
+      "x": 790,
+      "y": 300
+    },
+    "evidencias::ProgeroidSyndromeAssociation": {
+      "x": 1080,
+      "y": 300
+    },
+    "evidencias::CandidateGeneAssociation": {
+      "x": 0,
+      "y": 450
+    },
+    "evidencias::GenomeWideAssociation": {
+      "x": 230,
+      "y": 450
+    },
+    "evidencias::GeneIntervention": {
+      "x": 460,
+      "y": 450
+    },
+    "evidencias::CompoundIntervention": {
+      "x": 680,
+      "y": 450
+    }
+  },
+  "edges": {}
+}

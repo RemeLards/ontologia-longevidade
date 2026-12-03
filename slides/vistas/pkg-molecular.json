@@ -1,0 +1,53 @@
+{
+  "nodes": {
+    "molecular::GeneProduct": {
+      "x": 470,
+      "y": 10
+    },
+    "molecular::Protein": {
+      "x": 800,
+      "y": 10
+    },
+    "genoma::Gene": {
+      "x": 10,
+      "y": 170
+    },
+    "molecular::Transcript": {
+      "x": 330,
+      "y": 170
+    },
+    "molecular::ProteinIsoform": {
+      "x": 650,
+      "y": 170
+    },
+    "molecular::ProteinChain": {
+      "x": 960,
+      "y": 170
+    },
+    "molecular::Transcription": {
+      "x": 10,
+      "y": 360
+    },
+    "molecular::RNAProcessing": {
+      "x": 330,
+      "y": 360
+    },
+    "molecular::Translation": {
+      "x": 650,
+      "y": 360
+    },
+    "molecular::ProteinProcessing": {
+      "x": 960,
+      "y": 360
+    },
+    "molecular::PrimaryTranscript": {
+      "x": 150,
+      "y": 520
+    },
+    "molecular::Splicing": {
+      "x": 420,
+      "y": 520
+    }
+  },
+  "edges": {}
+}

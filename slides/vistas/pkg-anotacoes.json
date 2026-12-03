@@ -1,0 +1,41 @@
+{
+  "nodes": {
+    "anotacoes::FunctionalAnnotation": {
+      "x": 491,
+      "y": 12
+    },
+    "pesquisa::Study": {
+      "x": 586,
+      "y": 289
+    },
+    "biologia::CellType": {
+      "x": 17,
+      "y": 155
+    },
+    "anotacoes::GeneExpression": {
+      "x": 170,
+      "y": 12
+    },
+    "molecular::GeneProduct": {
+      "x": 724,
+      "y": 155
+    },
+    "biologia::BiologicalProcess": {
+      "x": 501,
+      "y": 155
+    },
+    "pesquisa::Dataset": {
+      "x": 333,
+      "y": 155
+    },
+    "genoma::Gene": {
+      "x": 175,
+      "y": 155
+    },
+    "biologia::Cell": {
+      "x": 12,
+      "y": 12
+    }
+  },
+  "edges": {}
+}

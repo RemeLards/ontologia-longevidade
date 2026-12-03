@@ -1,0 +1,53 @@
+{
+  "nodes": {
+    "evidencias::AgeingEvidence": {
+      "x": 280,
+      "y": 10
+    },
+    "pesquisa::Dataset": {
+      "x": 10,
+      "y": 140
+    },
+    "evidencias::StudyEvidence": {
+      "x": 210,
+      "y": 150
+    },
+    "evidencias::CuratorAssessment": {
+      "x": 430,
+      "y": 140
+    },
+    "evidencias::EvidenceSubject": {
+      "x": 680,
+      "y": 150
+    },
+    "pesquisa::Study": {
+      "x": 10,
+      "y": 300
+    },
+    "evidencias::LongevityAssociation": {
+      "x": 190,
+      "y": 290
+    },
+    "genoma::GenomicElement": {
+      "x": 680,
+      "y": 300
+    },
+    "pesquisa::Population": {
+      "x": 10,
+      "y": 470
+    },
+    "evidencias::CandidateGeneAssociation": {
+      "x": 170,
+      "y": 470
+    },
+    "evidencias::GenomeWideAssociation": {
+      "x": 400,
+      "y": 470
+    },
+    "genoma::Gene": {
+      "x": 680,
+      "y": 450
+    }
+  },
+  "edges": {}
+}

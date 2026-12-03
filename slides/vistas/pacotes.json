@@ -1,0 +1,41 @@
+{
+  "nodes": {
+    "package:hallmarks": {
+      "x": 0,
+      "y": 0
+    },
+    "package:evidencias": {
+      "x": 330,
+      "y": 0
+    },
+    "package:organismos": {
+      "x": 660,
+      "y": 0
+    },
+    "package:doencas": {
+      "x": 0,
+      "y": 170
+    },
+    "package:genoma": {
+      "x": 330,
+      "y": 170
+    },
+    "package:pesquisa": {
+      "x": 660,
+      "y": 170
+    },
+    "package:molecular": {
+      "x": 0,
+      "y": 340
+    },
+    "package:anotacoes": {
+      "x": 330,
+      "y": 340
+    },
+    "package:biologia": {
+      "x": 660,
+      "y": 340
+    }
+  },
+  "edges": {}
+}

@@ -1,0 +1,33 @@
+{
+  "nodes": {
+    "pesquisa::Study": {
+      "x": 181,
+      "y": 268
+    },
+    "pesquisa::Dataset": {
+      "x": 346,
+      "y": 140
+    },
+    "pesquisa::InformationResource": {
+      "x": 326,
+      "y": 12
+    },
+    "pesquisa::Population": {
+      "x": 30,
+      "y": 140
+    },
+    "pesquisa::Organization": {
+      "x": 188,
+      "y": 140
+    },
+    "pesquisa::Ontology": {
+      "x": 382,
+      "y": 268
+    },
+    "pesquisa::Person": {
+      "x": 12,
+      "y": 268
+    }
+  },
+  "edges": {}
+}
