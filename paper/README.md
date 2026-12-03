@@ -2,7 +2,8 @@
 
 - `longevidade.tex`: o texto. Números tirados de `instancias/relatorio.md` e de
   `consultas/resultados/` (rodada de 2026-12-02, com as extensões, a hierarquia de
-  evidências, a parte molecular e as QC6 a QC14).
+  evidências, a parte molecular e as QC6 a QC14; QC1, QC5, QC7 e os totais do modelo
+  conferidos de novo em 2026-12-03, depois da significância do GWAS e do fundo genético).
   Se os dados mudarem, conferir.
 - `referencias.bib`: referências conferidas no PubMed e no Crossref.
 - `figuras/*.pdf` (e `.svg`): as quatro figuras do modelo, desenhadas pelo Tonto

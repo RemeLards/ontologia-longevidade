@@ -1,0 +1,97 @@
+{
+  "nodes": {
+    "anotacoes::FunctionalAnnotation": {
+      "x": 944,
+      "y": 149
+    },
+    "biologia::CellType": {
+      "x": 1196,
+      "y": 279
+    },
+    "anotacoes::GeneExpression": {
+      "x": 1191,
+      "y": 409
+    },
+    "molecular::GeneProduct": {
+      "x": 1196,
+      "y": 19
+    },
+    "biologia::BiologicalProcess": {
+      "x": 954,
+      "y": 19
+    },
+    "pesquisa::Dataset": {
+      "x": 506,
+      "y": 149
+    },
+    "pesquisa::InformationResource": {
+      "x": 26,
+      "y": 19
+    },
+    "genoma::Gene": {
+      "x": 736,
+      "y": 669
+    },
+    "biologia::Cell": {
+      "x": 1196,
+      "y": 149
+    },
+    "evidencias::EvidenceSubject": {
+      "x": 729,
+      "y": 409
+    },
+    "evidencias::AgeingEvidence": {
+      "x": 501,
+      "y": 279
+    },
+    "evidencias::StudyEvidence": {
+      "x": 275,
+      "y": 409
+    },
+    "evidencias::LongevityAssociation": {
+      "x": 252,
+      "y": 539
+    },
+    "evidencias::CuratorAssessment": {
+      "x": 491,
+      "y": 409
+    },
+    "pesquisa::Study": {
+      "x": 46,
+      "y": 279
+    },
+    "genoma::GenomicElement": {
+      "x": 730,
+      "y": 539
+    },
+    "pesquisa::Cohort": {
+      "x": 46,
+      "y": 539
+    },
+    "genoma::HumanGene": {
+      "x": 736,
+      "y": 799
+    },
+    "genoma::Variant": {
+      "x": 966,
+      "y": 669
+    },
+    "pesquisa::Organization": {
+      "x": 276,
+      "y": 19
+    },
+    "pesquisa::Ontology": {
+      "x": 46,
+      "y": 149
+    },
+    "pesquisa::Person": {
+      "x": 276,
+      "y": 669
+    },
+    "pesquisa::Population": {
+      "x": 46,
+      "y": 669
+    }
+  },
+  "edges": {}
+}

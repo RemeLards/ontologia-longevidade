@@ -189,7 +189,7 @@ curates genes whose manipulation induces or inhibits cellular
 senescence~\cite{avelar2020cellage}; Reactome pathways~\cite{milacic2024reactome}; the
 HGNC Comparison of Orthology Predictions (HCOP)~\cite{eyre2007hcop}; HPA tissue
 expression~\cite{uhlen2015hpa}; and the Uberon anatomy ontology for
-tissues~\cite{mungall2012uberon}. Organisms are identified by NCBI Taxonomy
+tissues~\cite{mungall2012uberon}. Species and other taxa are identified by NCBI Taxonomy
 identifiers~\cite{schoch2020taxonomy}. Finally, Ensembl~\cite{dyer2025ensembl} gives
 the transcripts of each gene and UniProt~\cite{uniprot2025} the isoforms and processed
 chains of each protein, which connect genes to the products that GO and Reactome
@@ -223,7 +223,7 @@ annotate (CQ14).
     HCOP~\cite{eyre2007hcop} & 2026-12-01 & orthologues in six model organisms \\
     HPA tissue consensus~\cite{uhlen2015hpa} & 2026-12-01 & expression (nTPM) in 51 tissues \\
     Uberon~\cite{mungall2012uberon} & 2026-11-05 & tissue terms \\
-    NCBI Taxonomy~\cite{schoch2020taxonomy} & queried 2026-12-01/02 & organism identifiers \\
+    NCBI Taxonomy~\cite{schoch2020taxonomy} & queried 2026-12-01/02 & taxon identifiers \\
     Ensembl~\cite{dyer2025ensembl} & BioMart, June 2026 archive & transcripts of each gene, biotype, canonical flag \\
     UniProt~\cite{uniprot2025} & REST, 2026-12-02 & isoforms, links to Ensembl transcripts, chains and peptides \\
     \bottomrule
@@ -338,7 +338,8 @@ also has a Portuguese label. Three rules hold everywhere in the model:
 \begin{figure}[!tp]
   \centering
   \includegraphics[width=\linewidth]{figuras/modelo-organismos}
-  \caption{Orthologues in model organisms (HCOP), diseases (Open Genes) and tissue
+  \caption{Genes of any species (\texttt{HumanGene}, \texttt{ModelOrganismGene}) and
+    their taxa, orthologues in model organisms (HCOP), diseases (Open Genes) and tissue
     expression (HPA). Notation as in Figure~\ref{fig:model}; \texttt{Dataset} is
     hidden.}
   \label{fig:organisms}
@@ -352,12 +353,12 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \toprule
     Element & Notes \\
     \midrule
-    \texttt{GenomicElement} & category over \texttt{Gene}, \texttt{Variant} and \texttt{ModelOrganismGene} \\
-    \texttt{Gene} & human gene: \texttt{hgncId} $[1]$, \texttt{symbol} $[1]$ \\
+    \texttt{GenomicElement} & category over \texttt{Gene} and \texttt{Variant} \\
+    \texttt{Gene} & gene of any species: \texttt{symbol} $[1]$, \texttt{ofTaxon} $[1]$; subkinds \texttt{HumanGene} (\texttt{hgncId} $[1]$) and \texttt{ModelOrganismGene} (\texttt{sourceId} $[1]$) \\
     \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$ \\
     \texttt{GeneProduct} & category over \texttt{Transcript} (Ensembl \texttt{ensemblId}, \texttt{biotype}) and \texttt{Protein} (\texttt{uniprotId}), whose subkinds are \texttt{ProteinIsoform} and \texttt{ProteinChain} \\
-    \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & historical dependences: transcript on gene, isoform on transcripts $[1..*]$, chain on isoform \\
-    \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing}, specialised by \texttt{AlternativeSplicing} \\
+    \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & historical dependences: transcript on gene, isoform on transcripts $[1..*]$, chain on isoforms $[1..*]$ \\
+    \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing} \\
     \texttt{BiologicalProcess} & one individual per GO term (\texttt{goId}) \\
     \texttt{CellType}, \texttt{Cell} & high-order \texttt{type}: one individual per CL term (\texttt{clId}), instantiated by the kind \texttt{Cell} \\
     \texttt{Pathway}, \texttt{Tissue} & one individual per Reactome pathway or Uberon term \\
@@ -370,13 +371,13 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \texttt{FunctionalAnnotation} & GAF line about a transcript, isoform or chain: \texttt{evidenceCode} and \texttt{reference} \\
     \texttt{GeneExpression}, \texttt{TissueExpression} & HPA values in nCPM (cell types) and nTPM (tissues) \\
     \texttt{PathwayParticipation} & Reactome link between a gene product and a pathway \\
-    \texttt{OrthologyPrediction} & HCOP link between a \texttt{Gene} and a \texttt{ModelOrganismGene}, with \texttt{supportCount} \\
-    \texttt{LifespanExperiment} & \texttt{effect} (\texttt{LifespanEffect}), lifespan change in \%; subkinds \texttt{GeneIntervention} and \texttt{CompoundIntervention} \\
+    \texttt{OrthologyPrediction} & HCOP link between a human gene and a model-organism gene, with \texttt{supportCount} \\
+    \texttt{LifespanExperiment} & \texttt{effect} (\texttt{LifespanEffect}), lifespan change in \%; subkinds \texttt{GeneIntervention} (with \texttt{background}) and \texttt{CompoundIntervention} \\
     \texttt{SenescenceExperiment} & CellAge record: \texttt{effect} (\texttt{SenescenceEffect}), \texttt{senescenceType}, \texttt{inCancerCell} \\
     \texttt{DiseaseType}, \texttt{Disease} & high-order \texttt{type}: one individual per Open Genes disease (\texttt{icdCode}), linked to genes by \texttt{associatedWithDisease} and instantiated by the kind \texttt{Disease} \\
     \texttt{Study} & event: a PubMed article (\texttt{pubmedId} $[1]$) in which populations participated \\
     \texttt{Population}, \texttt{Person} & collective whose members are persons (\texttt{@membership}) \\
-    \texttt{Organism} & one individual per taxon (\texttt{taxonId}) \\
+    \texttt{Taxon}, \texttt{Organism} & high-order \texttt{type}: one individual per NCBI Taxonomy term (\texttt{taxonId}), instantiated by the kind \texttt{Organism} \\
     \texttt{Dataset}, \texttt{Ontology} & kinds under the category \texttt{InformationResource} \\
     \bottomrule
   \end{tabular}
@@ -385,11 +386,12 @@ also has a Portuguese label. Three rules hold everywhere in the model:
 \subsection{Genomic elements}
 
 \texttt{Gene} and \texttt{Variant} are kinds, because they have different identity
-principles: a gene is identified by its HGNC identifier (\texttt{hgncId}, exactly
-one, immutable), and a variant by its dbSNP rsID when it has one. They are grouped
+principles: a gene is a locus in the genome of a taxon (\texttt{ofTaxon}), and a human
+gene (the subkind \texttt{HumanGene}) is identified by its HGNC identifier
+(\texttt{hgncId}, exactly one, immutable), and a variant by its dbSNP rsID when it has one. They are grouped
 by the category \texttt{GenomicElement} for a single reason: an association record
 evaluates ``genes or variants'' without forcing artificial subtypes. LongevityMap has
-records about genes only (116), about genes and variants (427) and about variants
+records about genes only (118), about genes and variants (425) and about variants
 only. The GWAS Catalog evaluates only variants. The relation
 \texttt{Variant locatedIn Gene} is a plain relation that follows from genomic
 position. It is optional on both sides, because intergenic variants exist and genes
@@ -416,15 +418,21 @@ the two subkinds form a complete and disjoint generalisation set. The processes 
 events in the sense of UFO-B~\cite{guizzardi2022ufo}: \texttt{Transcription},
 \texttt{RNAProcessing}, \texttt{Translation} and
 \texttt{ProteinProcessing}. In each event the template participates
-(\texttt{@participation}) and the product is created (\texttt{@creation}).
+(\texttt{@participation}) and the product is created (\texttt{@creation}). One
+event can create several products: cleaving proinsulin yields the A and B chains, and
+processing the polycistronic mitochondrial transcript yields several messenger,
+transfer and ribosomal RNAs.
 \texttt{Splicing} is an event of its own and a \emph{structural} part of
 \texttt{RNAProcessing} (\texttt{@structural}, at most one): processing a transcript
 consists of capping, splicing and polyadenylation, so splicing is a step that belongs
 to the definition of the whole, not a kind of it~\cite{guizzardi2013events}. A
 transcript without introns is processed without splicing. The primary transcript
-participates in the splicing as well (\texttt{splicedIn}). \texttt{AlternativeSplicing}
-(GO:0000380) specialises \texttt{Splicing} and is not a part of its own, since it may
-not occur. In gUFO the part becomes a sub-property of the inverse of
+participates in the processing and in its splicing at most once each
+(\texttt{processedIn}, \texttt{splicedIn}): the events are read at the level of the
+molecule, and alternative splicing happens to different molecules of the same
+sequence. Alternative splicing (GO:0000380) is not an event type: being alternative is
+a comparison between the splicing patterns of a gene, not a property of the event, so
+it is obtained by query (a gene with more than one transcript). In gUFO the part becomes a sub-property of the inverse of
 \texttt{gufo:isEventProperPartOf}; the structural criterion is kept only in the
 conceptual model. No
 resource records individual events; they record their outcome, for example that a
@@ -435,7 +443,9 @@ the part that is instantiated: \texttt{Transcript transcribedFrom Gene},
 ProteinIsoform}. The dependence is historical and not existential, because a protein
 continues to exist after its messenger RNA has been degraded. The upper bound of
 \texttt{translatedFrom} is many, since several transcripts can encode the same
-sequence. A query that starts from a gene reaches the annotations of its products
+sequence, and so is that of \texttt{cleavedFrom}, since a chain such as
+amyloid-beta~42 is cut from every APP isoform that contains it; the data link each
+chain only to the canonical isoform, because UniProt gives chain positions on it. A query that starts from a gene reaches the annotations of its products
 through the property path
 \texttt{(cleavedFrom?)/(translatedFrom?)/transcribedFrom}. A long non-coding RNA is
 the mature transcript itself, so it needs no class of its own.
@@ -499,7 +509,9 @@ database that records it:
   \item \texttt{LongevityAssociation}, an observational association in humans between
     genomic elements and a longevity trait, observed in one or more populations, with
     the significance, the trait (an EFO/OBA term~\cite{malone2010efo}) and, for GWAS,
-    the $p$-value. Its subkinds separate candidate-gene studies, which test genes chosen
+    the $p$-value. For GWAS the significance is derived from the $p$-value: significant
+    at $p \le 5\times10^{-8}$, suggestive between this genome-wide threshold and the
+    catalogue's cut-off of $10^{-5}$. Its subkinds separate candidate-gene studies, which test genes chosen
     in advance, from genome-wide association studies;
   \item \texttt{LifespanExperiment}, an intervention in a model organism, described
     below;
@@ -556,10 +568,13 @@ are instantiated on the Open Genes assessments (Section~\ref{sec:disc}, M5).
 
 \subsection{Model organisms and lifespan experiments}
 
-An \texttt{Organism} is a taxon, identified by its NCBI Taxonomy identifier. A gene
-of another species is a \texttt{ModelOrganismGene}, a kind separate from
-\texttt{Gene} because its identity comes from another nomenclature authority (MGI,
-RGD, ZFIN, FlyBase, WormBase or SGD instead of HGNC). Orthology is a prediction made
+An NCBI Taxonomy term such as \emph{Mus musculus} is a species, not a mouse: like
+cell types and disease types, it is an individual of the high-order type
+\texttt{Taxon}, whose instances are organisms (the kind \texttt{Organism}, which no
+source lists). Every gene belongs to a taxon (\texttt{ofTaxon}), and a gene of another
+species is a \texttt{Gene} as well: the subkinds \texttt{HumanGene} and
+\texttt{ModelOrganismGene} differ only in the authority that names them (HGNC, or MGI,
+RGD, ZFIN, FlyBase, WormBase or SGD). Orthology is a prediction made
 by a resource, with a degree of support, so it is a relator:
 \texttt{OrthologyPrediction} mediates a human gene, a model-organism gene and HCOP,
 and records how many of the combined resources agree (\texttt{supportCount}).
@@ -573,7 +588,12 @@ human genes with one or more intervention methods (for instance gene knockout or
 additional gene copies); \texttt{CompoundIntervention}, from DrugAge, tests one
 \texttt{Compound} at a given dosage. The common mediations (organism, study, dataset)
 belong to the general relators and the target to each subkind; Tonto accepts mediations
-declared on a subkind of a relator.
+declared on a subkind of a relator. \texttt{GeneIntervention} also records the genetic
+background of the animals (\texttt{LifespanBackground}): normal, or with a lifespan
+already shortened or extended by another mutation. In those backgrounds the effect is not
+on normal ageing: a longer life in short-lived animals is a rescue, and a shorter life in
+long-lived animals is epistasis (losing \emph{daf-16} abolishes the longevity of
+\emph{daf-2} mutants).
 
 %% ===========================================================================
 \section{Implementation}
@@ -581,7 +601,7 @@ declared on a subkind of a relator.
 
 \subsection{From Tonto to OWL}
 
-The model has 1,078 lines of Tonto, documentation tags included. The Tonto~0.9.4
+The model has 1,213 lines of Tonto, documentation tags included. The Tonto~0.9.4
 validator reports no errors and no warnings. A relator must mediate at least two
 individuals, so the general relator \texttt{AgeingEvidence} mediates its dataset and its
 subject: the category \texttt{EvidenceSubject} groups the category
@@ -592,27 +612,30 @@ specialises \texttt{concerns}, so the data hold a single link and the general on
 inferred through \texttt{rdfs:subPropertyOf}. Three hints remain and were accepted:
 they suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy} and
 \texttt{associatedWithDisease}, which are neither mediations (their minimum is zero, or
-there is no relator) nor historical dependences. The gUFO export yields 1,859 lines of Turtle: 57
-classes (25 kinds and relators, among them the collective \texttt{Population}; 13
-subkinds; 4 categories; 7 event types, among them \texttt{Study} and \texttt{Splicing}; the high-order types
-\texttt{CellType} and \texttt{DiseaseType}; and 6 enumerations), 115
+there is no relator) nor historical dependences. The gUFO export yields 1,905 lines of Turtle: 59
+classes (24 kinds and relators, among them the collective \texttt{Population}; 15
+subkinds; 4 categories; 6 event types, among them \texttt{Study} and \texttt{Splicing}; the high-order types
+\texttt{CellType}, \texttt{DiseaseType} and \texttt{Taxon}; and 7 enumerations), 115
 properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedIn},
 \texttt{gufo:wasCreatedIn}, \texttt{gufo:historicallyDependsOn} and
-\texttt{gufo:hasQualityValue}), 109 cardinality restrictions and the disjointness
+\texttt{gufo:hasQualityValue}), 111 cardinality restrictions and the disjointness
 axioms of the generalisation sets. Tonto documentation tags make the ontology
 bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
-declaration become two \texttt{rdfs:label} values with language tags, so all 194
+declaration become two \texttt{rdfs:label} values with language tags, so all 200
 classes, properties and enumeration values carry an English and a Portuguese label.
 The four figures are drawn from four views of the same model, each of which hides
 part of the classes.
 
 \subsection{Instantiation pipeline}
 
-A Python script reads the downloaded files, six manual tables and four web services
+A Python script reads the downloaded files, seven manual tables and four web services
 (Ensembl VEP, PubMed, Open Genes and UniProt),
 and writes the individuals as Turtle that imports the model. Large resources are
-restricted to the 1,003 human genes of LongevityMap or GenAge; DrugAge and CellAge,
-which are small curated databases, enter whole. Its main rules are:
+restricted to the genes of LongevityMap or GenAge (a command-line option can add the
+CellAge or Open Genes genes to this scope); DrugAge and CellAge, which are small curated
+databases, enter whole. Records without an identifier in their source (DrugAge,
+CellAge and the Open Genes study records) are identified by a hash of their content,
+not by their position, so inserting a row in a new release does not rename the others. Its main rules are:
 
 \paragraph{Gene identity.} Every human gene passes through HGNC before entering the
 graph. The pipeline resolves a gene in this order: Entrez identifier; current symbol;
@@ -624,7 +647,8 @@ Without this step, the LongevityMap--GenAge intersection happens to come out rig
 only because both resources use the same outdated symbols; GenAge alone has four.
 
 \paragraph{LongevityMap.} Multi-valued gene and variant fields are split; a ``variant''
-equal to a gene name means the record concerns only the gene; an rsID is the identity
+equal to the current or a previous symbol of a listed gene means the record concerns
+only the gene (\texttt{IL8} in a CXCL8 record); an rsID is the identity
 of a variant, and other names (e.g.\ \texttt{E2/E3/E4}, \texttt{I/D}) become variants
 identified by their label. The two records without significance are discarded. The
 81 free-text population labels are mapped by a manual table to 62 normalised
@@ -633,13 +657,20 @@ always OBA:VT0005372 (\emph{life span}). The VEP gives the most severe consequen
 (as an SO term) and the overlapping genes for 2,843 of the 2,852 rsIDs. LongevityMap
 does not record the study design, so a record is a genome-wide association when its
 article appears anywhere in the GWAS Catalog and a candidate-gene association otherwise
-(22 and 526 records).
+(22 and 526 records). Six records link an allele to the wrong gene because the allele
+name is an alias or part of the name of another gene in HGNC: the APOE alleles E2, E3
+and E4 were attached to DBT, DLD and UBE4B, and the ADA allele ADA*2 to ADA2. A manual
+table corrects them, applied only while the record still holds the listed values, and
+the pipeline flags any new record in which a variant label is an alias, part of the
+name or an allele prefix of another gene, so that a future release is checked rather
+than silently trusted.
 
 \paragraph{GWAS Catalog.} Associations are kept when their mapped traits include
 \emph{parental longevity} (EFO\_0007796), \emph{life span} (OBA\_VT0005372),
 \emph{healthspan} (EFO\_0009762) or \emph{age at death} (EFO\_0005056), and no trait of
 another nature (cognition, menarche, menopause, smoking). This gives 708 associations,
-49 GCST analyses and 28 articles. The 2026 release also maps 391 associations to
+49 GCST analyses and 28 articles; only 180 associations reach genome-wide significance
+($p \le 5\times10^{-8}$), and the other 528 are suggestive. The 2026 release also maps 391 associations to
 EFO\_0022597 (\emph{aging}) alone; these are epigenetic clocks, biological-age measures
 and similar, which measure ageing and not longevity, so we exclude them.
 The association evaluates the variant only; the gene is reached through
@@ -697,8 +728,10 @@ FOXO3 and FOXO4 with \emph{daf-16}, the best-known longevity gene of \emph{C.~el
 keep results on lifespan and drop results on survival under stress (157). Open Genes
 gives a DOI for most experiments; PubMed converts it into a PMID (1,441 of 1,645
 experiments). An experiment listed under two genes, such as a double knockout, becomes
-one relator that targets both (120 experiments). DrugAge has no record identifier, so
-the line number is used; its effect comes from the mean change in lifespan (or the
+one relator that targets both (120 experiments). Of the 1,562 experiments that
+change lifespan, 45 are rescues and 20 are epistasis (see \texttt{LifespanBackground}); CQ7
+reports them apart from the effects in a normal background. DrugAge has no record identifier, so
+a hash of the row is used; its effect comes from the mean change in lifespan (or the
 maximum, when the mean is missing), and a change marked as not significant becomes
 ``no effect''. A manual table maps the organism names of DrugAge and Open Genes to NCBI
 Taxonomy; two DrugAge species absent from NCBI Taxonomy are mapped to their genus.
@@ -754,7 +787,7 @@ metabolism.
     \toprule
     Class & Individuals & Class & Individuals \\
     \midrule
-    \texttt{CandidateGeneAssociation} & 526 & \texttt{Gene} & 2,160 \\
+    \texttt{CandidateGeneAssociation} & 526 & \texttt{HumanGene} & 2,160 \\
     \texttt{GenomeWideAssociation} & 730 & \texttt{Variant} & 3,604 \\
     \texttt{GeneIntervention} & 1,645 & \texttt{Transcript} & 28,469 \\
     \texttt{CompoundIntervention} & 3,388 & \texttt{ProteinIsoform} & 1,978 \\
@@ -763,7 +796,7 @@ metabolism.
     \texttt{ProgeroidSyndromeAssociation} & 18 & \texttt{CellType}, \texttt{Tissue} & 239, 51 \\
     \texttt{CuratorAssessment} & 771 & \texttt{Pathway} & 2,014 \\
     \texttt{FunctionalAnnotation} & 23,242 & \texttt{ModelOrganismGene} & 5,515 \\
-    \texttt{GeneExpression} & 107,744 & \texttt{Organism} & 53 \\
+    \texttt{GeneExpression} & 107,744 & \texttt{Taxon} & 53 \\
     \texttt{TissueExpression} & 37,542 & \texttt{Compound} & 1,043 \\
     \texttt{PathwayParticipation} & 6,990 & \texttt{DiseaseType} & 370 \\
     \texttt{OrthologyPrediction} & 6,257 & \texttt{AgeingHallmark} & 12 \\
@@ -779,8 +812,9 @@ An OWL reasoner works under the open-world assumption: a relator with no dataset
 does not make the ontology inconsistent, because the reasoner assumes the dataset
 exists somewhere. We therefore added a closed-world check that reads the restrictions
 of the exported model and counts, for every individual, the values of the restricted
-property. The check skips the 15 restrictions that involve the molecular events,
-which are not instantiated (Section~\ref{sec:disc}, M8). The other 94 restrictions
+property. The check skips the 18 restrictions that involve classes no source lists: the
+molecular events (Section~\ref{sec:disc}, M8), \texttt{Person}, whose members
+the populations require, and \texttt{Organism}. The other 93 restrictions
 hold (counting the values of sub-properties), and so do the domains, ranges and disjointness axioms of the 115 properties. The
 check caught one modelling error during the extensions: Open Genes lists some
 experiments under two genes, which violated an earlier upper bound of one on
@@ -808,13 +842,14 @@ All queries are in the repository (\texttt{consultas/}) and run on the full grap
 Oxigraph~\cite{oxigraph}; none takes more than 25 seconds.
 
 \paragraph{CQ1: genes and variants associated with longevity.}
-Counting elements evaluated by at least one significant association, 1,192 variants
-qualify: 575 only in LongevityMap, 597 only in the GWAS Catalog and 20 in both. For
-genes there are two paths: evaluated directly (333 genes, all from LongevityMap) or
-through a significant variant located in the gene (636 genes). Together they give
-711 genes, and 28 of them have significant evidence in both sources. APOE has the
-most associations, 42 through its variants (in both sources) and 20 direct ones in
-LongevityMap; TP53 has the most direct ones (22).
+Counting elements evaluated by at least one significant association, 706 variants
+qualify: 585 only in LongevityMap, 115 only in the GWAS Catalog and 6 in both (the
+528 suggestive GWAS associations do not count). For
+genes there are two paths: evaluated directly (329 genes, all from LongevityMap) or
+through a significant variant located in the gene (379 genes). Together they give
+453 genes, and 8 of them have significant evidence in both sources. APOE has the
+most associations, 45 through its variants (in both sources) and 24 direct ones in
+LongevityMap; TP53 follows with 22 direct ones.
 
 \paragraph{CQ2: genes in LongevityMap and GenAge.}
 The query below returns 125 genes. A gene outside GenAge has no GenAge assessment, so
@@ -857,7 +892,9 @@ observed, and where the genes are expressed.
 \paragraph{CQ5: shared results.}
 Table~\ref{tab:shared} counts the entities that two sources share. LongevityMap and the
 GWAS Catalog share 29 variants, 52 genes and 7 articles; LongevityMap and GenAge share
-the 125 genes of CQ2. Of the 29 shared variants, 20 are significant in both sources.
+the 125 genes of CQ2. Of the 29 shared variants, LongevityMap marks 20 as significant,
+but only 6 of these reach genome-wide significance in the GWAS Catalog: LongevityMap
+records as significant results that the catalogue lists as suggestive.
 The shared studies are GWAS articles that LongevityMap also curated, such as the
 Framingham study of Lunetta et al.\ (PMID 17903295). Among the added resources, only
 CellAge enters whole, so only its gene overlaps are informative: it shares 113 genes
@@ -931,23 +968,25 @@ organism. Only 11 gene--organism pairs have no orthologue above the threshold (f
 example IGF1 and INS, whose invertebrate counterparts are insulin-like peptides). For
 42 genes the experiments point in both directions, depending on the intervention and
 the organism. For example, interventions on \emph{daf-16}, the nematode orthologue of
-FOXO3, shorten lifespan in 22 experiments, while interventions on the fly orthologue
+FOXO3, shorten lifespan in 21 experiments in a normal background, while interventions on the fly orthologue
 \emph{foxo} extend it in 37; \emph{daf-2}, the orthologue of IGF1R, gives 54
-experiments with longer lifespan.
+experiments with longer lifespan, and 13 of the 21 in which it shortens lifespan are
+epistasis in long-lived animals.
 
 \begin{lstlisting}[language=sparql,caption={CQ7 query (abridged: the restriction to the CQ2 genes is omitted).},label={lst:cq7}]
-SELECT ?symbol ?organism ?effect (COUNT(DISTINCT ?x) AS ?experiments)
+SELECT ?symbol ?organism ?effect ?background (COUNT(DISTINCT ?x) AS ?experiments)
        (GROUP_CONCAT(DISTINCT ?orth) AS ?orthologues)
 WHERE {
   ?x a lh:GeneIntervention ; lh:GeneIntervention.targetsGene ?g ;
-     lh:LifespanExperiment.inOrganism ?o ; lh:LifespanExperiment.effect ?effect .
-  ?g lh:Gene.symbol ?symbol . ?o lh:Organism.name ?organism .
+     lh:LifespanExperiment.inTaxon ?o ; lh:LifespanExperiment.effect ?effect ;
+     lh:GeneIntervention.background ?background .
+  ?g lh:Gene.symbol ?symbol . ?o lh:Taxon.name ?organism .
   OPTIONAL { ?p lh:OrthologyPrediction.humanGene ?g ;
                 lh:OrthologyPrediction.orthologGene ?m .
-             ?m lh:ModelOrganismGene.ofOrganism ?o ;
-                lh:ModelOrganismGene.symbol ?orth }
+             ?m lh:Gene.ofTaxon ?o ;
+                lh:Gene.symbol ?orth }
 }
-GROUP BY ?symbol ?organism ?effect
+GROUP BY ?symbol ?organism ?effect ?background
 \end{lstlisting}
 
 \paragraph{CQ8: compounds.}
@@ -956,7 +995,7 @@ lifespan in at least one experiment. Resveratrol is supported by the most articl
 (28), followed by rapamycin (16), and quercetin and metformin (11 each). The same three
 organisms concentrate the genetic and the pharmacological experiments: \emph{C.~elegans}
 has 1,577 compound experiments, \emph{D.~melanogaster} 973 and mice 370, so a question
-that combines CQ7 and CQ8 by organism is a single join on \texttt{inOrganism}. DrugAge
+that combines CQ7 and CQ8 by organism is a single join on \texttt{inTaxon}. DrugAge
 does not record the targets of the compounds, so the graph cannot link a compound to a
 gene.
 
@@ -1034,10 +1073,10 @@ now the processed form that the GAF names is kept.
 
 \paragraph{Modelling compromises.}
 Eight choices should be read as limitations.
-(M1) GO, CL, Reactome and Uberon terms, taxa, diseases and hallmarks are individuals.
-In UFO a process is an event; we flattened it so that relators can point at it. CL
-terms, by contrast, are modelled as what they are: instances of the high-order type
-\texttt{CellType}. Genes, transcripts, isoforms and chains are also sequence
+(M1) GO, Reactome and Uberon terms and hallmarks are individuals.
+In UFO a process is an event; we flattened it so that relators can point at it. CL,
+disease and NCBI Taxonomy terms, by contrast, are modelled as what they are: instances
+of the high-order types \texttt{CellType}, \texttt{DiseaseType} and \texttt{Taxon}. Genes, transcripts, isoforms and chains are also sequence
 types treated as individuals: ``the transcript ENST00000252486'' stands for all
 molecules with that structure.
 (M3) ``Longevity'' covers different traits. The participant's own lifespan
@@ -1060,7 +1099,9 @@ instances on study evidence, although the model allows them.
 (M6) Open Genes records an experiment or an age-related change against the human gene,
 although in a model organism the measured gene is its orthologue.
 \texttt{GeneIntervention targetsGene Gene} abbreviates this, and the orthologue is
-recovered through \texttt{OrthologyPrediction} in the same organism.
+recovered through \texttt{OrthologyPrediction} in the same taxon. Since a gene of any
+species is a \texttt{Gene}, the model already accepts the manipulated orthologue; only
+the source does not give it.
 (M7) A lifespan experiment measures the lifespan of a model organism, usually the mean
 or the median and sometimes the maximum, which is neither of the human traits of M3.
 (M8) The molecular events are not instantiated. Transcription, RNA processing,

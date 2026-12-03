@@ -1,0 +1,49 @@
+{
+  "nodes": {
+    "anotacoes::TissueExpression": {
+      "x": 255,
+      "y": 209
+    },
+    "genoma::Gene": {
+      "x": 546,
+      "y": 209
+    },
+    "biologia::Tissue": {
+      "x": 266,
+      "y": 379
+    },
+    "doencas::DiseaseType": {
+      "x": 266,
+      "y": 39
+    },
+    "doencas::Disease": {
+      "x": 16,
+      "y": 39
+    },
+    "genoma::GenomicElement": {
+      "x": 540,
+      "y": 39
+    },
+    "organismos::Taxon": {
+      "x": 886,
+      "y": 379
+    },
+    "genoma::HumanGene": {
+      "x": 466,
+      "y": 379
+    },
+    "organismos::Organism": {
+      "x": 1106,
+      "y": 379
+    },
+    "organismos::ModelOrganismGene": {
+      "x": 648,
+      "y": 379
+    },
+    "organismos::OrthologyPrediction": {
+      "x": 850,
+      "y": 209
+    }
+  },
+  "edges": {}
+}

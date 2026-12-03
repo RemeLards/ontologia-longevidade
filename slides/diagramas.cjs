@@ -60,6 +60,17 @@ const FIGURAS = {
     "molecular::ProteinIsoform", "molecular::ProteinChain", "molecular::PrimaryTranscript", "molecular::Transcription",
     "molecular::RNAProcessing", "molecular::Splicing", "molecular::Translation", "molecular::ProteinProcessing"],
     display: { showAttributes: false } },
+  // material extra (backup): visões gerais, no lugar das figuras do artigo
+  "bkp-nucleo": { classes: ["anotacoes::FunctionalAnnotation", "anotacoes::GeneExpression", "molecular::GeneProduct",
+    "biologia::BiologicalProcess", "biologia::CellType", "biologia::Cell", "pesquisa::Study", "pesquisa::Dataset",
+    "pesquisa::InformationResource", "pesquisa::Ontology", "pesquisa::Organization", "pesquisa::Cohort",
+    "pesquisa::Population", "pesquisa::Person", "genoma::Gene", "genoma::HumanGene", "genoma::Variant",
+    "genoma::GenomicElement", "evidencias::EvidenceSubject", "evidencias::AgeingEvidence", "evidencias::StudyEvidence",
+    "evidencias::LongevityAssociation", "evidencias::CuratorAssessment"], display: { showAttributes: false } },
+  "bkp-organismos": { classes: ["anotacoes::TissueExpression", "biologia::Tissue", "doencas::DiseaseType",
+    "doencas::Disease", "genoma::Gene", "genoma::GenomicElement", "genoma::HumanGene", "organismos::Taxon",
+    "organismos::Organism", "organismos::ModelOrganismGene", "organismos::OrthologyPrediction"],
+    display: { showAttributes: false } },
 };
 
 function acharExtensao() {

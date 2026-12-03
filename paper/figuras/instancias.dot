@@ -2,7 +2,7 @@ digraph instancias {
   graph [rankdir=TB, fontname="Helvetica", nodesep=0.2, ranksep=0.5, pad=0.1, newrank=true];
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15, penwidth=1];
   edge [fontname="Helvetica", fontsize=13, arrowsize=0.8, penwidth=1.2];
-  "APOE" [label="APOE :\nGene", fillcolor="#ffc0c5"];
+  "APOE" [label="APOE :\nHumanGene", fillcolor="#ffc0c5"];
   "rs429358" [label="rs429358 :\nVariant", fillcolor="#ffc0c5"];
   "LM_G480" [label="LM_G480 :\nCandidateGeneAssociation", fillcolor="#b9f2a8"];
   "GWAS_GCST009890" [label="GWAS_GCST009890 :\nGenomeWideAssociation", fillcolor="#b9f2a8"];
@@ -13,7 +13,7 @@ digraph instancias {
   "OpenGenes_APOE" [label="OpenGenes_APOE :\nCuratorAssessment", fillcolor="#b9f2a8"];
   "AlteredIntercellularCommunication" [label="AlteredIntercellularCommunication :\nAgeingHallmark\n(altered intercellular communication)", fillcolor="#ffc0c5"];
   "OpenGenes_1402" [label="OpenGenes_1402 :\nGeneIntervention", fillcolor="#b9f2a8"];
-  "Mus_musculus" [label="Mus_musculus :\nOrganism", fillcolor="#ffc0c5"];
+  "Mus_musculus" [label="Mus_musculus :\nTaxon", fillcolor="#ffc0c5"];
   "APOE~Apoe" [label="APOE~Apoe :\nOrthologyPrediction", fillcolor="#b9f2a8"];
   "Apoe" [label="Apoe :\nModelOrganismGene", fillcolor="#ffc0c5"];
   "ENST00000252486" [label="ENST00000252486 :\nTranscript", fillcolor="#ffc0c5"];
@@ -41,11 +41,11 @@ digraph instancias {
   "GenAge_138" -> "APOE" [label="aboutGene", style=solid];
   "OpenGenes_APOE" -> "AlteredIntercellularCommunication" [label="explainedBy", style=dotted];
   "OpenGenes_APOE" -> "APOE" [label="aboutGene", style=solid];
-  "OpenGenes_1402" -> "Mus_musculus" [label="inOrganism", style=solid];
+  "OpenGenes_1402" -> "Mus_musculus" [label="inTaxon", style=solid];
   "APOE" -> "OpenGenes_1402" [label="targetsGene", style=solid, dir=back];
   "APOE~Apoe" -> "Apoe" [label="orthologGene", style=solid];
   "APOE" -> "APOE~Apoe" [label="humanGene", style=solid, dir=back];
-  "Apoe" -> "Mus_musculus" [label="ofOrganism", style=dotted];
+  "Apoe" -> "Mus_musculus" [label="ofTaxon", style=dotted];
   "APOE" -> "ENST00000252486" [label="transcribedFrom", style=dashed, dir=back];
   "ENST00000252486" -> "P02649" [label="translatedFrom", style=dashed, dir=back];
   "P02649" -> "P02649-PRO_0000001987" [label="cleavedFrom", style=dashed, dir=back];

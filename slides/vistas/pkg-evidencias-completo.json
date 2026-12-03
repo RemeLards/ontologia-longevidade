@@ -1,7 +1,7 @@
 {
   "nodes": {
     "evidencias::AgeingEvidence": {
-      "x": 470,
+      "x": 326,
       "y": 10
     },
     "hallmarks::AgeingHallmark": {
@@ -37,19 +37,19 @@
       "y": 300
     },
     "evidencias::CandidateGeneAssociation": {
-      "x": 0,
+      "x": 57,
       "y": 450
     },
     "evidencias::GenomeWideAssociation": {
-      "x": 230,
+      "x": 294,
       "y": 450
     },
     "evidencias::GeneIntervention": {
-      "x": 460,
+      "x": 548,
       "y": 450
     },
     "evidencias::CompoundIntervention": {
-      "x": 680,
+      "x": 771,
       "y": 450
     }
   },
