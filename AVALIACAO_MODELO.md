@@ -8,15 +8,16 @@ Documentos relacionados:
 
 | Documento | Conteúdo |
 |---|---|
-| `Longevidade___Ontologia.pdf` | Proposta: escopo, fontes e QCs |
+| `proposta.pdf` | Proposta: escopo, fontes e QCs |
 | `FONTES.md` | Fontes, downloads e **referências do trabalho** |
 | `ontologia-tonto/src/PROBLEMAS_JUNCAO.md` | Problemas de modelagem (M1–M3) e notas de implementação |
-| `modulos/pesquisa/src/PROBLEMAS.md` | Populações, estudos e vocabulários |
-| `modulos/biologia/src/FONTES_FORA_DA_PROPOSTA.md` | GAF, HPA e ECO |
 | `REFERENCIA_ONTOUML.md` | Regras do OntoUML |
+| `REVISAO_2026-12-03.md` | Revisão do modelo e do pipeline (2026-12-03) e as correções feitas |
 
 A avaliação anterior, do `ontologia.tonto` antigo e da `proposta-ontouml/`, está no
-histórico do git (commit `f8469b4`).
+histórico do git (commit `f8469b4`). Os rascunhos dos módulos `modulos/biologia` e
+`modulos/pesquisa` (com `FONTES_FORA_DA_PROPOSTA.md` e `PROBLEMAS.md`), já incorporados
+ao modelo e a `PROBLEMAS_JUNCAO.md`, foram removidos no commit `530ddec`.
 
 ---
 
@@ -27,7 +28,9 @@ longevidade, processos biológicos, tipos celulares e a **fonte de cada registro
 Todas as QCs têm caminho no modelo, e as decisões foram conferidas contra os dados
 reais.
 
-**Estado (2026-12-02):** hierarquia de evidências e parte molecular (seção 7d), a
+**Estado (2026-12-03):** revisão crítica do modelo e do pipeline, com as correções
+(táxon, gene de qualquer espécie, publicação, coorte, significância do GWAS) em
+`REVISAO_2026-12-03.md`. **Estado (2026-12-02):** hierarquia de evidências e parte molecular (seção 7d), a
 partir da revisão do modelo. **Estado (2026-12-01):** extensões fora da proposta (hallmarks, QC6; fontes novas,
 QC7–QC12; seções 7b e 7c). **Estado (2026-11-30):** o modelo valida no Tonto e exporta para gUFO (seção 6); a
 instanciação, as consultas SPARQL e o artigo estão feitos (seção 7). Falta a revisão dos
@@ -37,14 +40,14 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 
 | Parte | Elementos |
 |---|---|
-| Biologia | `category GenomicElement` → kinds `Gene`, `Variant`, `ModelOrganismGene`; kinds `BiologicalProcess`, `Pathway`, `Tissue`, `Organism`, `Compound`, `Disease`; `type CellType` instanciado por `kind Cell` (`@instantiation`) |
-| Parte molecular (2026-12-02) | `category GeneProduct` → kinds `Transcript`, `Protein` (subkinds `ProteinIsoform`, `ProteinChain`); kind `PrimaryTranscript`; eventos `Transcription`, `RNAProcessing` (parte `@structural`: evento `Splicing`, especializado por `AlternativeSplicing`), `Translation`, `ProteinProcessing` (não instanciados, M8) |
+| Biologia | `category GenomicElement` → kinds `Gene` (subkinds `HumanGene`, `ModelOrganismGene`; `ofTaxon`, 2026-12-03), `Variant`; kinds `BiologicalProcess`, `Pathway`, `Tissue`, `Compound`, `Disease`, `Organism` (sem instâncias); `type Taxon` instanciado por `kind Organism` (2026-12-03); `type CellType` instanciado por `kind Cell` (`@instantiation`) |
+| Parte molecular (2026-12-02) | `category GeneProduct` → kinds `Transcript`, `Protein` (subkinds `ProteinIsoform`, `ProteinChain`); kind `PrimaryTranscript`; eventos `Transcription`, `RNAProcessing` (parte `@structural` [0..1]: evento `Splicing`), `Translation`, `ProteinProcessing` (não instanciados, M8) |
 | Proveniência | `Organization`; `category InformationResource` → kinds `Dataset`, `Ontology`; `event Study`; `collective Population` com membros `kind Person` (`@membership`), que participa do estudo (`@participation`) |
 | Evidências (relatores, 2026-12-02) | `AgeingEvidence` → `StudyEvidence` (desenho do estudo: `LongevityAssociation` → `CandidateGeneAssociation`/`GenomeWideAssociation`; `LifespanExperiment` → `GeneIntervention`/`CompoundIntervention`; `SenescenceExperiment`; `AgeRelatedExpressionChange`; `ProgeroidSyndromeAssociation`) e `CuratorAssessment` (GenAge, Open Genes) |
 | Outros fatos (relatores) | `FunctionalAnnotation` (GAF), `GeneExpression` (HPA), `PathwayParticipation` (Reactome), `OrthologyPrediction` (HCOP), `TissueExpression` (HPA tecidos) |
 | Hallmarks | kind `AgeingHallmark` (12 instâncias, López-Otín et al. 2023) |
-| Enums | `Significance`, `GenAgeReason`, `HallmarkCategory`, `LifespanEffect`, `SenescenceEffect`, `ChangeDirection` |
-| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `explainedBy`, `describedIn`, `subpathwayOf`, `ofOrganism`, `maintainedBy`, `usesVocabulary`, `reports` |
+| Enums | `Significance` (com `Suggestive`, 2026-12-03), `GenAgeReason`, `HallmarkCategory`, `LifespanEffect`, `LifespanBackground` (2026-12-03), `SenescenceEffect`, `ChangeDirection` |
+| Relações comuns | `locatedIn`, `subprocessOf`, `occursIn`, `explainedBy`, `describedIn`, `subpathwayOf`, `ofTaxon`, `maintainedBy`, `usesVocabulary`, `reports` |
 | Dependência histórica | `basedOn` (anotação → estudo); `reportedIn` (evidência de estudo → estudo); `transcribedFrom`, `translatedFrom`, `cleavedFrom` (cadeia molecular) |
 | Participação e criação (eventos) | `templateIn`, `processedIn`, `translatedIn`, `cleavedIn`; `createdInTranscription`, `createdInProcessing`, `createdInTranslation`, `createdInCleavage` |
 
@@ -75,8 +78,8 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | QC4 tipos celulares | (a) `FunctionalAnnotation —occursIn→ CellType`; (b) `Gene ← GeneExpression → CellType` | CL + GAF; HPA | ✔ (a) parcial: 46/125; (b) amplo |
 | QC5 resultados compartilhados | Mesmo gene, variante ou estudo em relatores de bases diferentes (`recordedIn`, `annotatedIn`, `measuredIn`) | todas | ✔ LongevityMap × GWAS: 29 rsIDs, 61 genes, 7 PMIDs |
 | QC6 hallmarks (nova, fora da proposta) | `AgeingEvidence —explainedBy→ AgeingHallmark` (opcional); instanciado nas avaliações do Open Genes | Open Genes, López-Otín et al. 2023 | ✔ 103/125 genes da QC2 com hallmark (seções 7b, 7d) |
-| QC7 experimentos em organismo modelo (nova) | `Gene ← targetsGene ← GeneIntervention → inOrganism → Organism`; ortólogo por `OrthologyPrediction` | Open Genes, HCOP | ✔ 84/125 genes da QC2 (seção 7c) |
-| QC8 compostos que prolongam a vida (nova) | `Compound ← testsCompound ← CompoundIntervention → inOrganism` | DrugAge | ✔ 704 compostos com algum aumento |
+| QC7 experimentos em organismo modelo (nova) | `Gene ← targetsGene ← GeneIntervention → inTaxon → Taxon`; ortólogo por `OrthologyPrediction` | Open Genes, HCOP | ✔ 84/125 genes da QC2 (seção 7c) |
+| QC8 compostos que prolongam a vida (nova) | `Compound ← testsCompound ← CompoundIntervention → inTaxon` | DrugAge | ✔ 704 compostos com algum aumento |
 | QC9 doenças (nova) | `Gene → associatedWithDisease → DiseaseType` (relação comum, desde 2026-12-02) | Open Genes | ✔ 77/125 genes |
 | QC10 tecidos (nova) | `Gene ← expressesGene ← TissueExpression → inTissue → Tissue` | HPA tecidos, UBERON | ✔ 122/125 genes |
 | QC11 vias (nova) | `Gene ← (cadeia molecular) ← GeneProduct ← participant ← PathwayParticipation → Pathway`, subindo por `subpathwayOf*` | Reactome | ✔ 27 vias de topo |
@@ -137,7 +140,8 @@ etiqueta de idioma. Os comentários e a documentação continuam em português.
 - Os gensets ficaram sem rótulo: o gUFO não tem recurso para anotá-los
   (`gufo-no-counterpart`).
 - `modulos/biologia` e `modulos/pesquisa` (rascunhos avaliados antes da junção) e o
-  `ontologia.tonto` antigo continuam com os nomes em português.
+  `ontologia.tonto` antigo ficaram com os nomes em português; foram removidos depois e
+  estão só no histórico do git.
 - No Protégé, para ver os rótulos em português: *View → Render by label* e o idioma em
   *Preferences → Renderer*.
 
@@ -157,7 +161,7 @@ Números completos em `instancias/relatorio.md`; resultados em `consultas/result
 | Indivíduos | 151.881; ex.: 1.256 associações, 307 evidências, 23.152 anotações, 108.352 expressões, 1.476 genes, 3.607 variantes |
 | Raciocinador (HermiT via ROBOT) | modelo + gUFO: consistente, sem classe insatisfatível; recorte de 25.427 triplas (APOE, FOXO3, TP53, SIRT1, IGF1R e tudo o que os relatores deles mediam): consistente; amostra de 294 mil triplas: não terminou em 25 min |
 | Validação de mundo fechado (`consultar.py`) | as 37 restrições de cardinalidade, domínio/imagem das 44 propriedades e disjunções: **sem erros** |
-| QC1 | 1.192 variantes e 711 genes (333 diretos, 636 via variante) com associação significativa |
+| QC1 | 706 variantes e 453 genes (329 diretos, 379 via variante) com associação significativa (2026-12-03: GWAS significativo só com p ≤ 5e-8; antes 1.192 / 711, contando as 528 sugestivas) |
 | QC2 | **125** genes (108 sem os só-`Putative`) |
 | QC3 | 124 dos 125 com processo (experimental + IBA); "DNA repair" no recorte: 62 genes direto, 95 com subprocessos |
 | QC4 | (a) GO + CL: 72 tipos CL, 45 genes; (b) HPA: todos os 150 termos CL mapeados |
@@ -255,10 +259,29 @@ aponta para endurant, e Study é evento); `AgeingHallmark describedIn Study` gan
 `(const)` na ponta do hallmark. Depois, a pedido: `Splicing` virou `event` próprio,
 parte `@structural` [0..1] do `RNAProcessing` (UFO-B: a etapa pertence à definição do
 todo; Guizzardi et al. 2013, doi:10.1007/978-3-642-41924-9_27), e `AlternativeSplicing`
-(GO:0000380) é subkind do `Splicing` (especialização, não parte: pode não ocorrer).
+(GO:0000380) era subkind do `Splicing` (especialização, não parte: pode não ocorrer).
 No gUFO a parte vira `gufo:isEventProperPartOf` (inverso); o critério "estrutural" fica
-só no modelo conceitual. Subkind de evento é evento: o export dá `gufo:EventType`; o
-Tonto não aceita `event X specializes Y` (evento é sortal último, topo da linhagem).
+só no modelo conceitual.
+
+**Revisão do splicing (2026-12-02).** Três problemas no trecho pré-mRNA → processamento →
+splicing:
+- `AlternativeSplicing` saiu. "Alternativo" é a comparação entre os padrões de splicing
+  de um gene, não uma propriedade do evento (o splicing que pula o éxon 7 é o mesmo
+  evento, haja ou não outra isoforma conhecida), então não serve de tipo rígido. Estava
+  solto: nenhuma relação, nenhuma instância (M8), nenhuma base o preenche. O estereótipo
+  também não cabia (`subkind` é sortal de endurant; o export já o tratava como
+  `gufo:EventType`, e o Tonto não aceita `event X specializes Y`). Nos dados, o splicing
+  alternativo aparece como gene com mais de um `Transcript` (`transcribedFrom`) e
+  transcritos com `isCanonical = false`: fica nas consultas.
+- `processedIn` e `splicedIn` passaram de `[0..*]` para `[0..1]` do lado do evento. Os
+  eventos são lidos no nível da molécula (como `createdInTranscription [1]–[1]`): um
+  pré-mRNA é processado no máximo uma vez; o splicing alternativo é de moléculas
+  diferentes de mesma sequência, não do mesmo pré-mRNA processado várias vezes.
+- `splicedIn` fica (o pré-mRNA participa mesmo do splicing, e resolve o hint
+  `event-without-participation`), mas documentada como a restrição de `processedIn` à
+  parte: na UFO-B, participar da parte implica participar do todo. A restrição de que o
+  pré-mRNA do splicing é o mesmo do processamento que o inclui não é expressável em
+  Tonto e fica em comentário no `molecular.tonto`.
 
 **Diagnósticos atuais: 0 erros, 0 warnings, 3 hints.** Nenhum impede o export ou as consultas.
 
@@ -283,7 +306,7 @@ Histórico (antes de 2026-12-02): 1 warning `relator-mediates-one` em `AgeingEvi
 | hint | `implied-relation-stereotype` | `FunctionalAnnotation occursIn CellType` | Decisão M4: a anotação existe sem tipo celular (mínimo 0), e `@mediation` exige mínimo 1. Relação comum é válida |
 | hint | `implied-relation-stereotype` | `Gene associatedWithDisease DiseaseType` | O Open Genes não diz o tipo da ligação; não há nada no meio (critério do relator), então relação comum |
 | hint | `implied-relation-stereotype` | `AgeingEvidence explainedBy AgeingHallmark` | O hallmark costuma ser desconhecido (mínimo 0): não pode ser mediação |
-| ~~hint~~ resolvido | `event-without-participation` | `Splicing` | Resolvido em 2026-12-02: voltou `@participation PrimaryTranscript (const) [1] -- splicedIn -- [0..*] (const) Splicing` |
+| ~~hint~~ resolvido | `event-without-participation` | `Splicing` | Resolvido em 2026-12-02: voltou `@participation PrimaryTranscript (const) [1] -- splicedIn -- [0..1] (const) Splicing` (cardinalidade revista no mesmo dia: era `[0..*]`) |
 
 **Mantido o desenho do Breno (relator + subkinds).** Pelo critério do relator (algo no meio,
 com propriedades próprias), as evidências são relators: ligam gene, população, organismo,
@@ -305,10 +328,10 @@ fato que o registro afirma some do modelo).
 
 | Item | Resultado |
 |---|---|
-| Export gUFO | 1.078 linhas de Tonto → 1.859 de Turtle com 57 classes (25 kinds e relators, 13 subkinds, 4 categories, 7 tipos de evento, 2 types: CellType e DiseaseType, 6 enums), 115 propriedades, 109 restrições (com `splicedIn`; antes do EvidenceSubject: 1.058 linhas, 56 classes, 113, 107) |
+| Export gUFO | 1.078 linhas de Tonto → 1.866 de Turtle com 56 classes (25 kinds e relators, 13 subkinds, 4 categories, 6 tipos de evento, 2 types: CellType e DiseaseType, 6 enums), 115 propriedades, 111 restrições (sem `AlternativeSplicing`, com `processedIn` e `splicedIn` [0..1]; antes: 1.859 linhas, 57 classes, 109 restrições; antes do EvidenceSubject: 1.058 linhas, 56 classes, 113, 107) |
 | Triplas | 1.818.356 (completo), 516.401 (amostra) |
 | Validação de mundo fechado | 94 restrições (15 sobre eventos sem instância puladas; `Study` conferido; subpropriedades contam), 115 propriedades: **sem erros** |
-| Views | renomeadas para `ontologia-nova.<nome>.tontoview` (o *Open Diagram View* do Visualizer só lista esse padrão); nova `ontologia-nova.completo.tontoview` com as 55 classes |
+| Views | renomeadas para `<ontologia>.<nome>.tontoview` (o *Open Diagram View* do Visualizer só lista esse padrão; hoje `longevidade-humana.<nome>.tontoview`, depois do renome do arquivo); nova `.completo.tontoview` com as 55 classes |
 | Doenças | relator `DiseaseAssociation` trocado por `Gene associatedWithDisease DiseaseType` (relação comum): 541 ligações, 370 tipos de doença; `type DiseaseType` instanciado por `kind Disease` (sem instâncias), como CellType/Cell; QC9 igual (77 genes). Hint aceito: `implied-relation-stereotype` em `associatedWithDisease` (mesmo motivo do `occursIn`) |
 | Teste das consultas (2026-12-02) | 27 consultas rodam no completo e na amostra; sem linhas duplicadas ou malformadas. Vazios conferidos e esperados (p-valor só no GWAS, tipo SO só em variante, 10 variantes compartilhadas sem gene: intergênicas ou em lncRNA sem HGNC, ex. rs9616906). Recalculadas dos arquivos brutos e iguais: QC2 (125 genes), QC9 (77 genes, mesmas contagens), `qc3_dna_repair` (62/95). **Corrigido:** `qc3_dna_repair` contava 63/96 porque, subindo proteína → transcrito → gene, um transcrito de *readthrough* (ENST00000400206, TPTEP2-CSNK1E) traz um gene fora do recorte; agora filtra o recorte, como o comentário dizia. Há 4 genes assim no grafo (3 readthrough e C4A_2, cópia válida da HGNC), nenhum em outra fonte: as demais consultas filtram a QC2 ou não são afetadas. Números do resumo do artigo conferidos (103, 84, 119, 77, 124, 122) |
 | Pendente | HermiT no modelo mesclado (ROBOT ou Protégé) |

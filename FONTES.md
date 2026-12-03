@@ -14,7 +14,7 @@ As versões baixadas ficam registradas em `VERSOES.txt`. O modelo é
 
 | Fonte | Página | Arquivo | Tamanho | Na proposta? | Elemento do modelo | QC |
 |---|---|---|---|---|---|---|
-| LongevityMap (HAGR) | https://genomics.senescence.info/longevity/ | `longevity_genes.zip` | 25 KB | sim | `LongevityAssociation`, `Study`, `Population` | QC1, QC2, QC5 |
+| LongevityMap (HAGR) | https://genomics.senescence.info/longevity/ | `longevity_genes.zip` | 25 KB | sim | `LongevityAssociation`, `Publication`, `Study`, `Cohort`, `Population` | QC1, QC2, QC5 |
 | GenAge-Human (HAGR) | https://genomics.senescence.info/genes/ | `human_genes.zip` | 9 KB | sim | `CuratorAssessment` (era `AgeingEvidence`) | QC2 |
 | GO Annotations (GAF) | https://current.geneontology.org/products/pages/downloads.html | `goa_human.gaf.gz` | 15 MB | como parte da GO | `FunctionalAnnotation`, `occursIn` | QC3, QC4 |
 | HGNC | https://www.genenames.org/download/ | `hgnc_complete_set.txt` | 17 MB | sim | `Gene.symbol/hgncId` (normalização) | todas |
@@ -26,12 +26,12 @@ As versões baixadas ficam registradas em `VERSOES.txt`. O modelo é
 ## Extensões de 2026-12-01 (fora da proposta; download padrão)
 
 Ver `PROBLEMAS_JUNCAO.md` 3.8. As fontes grandes entram recortadas nos genes da
-LongevityMap e da GenAge (1.003 genes), como o GAF e o HPA.
+LongevityMap e da GenAge (999 genes; número atual em `instancias/relatorio.md`), como o GAF e o HPA.
 
 | Fonte | Página | Arquivo | Tamanho | Elemento do modelo | QC |
 |---|---|---|---|---|---|
 | Reactome | https://reactome.org/download-data | `UniProt2Reactome.txt`, `ReactomePathways.txt`, `ReactomePathwaysRelation.txt` | 45 MB | `Pathway`, `subpathwayOf`, `PathwayParticipation` | QC11 |
-| HCOP (HGNC) | https://www.genenames.org/tools/hcop/ | `human_{mouse,rat,zebrafish,fruitfly,c.elegans,s.cerevisiae}_hcop_fifteen_column.txt.gz` (bucket `public-download-files/hcop`) | 14 MB | `ModelOrganismGene`, `OrthologyPrediction` | QC7 |
+| HCOP (HGNC) | https://www.genenames.org/tools/hcop/ | `human_{mouse,rat,zebrafish,fruitfly,c.elegans,s.cerevisiae}_hcop_fifteen_column.txt.gz` (bucket `public-download-files/hcop`) | 14 MB | `ModelOrganismGene` (subkind de `Gene`), `OrthologyPrediction` | QC7 |
 | DrugAge (HAGR) | https://genomics.senescence.info/drugs/ | `drugage.zip` | 45 KB | `Compound`, `CompoundIntervention` | QC8 |
 | CellAge (HAGR) | https://genomics.senescence.info/cells/ | `cellAge.zip` (`cellage3.tsv`) | 22 KB | `SenescenceExperiment` | QC12 |
 | HPA tissue consensus | https://www.proteinatlas.org/about/download | `rna_tissue_consensus.tsv.zip` | 5 MB (39 MB descompactado) | `Tissue`, `TissueExpression` | QC10 |
@@ -50,7 +50,7 @@ LongevityMap e da GenAge (1.003 genes), como o GAF e o HPA.
 |---|---|---|
 | `gwas-catalog-associations_ontology-annotated-full.zip` | 73 MB (750 MB descompactado) | associações (QC1, QC5). Filtro por `MAPPED_TRAIT_URI`: EFO_0007796 *parental longevity*, OBA_VT0005372 *life span*, EFO_0009762 *healthspan*, EFO_0005056 *age at death* (EFO_0022597 *aging* sozinho não entra: ver `PROBLEMAS_JUNCAO.md` 3.2b) → **708 associações, 49 estudos, 28 PMIDs** |
 | `gwas-catalog-studies.tsv` | 82 MB | dados do estudo (`Study`) |
-| `gwas-catalog-ancestry.tsv` | 54 MB | ancestralidade e país de cada estudo (`Population`) |
+| `gwas-catalog-ancestry.tsv` | 54 MB | ancestralidade e país de cada estudo (`Cohort` recrutada de uma `Population`) |
 | `gwas-efo-trait-mappings.tsv` | 19 MB | traço → EFO (conferir o filtro) |
 
 Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser lento
@@ -68,20 +68,21 @@ Na página https://www.ebi.ac.uk/gwas/docs/file-downloads o servidor costuma ser
 
 | Serviço | Endpoint | Para quê | Limite |
 |---|---|---|---|
-| NCBI E-utilities | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=...` | título do artigo → `Study.name` | 3 requisições/s sem chave |
+| NCBI E-utilities | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=...` | título do artigo → `Publication.title` | 3 requisições/s sem chave |
 | Ensembl VEP REST | `https://rest.ensembl.org/vep/human/id/{rsID}` | tipo SO da variante → `Variant.soType` | 15 requisições/s; existe POST em lote |
 | Open Genes API | `https://open-genes.com/api/gene/search?lang=en&page=N&pageSize=500` | avaliação do gene → `CuratorAssessment`; mecanismos de envelhecimento → `explainedBy AgeingHallmark` (via `tabelas/opengenes_hallmarks.tsv`); doenças → `Gene associatedWithDisease DiseaseType` | 5 páginas; cache em `dados/cache/opengenes.json` |
 | Open Genes API | `https://open-genes.com/api/gene/{símbolo}?lang=en` | experimentos de tempo de vida → `GeneIntervention` | um gene por vez, só os do recorte (465); ~6 s por gene na 1ª vez; cache em `dados/cache/opengenes_experimentos.json` |
 | Open Genes API | idem | mudanças com a idade → `AgeRelatedExpressionChange`; síndromes progeroides → `ProgeroidSyndromeAssociation` (2026-12-02) | mesmos genes; cache em `dados/cache/opengenes_pesquisas.json` |
 | UniProt REST | `https://rest.uniprot.org/uniprotkb/stream?query=accession:...&format=json` | isoformas, referências ao Ensembl e cadeias (`Chain`, `Peptide`) das proteínas do GAF e do Reactome | lotes de 100; cache em `dados/cache/uniprot.json` |
 | NCBI E-utilities (esearch) | `.../esearch.fcgi?db=pubmed&term={DOI}[doi]` | PMID dos experimentos do Open Genes que só têm DOI | cache em `dados/cache/doi_pmid.json` |
-| NCBI Taxonomy (esearch) | `.../esearch.fcgi?db=taxonomy&term={nome}[Scientific Name]` | `Organism.taxonId` | consultado uma vez, à mão: o resultado está em `tabelas/organismos.tsv` |
+| NCBI Taxonomy (esearch) | `.../esearch.fcgi?db=taxonomy&term={nome}[Scientific Name]` | `Taxon.taxonId` | consultado uma vez, à mão: o resultado está em `tabelas/organismos.tsv` |
 
 ## Removidas
 
 - **`cl.owl`** (CL completa, 75 MB): só servia para o `capable_of` CL → GO, que saiu do
   modelo (cobre 342 de 3.893 tipos). A QC4 usa o GAF e o HPA.
-- **CellAge**: fora da proposta (versão "sem cellage").
+- **CellAge** chegou a ser retirada (versão "sem cellage", por estar fora da proposta) e
+  voltou em 2026-12-01 com as extensões (acima).
 
 ## Licenças
 
@@ -104,7 +105,7 @@ Citar as versões e datas registradas em `VERSOES.txt`.
 
 ## Referências para o trabalho
 
-A proposta está em `Longevidade___Ontologia.pdf`. As referências [1] a [7] são as dela.
+A proposta está em `proposta.pdf`. As referências [1] a [7] são as dela.
 As referências [8] a [11] entraram depois e foram aceitas.
 
 | # | Referência | Status | Usada em |
@@ -119,7 +120,7 @@ As referências [8] a [11] entraram depois e foram aceitas.
 | [8] | GO Consortium / UniProt-GOA. *GO Annotations (goa_human.gaf)* | **nova**, aceita; produto da [4] | QC3, QC4 |
 | [9] | *Human Protein Atlas*, single cell type. Artigo: Karlsson et al. 2021, *Science Advances* 7(31):eabh2169 | **nova**, aceita | QC4 (por expressão) |
 | [10] | Ensembl. *Variant Effect Predictor (VEP)*. Artigo: McLaren et al. 2016, *Genome Biology* 17:122 | **nova**, necessária para a [6]: a LongevityMap não traz o tipo SO | QC1 (`soType`) |
-| [11] | NCBI. *PubMed / E-utilities* | **nova**, só para o título do estudo | `Study.name` |
+| [11] | NCBI. *PubMed / E-utilities* | **nova**, só para o título do artigo | `Publication.title` |
 | [12] | López-Otín C, Blasco MA, Partridge L, Serrano M, Kroemer G. Hallmarks of aging: an expanding universe. *Cell* 2023;186(2):243–278. PMID 36599349 | **nova** (2026-12-01) | `AgeingHallmark`, QC6 |
 | [13] | *Open Genes*. Artigo: Rafikova et al. 2024, *NAR* 52(D1):D950 | **nova** (2026-12-01) | `CuratorAssessment`, `explainedBy`, QC6; `GeneIntervention` (QC7), `Gene associatedWithDisease DiseaseType` (QC9), `AgeRelatedExpressionChange`, `ProgeroidSyndromeAssociation` (QC13) |
 | [14] | HAGR. *DrugAge*. Artigo: Barardo et al. 2017, *Aging Cell* 16(3):594 | **nova** (2026-12-01) | QC8 |
@@ -128,7 +129,7 @@ As referências [8] a [11] entraram depois e foram aceitas.
 | [17] | HGNC. *HCOP*. Artigo: Eyre et al. 2007, *Briefings in Bioinformatics* 8(1):2 | **nova** (2026-12-01) | QC7 (ortólogos) |
 | [18] | *Human Protein Atlas*, tissue. Artigo: Uhlén et al. 2015, *Science* 347:1260419 | **nova** (2026-12-01) | QC10 |
 | [19] | *Uberon*. Artigo: Mungall et al. 2012, *Genome Biology* 13:R5 | **nova** (2026-12-01) | QC10 (`Tissue.uberonId`) |
-| [20] | NCBI. *Taxonomy*. Artigo: Schoch et al. 2020, *Database* baaa062 | **nova** (2026-12-01) | `Organism.taxonId` |
+| [20] | NCBI. *Taxonomy*. Artigo: Schoch et al. 2020, *Database* baaa062 | **nova** (2026-12-01) | `Taxon.taxonId` |
 | [21] | UniProt Consortium. UniProt: the Universal Protein Knowledgebase in 2025. *NAR* 2025;53(D1):D609–D617. PMID 39552041 | **nova** (2026-12-02) | isoformas e cadeias (QC14) |
 | [22] | Dyer SC et al. Ensembl 2025. *NAR* 2025;53(D1):D948–D957. PMID 39656687 | **nova** (2026-12-02) | transcritos (QC14) |
 | [23] | Nadendla S et al. ECO: the Evidence and Conclusion Ontology, an update for 2022. *NAR* 2022;50(D1):D1515–D1521. PMID 34986598 | **nova** (2026-12-02), só como referência de modelagem (não baixada) | `StudyEvidence` × `CuratorAssessment` (ECO:0000006 *experimental evidence*, ECO:0000305 *curator inference used in manual assertion*) |

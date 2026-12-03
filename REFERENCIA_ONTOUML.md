@@ -19,9 +19,9 @@ Resumo para consulta rápida durante a modelagem. Fontes conferidas em 2026-11-2
 | gUFO (o OWL gerado pelo Tonto) | https://nemo-ufes.github.io/gufo/ |
 | Tonto (linguagem textual) | https://matheuslenke.github.io/tonto-docs/docs/intro |
 
-> A extensão Tonto 0.9.3 instalada aqui é mais nova que a doc do Tonto: a sintaxe
+> A extensão Tonto (0.9.4 na última conferência) instalada aqui é mais nova que a doc do Tonto: a sintaxe
 > (`ontology` minúsculo, `use`, `(const)`) e as regras que ela valida estão no próprio
-> `~/.vscode/extensions/nemo-ufes.tonto-vscode-0.9.3/out/language-server.cjs`
+> `~/.vscode/extensions/nemo-ufes.tonto-vscode-<versão>/out/language-server.cjs`
 > (busque por `SIGNATURES`). O painel *Problems* + lâmpada (quick fix) explica cada regra.
 
 ---
@@ -73,18 +73,3 @@ Resumo prático:
 - **kind é parte de kind** (motor de carro): **@componentOf**.
 - **coisa é membro de grupo**: **@memberOf** com um **collective**.
 - **relação sem estereótipo**: o OntoUML não define o significado dela; evite no modelo final.
-
----
-
-## 3. Como isso se aplica ao nosso modelo (`ontologia-tonto/src/ontologia.tonto`)
-
-| Elemento | Situação |
-|---|---|
-| `Gene`, `Variante` subkind de `RegiaoGenomica` (kind) | ✔ correto |
-| `TipoCelular` subkind de `Celula` (kind) | ✔ correto |
-| `FonteDeDados` kind + 4 subkinds em genset disjoint complete | ✔ correto |
-| Relatores com `@mediation` mínimo 1 e `(const)` | ✔ correto |
-| `EvidenciaEnvelhecimento` media Gene + CatalogoDeGenes (2 entidades) | ✔ cumpre "≥ 2" |
-| `PopulacaoEstudada` role de `Populacao` (collective), mediada pelo relator | ✔ dependência relacional ok |
-| `@componentOf Celula <>-- RegiaoGenomica` | ✔ ambos functional complexes |
-| **Relações sem estereótipo** (`localizadaEm`, `mantidaPor`, `registradaEm`, `anotadaEm`, `realiza`, `classificadaComo`, `*DefinidoEm`, `avaliaVariante`) | ⚠ **pendente**: decidir estereótipo — candidatas a `@material` (com relator) ou relações de domínio documentadas como simplificação |

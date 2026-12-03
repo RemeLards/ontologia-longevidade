@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Baixa as fontes da Ontologia de Longevidade (ontologia-tonto/src/longevidade-humana.tonto).
-#   ./dados/                 bases com instâncias (HAGR, GO annotations, HGNC, HPA, GWAS)
-#   ./ontologias-geneticas/  ontologias reutilizadas (GO, CL, SO; ECO e HANCESTRO opcionais)
+#   ./dados/                 bases com instâncias (HAGR: LongevityMap, GenAge, DrugAge, CellAge;
+#                            GO annotations, HGNC, HPA, GWAS, Reactome, HCOP, Ensembl)
+#   ./ontologias-geneticas/  ontologias reutilizadas (GO, CL, SO, UBERON; ECO e HANCESTRO opcionais)
 #
 # Uso:
 #   bash baixar_dados.sh               # tudo o que o modelo usa (proposta + fontes aceitas): ~390 MB baixados, ~1,3 GB descompactado

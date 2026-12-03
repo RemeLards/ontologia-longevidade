@@ -10,3 +10,10 @@ paper/*.out
 paper/*.xmpi
 paper/*.xmpdata
 paper/*.abs
+.ruff_cache/
+*.synctex.gz
+# exportações avulsas do Tonto Visualizer (as figuras saem de scripts/diagrama.cjs e slides/diagramas.cjs)
+ontologia-tonto/src/*.svg
+# vistas que o Visualizer cria ao abrir um pacote isolado (as usadas ficam em src/views/)
+ontologia-tonto/src/pacotes/views/
+*.synctex(busy)
