@@ -17,7 +17,10 @@ someValuesFrom), conta os valores de cada indivíduo da classe (inclusive os das
 subpropriedades: aboutGene etc. especializam AgeingEvidence.concerns). Pula as restrições
 sobre eventos (Transcription, Translation...), que o modelo descreve mas as bases
 não registram (PROBLEMAS_JUNCAO.md, M8). Confere também o
-domínio e a imagem (range) de cada propriedade usada.
+domínio e a imagem (range) de cada propriedade usada, as disjunções (também as herdadas),
+os gensets completos e se todo indivíduo tem um tipo sortal (category não se instancia
+direto). Regras de domínio fora do modelo: identificadores externos únicos e hierarquia
+de processos sem ciclo.
 """
 from __future__ import annotations
 
@@ -39,6 +42,10 @@ OWL = "http://www.w3.org/2002/07/owl#"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 LH = "https://remelards.github.io/ontologia-longevidade/longevidadehumana#"
+# identificadores externos: um valor, um indivíduo (regra de domínio, fora do modelo)
+IDENTIFICADORES = ["Gene.hgncId", "Variant.rsId", "Transcript.ensemblId", "Protein.uniprotId",
+                   "BiologicalProcess.goId", "CellType.clId", "Tissue.uberonId", "Organism.taxonId",
+                   "Pathway.reactomeId", "Study.pubmedId"]
 
 
 def carregar(amostra: bool) -> ox.Store:
@@ -69,46 +76,71 @@ def validar(s: ox.Store) -> int:
     pre = f"PREFIX owl: <{OWL}> PREFIX rdfs: <{RDFS}> PREFIX lh: <{LH}>\n"
     erros = 0
     restricoes = list(s.query(pre + """
-        SELECT ?c ?p ?card ?min ?max ?qcard ?some WHERE {
+        SELECT ?c ?p ?inv ?card ?min ?max ?qcard ?qmin ?qmax ?oc ?some WHERE {
           ?c rdfs:subClassOf ?r . ?r a owl:Restriction ; owl:onProperty ?p .
           FILTER(STRSTARTS(STR(?c), STR(lh:)))
+          OPTIONAL { ?p owl:inverseOf ?inv }                 # restrição sobre a inversa
           OPTIONAL { ?r owl:cardinality ?card }
           OPTIONAL { ?r owl:minCardinality ?min }
           OPTIONAL { ?r owl:maxCardinality ?max }
           OPTIONAL { ?r owl:qualifiedCardinality ?qcard }
+          OPTIONAL { ?r owl:minQualifiedCardinality ?qmin }
+          OPTIONAL { ?r owl:maxQualifiedCardinality ?qmax }
+          OPTIONAL { ?r owl:onClass ?oc }
           OPTIONAL { ?r owl:someValuesFrom ?some }
         }"""))
     # Eventos (gufo:Event) não têm instâncias (M8): as bases registram o resultado do
     # processo (transcribedFrom...), não o processo. Restrições sobre eles ficam de fora.
     # Study também é evento (2026-12-02), mas é instanciado: só os eventos SEM instâncias
-    # ficam de fora.
+    # ficam de fora. Pelo mesmo motivo ficam de fora as restrições cujo ALVO não tem
+    # instâncias (Person: as bases só publicam o agregado, a Population; PROBLEMAS_JUNCAO).
     eventos = {x["c"] for x in s.query(pre + """PREFIX gufo: <http://purl.org/nemo/gufo#>
         SELECT ?c WHERE { ?c rdfs:subClassOf+ gufo:Event
                           FILTER NOT EXISTS { ?x a/rdfs:subClassOf* ?c } }""")}
     para_evento = {x["p"] for x in s.query(pre + "SELECT ?p ?r WHERE { ?p rdfs:range ?r }") if x["r"] in eventos}
-    pulei = [r for r in restricoes if r["c"] in eventos or r["p"] in para_evento]
+    vazias = {}
+    def sem_instancias(c):
+        if c not in vazias:
+            vazias[c] = not s.query(f"ASK {{ ?x a/<{RDFS}subClassOf>* {c} }}")
+        return vazias[c]
+    def alvo(r):
+        return r["oc"] or (r["some"] if isinstance(r["some"], ox.NamedNode) else None)
+    pulei = [r for r in restricoes if r["c"] in eventos or r["p"] in para_evento or r["inv"] in para_evento
+             or (alvo(r) is not None and sem_instancias(alvo(r)))]
     restricoes = [r for r in restricoes if r not in pulei]
+    alvos_vazios = sorted({valor(alvo(r)) for r in pulei if alvo(r) is not None and sem_instancias(alvo(r))
+                           and alvo(r) not in eventos})
     print(f"\nValidação: {len(restricoes)} restrições de cardinalidade "
-          f"({len(pulei)} sobre eventos não instanciados, puladas: {', '.join(sorted(valor(e) for e in eventos))})")
+          f"({len(pulei)} puladas: eventos sem instâncias {', '.join(sorted(valor(e) for e in eventos))}; "
+          f"alvo sem instâncias {', '.join(alvos_vazios) or '-'})")
     for r in restricoes:
         c, p = r["c"], r["p"]
         n = r["card"] or r["qcard"]
-        lo = int(n.value) if n else (int(r["min"].value) if r["min"] else (1 if r["some"] else 0))
-        hi = int(n.value) if n else (int(r["max"].value) if r["max"] else None)
+        piso = r["min"] or r["qmin"]
+        teto = r["max"] or r["qmax"]
+        lo = int(n.value) if n else (int(piso.value) if piso else (1 if r["some"] else 0))
+        hi = int(n.value) if n else (int(teto.value) if teto else None)
         cond = [f"?n < {lo}"] + ([f"?n > {hi}"] if hi is not None else [])
         membro = f"?x a/<{RDFS}subClassOf>* {c}"     # instâncias da classe e das subclasses
         # valores da propriedade e das subpropriedades (ex.: aboutGene especializa
-        # AgeingEvidence.concerns, que não é gravada: vem por inferência)
+        # AgeingEvidence.concerns, que não é gravada: vem por inferência). Na inversa, o
+        # indivíduo é o objeto. Na qualificada (onClass, someValuesFrom), só contam os
+        # valores daquela classe.
+        prop = r["inv"] or p
+        par = f"?o ?sp ?x" if r["inv"] else f"?x ?sp ?o"
+        classe = alvo(r)
+        filtro = f" . ?o a/<{RDFS}subClassOf>* {classe}" if classe is not None else ""
         q = f"""SELECT ?x ?n WHERE {{
-                  {{ SELECT ?x (COUNT(?o) AS ?n) WHERE {{ {{ SELECT DISTINCT ?x WHERE {{ {membro} }} }}
-                                                       OPTIONAL {{ ?x ?sp ?o . ?sp <{RDFS}subPropertyOf>* {p} }} }} GROUP BY ?x }}
+                  {{ SELECT ?x (COUNT(DISTINCT ?o) AS ?n) WHERE {{ {{ SELECT DISTINCT ?x WHERE {{ {membro} }} }}
+                       OPTIONAL {{ {par} . ?sp <{RDFS}subPropertyOf>* {prop}{filtro} }} }} GROUP BY ?x }}
                   FILTER({' || '.join(cond)}) }} LIMIT 5"""
         ruins = list(s.query(q))
         total = next(iter(s.query(f"SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {{ {membro} }}")))["n"].value
+        nome = ("inversa de " + valor(r["inv"])) if r["inv"] else valor(p)
         if ruins:
             erros += 1
             ex = ", ".join(f"{valor(x['x'])} ({x['n'].value})" for x in ruins)
-            print(f"  ERRO {valor(c)} {valor(p)} [{lo}..{hi if hi is not None else '*'}]: {ex}")
+            print(f"  ERRO {valor(c)} {nome} [{lo}..{hi if hi is not None else '*'}]: {ex}")
         elif int(total) == 0:
             print(f"  aviso: nenhuma instância de {valor(c)}")
     # domínio e imagem
@@ -134,16 +166,60 @@ def validar(s: ox.Store) -> int:
         if ruins:
             erros += 1
             print(f"  ERRO imagem {valor(p)}: {', '.join(valor(x['o']) for x in ruins)}")
-    # disjunção dos gensets (Gene/Variant, Dataset/Ontology)
+    # disjunção dos gensets (Gene/Variant, Dataset/Ontology), também a herdada: Missense é
+    # CodingVariant, que é disjunta de SpliceVariant. As instâncias de cada classe (com as
+    # subclasses) são calculadas uma vez e cruzadas em Python (a consulta única com
+    # a/rdfs:subClassOf* nos dois lados não termina no grafo inteiro).
     q = pre + """PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        SELECT ?x ?a ?b WHERE {
+        SELECT DISTINCT ?a ?b WHERE {
           { ?a owl:disjointWith ?b } UNION
           { ?d a owl:AllDisjointClasses ; owl:members ?l .
-            ?l rdf:rest*/rdf:first ?a . ?l rdf:rest*/rdf:first ?b . FILTER(?a != ?b) }
-          ?x a ?a , ?b } LIMIT 3"""
+            ?l rdf:rest*/rdf:first ?a . ?l rdf:rest*/rdf:first ?b . FILTER(?a != ?b) } }"""
+    pares = {tuple(sorted((x["a"].value, x["b"].value))) for x in s.query(q)}
+    membros = {}
+    def de(c):
+        if c not in membros:
+            membros[c] = {x["x"].value for x in s.query(
+                f"SELECT DISTINCT ?x WHERE {{ ?x a/<{RDFS}subClassOf>* <{c}> }}")}
+        return membros[c]
+    for a, b in sorted(pares):
+        comuns = de(a) & de(b)
+        if comuns:
+            erros += 1
+            ex = ", ".join(valor(ox.NamedNode(x)) for x in sorted(comuns)[:3])
+            print(f"  ERRO disjunção: {ex} é {valor(ox.NamedNode(a))} e {valor(ox.NamedNode(b))}")
+    # genset completo (owl:equivalentClass + owl:unionOf): toda instância do geral é de um
+    # dos específicos. O raciocinador não acusa (mundo aberto: supõe um subtipo desconhecido).
+    uniao = {}
+    for x in s.query(pre + """PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        SELECT ?c ?m WHERE { ?c owl:equivalentClass ?u . ?u owl:unionOf ?l . ?l rdf:rest*/rdf:first ?m }"""):
+        uniao.setdefault(x["c"].value, []).append(x["m"].value)
+    for c, ms in sorted(uniao.items()):
+        sem = de(c) - set().union(*(de(m) for m in ms))
+        if sem:
+            erros += 1
+            ex = ", ".join(valor(ox.NamedNode(x)) for x in sorted(sem)[:3])
+            print(f"  ERRO genset completo: {ex} é {valor(ox.NamedNode(c))} sem nenhum subtipo")
+    # UFO: category não tem instância direta; todo indivíduo instancia um tipo sortal (kind e
+    # seus subtipos, evento, type, enum). Acusa quem só tem tipos que são category.
+    q = pre + """PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT DISTINCT ?x ?c WHERE { ?x a ?c . ?c a gufo:Category .
+          FILTER NOT EXISTS { ?x a ?d . FILTER(STRSTARTS(STR(?d), STR(lh:)))
+                              FILTER NOT EXISTS { ?d a gufo:Category } } } LIMIT 3"""
     for x in s.query(q):
         erros += 1
-        print(f"  ERRO disjunção: {valor(x['x'])} é {valor(x['a'])} e {valor(x['b'])}")
+        print(f"  ERRO sem kind: {valor(x['x'])} só é {valor(x['c'])} (category não se instancia direto)")
+    # Regras de domínio que o modelo não expressa (o Tonto não marca atributo como
+    # identificador nem proíbe ciclos): identificador externo único por indivíduo...
+    for prop in IDENTIFICADORES:
+        for x in s.query(pre + f"""SELECT ?v (COUNT(DISTINCT ?x) AS ?k) WHERE {{ ?x lh:{prop} ?v }}
+                                    GROUP BY ?v HAVING (COUNT(DISTINCT ?x) > 1) LIMIT 3"""):
+            erros += 1
+            print(f"  ERRO identificador repetido: lh:{prop} = {x['v'].value} em {x['k'].value} indivíduos")
+    # ... e hierarquia de processos (GO) sem ciclo.
+    for x in s.query(pre + "SELECT DISTINCT ?p WHERE { ?p lh:BiologicalProcess.subprocessOf+ ?p } LIMIT 3"):
+        erros += 1
+        print(f"  ERRO ciclo: {valor(x['p'])} é subprocesso de si mesmo")
     print("Validação: " + ("sem erros" if erros == 0 else f"{erros} problemas"))
     return erros
 

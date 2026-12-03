@@ -612,11 +612,6 @@ longevidadehumana:Indel a owl:Class, gufo:SubKind ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf longevidadehumana:Variant .
 
-longevidadehumana:CNV a owl:Class, gufo:SubKind ;
-    rdfs:label "CNV"@pt-br, "CNV"@en ;
-    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:subClassOf longevidadehumana:Variant .
-
 longevidadehumana:CodingVariant a owl:Class, gufo:SubKind ;
     rdfs:label "VarianteCodificante"@pt-br, "CodingVariant"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -630,7 +625,7 @@ longevidadehumana:NonsenseVariant a owl:Class, gufo:SubKind ;
 longevidadehumana:FrameshiftVariant a owl:Class, gufo:SubKind ;
     rdfs:label "VarianteFrameshift"@pt-br, "FrameshiftVariant"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:subClassOf longevidadehumana:CodingVariant .
+    rdfs:subClassOf longevidadehumana:CodingVariant, longevidadehumana:Variant .
 
 longevidadehumana:MissenseVariant a owl:Class, gufo:SubKind ;
     rdfs:label "VarianteMissense"@pt-br, "MissenseVariant"@en ;
@@ -1015,7 +1010,7 @@ longevidadehumana:Study a owl:Class, gufo:EventType ;
     owl:members ( longevidadehumana:CompoundIntervention longevidadehumana:GeneIntervention ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( longevidadehumana:CNV longevidadehumana:Indel longevidadehumana:SNV ) .
+    owl:members ( longevidadehumana:Indel longevidadehumana:SNV ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members (
@@ -1024,6 +1019,9 @@ longevidadehumana:Study a owl:Class, gufo:EventType ;
         longevidadehumana:NonsenseVariant
         longevidadehumana:SynonymousVariant
     ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( longevidadehumana:FrameshiftVariant longevidadehumana:SNV ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members (

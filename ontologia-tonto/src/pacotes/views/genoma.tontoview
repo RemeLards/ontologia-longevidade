@@ -55,27 +55,27 @@
       "y": 824
     },
     "genoma::SNV": {
-      "x": 448,
-      "y": 456
+      "x": 576,
+      "y": 584
     },
     "genoma::Indel": {
-      "x": 448,
-      "y": 520
+      "x": 320,
+      "y": 456
     },
     "genoma::MitochondrialVariant": {
       "x": 120,
       "y": 824
     },
     "genoma::CNV": {
-      "x": 448,
-      "y": 584
+      "x": 472,
+      "y": 392
     },
     "genoma::NonsenseVariant": {
-      "x": 352,
+      "x": 360,
       "y": 976
     },
     "genoma::SynonymousVariant": {
-      "x": 624,
+      "x": 512,
       "y": 976
     },
     "genoma::MissenseVariant": {
@@ -83,16 +83,16 @@
       "y": 976
     },
     "genoma::FrameshiftVariant": {
-      "x": 480,
-      "y": 976
+      "x": 560,
+      "y": 656
     },
     "genoma::SpliceVariant": {
-      "x": 592,
-      "y": 816
+      "x": 176,
+      "y": 800
     },
     "genoma::CodingVariant": {
-      "x": 448,
-      "y": 816
+      "x": 296,
+      "y": 800
     },
     "genoma::UTRVariant": {
       "x": 128,
@@ -103,8 +103,8 @@
       "y": 808
     },
     "genoma::NoncodingVariant": {
-      "x": 256,
-      "y": 808
+      "x": 24,
+      "y": 800
     },
     "genoma::RegulatoryRegionVariant": {
       "x": -56,

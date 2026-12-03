@@ -83,7 +83,7 @@ Triplas: 1.825.246 no arquivo completo, 523.291 na amostra.
 | GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | 3 |
 | GWAS | variantes sem rsID | 15 |
 | Variantes | total / com rsID / com gene (locatedIn) | 3604 / 3425 / 2715 |
-| Variantes | SNV / Indel / CNV / sem tipo de alteração | 3433 / 44 / 0 / 127 |
+| Variantes | SNV / Indel / sem tipo de alteração | 3433 / 44 / 127 |
 | Variantes | consequência mais grave | SpliceVariant 38 / NonsenseVariant 9 / FrameshiftVariant 3 / CodingVariant 3 / MissenseVariant 226 / SynonymousVariant 77 / NoncodingVariant 3057 |
 | QC2 | genes LongevityMap ∩ GenAge | 125 |
 | Recorte | genes LongevityMap ∪ GenAge | 999 |

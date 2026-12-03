@@ -12,7 +12,6 @@
       "genoma::SpliceVariant",
       "genoma::FrameshiftVariant",
       "genoma::SynonymousVariant",
-      "genoma::CNV",
       "genoma::MissenseVariant",
       "genoma::NonsenseVariant",
       "genoma::SNV",

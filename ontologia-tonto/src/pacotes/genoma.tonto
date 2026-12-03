@@ -61,18 +61,12 @@ subkind SNV specializes Variant
 /// @label:en Indel
 subkind Indel specializes Variant
 
-// Variação no número de cópias (SO:0001019 copy_number_variation): trecho grande
-// (em geral > 1 kb) duplicado ou perdido. Sem instâncias nas fontes atuais (LongevityMap
-// e GWAS Catalog tratam de variantes pequenas), mas existe no domínio.
-/// @label:pt-br CNV
-/// @label:en CNV
-subkind CNV specializes Variant
-
-// Incompleto: há outros tipos no domínio (repetições em tandem, inversões,
-// translocações) e haplótipos (E2/E3/E4, HLA-DRB1*11) não são uma alteração só.
+// Incompleto: há outros tipos no domínio (variação no número de cópias, repetições em
+// tandem, inversões; nenhum nas fontes atuais, que tratam de variantes pequenas), e
+// haplótipos (E2/E3/E4, HLA-DRB1*11) não são uma alteração só.
 disjoint genset VariantAlterationTypes {
     general Variant
-    specifics SNV, Indel, CNV
+    specifics SNV, Indel
 }
 
 // --- Pela consequência (2026-12-02) -----------------------------------------------
@@ -95,6 +89,11 @@ subkind NonsenseVariant specializes CodingVariant
 
 // Desloca o quadro de leitura (SO:0001589 frameshift_variant): indel cujo tamanho não
 // é múltiplo de 3 numa região codificante; muda todos os aminoácidos seguintes.
+// É uma consequência possível de um indel (só inserção ou deleção desloca a leitura;
+// uma SNV nunca), não um tipo de indel: fica só no genset de consequência, como na SO.
+// O deslocamento pode, em tese, levar aos outros três (stop prematuro, aminoácidos
+// trocados), mas tem classificação própria ao lado deles: no VEP, frameshift é o termo
+// que vale quando a leitura se desloca (vale a consequência mais grave).
 /// @label:pt-br VarianteFrameshift
 /// @label:en FrameshiftVariant
 subkind FrameshiftVariant specializes CodingVariant
@@ -115,6 +114,15 @@ disjoint genset CodingConsequences {
     specifics NonsenseVariant, FrameshiftVariant, MissenseVariant, SynonymousVariant
 }
 
+// Combinação impossível entre os dois critérios (restrição de domínio, não taxonomia):
+// só inserção ou deleção desloca a leitura, então nenhuma variante é SNV e Frameshift.
+// O genset só declara a disjunção (no OWL: AllDisjointClasses); Frameshift continua
+// sob CodingVariant. Em OntoUML, restrições assim iriam em OCL (Guerson et al. 2014),
+// que o Tonto não tem.
+disjoint genset CombinationNotPossible {
+    general Variant
+    specifics SNV, FrameshiftVariant
+}
 // Na junção éxon-íntron (SO:0001629 splice_site_variant e vizinhos: aceitador, doador,
 // região de splice, trato de polipirimidina): pode mudar o splicing.
 /// @label:pt-br VarianteDeSplicing

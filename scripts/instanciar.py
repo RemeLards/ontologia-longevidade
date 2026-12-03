@@ -832,8 +832,7 @@ class Instanciador:
             res = {r: cache.get(r, {}) for r in rsids}
         else:
             res = fontes_externas.classes_variantes(rsids, log=info)
-        classe = {"SNP": "SNV", "indel": "Indel", "insertion": "Indel", "deletion": "Indel",
-                  "CNV": "CNV", "copy_number_variation": "CNV"}
+        classe = {"SNP": "SNV", "indel": "Indel", "insertion": "Indel", "deletion": "Indel"}
         for chave, v in self.variantes.items():
             rotulos = sorted(v["descricoes"])
             if v["rs"]:
@@ -1825,7 +1824,7 @@ class Instanciador:
             f"| GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | {n['gwas_estudos_pop_derivada']} |",
             f"| GWAS | variantes sem rsID | {n['gwas_variante_sem_rs']} |",
             f"| Variantes | total / com rsID / com gene (locatedIn) | {len(self.variantes)} / {n['variantes_rs']} / {n['variantes_com_gene']} |",
-            f"| Variantes | SNV / Indel / CNV / sem tipo de alteração | {n['var_SNV']} / {n['var_Indel']} / {n['var_CNV']} / {n['var_sem_alteracao']} |",
+            f"| Variantes | SNV / Indel / sem tipo de alteração | {n['var_SNV']} / {n['var_Indel']} / {n['var_sem_alteracao']} |",
             "| Variantes | consequência mais grave | " + " / ".join(
                 f"{c} {n['var_' + c]}" for c in dict.fromkeys(c for _, c in self.CONSEQUENCIAS)) + " |",
             f"| QC2 | genes LongevityMap ∩ GenAge | {len(self.qc2)} |",

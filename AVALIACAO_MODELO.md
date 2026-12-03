@@ -318,10 +318,10 @@ fato que o registro afirma some do modelo).
 Depois do pull (modelo dividido em pacotes por Breno: `longevidade-humana.tonto` + `pacotes/`),
 `Variant` ganhou dois gensets disjuntos e incompletos, um por ramo da Sequence Ontology:
 
-- **Tipo de alteração** (`VariantAlterationTypes`): `SNV`, `Indel`, `CNV`. Dados: Ensembl
+- **Tipo de alteração** (`VariantAlterationTypes`): `SNV`, `Indel` (CNV testado e retirado: sem instâncias, complicava o modelo). Dados: Ensembl
   variation REST (`var_class` de 3.425 rsIDs: 3.373 SNP, 37 indel, 2 deletion, 1 insertion,
   24 retirados) + rótulos sem rsID (padrões `A1267G`, `-110A>C`, `ins`, `del`, `4G/5G`).
-  Resultado: 3.433 SNV, 44 Indel, 0 CNV, 127 sem tipo (log).
+  Resultado: 3.433 SNV, 44 Indel, 127 sem tipo (log).
 - **Consequência mais grave** (`VariantConsequences`): `CodingVariant` (genset
   `CodingConsequences`: `NonsenseVariant`, `FrameshiftVariant`, `MissenseVariant`,
   `SynonymousVariant`; stop/start_lost ficam só como codificante), `SpliceVariant` e
@@ -360,4 +360,38 @@ isoformas e cadeias, tudo o que aponta para eles e o que esses apontam), todos c
 
 Teste negativo: recorte do APOE + "o gene também é Variant" → inconsistente em 2 s (disjunção
 Gene/Variant). O grafo inteiro não foi raciocinado (não se afirma a consistência dele).
+
+**Testes de quebra (2026-12-03).** Erros injetados um por vez no grafo inteiro (em memória,
+`consultar.validar`); o controle sem erro dá 0 problemas.
+
+| Erro injetado | Pego? | Por |
+|---|---|---|
+| gene também é `Variant` | sim | disjunção Gene/Variant (+ falta `sourceLabel`) |
+| variante SNV e Indel | sim | disjunção `VariantAlterationTypes` |
+| Missense e Nonsense | sim | disjunção `CodingConsequences` |
+| Missense e Splice; Nonsense e Noncoding | sim, **depois da correção** | disjunção herdada (`CodingVariant` × `SpliceVariant`) |
+| avaliação de curador também `StudyEvidence` | sim | disjunção + falta `reportedIn` |
+| associação também `LifespanExperiment` | sim | disjunção `StudyDesigns` + atributos obrigatórios |
+| evidência sem base / sem assunto / sem significância | sim | cardinalidade mínima (`recordedIn`, `aboutGene` e `concerns`, `significance`) |
+| gene com 2 `hgncId`; evidência em 2 estudos | sim | cardinalidade máxima |
+| `rsId` num gene | sim | domínio |
+| `aboutGene` → composto; `testsCompound` → gene; `evaluatesElement` → base | sim | imagem (+ cardinalidade) |
+| `pValue` como texto | sim | tipo de dado |
+| SNV marcada como Frameshift | sim, **com o genset `CombinationNotPossible`** | disjunção SNV × Frameshift (só indel desloca a leitura). Frameshift não especializa Indel (é consequência, não tipo de indel); em OntoUML, regras assim iriam em OCL (Guerson et al. 2014), que o Tonto não tem |
+| Frameshift e Nonsense juntos | sim | `CodingConsequences` disjunto (vale a consequência mais grave); Frameshift com Indel é permitido |
+| evidência só `AgeingEvidence`, sem subtipo | sim, **depois da correção** | genset completo (o HermiT não acusa: mundo aberto) |
+| indivíduo só `GenomicElement`, sem kind | sim, **depois da correção** | UFO: category não se instancia direto |
+| gene que também é `Compound` | sim | o export declara todos os kinds disjuntos (um `AllDisjointClasses`) |
+| dois genes com o mesmo `hgncId` | sim, **depois da correção** | regra de domínio no validador (identificadores externos únicos; o modelo não expressa) |
+| processo `subprocessOf` de si mesmo | sim, **depois da correção** | regra de domínio no validador (hierarquia sem ciclo) |
+| evento `Translation` instanciado sozinho | sim | o evento deixa de ser pulado e suas restrições valem (e as das isoformas) |
+| valor fora do enum; IRI sem tipo como alvo | sim | imagem |
+| nCPM negativo | **não** | erro de conteúdo |
+| avaliação trocada para outro gene | **não** | erro de conteúdo; nenhum esquema pega |
+
+Lacunas achadas e corrigidas em `consultar.py` (2026-12-03): gensets completos, indivíduo só com
+category, identificadores repetidos e ciclo em `subprocessOf`; nos dados reais, 0 casos de cada.
+Antes, a disjunção só comparava os tipos declarados;
+agora usa as instâncias de cada classe com as subclasses (`a/rdfs:subClassOf*`), cruzadas em
+Python (a consulta única não terminava em 25 min; assim leva ~20 s).
 

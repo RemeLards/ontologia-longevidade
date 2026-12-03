@@ -110,10 +110,6 @@
       "x": 175,
       "y": 380
     },
-    "genoma::CNV": {
-      "x": 330,
-      "y": 380
-    },
     "genoma::CodingVariant": {
       "x": 575,
       "y": 380

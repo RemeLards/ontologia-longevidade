@@ -356,7 +356,7 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \midrule
     \texttt{GenomicElement} & category over \texttt{Gene}, \texttt{Variant} and \texttt{ModelOrganismGene} \\
     \texttt{Gene} & human gene: \texttt{hgncId} $[1]$, \texttt{symbol} $[1]$ \\
-    \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$; subkinds by alteration (\texttt{SNV}, \texttt{Indel}, \texttt{CNV}) and by consequence (Figure~\ref{fig:variants}) \\
+    \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$; subkinds by alteration (\texttt{SNV}, \texttt{Indel}) and by consequence (Figure~\ref{fig:variants}) \\
     \texttt{GeneProduct} & category over \texttt{Transcript} (Ensembl \texttt{ensemblId}, \texttt{biotype}) and \texttt{Protein} (\texttt{uniprotId}), whose subkinds are \texttt{ProteinIsoform} and \texttt{ProteinChain} \\
     \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & historical dependences: transcript on gene, isoform on transcripts $[1..*]$, chain on isoform \\
     \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing}, specialised by \texttt{AlternativeSplicing} \\
@@ -400,8 +400,9 @@ overlap.
 A variant is classified by two independent, disjoint and incomplete generalisation
 sets (Figure~\ref{fig:variants}), which follow the two branches of the Sequence
 Ontology. The first is the kind of sequence alteration: \texttt{SNV} (SO:0001483, one
-base changed), \texttt{Indel} (SO:1000032, bases inserted or deleted) and
-\texttt{CNV} (SO:0001019, copy-number variation, not present in the current sources).
+base changed) and \texttt{Indel} (SO:1000032, bases inserted or deleted); the set is
+incomplete because copy-number variants, tandem repeats and inversions also exist, but
+none appears in the current sources.
 It comes from the Ensembl variation record of the rsID and, without one, from clear
 patterns in the source label: 3,433 SNVs, 44 indels and 127 variants left unclassified
 (retired rsIDs, haplotypes such as E2/E3/E4, protein changes, restriction sites). The
@@ -616,7 +617,7 @@ declared on a subkind of a relator.
 
 \subsection{From Tonto to OWL}
 
-The model has 1,231 lines of Tonto in nine packages, documentation tags included. The Tonto~0.9.4
+The model has 1,240 lines of Tonto in nine packages, documentation tags included. The Tonto~0.9.4
 validator reports no errors and no warnings. A relator must mediate at least two
 individuals, so the general relator \texttt{AgeingEvidence} mediates its dataset and its
 subject: the category \texttt{EvidenceSubject} groups the category
@@ -627,8 +628,8 @@ specialises \texttt{concerns}, so the data hold a single link and the general on
 inferred through \texttt{rdfs:subPropertyOf}. Three hints remain and were accepted:
 they suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy} and
 \texttt{associatedWithDisease}, which are neither mediations (their minimum is zero, or
-there is no relator) nor historical dependences. The gUFO export yields 1,927 lines of Turtle: 67
-classes (25 kinds and relators, among them the collective \texttt{Population}; 23
+there is no relator) nor historical dependences. The gUFO export yields 1,925 lines of Turtle: 66
+classes (25 kinds and relators, among them the collective \texttt{Population}; 22
 subkinds; 4 categories; 7 event types, among them \texttt{Study} and \texttt{Splicing}; the high-order types
 \texttt{CellType} and \texttt{DiseaseType}; and 6 enumerations), 115
 properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedIn},
@@ -636,7 +637,7 @@ properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedI
 \texttt{gufo:hasQualityValue}), 109 cardinality restrictions and the disjointness
 axioms of the generalisation sets. Tonto documentation tags make the ontology
 bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
-declaration become two \texttt{rdfs:label} values with language tags, so all 204
+declaration become two \texttt{rdfs:label} values with language tags, so all 203
 classes, properties and enumeration values carry an English and a Portuguese label.
 The five figures are drawn from five views of the same model, each of which hides
 part of the classes.
@@ -819,9 +820,28 @@ which are not instantiated (Section~\ref{sec:disc}, M8). The other 94 restrictio
 hold (counting the values of sub-properties), and so do the domains, ranges and disjointness axioms of the 115 properties. The
 check caught one modelling error during the extensions: Open Genes lists some
 experiments under two genes, which violated an earlier upper bound of one on
-\texttt{targetsGene}. Injecting a relator without attributes, a gene with two HGNC
-identifiers and an individual typed as both gene and variant makes the check report
-each violation.
+\texttt{targetsGene}. We also injected 30 errors into the full graph, one at a time, with the unchanged
+graph as control: violated disjointness (a gene typed as a variant or as a compound, an
+SNV that is also an indel, a curator assessment that is also study evidence), a missing
+dataset, subject or significance, a second HGNC identifier or study, wrong domains and
+ranges, values outside an enumeration, untyped individuals and literals of the wrong
+datatype. The test exposed gaps in the check, all closed: disjointness inherited
+through a generalisation (a missense variant is a coding variant, which is disjoint
+from a splice variant), complete generalisation sets (an evidence that is neither study
+evidence nor a curator assessment, which the open-world reasoner accepts) and
+individuals that only instantiate a category, with no kind, as UFO forbids. Two domain
+rules that the model cannot state are checked as well: external identifiers are unique
+(two genes with the same HGNC identifier) and the process hierarchy has no cycles. A
+single-nucleotide variant labelled as frameshift breaks a rule that relates the two
+generalisation sets of variants (only an insertion or deletion shifts the reading
+frame); a frameshift is a possible consequence of an indel, not a kind of indel, so
+the model states the rule as a disjointness between \texttt{SNV} and
+\texttt{FrameshiftVariant} (\texttt{CombinationNotPossible}) and not as
+specialisation. OntoUML work states such domain constraints in OCL, outside the
+diagram~\cite{guerson2014ocl}; Tonto has no constraint language, and a generalisation
+set used only for disjointness was the closest form. The real graph passes every check.
+One kind of error passes, as expected of any schema: a curator assessment moved to the
+wrong gene is still well formed, and only a comparison with the source finds it.
 Under HermiT, run through ROBOT, the model together with gUFO is
 consistent and has no unsatisfiable classes. So is the closed subset around each of six
 genes (APOE, FOXO3, TP53, SIRT1, IGF1R and APP, the last chosen for its 8 isoforms and 15
