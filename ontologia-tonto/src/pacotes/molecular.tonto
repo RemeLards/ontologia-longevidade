@@ -1,5 +1,5 @@
 // ===========================================================================
-// DO GENE À PROTEÍNA: parte molecular (2026-12-02)
+// DO GENE À PROTEÍNA: parte molecular (2026-12-02; dois níveis desde 2026-12-03)
 // Substitui o atalho GeneProduct -- encodedBy -- Gene (versão de 2026-12-01).
 // Uma proteína nem sempre sai "direto" de um gene: o gene é transcrito num pré-mRNA,
 // o pré-mRNA é processado (splicing) num transcrito maduro, o transcrito é traduzido
@@ -9,36 +9,48 @@
 //   ERCC6 -> splicing alternativo que inclui o transposon PGBD3 -> proteína quimérica P0DP91
 //   HSPA1A, HSPA1B -> a mesma isoforma P0DMV8-1 traduzida de transcritos dos dois genes
 //
-// Processos (UFO-B, event): estão no modelo para dizer o que as dependências
-// significam, mas não têm instâncias (M8): nenhuma base registra um evento de
-// transcrição, só o resultado ("este transcrito vem deste gene"). O pré-mRNA também
-// não é instanciado (as bases só têm transcritos maduros). A validação de mundo
-// fechado (scripts/consultar.py) pula as restrições sobre eventos.
+// DOIS NÍVEIS (REVISAO_2026-12-03.md, M-4), como CellType/Cell:
+//   - TIPOS (alta ordem): Transcript (ENST do Ensembl) e Protein (UniProt), `type`, com
+//     os subkinds de alta ordem ProteinIsoform e ProteinChain; GeneProduct é category de
+//     tipos. "P05067-1" não é uma molécula: é um TIPO de molécula, cujas
+//     instâncias são as moléculas de APP de cada célula, como "hepatocyte" é um tipo de
+//     célula. São os indivíduos das bases e das instâncias; as dependências históricas
+//     entre eles (transcribedFrom, translatedFrom, cleavedFrom) são lidas no nível do tipo.
+//   - MOLÉCULAS (`kind`, primeira ordem): PrimaryTranscript, RNAMolecule e ProteinMolecule
+//     (TranslatedProtein, CleavedProtein). São elas que participam dos eventos e são
+//     criadas por eles; as cardinalidades dos eventos valem para uma molécula. Nenhuma
+//     base lista moléculas, então elas não têm instâncias (como Cell); a validação de
+//     mundo fechado (scripts/consultar.py, SEM_INSTANCIAS) pula as restrições sobre elas.
 //
-// Instâncias: as dependências históricas (transcribedFrom, translatedFrom, cleavedFrom),
-// que resumem a cadeia de eventos. Histórica, não existencial: a proteína continua a
-// existir depois que o mRNA é degradado.
-// Os produtos (transcritos, isoformas e cadeias) são tipos de sequência tratados como
-// indivíduos, como os genes (M1): "o transcrito ENST00000252486", não uma molécula.
+// Processos (UFO-B, event): também sem instâncias (M8): nenhuma base registra um evento
+// de transcrição, só o resultado no nível do tipo ("este transcrito vem deste gene").
+//
+// Gene continua um kind (o locus no genoma de referência do táxon, pacote genoma). O
+// molde da transcrição é, a rigor, uma cópia física desse locus numa célula (duas numa
+// célula diploide); templateIn liga o evento ao locus e deixa a cópia implícita.
 // ===========================================================================
 
 package molecular in longevidadehumana
 use genoma
 
+// ---------------------------------------------------------------------------
+// Nível dos TIPOS (alta ordem): os indivíduos das bases
+// ---------------------------------------------------------------------------
+
+// Tipo de produto gênico: o que as anotações GO e as vias do Reactome apontam (pacote
+// anotacoes). Category (não-sortal) de alta ordem: junta dois tipos últimos com
+// identidades diferentes (transcrito e proteína), como GenomicElement junta Gene e
+// Variant; suas instâncias são tipos (natureza `types`).
 /// @label:pt-br ProdutoGenico
 /// @label:en GeneProduct
-category GeneProduct of functional-complexes
+category GeneProduct of types
 
-/// @label:pt-br TranscritoPrimario
-/// @label:en PrimaryTranscript
-kind PrimaryTranscript
-
-// Transcrito maduro (Ensembl ENST): codificante (traduzido) ou não codificante
+// Tipo de transcrito maduro (Ensembl ENST): codificante (traduzido) ou não codificante
 // (lncRNA etc., que já é o produto final). Splicing alternativo = vários transcritos
-// do mesmo gene.
+// do mesmo gene. As instâncias dele são as moléculas de RNA (RNAMolecule).
 /// @label:pt-br Transcrito
 /// @label:en Transcript
-kind Transcript specializes GeneProduct {
+type Transcript specializes GeneProduct {
     /// @label:pt-br ensemblId
     /// @label:en ensemblId
     ensemblId: const string [1]        // ex.: ENST00000252486 (sem a versão)
@@ -53,17 +65,17 @@ kind Transcript specializes GeneProduct {
     rnacentralId: const string [0..1]  // RNA não codificante anotado no GAF pelo RNAcentral
 }
 
-// Polipeptídeo, identificado pelo UniProt. Dois subtipos pela origem.
+// Tipo de proteína (polipeptídeo), identificado pelo UniProt. Dois subtipos pela origem.
 /// @label:pt-br Proteina
 /// @label:en Protein
-kind Protein specializes GeneProduct {
+type Protein specializes GeneProduct {
     /// @label:pt-br uniprotId
     /// @label:en uniprotId
     uniprotId: const string [1]        // isoforma: P05067-1 (ou P02649 se só há uma);
                                        // cadeia: P05067-PRO_0000000092
 }
 
-// Produto direto da tradução de um transcrito.
+// Produto direto da tradução de um transcrito. Instâncias: TranslatedProtein.
 /// @label:pt-br IsoformaProteica
 /// @label:en ProteinIsoform
 subkind ProteinIsoform specializes Protein {
@@ -73,7 +85,7 @@ subkind ProteinIsoform specializes Protein {
 }
 
 // Produto do corte de uma isoforma (cadeia madura, peptídeo): CHAIN e PEPTIDE do
-// UniProt que não cobrem a isoforma inteira.
+// UniProt que não cobrem a isoforma inteira. Instâncias: CleavedProtein.
 /// @label:pt-br CadeiaProteica
 /// @label:en ProteinChain
 subkind ProteinChain specializes Protein {
@@ -91,6 +103,59 @@ disjoint complete genset GeneProductTypes {
     general GeneProduct
     specifics Transcript, Protein
 }
+
+// ---------------------------------------------------------------------------
+// Nível das MOLÉCULAS (primeira ordem): participam dos eventos; sem instâncias
+// ---------------------------------------------------------------------------
+
+// Pré-mRNA: a molécula que sai da transcrição, antes do processamento. Não tem tipo
+// próprio nas bases (o Ensembl só descreve transcritos maduros).
+/// @label:pt-br TranscritoPrimario
+/// @label:en PrimaryTranscript
+kind PrimaryTranscript
+
+// Molécula de RNA maduro, saída do processamento de um pré-mRNA.
+/// @label:pt-br MoleculaDeRNA
+/// @label:en RNAMolecule
+kind RNAMolecule
+
+// Molécula de proteína (uma cadeia polipeptídica numa célula).
+/// @label:pt-br MoleculaDeProteina
+/// @label:en ProteinMolecule
+kind ProteinMolecule
+
+// Saída da tradução (rígido: a molécula nasce assim). Cortada, ela deixa de existir e
+// dá origem a moléculas novas (CleavedProtein); não muda de subtipo.
+/// @label:pt-br ProteinaTraduzida
+/// @label:en TranslatedProtein
+subkind TranslatedProtein specializes ProteinMolecule
+
+// Saída do corte de uma proteína traduzida.
+/// @label:pt-br ProteinaClivada
+/// @label:en CleavedProtein
+subkind CleavedProtein specializes ProteinMolecule
+
+disjoint complete genset ProteinMoleculeOrigins {
+    general ProteinMolecule
+    specifics TranslatedProtein, CleavedProtein
+}
+
+// Instanciação. Lado da molécula [1..*]: sequências idênticas podem ter mais de um
+// identificador (transcritos de genes duplicados). Lado do tipo [0..*]: as bases trazem
+// tipos previstos, sem molécula observada (isoformas só computacionais no UniProt).
+/// @label:pt-br instanciaDeTranscrito
+/// @label:en instanceOfTranscript
+@instantiation relation RNAMolecule [0..*] -- instanceOfTranscript -- [1..*] (const) Transcript
+/// @label:pt-br instanciaDeIsoforma
+/// @label:en instanceOfIsoform
+@instantiation relation TranslatedProtein [0..*] -- instanceOfIsoform -- [1..*] (const) ProteinIsoform
+/// @label:pt-br instanciaDeCadeia
+/// @label:en instanceOfChain
+@instantiation relation CleavedProtein [0..*] -- instanceOfChain -- [1..*] (const) ProteinChain
+
+// ---------------------------------------------------------------------------
+// Eventos (UFO-B): sem instâncias (M8)
+// ---------------------------------------------------------------------------
 
 /// @label:pt-br Transcricao
 /// @label:en Transcription
@@ -130,16 +195,18 @@ event Translation
 /// @label:en ProteinProcessing
 event ProteinProcessing
 
+
+// --- Participação e criação: nível da MOLÉCULA --------------------------------
+
 /// @label:pt-br moldeEm
 /// @label:en templateIn
 @participation relation Gene (const) [1] -- templateIn -- [0..*] (const) Transcription
 /// @label:pt-br criadoNaTranscricao
 /// @label:en createdInTranscription
 @creation relation PrimaryTranscript (const) [1] -- createdInTranscription -- [1] (const) Transcription
-// Os eventos são lidos no nível da molécula (como em createdInTranscription): um pré-mRNA
-// é processado no máximo uma vez ([0..1]: pode ser degradado antes). O splicing
-// alternativo acontece em moléculas diferentes de mesma sequência, processadas de formas
-// diferentes, não no mesmo pré-mRNA processado várias vezes.
+// Um pré-mRNA é processado no máximo uma vez ([0..1]: pode ser degradado antes). O
+// splicing alternativo acontece em moléculas diferentes do mesmo gene, processadas de
+// formas diferentes, não no mesmo pré-mRNA processado várias vezes.
 /// @label:pt-br processadoEm
 /// @label:en processedIn
 @participation relation PrimaryTranscript (const) [1] -- processedIn -- [0..1] (const) RNAProcessing
@@ -150,41 +217,52 @@ event ProteinProcessing
 /// @label:pt-br processadoNoSplicing
 /// @label:en splicedIn
 @participation relation PrimaryTranscript (const) [1] -- splicedIn -- [0..1] (const) Splicing
-// [1..*] do lado do transcrito (2026-12-03): um processamento pode gerar vários RNAs
-// maduros. O transcrito mitocondrial é policistrônico (um precursor de cada fita, cortado
-// nos tRNAs em mRNAs, tRNAs e rRNAs; MT-ATP8, MT-ND2 e MT-ND5 estão no recorte), e o
-// miRNA intrônico sai do mesmo pré-mRNA que o mRNA do gene hospedeiro.
+// [1..*] do lado do RNA (2026-12-03): um processamento pode gerar vários RNAs maduros. O
+// transcrito mitocondrial é policistrônico (um precursor de cada fita, cortado nos tRNAs
+// em mRNAs, tRNAs e rRNAs; MT-ATP8, MT-ND2 e MT-ND5 estão no recorte), e o miRNA
+// intrônico sai do mesmo pré-mRNA que o mRNA do gene hospedeiro.
 /// @label:pt-br criadoNoProcessamento
 /// @label:en createdInProcessing
-@creation relation Transcript (const) [1..*] -- createdInProcessing -- [1] (const) RNAProcessing
+@creation relation RNAMolecule (const) [1..*] -- createdInProcessing -- [1] (const) RNAProcessing
+// Uma molécula de mRNA é traduzida muitas vezes (por vários ribossomos) até ser degradada.
 /// @label:pt-br traduzidoEm
 /// @label:en translatedIn
-@participation relation Transcript (const) [1] -- translatedIn -- [0..*] (const) Translation
+@participation relation RNAMolecule (const) [1] -- translatedIn -- [0..*] (const) Translation
+// Cada tradução cria uma molécula; cada molécula traduzida vem de uma tradução.
 /// @label:pt-br criadaNaTraducao
 /// @label:en createdInTranslation
-@creation relation ProteinIsoform (const) [1] -- createdInTranslation -- [1] (const) Translation
+@creation relation TranslatedProtein (const) [1] -- createdInTranslation -- [1] (const) Translation
+// Uma molécula pode ser cortada em etapas (a APP, pela secretase β e depois pela γ).
 /// @label:pt-br clivadaEm
 /// @label:en cleavedIn
-@participation relation ProteinIsoform (const) [1] -- cleavedIn -- [0..*] (const) ProteinProcessing
+@participation relation TranslatedProtein (const) [1] -- cleavedIn -- [0..*] (const) ProteinProcessing
 // [1..*] do lado da cadeia (2026-12-03): um corte gera mais de uma cadeia. A pró-insulina
 // dá as cadeias A e B (e o peptídeo C); a APP, cortada pelas secretases β e γ, dá o Aβ,
-// o AICD e a sAPPβ.
+// o AICD e a sAPPβ. Cada molécula clivada sai de um corte só.
 /// @label:pt-br criadaNoCorte
 /// @label:en createdInCleavage
-@creation relation ProteinChain (const) [1..*] -- createdInCleavage -- [1] (const) ProteinProcessing
+@creation relation CleavedProtein (const) [1..*] -- createdInCleavage -- [1] (const) ProteinProcessing
 
-// Atalhos instanciados. transcribedFrom resume Transcription + RNAProcessing.
+// --- Derivação: nível do TIPO (instanciado) -------------------------------------
+// Resumem, entre os tipos, a cadeia de eventos entre as moléculas: "T transcribedFrom G"
+// = alguma molécula de T saiu do processamento de um pré-mRNA transcrito do locus G.
+// Relações comuns, não @historicalDependence: dependência histórica é entre
+// indivíduos de primeira ordem, e aqui as pontas são tipos (hint implied-relation-
+// stereotype aceito, como em occursIn). Por isso as cardinalidades são as do tipo:
+// translatedFrom [1..*] (HSPA1A e HSPA1B dão a mesma isoforma), não as da molécula
+// (uma molécula de proteína vem de um mRNA só, via createdInTranslation/translatedIn).
+
 // [1]: um transcrito do Ensembl pertence a um gene (os de leitura contínua têm gene próprio).
 /// @label:pt-br transcritoDe
 /// @label:en transcribedFrom
-@historicalDependence relation Transcript (addOnly) [0..*] -- transcribedFrom -- [1] (const) Gene
+relation Transcript (addOnly) [0..*] -- transcribedFrom -- [1] (const) Gene
 
 // [1..*]: transcritos diferentes podem dar a mesma sequência, até de genes diferentes
 // (HSPA1A e HSPA1B; a histona H4 vem de 14 genes).
 // Fonte: referências cruzadas UniProt -> Ensembl (com a isoforma, quando há mais de uma).
 /// @label:pt-br traduzidaDe
 /// @label:en translatedFrom
-@historicalDependence relation ProteinIsoform (addOnly) [0..*] -- translatedFrom -- [1..*] (const) Transcript
+relation ProteinIsoform (addOnly) [0..*] -- translatedFrom -- [1..*] (const) Transcript
 
 // [1..*] (2026-12-03; era [1]): a mesma cadeia sai de várias isoformas que contêm a sua
 // sequência (o Aβ42 sai da APP695, da APP751 e da APP770). O [1] vinha da convenção do
@@ -192,4 +270,4 @@ event ProteinProcessing
 // as posições das cadeias no UniProt são dela (PROBLEMAS_JUNCAO.md 3.4c).
 /// @label:pt-br clivadaDe
 /// @label:en cleavedFrom
-@historicalDependence relation ProteinChain (addOnly) [0..*] -- cleavedFrom -- [1..*] (const) ProteinIsoform
+relation ProteinChain (addOnly) [0..*] -- cleavedFrom -- [1..*] (const) ProteinIsoform

@@ -56,7 +56,8 @@
   syntax, grounded in the Unified Foundational Ontology (UFO), and exported to OWL
   through gUFO. Every fact is a relator that mediates the dataset that asserts it, so
   provenance is part of the model; transcription, splicing, translation and protein
-  processing are events whose outcomes are recorded as historical dependences. A
+  processing are events between molecules whose outcomes are recorded between
+  transcript and protein types. A
   reproducible pipeline instantiates the ontology from sixteen downloaded resources,
   among them LongevityMap, GenAge-Human, the GWAS Catalog, Gene Ontology annotations,
   the Human Protein Atlas, Reactome, DrugAge, CellAge and Ensembl, and from four web
@@ -68,8 +69,8 @@
   103 of them can be linked to at least one hallmark of ageing, 84 have lifespan
   experiments in model organisms, and 119 have some evidence beyond association
   studies and curation. We discuss the modelling compromises that the data forced, such
-  as treating ontology terms and sequences as individuals and leaving the molecular
-  events uninstantiated.
+  as treating ontology terms and sequence entries as instances of high-order types and
+  leaving the cells, molecules and molecular events uninstantiated.
 \end{abstract}
 
 \begin{keywords}
@@ -326,14 +327,16 @@ also has a Portuguese label. Three rules hold everywhere in the model:
 \begin{figure}[!tp]
   \centering
   \includegraphics[width=\linewidth]{figuras/modelo-molecular}
-  \caption{From gene to protein. Events (yellow) are transcription, RNA processing
-    (of which splicing is a subkind), translation and protein processing; each
-    product is created in one event in which its template participates. The
-    historical dependences \texttt{transcribedFrom}, \texttt{translatedFrom} and
-    \texttt{cleavedFrom} summarise these events and are the only part that is
-    instantiated. GO annotations and Reactome participations point at the
-    transcript, isoform or chain. Notation as in Figure~\ref{fig:model};
-    \texttt{Dataset} is hidden.}
+  \caption{From gene to protein, on two levels. The high-order types (blue)
+    \texttt{Transcript}, \texttt{ProteinIsoform} and \texttt{ProteinChain} are the
+    Ensembl and UniProt entries; their instances are molecules (red), which take part
+    in the events (yellow): transcription, RNA processing (of which splicing is a
+    structural part), translation and protein processing, each creating its product
+    from a template that participates. The relations \texttt{transcribedFrom},
+    \texttt{translatedFrom} and \texttt{cleavedFrom} summarise these events between
+    the types and are the only part that is instantiated. GO annotations and Reactome
+    participations point at the transcript, isoform or chain type. Notation as in
+    Figure~\ref{fig:model}; \texttt{Dataset} is hidden.}
   \label{fig:molecular}
 \end{figure}
 
@@ -358,9 +361,10 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \texttt{GenomicElement} & category over \texttt{Gene} and \texttt{Variant} \\
     \texttt{Gene} & gene of any species: \texttt{symbol} $[1]$, \texttt{ofTaxon} $[1]$; subkinds \texttt{HumanGene} (\texttt{hgncId} $[1]$) and \texttt{ModelOrganismGene} (\texttt{sourceId} $[1]$) \\
     \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$; subkinds by alteration (\texttt{SNV}, \texttt{Indel}) and by consequence (Figure~\ref{fig:variants}) \\
-    \texttt{GeneProduct} & category over \texttt{Transcript} (Ensembl \texttt{ensemblId}, \texttt{biotype}) and \texttt{Protein} (\texttt{uniprotId}), whose subkinds are \texttt{ProteinIsoform} and \texttt{ProteinChain} \\
-    \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & historical dependences: transcript on gene, isoform on transcripts $[1..*]$, chain on isoforms $[1..*]$ \\
-    \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing} \\
+    \texttt{GeneProduct} & category of high-order types over \texttt{Transcript} (Ensembl \texttt{ensemblId}, \texttt{biotype}) and \texttt{Protein} (\texttt{uniprotId}), whose subkinds are \texttt{ProteinIsoform} and \texttt{ProteinChain} \\
+    \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & derivation between types: transcript from gene, isoform from transcripts $[1..*]$, chain from isoforms $[1..*]$ \\
+    \texttt{RNAMolecule}, \texttt{ProteinMolecule} & molecules (not instantiated) that instantiate the types; \texttt{TranslatedProtein} and \texttt{CleavedProtein} instantiate isoforms and chains \\
+    \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events between molecules (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing} \\
     \texttt{BiologicalProcess} & one individual per GO term (\texttt{goId}) \\
     \texttt{CellType}, \texttt{Cell} & high-order \texttt{type}: one individual per CL term (\texttt{clId}), instantiated by the kind \texttt{Cell} \\
     \texttt{Pathway}, \texttt{Tissue} & one individual per Reactome pathway or Uberon term \\
@@ -446,11 +450,19 @@ A and B chains; a chimeric ERCC6--PGBD3 protein is translated from an alternativ
 ERCC6 transcript that includes a transposon; and the heat shock protein HSP70-1A is
 translated from transcripts of two genes, HSPA1A and HSPA1B.
 
-Figure~\ref{fig:molecular} models this chain. \texttt{Transcript} (identified by an
-Ensembl transcript) and \texttt{Protein} (identified by UniProt) are kinds under the
-category \texttt{GeneProduct}. A protein is either a \texttt{ProteinIsoform}, the
-direct product of translation, or a \texttt{ProteinChain}, the product of cleavage;
-the two subkinds form a complete and disjoint generalisation set. The processes are
+Figure~\ref{fig:molecular} models this chain on two levels, as \texttt{CellType}
+and \texttt{Cell} do for cells. An Ensembl transcript such as ENST00000252486 or a
+UniProt entry such as P05067-1 is not a molecule: it is a \emph{kind} of molecule,
+whose instances are the APP molecules in each cell. \texttt{Transcript} (identified
+by an Ensembl transcript) and \texttt{Protein} (identified by UniProt) are therefore
+high-order types, grouped by the category \texttt{GeneProduct}, whose instances are
+types; a protein type is either a \texttt{ProteinIsoform}, the direct product of
+translation, or a \texttt{ProteinChain}, the product of cleavage, in a complete and
+disjoint generalisation set. Their instances are first-order molecules,
+\texttt{RNAMolecule} and \texttt{ProteinMolecule} (with the subkinds
+\texttt{TranslatedProtein} and \texttt{CleavedProtein}), linked to the types by
+\texttt{@instantiation}; like \texttt{Cell}, they have no instances, since no source
+lists molecules. It is the molecules that take part in the processes, which are
 events in the sense of UFO-B~\cite{guizzardi2022ufo}: \texttt{Transcription},
 \texttt{RNAProcessing}, \texttt{Translation} and
 \texttt{ProteinProcessing}. In each event the template participates
@@ -462,22 +474,25 @@ transfer and ribosomal RNAs.
 \texttt{RNAProcessing} (\texttt{@structural}, at most one): processing a transcript
 consists of capping, splicing and polyadenylation, so splicing is a step that belongs
 to the definition of the whole, not a kind of it~\cite{guizzardi2013events}. A
-transcript without introns is processed without splicing. The primary transcript
+transcript without introns is processed without splicing. A primary transcript
 participates in the processing and in its splicing at most once each
-(\texttt{processedIn}, \texttt{splicedIn}): the events are read at the level of the
-molecule, and alternative splicing happens to different molecules of the same
-sequence. Alternative splicing (GO:0000380) is not an event type: being alternative is
+(\texttt{processedIn}, \texttt{splicedIn}), and a translation creates exactly one
+protein molecule: these bounds hold for a molecule, and alternative splicing happens
+to different molecules of the same gene. Alternative splicing (GO:0000380) is not an event type: being alternative is
 a comparison between the splicing patterns of a gene, not a property of the event, so
 it is obtained by query (a gene with more than one transcript). In gUFO the part becomes a sub-property of the inverse of
 \texttt{gufo:isEventProperPartOf}; the structural criterion is kept only in the
 conceptual model. No
-resource records individual events; they record their outcome, for example that a
-transcript belongs to a gene or that an isoform is encoded by a transcript. The model
-therefore also has three historical dependences that summarise the events and are
-the part that is instantiated: \texttt{Transcript transcribedFrom Gene},
-\texttt{ProteinIsoform translatedFrom Transcript} and \texttt{ProteinChain cleavedFrom
-ProteinIsoform}. The dependence is historical and not existential, because a protein
-continues to exist after its messenger RNA has been degraded. The upper bound of
+resource records individual events or molecules; they record the outcome at the
+level of the types, for example that a transcript belongs to a gene or that an
+isoform is encoded by a transcript. The model therefore also has three relations
+between the types that summarise the events and are the part that is instantiated:
+\texttt{Transcript transcribedFrom Gene}, \texttt{ProteinIsoform translatedFrom
+Transcript} and \texttt{ProteinChain cleavedFrom ProteinIsoform}, read as ``some
+molecule of this type was derived from a molecule of that one''. They are plain
+relations, not historical dependences, because their ends are types, and their bounds
+are those of the types: one protein molecule comes from one messenger RNA, but the
+same isoform comes from transcripts of HSPA1A and HSPA1B. The upper bound of
 \texttt{translatedFrom} is many, since several transcripts can encode the same
 sequence, and so is that of \texttt{cleavedFrom}, since a chain such as
 amyloid-beta~42 is cut from every APP isoform that contains it; the data link each
@@ -637,7 +652,7 @@ long-lived animals is epistasis (losing \emph{daf-16} abolishes the longevity of
 
 \subsection{From Tonto to OWL}
 
-The model has 1,431 lines of Tonto in nine packages and a main file, documentation tags included. The Tonto~0.9.4
+The model has 1,509 lines of Tonto in nine packages and a main file, documentation tags included. The Tonto~0.9.4
 validator reports no errors and no warnings. A relator must mediate at least two
 individuals, so the general relator \texttt{AgeingEvidence} mediates its dataset and its
 subject: the category \texttt{EvidenceSubject} groups the category
@@ -645,25 +660,30 @@ subject: the category \texttt{EvidenceSubject} groups the category
 evidence concerns at least one of them (all 9,771 do). Each subkind's own mediation
 (\texttt{aboutGene}, \texttt{evaluatesElement}, \texttt{testsCompound}\ldots)
 specialises \texttt{concerns}, so the data hold a single link and the general one is
-inferred through \texttt{rdfs:subPropertyOf}. Seven hints remain and were accepted.
-Six suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy},
-\texttt{associatedWithDisease}, \texttt{ofTaxon} and the hierarchies
-\texttt{subprocessOf} and \texttt{subpathwayOf}, which are neither mediations (their
-minimum is zero, or there is no relator) nor historical dependences; the seventh notes
+inferred through \texttt{rdfs:subPropertyOf}. Nine hints remain and were accepted.
+Eight suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy},
+\texttt{associatedWithDisease}, \texttt{ofTaxon}, the hierarchies
+\texttt{subprocessOf} and \texttt{subpathwayOf} and the derivations
+\texttt{translatedFrom} and \texttt{cleavedFrom} between molecular types, which are
+neither mediations (their minimum is zero, or there is no relator) nor historical
+dependences between first-order individuals; the ninth notes
 that nothing participates in \texttt{ProcessOccurrence}, which is there only to give the
-process types their instances. The gUFO export yields 2,050 lines of Turtle: 72
+process types their instances. The gUFO export yields 2,074 lines of Turtle: 76
 classes (23 kinds and relators, among them the collectives \texttt{Population} and
-\texttt{Cohort}; 24 subkinds, 9 of them of \texttt{Variant}; 4 categories; 7 event types,
-among them \texttt{Study}, \texttt{Splicing} and \texttt{ProcessOccurrence}; 7 high-order
-types, \texttt{BiologicalProcess}, \texttt{Pathway}, \texttt{AgeingHallmark},
-\texttt{CellType}, \texttt{Tissue}, \texttt{DiseaseType} and \texttt{Taxon}; and 7
-enumerations), 120
+\texttt{Cohort} and the molecules \texttt{RNAMolecule} and \texttt{ProteinMolecule};
+24 subkinds, 9 of them of \texttt{Variant}; 4 categories, one of them,
+\texttt{GeneProduct}, of types; 7 event types, among them \texttt{Study},
+\texttt{Splicing} and \texttt{ProcessOccurrence}; 11 high-order classes,
+\texttt{BiologicalProcess}, \texttt{Pathway}, \texttt{AgeingHallmark},
+\texttt{CellType}, \texttt{Tissue}, \texttt{DiseaseType}, \texttt{Taxon},
+\texttt{Transcript} and \texttt{Protein} with its subkinds \texttt{ProteinIsoform} and
+\texttt{ProteinChain}; and 7 enumerations), 120
 properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedIn},
 \texttt{gufo:wasCreatedIn}, \texttt{gufo:historicallyDependsOn} and
 \texttt{gufo:hasQualityValue}), 117 cardinality restrictions and the disjointness
 axioms of the generalisation sets. Tonto documentation tags make the ontology
 bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
-declaration become two \texttt{rdfs:label} values with language tags, so all 218
+declaration become two \texttt{rdfs:label} values with language tags, so all 222
 classes, properties and enumeration values carry an English and a Portuguese label.
 The five figures are drawn from five views of the same model, each of which hides
 part of the classes.
@@ -1137,12 +1157,15 @@ now the processed form that the GAF names is kept.
 
 \paragraph{Modelling compromises.}
 Eight choices should be read as limitations.
-(M1) GO, Reactome and Uberon terms and hallmarks are individuals.
-In UFO a process is an event; we flattened it so that relators can point at it. CL,
-disease and NCBI Taxonomy terms, by contrast, are modelled as what they are: instances
-of the high-order types \texttt{CellType}, \texttt{DiseaseType} and \texttt{Taxon}. Genes, transcripts, isoforms and chains are also sequence
-types treated as individuals: ``the transcript ENST00000252486'' stands for all
-molecules with that structure.
+(M1) Ontology and database terms are individuals, not classes, so that relators can
+point at them. They are modelled as what they are: instances of high-order types. A GO
+term, a Reactome pathway or a hallmark is a type of process, instantiated by process
+occurrences (events); CL, Uberon, disease and NCBI Taxonomy terms are types of cell,
+anatomical structure, disease and organism. None of these first-order instances is in
+the graph. Transcripts, isoforms and chains are high-order types too,
+instantiated by molecules that the graph does not contain. Genes remain first-order:
+a gene is a locus in the reference genome of its taxon, and the physical copy that
+serves as template in each cell is left implicit in \texttt{templateIn}.
 (M3) ``Longevity'' covers different traits. The participant's own lifespan
 (LongevityMap) is not the parents' lifespan, which 442 of the 708 GWAS associations
 measure in the offspring's genome, mostly in UK Biobank. The \texttt{trait} attribute
@@ -1169,9 +1192,10 @@ the source does not give it.
 (M7) A lifespan experiment measures the lifespan of a model organism, usually the mean
 or the median and sometimes the maximum, which is neither of the human traits of M3.
 (M8) The molecular events are not instantiated. Transcription, RNA processing,
-translation and protein processing are in the model to give the historical dependences
-their meaning, but the graph contains only the dependences, and the primary transcript
-is never instantiated. The closed-world check (Section~\ref{sec:impl}) skips the
+translation and protein processing are in the model to give the derivations between types
+their meaning, but the graph contains only the relations between types; the molecules
+that take part in the events (primary transcripts, RNA and protein molecules) are
+never instantiated. The closed-world check (Section~\ref{sec:impl}) skips the
 restrictions on events. A related choice concerns annotations: a GAF line that names no
 isoform or chain is attached to the canonical UniProt isoform, although it states
 something about the products of the gene in general.

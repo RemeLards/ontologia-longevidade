@@ -58,7 +58,8 @@ const FIGURAS = {
     "evidencias::ProgeroidSyndromeAssociation", "hallmarks::AgeingHallmark"], display: { showAttributes: false } },
   "pkg-molecular": { classes: ["genoma::Gene", "molecular::GeneProduct", "molecular::Transcript", "molecular::Protein",
     "molecular::ProteinIsoform", "molecular::ProteinChain", "molecular::PrimaryTranscript", "molecular::Transcription",
-    "molecular::RNAProcessing", "molecular::Splicing", "molecular::Translation", "molecular::ProteinProcessing"],
+    "molecular::RNAProcessing", "molecular::Splicing", "molecular::Translation", "molecular::ProteinProcessing",
+    "molecular::RNAMolecule", "molecular::ProteinMolecule", "molecular::TranslatedProtein", "molecular::CleavedProtein"],
     display: { showAttributes: false } },
   // material extra (backup): visões gerais, no lugar das figuras do artigo
   "bkp-nucleo": { classes: ["anotacoes::FunctionalAnnotation", "anotacoes::GeneExpression", "molecular::GeneProduct",

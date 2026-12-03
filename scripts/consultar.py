@@ -17,8 +17,8 @@ min/maxQualified, someValuesFrom, também sobre a inversa), conta os valores de 
 indivíduo da classe (inclusive os das subpropriedades: aboutGene etc. especializam
 AgeingEvidence.concerns). Pula as restrições sobre classes sem instâncias por desenho: os
 eventos (Transcription, Translation...), que o modelo descreve mas as bases não registram
-(PROBLEMAS_JUNCAO.md, M8), e Person, Cell, Disease, Organism e AnatomicalStructure, que
-existem no domínio mas nenhuma base lista (SEM_INSTANCIAS). Confere também o
+(PROBLEMAS_JUNCAO.md, M8), e Person, Cell, Disease, Organism, AnatomicalStructure e as moléculas (RNAMolecule,
+ProteinMolecule...), que existem no domínio mas nenhuma base lista (SEM_INSTANCIAS). Confere também o
 domínio e a imagem (range) de cada propriedade usada, as disjunções (também as herdadas),
 os gensets completos e se todo indivíduo tem um tipo sortal (category não se instancia
 direto). Regras de domínio fora do modelo: identificadores externos únicos e hierarquia
@@ -45,8 +45,10 @@ RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 LH = "https://remelards.github.io/ontologia-longevidade/longevidadehumana#"
 # Endurants que o modelo declara sem instâncias (Person, Cell, Disease, Organism,
-# AnatomicalStructure): ver validar()
-SEM_INSTANCIAS = ("Person", "Cell", "Disease", "Organism", "AnatomicalStructure")
+# AnatomicalStructure e as moléculas do pacote molecular): ver validar()
+SEM_INSTANCIAS = ("Person", "Cell", "Disease", "Organism", "AnatomicalStructure",
+                  "PrimaryTranscript", "RNAMolecule", "ProteinMolecule", "TranslatedProtein",
+                  "CleavedProtein")
 # identificadores externos: um valor, um indivíduo (regra de domínio, fora do modelo)
 IDENTIFICADORES = ["HumanGene.hgncId", "ModelOrganismGene.sourceId", "Variant.rsId",
                    "Transcript.ensemblId", "Protein.uniprotId", "BiologicalProcess.goId",

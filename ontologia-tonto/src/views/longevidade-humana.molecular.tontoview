@@ -134,27 +134,27 @@
     },
     "molecular::PrimaryTranscript": {
       "x": 260,
-      "y": 880
+      "y": 900
     },
     "molecular::Transcription": {
       "x": 60,
-      "y": 1100
+      "y": 1190
     },
     "molecular::RNAProcessing": {
       "x": 440,
-      "y": 1100
+      "y": 1190
     },
     "molecular::Splicing": {
       "x": 440,
-      "y": 1250
+      "y": 1340
     },
     "molecular::Translation": {
       "x": 780,
-      "y": 1100
+      "y": 1190
     },
     "molecular::ProteinProcessing": {
       "x": 1160,
-      "y": 1100
+      "y": 1190
     },
     "pesquisa::Publication": {
       "x": 692,
@@ -171,6 +171,22 @@
     "pesquisa::Cohort": {
       "x": 692,
       "y": 98
+    },
+    "molecular::RNAMolecule": {
+      "x": 560,
+      "y": 900
+    },
+    "molecular::ProteinMolecule": {
+      "x": 1150,
+      "y": 830
+    },
+    "molecular::TranslatedProtein": {
+      "x": 960,
+      "y": 970
+    },
+    "molecular::CleavedProtein": {
+      "x": 1340,
+      "y": 970
     }
   },
   "edges": {}

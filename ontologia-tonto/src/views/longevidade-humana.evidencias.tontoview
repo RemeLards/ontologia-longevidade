@@ -59,7 +59,11 @@
       "biologia::AnatomicalStructure",
       "pesquisa::Cohort",
       "biologia::ProcessOccurrence",
-      "pesquisa::Publication"
+      "pesquisa::Publication",
+      "molecular::RNAMolecule",
+      "molecular::ProteinMolecule",
+      "molecular::TranslatedProtein",
+      "molecular::CleavedProtein"
     ]
   },
   "display": {
