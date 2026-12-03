@@ -7,6 +7,15 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
+      "genoma::NoncodingVariant",
+      "genoma::CodingVariant",
+      "genoma::SpliceVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::SynonymousVariant",
+      "genoma::MissenseVariant",
+      "genoma::NonsenseVariant",
+      "genoma::SNV",
+      "genoma::Indel",
       "evidencias::EvidenceSubject",
       "evidencias::AgeRelatedExpressionChange",
       "evidencias::AgeingEvidence",
@@ -54,7 +63,10 @@
       "molecular::Transcript",
       "molecular::Transcription",
       "molecular::Translation",
-      "genoma::Variant"
+      "genoma::Variant",
+      "pesquisa::Cohort",
+      "biologia::ProcessOccurrence",
+      "pesquisa::Publication"
     ]
   },
   "display": {
@@ -127,6 +139,22 @@
     "doencas::Disease": {
       "x": 1180,
       "y": 420
+    },
+    "pesquisa::Publication": {
+      "x": 737,
+      "y": 535
+    },
+    "biologia::ProcessOccurrence": {
+      "x": 737,
+      "y": 473
+    },
+    "biologia::AnatomicalStructure": {
+      "x": 900,
+      "y": 600
+    },
+    "pesquisa::Cohort": {
+      "x": 737,
+      "y": 639
     }
   },
   "edges": {}

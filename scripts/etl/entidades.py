@@ -13,7 +13,7 @@ from . import apis
 from .config import TAXON_HUMANO
 from .contexto import Contexto, no_variante
 from .log import info
-from .rdf import dec, lh, lit, nn, sem_dois_pontos
+from .rdf import TIPO, dec, lh, lit, nn, sem_dois_pontos
 
 
 def variantes(ctx: Contexto):
@@ -22,6 +22,9 @@ def variantes(ctx: Contexto):
         no = no_variante(chave)
         desc = sorted(v["descricoes"])
         g.individuo(no, "Variant", v["rs"] or desc[0])
+        for sub in (v["alteracao"], v["consequencia"]):     # subkinds (fontes/variacao.py)
+            if sub:
+                g.add(no, TIPO, lh(sub))
         if v["rs"]:
             g.add(no, lh("Variant.rsId"), lit(v["rs"]))
         for d in desc:

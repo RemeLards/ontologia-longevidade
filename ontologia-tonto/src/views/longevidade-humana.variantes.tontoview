@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "anotacoes::FunctionalAnnotation",
+      "anotacoes::GeneExpression",
+      "anotacoes::PathwayParticipation",
+      "anotacoes::TissueExpression",
+      "biologia::BiologicalProcess",
+      "biologia::Cell",
+      "biologia::CellType",
+      "biologia::Pathway",
+      "biologia::Tissue",
+      "doencas::Disease",
+      "doencas::DiseaseType",
+      "evidencias::AgeRelatedExpressionChange",
+      "evidencias::AgeingEvidence",
+      "evidencias::CandidateGeneAssociation",
+      "evidencias::ChangeDirection",
+      "evidencias::Compound",
+      "evidencias::CompoundIntervention",
+      "evidencias::CuratorAssessment",
+      "evidencias::EvidenceSubject",
+      "evidencias::GenAgeReason",
+      "evidencias::GeneIntervention",
+      "evidencias::GenomeWideAssociation",
+      "evidencias::LifespanEffect",
+      "evidencias::LifespanExperiment",
+      "evidencias::LongevityAssociation",
+      "evidencias::ProgeroidSyndromeAssociation",
+      "evidencias::SenescenceEffect",
+      "evidencias::SenescenceExperiment",
+      "evidencias::Significance",
+      "evidencias::StudyEvidence",
+      "hallmarks::AgeingHallmark",
+      "hallmarks::HallmarkCategory",
+      "molecular::GeneProduct",
+      "molecular::PrimaryTranscript",
+      "molecular::Protein",
+      "molecular::ProteinChain",
+      "molecular::ProteinIsoform",
+      "molecular::ProteinProcessing",
+      "molecular::RNAProcessing",
+      "molecular::Splicing",
+      "molecular::Transcript",
+      "molecular::Transcription",
+      "molecular::Translation",
+      "organismos::ModelOrganismGene",
+      "organismos::Organism",
+      "organismos::OrthologyPrediction",
+      "pesquisa::Dataset",
+      "pesquisa::InformationResource",
+      "pesquisa::Ontology",
+      "pesquisa::Organization",
+      "pesquisa::Person",
+      "pesquisa::Population",
+      "pesquisa::Study",
+      "biologia::AnatomicalStructure",
+      "pesquisa::Cohort",
+      "biologia::ProcessOccurrence",
+      "pesquisa::Publication",
+      "genoma::HumanGene",
+      "organismos::Taxon",
+      "evidencias::LifespanBackground"
+    ]
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "genoma::GenomicElement": {
+      "x": 640,
+      "y": 12
+    },
+    "genoma::Variant": {
+      "x": 620,
+      "y": 150
+    },
+    "genoma::Gene": {
+      "x": 60,
+      "y": 150
+    },
+    "genoma::SNV": {
+      "x": 20,
+      "y": 380
+    },
+    "genoma::Indel": {
+      "x": 175,
+      "y": 380
+    },
+    "genoma::CodingVariant": {
+      "x": 575,
+      "y": 380
+    },
+    "genoma::SpliceVariant": {
+      "x": 734,
+      "y": 380
+    },
+    "genoma::NonsenseVariant": {
+      "x": 375,
+      "y": 560
+    },
+    "genoma::FrameshiftVariant": {
+      "x": 550,
+      "y": 560
+    },
+    "genoma::MissenseVariant": {
+      "x": 741,
+      "y": 560
+    },
+    "genoma::SynonymousVariant": {
+      "x": 916,
+      "y": 560
+    },
+    "genoma::NoncodingVariant": {
+      "x": 914,
+      "y": 380
+    },
+    "pesquisa::Publication": {
+      "x": -261,
+      "y": 250
+    },
+    "biologia::ProcessOccurrence": {
+      "x": -261,
+      "y": 84
+    },
+    "biologia::AnatomicalStructure": {
+      "x": -103,
+      "y": 84
+    },
+    "evidencias::LifespanBackground": {
+      "x": -261,
+      "y": 354
+    },
+    "pesquisa::Cohort": {
+      "x": -102,
+      "y": 250
+    },
+    "organismos::Taxon": {
+      "x": -117,
+      "y": 146
+    },
+    "genoma::HumanGene": {
+      "x": -261,
+      "y": 146
+    }
+  },
+  "edges": {}
+}

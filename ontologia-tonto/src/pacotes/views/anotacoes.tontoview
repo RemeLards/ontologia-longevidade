@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "anotacoes::FunctionalAnnotation": {
+      "x": 771,
+      "y": 252
+    },
+    "pesquisa::Study": {
+      "x": 1092,
+      "y": 499
+    },
+    "biologia::CellType": {
+      "x": 671,
+      "y": 499
+    },
+    "anotacoes::GeneExpression": {
+      "x": 305,
+      "y": 263
+    },
+    "anotacoes::TissueExpression": {
+      "x": 85,
+      "y": 263
+    },
+    "anotacoes::PathwayParticipation": {
+      "x": 519,
+      "y": 263
+    },
+    "molecular::GeneProduct": {
+      "x": 680,
+      "y": 40
+    },
+    "biologia::BiologicalProcess": {
+      "x": 870,
+      "y": 499
+    },
+    "pesquisa::Dataset": {
+      "x": 236,
+      "y": 499
+    },
+    "genoma::Gene": {
+      "x": 284,
+      "y": 12
+    },
+    "biologia::Tissue": {
+      "x": 12,
+      "y": 499
+    },
+    "biologia::Pathway": {
+      "x": 434,
+      "y": 499
+    }
+  },
+  "edges": {}
+}

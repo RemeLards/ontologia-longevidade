@@ -7,6 +7,15 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
+      "genoma::NoncodingVariant",
+      "genoma::CodingVariant",
+      "genoma::SpliceVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::SynonymousVariant",
+      "genoma::MissenseVariant",
+      "genoma::NonsenseVariant",
+      "genoma::SNV",
+      "genoma::Indel",
       "biologia::BiologicalProcess",
       "biologia::Cell",
       "biologia::CellType",
@@ -46,7 +55,11 @@
       "molecular::Translation",
       "genoma::Variant",
       "organismos::Organism",
-      "genoma::HumanGene"
+      "genoma::HumanGene",
+      "biologia::AnatomicalStructure",
+      "pesquisa::Cohort",
+      "biologia::ProcessOccurrence",
+      "pesquisa::Publication"
     ]
   },
   "display": {
@@ -151,6 +164,22 @@
     "evidencias::EvidenceSubject": {
       "x": 352,
       "y": 0
+    },
+    "pesquisa::Publication": {
+      "x": 1123,
+      "y": -32
+    },
+    "biologia::ProcessOccurrence": {
+      "x": 1123,
+      "y": -94
+    },
+    "biologia::AnatomicalStructure": {
+      "x": 1281,
+      "y": -94
+    },
+    "pesquisa::Cohort": {
+      "x": 1123,
+      "y": 72
     }
   },
   "edges": {}

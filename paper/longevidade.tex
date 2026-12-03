@@ -60,9 +60,9 @@
   reproducible pipeline instantiates the ontology from sixteen downloaded resources,
   among them LongevityMap, GenAge-Human, the GWAS Catalog, Gene Ontology annotations,
   the Human Protein Atlas, Reactome, DrugAge, CellAge and Ensembl, and from four web
-  services (Ensembl VEP, PubMed, Open Genes and UniProt), normalising every human gene
-  through HGNC. The resulting knowledge graph has about 1.82 million triples and
-  253,000 individuals, and it satisfies all 93 cardinality restrictions on its
+  services (Ensembl VEP and variation, PubMed, Open Genes and UniProt), normalising every human gene
+  through HGNC. The resulting knowledge graph has about 1.84 million triples and
+  256,000 individuals, and it satisfies all 98 cardinality restrictions on its
   instantiated classes under a closed-world check. Fourteen competency questions are
   answered with SPARQL. For example, 125 genes are shared by LongevityMap and GenAge;
   103 of them can be linked to at least one hallmark of ageing, 84 have lifespan
@@ -214,6 +214,7 @@ annotate (CQ14).
     HGNC~\cite{seal2023hgnc} & 2026-11-26 & gene identity (45,470 approved genes) \\
     HPA single cell type~\cite{karlsson2021hpa} & 2026-11-26 & expression (nCPM) in 155 cell types \\
     Ensembl VEP~\cite{mclaren2016vep} & REST, 2026-11-30 & SO type and overlapping genes of variants \\
+    Ensembl variation & REST, 2026-12-02 & variant class (SNV, indel) \\
     PubMed (E-utilities) & 2026-12-01 & study titles; PMIDs of Open Genes DOIs \\
     \midrule
     Open Genes~\cite{rafikova2024opengenes} & API, 2026-12-01/02 & ageing mechanisms, lifespan experiments, age-related changes, progeroid syndromes, diseases \\
@@ -274,12 +275,13 @@ of CQ2:
 \section{The Ontology}
 \label{sec:model}
 
-The model has four parts, shown in four figures drawn from the same Tonto source.
+The model has four parts, shown in five figures drawn from the same Tonto source.
 Figure~\ref{fig:model} shows the core: genomic elements, processes, cells,
 provenance and the facts of the original proposal. Figure~\ref{fig:evidence} shows
 the kinds of ageing evidence and the hallmarks of ageing, Figure~\ref{fig:molecular}
 shows how a gene gives rise to transcripts and proteins, and
-Figure~\ref{fig:organisms} shows orthologues, diseases and tissues.
+Figure~\ref{fig:organisms} shows orthologues, diseases and tissues;
+Figure~\ref{fig:variants} shows the subkinds of variants.
 Table~\ref{tab:glossary} lists the main elements. Identifiers, and hence IRIs, are in English; every element
 also has a Portuguese label. Three rules hold everywhere in the model:
 \begin{enumerate}
@@ -355,7 +357,7 @@ also has a Portuguese label. Three rules hold everywhere in the model:
     \midrule
     \texttt{GenomicElement} & category over \texttt{Gene} and \texttt{Variant} \\
     \texttt{Gene} & gene of any species: \texttt{symbol} $[1]$, \texttt{ofTaxon} $[1]$; subkinds \texttt{HumanGene} (\texttt{hgncId} $[1]$) and \texttt{ModelOrganismGene} (\texttt{sourceId} $[1]$) \\
-    \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$ \\
+    \texttt{Variant} & \texttt{rsId} $[0..1]$, \texttt{sourceLabel} $[1..*]$ (the name used by the source), \texttt{soType} $[0..*]$; subkinds by alteration (\texttt{SNV}, \texttt{Indel}) and by consequence (Figure~\ref{fig:variants}) \\
     \texttt{GeneProduct} & category over \texttt{Transcript} (Ensembl \texttt{ensemblId}, \texttt{biotype}) and \texttt{Protein} (\texttt{uniprotId}), whose subkinds are \texttt{ProteinIsoform} and \texttt{ProteinChain} \\
     \texttt{transcribedFrom}, \texttt{translatedFrom}, \texttt{cleavedFrom} & historical dependences: transcript on gene, isoform on transcripts $[1..*]$, chain on isoforms $[1..*]$ \\
     \texttt{Transcription}, \texttt{RNAProcessing}, \texttt{Translation}, \texttt{ProteinProcessing} & events (not instantiated); \texttt{Splicing} is a structural part of \texttt{RNAProcessing} \\
@@ -396,6 +398,40 @@ only. The GWAS Catalog evaluates only variants. The relation
 \texttt{Variant locatedIn Gene} is a plain relation that follows from genomic
 position. It is optional on both sides, because intergenic variants exist and genes
 overlap.
+
+A variant is classified by two independent, disjoint and incomplete generalisation
+sets (Figure~\ref{fig:variants}), which follow the two branches of the Sequence
+Ontology. The first is the kind of sequence alteration: \texttt{SNV} (SO:0001483, one
+base changed) and \texttt{Indel} (SO:1000032, bases inserted or deleted); the set is
+incomplete because copy-number variants, tandem repeats and inversions also exist, but
+none appears in the current sources.
+It comes from the Ensembl variation record of the rsID and, without one, from clear
+patterns in the source label: 3,433 SNVs, 44 indels and 125 variants left unclassified
+(retired rsIDs, haplotypes such as E2/E3/E4, protein changes, restriction sites). The
+second is the consequence, grouped by where the variant falls: \texttt{CodingVariant}
+(with \texttt{NonsenseVariant}, \texttt{FrameshiftVariant}, \texttt{MissenseVariant}
+and \texttt{SynonymousVariant}), \texttt{SpliceVariant}, which may change the
+protein through splicing, and \texttt{NoncodingVariant}, which leaves the protein
+unchanged: UTRs, non-coding transcripts, introns, promoters, enhancers,
+transcription-factor binding sites and intergenic regions. We do not call it
+regulatory, because most intronic and intergenic variants have no known regulatory
+effect. A consequence depends on the transcript
+and on the annotation release, so the subkind records the most severe consequence in
+the release used (VEP and the GWAS Catalog \texttt{CONTEXT}, GRCh38), in VEP's order of
+severity; the SO term itself stays in \texttt{soType}. Of the 3,413 variants with a
+consequence, 3,057 are non-coding (2,022 of them intronic and 552 intergenic), 318
+coding (226 missense, 77 synonymous, 9 nonsense, 3 frameshift) and 38 at splice
+sites. The two sets agree where the domain
+says they must: the three frameshift variants are indels (one is CCR5-$\Delta$32,
+rs333), and the stop-lost and start-lost variants are SNVs.
+
+\begin{figure}[!tp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/modelo-variantes}
+  \caption{Subkinds of \texttt{Variant}: kind of sequence alteration (left) and most
+    severe consequence (right). Notation as in Figure~\ref{fig:model}.}
+  \label{fig:variants}
+\end{figure}
 
 \subsection{From gene to protein}
 
@@ -601,7 +637,7 @@ long-lived animals is epistasis (losing \emph{daf-16} abolishes the longevity of
 
 \subsection{From Tonto to OWL}
 
-The model has 1,213 lines of Tonto, documentation tags included. The Tonto~0.9.4
+The model has 1,431 lines of Tonto in nine packages and a main file, documentation tags included. The Tonto~0.9.4
 validator reports no errors and no warnings. A relator must mediate at least two
 individuals, so the general relator \texttt{AgeingEvidence} mediates its dataset and its
 subject: the category \texttt{EvidenceSubject} groups the category
@@ -609,27 +645,33 @@ subject: the category \texttt{EvidenceSubject} groups the category
 evidence concerns at least one of them (all 9,771 do). Each subkind's own mediation
 (\texttt{aboutGene}, \texttt{evaluatesElement}, \texttt{testsCompound}\ldots)
 specialises \texttt{concerns}, so the data hold a single link and the general one is
-inferred through \texttt{rdfs:subPropertyOf}. Three hints remain and were accepted:
-they suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy} and
-\texttt{associatedWithDisease}, which are neither mediations (their minimum is zero, or
-there is no relator) nor historical dependences. The gUFO export yields 1,905 lines of Turtle: 59
-classes (24 kinds and relators, among them the collective \texttt{Population}; 15
-subkinds; 4 categories; 6 event types, among them \texttt{Study} and \texttt{Splicing}; the high-order types
-\texttt{CellType}, \texttt{DiseaseType} and \texttt{Taxon}; and 7 enumerations), 115
+inferred through \texttt{rdfs:subPropertyOf}. Seven hints remain and were accepted.
+Six suggest a stereotype for \texttt{occursIn}, \texttt{explainedBy},
+\texttt{associatedWithDisease}, \texttt{ofTaxon} and the hierarchies
+\texttt{subprocessOf} and \texttt{subpathwayOf}, which are neither mediations (their
+minimum is zero, or there is no relator) nor historical dependences; the seventh notes
+that nothing participates in \texttt{ProcessOccurrence}, which is there only to give the
+process types their instances. The gUFO export yields 2,050 lines of Turtle: 72
+classes (23 kinds and relators, among them the collectives \texttt{Population} and
+\texttt{Cohort}; 24 subkinds, 9 of them of \texttt{Variant}; 4 categories; 7 event types,
+among them \texttt{Study}, \texttt{Splicing} and \texttt{ProcessOccurrence}; 7 high-order
+types, \texttt{BiologicalProcess}, \texttt{Pathway}, \texttt{AgeingHallmark},
+\texttt{CellType}, \texttt{Tissue}, \texttt{DiseaseType} and \texttt{Taxon}; and 7
+enumerations), 120
 properties (sub-properties of \texttt{gufo:mediates}, \texttt{gufo:participatedIn},
 \texttt{gufo:wasCreatedIn}, \texttt{gufo:historicallyDependsOn} and
-\texttt{gufo:hasQualityValue}), 111 cardinality restrictions and the disjointness
+\texttt{gufo:hasQualityValue}), 117 cardinality restrictions and the disjointness
 axioms of the generalisation sets. Tonto documentation tags make the ontology
 bilingual: a \texttt{@label:en} and a \texttt{@label:pt-br} line above each
-declaration become two \texttt{rdfs:label} values with language tags, so all 200
+declaration become two \texttt{rdfs:label} values with language tags, so all 218
 classes, properties and enumeration values carry an English and a Portuguese label.
-The four figures are drawn from four views of the same model, each of which hides
+The five figures are drawn from five views of the same model, each of which hides
 part of the classes.
 
 \subsection{Instantiation pipeline}
 
 A Python script reads the downloaded files, seven manual tables and four web services
-(Ensembl VEP, PubMed, Open Genes and UniProt),
+(Ensembl VEP and variation, PubMed, Open Genes and UniProt),
 and writes the individuals as Turtle that imports the model. Large resources are
 restricted to the genes of LongevityMap or GenAge (a command-line option can add the
 CellAge or Open Genes genes to this scope); DrugAge and CellAge, which are small curated
@@ -748,9 +790,9 @@ GWAS Catalog and are not used. Each CellAge line becomes one
 \texttt{SenescenceExperiment} with its PMID. Diseases come from the Open Genes gene
 records, with their ICD-10 code.
 
-Table~\ref{tab:counts} summarises the result. The full graph has 1,828,752 triples
-(82~MB of Turtle). A second file keeps the GAF, HPA, Reactome, HCOP and molecular facts
-only for the 125 genes of CQ2 (519,356 triples), small enough to browse in Protégé.
+Table~\ref{tab:counts} summarises the result. The full graph has 1,835,408 triples
+(79~MB of Turtle). A second file keeps the GAF, HPA, Reactome, HCOP and molecular facts
+only for the 125 genes of CQ2 (533,453 triples), small enough to browse in Protégé.
 
 Figure~\ref{fig:instances} shows a fragment of the graph around APOE, drawn from the
 instance file. Two association records evaluate the APOE~$\varepsilon$4 variant
@@ -788,7 +830,7 @@ metabolism.
     Class & Individuals & Class & Individuals \\
     \midrule
     \texttt{CandidateGeneAssociation} & 526 & \texttt{HumanGene} & 2,160 \\
-    \texttt{GenomeWideAssociation} & 730 & \texttt{Variant} & 3,604 \\
+    \texttt{GenomeWideAssociation} & 730 & \texttt{Variant} & 3,602 \\
     \texttt{GeneIntervention} & 1,645 & \texttt{Transcript} & 28,469 \\
     \texttt{CompoundIntervention} & 3,388 & \texttt{ProteinIsoform} & 1,978 \\
     \texttt{SenescenceExperiment} & 949 & \texttt{ProteinChain} & 533 \\
@@ -801,7 +843,7 @@ metabolism.
     \texttt{PathwayParticipation} & 6,990 & \texttt{DiseaseType} & 370 \\
     \texttt{OrthologyPrediction} & 6,257 & \texttt{AgeingHallmark} & 12 \\
     \texttt{Dataset}, \texttt{Ontology}, \texttt{Organization} & 12, 5, 9 & & \\
-    \texttt{Study}, \texttt{Population} & 7,912, 79 & & \\
+    \texttt{Publication}, \texttt{Study} & 7,912, 2,469 & \texttt{Cohort}, \texttt{Population} & 374, 79 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -812,26 +854,48 @@ An OWL reasoner works under the open-world assumption: a relator with no dataset
 does not make the ontology inconsistent, because the reasoner assumes the dataset
 exists somewhere. We therefore added a closed-world check that reads the restrictions
 of the exported model and counts, for every individual, the values of the restricted
-property. The check skips the 18 restrictions that involve classes no source lists: the
-molecular events (Section~\ref{sec:disc}, M8), \texttt{Person}, whose members
-the populations require, and \texttt{Organism}. The other 93 restrictions
-hold (counting the values of sub-properties), and so do the domains, ranges and disjointness axioms of the 115 properties. The
+property. The check skips the 19 restrictions that involve classes no source lists: the
+events without instances (the molecular events, Section~\ref{sec:disc}, M8, and
+\texttt{ProcessOccurrence}), \texttt{Person}, whose members the populations require,
+\texttt{Cell}, \texttt{Disease}, \texttt{Organism} and \texttt{AnatomicalStructure}.
+The list is explicit, so a class emptied by a pipeline error is still checked. The
+other 98 restrictions hold (counting the values of sub-properties), and so do the
+domains, ranges and disjointness axioms of the 120 properties. The
 check caught one modelling error during the extensions: Open Genes lists some
 experiments under two genes, which violated an earlier upper bound of one on
-\texttt{targetsGene}. Injecting a relator without attributes, a gene with two HGNC
-identifiers and an individual typed as both gene and variant makes the check report
-each violation.
-%% TODO(autores): o HermiT abaixo foi rodado antes do merge de 2026-12-02 (Study evento,
-%% Population collective, CellType/DiseaseType types, Splicing evento).
-%% Rodar de novo (ROBOT ou Protégé) no modelo atual antes de submeter.
+\texttt{targetsGene}. We also injected 30 errors into the full graph, one at a time, with the unchanged
+graph as control: violated disjointness (a gene typed as a variant or as a compound, an
+SNV that is also an indel, a curator assessment that is also study evidence), a missing
+dataset, subject or significance, a second HGNC identifier or study, wrong domains and
+ranges, values outside an enumeration, untyped individuals and literals of the wrong
+datatype. The test exposed gaps in the check, all closed: disjointness inherited
+through a generalisation (a missense variant is a coding variant, which is disjoint
+from a splice variant), complete generalisation sets (an evidence that is neither study
+evidence nor a curator assessment, which the open-world reasoner accepts) and
+individuals that only instantiate a category, with no kind, as UFO forbids. Two domain
+rules that the model cannot state are checked as well: external identifiers are unique
+(two genes with the same HGNC identifier) and the process hierarchy has no cycles. A
+single-nucleotide variant labelled as frameshift breaks a rule that relates the two
+generalisation sets of variants (only an insertion or deletion shifts the reading
+frame); a frameshift is a possible consequence of an indel, not a kind of indel, so
+the model states the rule as a disjointness between \texttt{SNV} and
+\texttt{FrameshiftVariant} (\texttt{CombinationNotPossible}) and not as
+specialisation. OntoUML work states such domain constraints in OCL, outside the
+diagram~\cite{guerson2014ocl}; Tonto has no constraint language, and a generalisation
+set used only for disjointness was the closest form. The real graph passes every check.
+One kind of error passes, as expected of any schema: a curator assessment moved to the
+wrong gene is still well formed, and only a comparison with the source finds it.
+%% TODO(autores): o HermiT abaixo foi rodado no modelo de antes do merge de 2026-12-03
+%% (revisão: HumanGene/ModelOrganismGene, tipos de alta ordem; subtipos de variante).
+%% Rodar de novo (ROBOT) no modelo mesclado antes de submeter.
 Under HermiT, run through ROBOT, the model together with gUFO is
 consistent and has no unsatisfiable classes. So is the closed subset around each of six
 genes (APOE, FOXO3, TP53, SIRT1, IGF1R and APP, the last chosen for its 8 isoforms and 15
 chains): the gene, its transcripts, isoforms and chains, all individuals that point at
-them and the entities those individuals point at, from 11,925 to 22,953 instance
-triples per gene and three to five minutes of reasoning each. Adding to the APOE
-subset a statement that the gene is also a variant makes HermiT report the
-inconsistency. We did not reason over the whole graph, so we do not claim its
+them and the entities those individuals point at, from 12,180 to 25,052 instance
+triples per gene and three to five minutes of reasoning each (ROBOT 1.9.6, on the
+final model). Adding to the APOE subset a statement that the gene is also a variant
+makes HermiT report the inconsistency within seconds. We did not reason over the whole graph, so we do not claim its
 consistency.
 
 %% ===========================================================================

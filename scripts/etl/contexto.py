@@ -96,7 +96,8 @@ class Contexto:
 
     # ---------------- variantes
     def variante(self, chave: str, rs: str | None, descricao: str) -> ox.NamedNode:
-        v = self.variantes.setdefault(chave, {"rs": rs, "descricoes": set(), "so": set(), "genes": set()})
+        v = self.variantes.setdefault(chave, {"rs": rs, "descricoes": set(), "so": set(), "genes": set(),
+                                              "alteracao": None, "consequencia": None})
         v["descricoes"].add(descricao)
         return no_variante(chave)
 

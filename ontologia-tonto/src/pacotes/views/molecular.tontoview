@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "molecular::GeneProduct": {
+      "x": 247,
+      "y": 12
+    },
+    "molecular::PrimaryTranscript": {
+      "x": 760,
+      "y": 832
+    },
+    "molecular::Transcript": {
+      "x": 408,
+      "y": 496
+    },
+    "molecular::Protein": {
+      "x": 138,
+      "y": 206
+    },
+    "molecular::ProteinIsoform": {
+      "x": 208,
+      "y": 424
+    },
+    "molecular::ProteinChain": {
+      "x": 32,
+      "y": 424
+    },
+    "molecular::Transcription": {
+      "x": 624,
+      "y": 832
+    },
+    "molecular::RNAProcessing": {
+      "x": 744,
+      "y": 640
+    },
+    "molecular::Splicing": {
+      "x": 992,
+      "y": 712
+    },
+    "molecular::AlternativeSplicing": {
+      "x": 1176,
+      "y": 712
+    },
+    "molecular::Translation": {
+      "x": 232,
+      "y": 736
+    },
+    "molecular::ProteinProcessing": {
+      "x": 0,
+      "y": 736
+    },
+    "genoma::Gene": {
+      "x": 432,
+      "y": 816
+    }
+  },
+  "edges": {}
+}

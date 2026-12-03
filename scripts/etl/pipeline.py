@@ -6,7 +6,7 @@ from pathlib import Path
 from . import entidades, saida
 from .contexto import Contexto
 from .fontes import (cellage, drugage, gaf, genage, gwas, hallmarks, hcop, hpa, longevitymap,
-                     molecular, opengenes, reactome, recursos, vep)
+                     molecular, opengenes, reactome, recursos, variacao, vep)
 from .log import br, info
 from .referencias import carregar_referencias
 
@@ -27,6 +27,7 @@ def rodar(offline: bool, fontes_recorte: list[str], pasta_saida: Path):
     opengenes.avaliacoes(ctx, og)
     gwas.instanciar(ctx)
     vep.anotar(ctx, lm)                 # soType e locatedIn das variantes da LongevityMap
+    variacao.classificar(ctx)           # SNV/Indel e consequência: depois de todos os soType
     anot = gaf.extrair(ctx)             # registra produtos gênicos (ctx.produtos)
     m4 = gaf.medir_m4(ctx, anot)
     vias = reactome.extrair(ctx)        # idem

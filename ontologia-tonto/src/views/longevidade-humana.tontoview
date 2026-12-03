@@ -7,6 +7,15 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
+      "genoma::NoncodingVariant",
+      "genoma::CodingVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::Indel",
+      "genoma::MissenseVariant",
+      "genoma::NonsenseVariant",
+      "genoma::SNV",
+      "genoma::SpliceVariant",
+      "genoma::SynonymousVariant",
       "evidencias::AgeRelatedExpressionChange",
       "hallmarks::AgeingHallmark",
       "evidencias::CandidateGeneAssociation",
@@ -41,7 +50,8 @@
       "molecular::Transcript",
       "molecular::Transcription",
       "molecular::Translation",
-      "organismos::Taxon"
+      "organismos::Taxon",
+      "biologia::AnatomicalStructure"
     ]
   },
   "display": {
@@ -202,6 +212,58 @@
     "package:genoma": {
       "x": 680,
       "y": 544
+    },
+    "genoma::SNV": {
+      "x": 698,
+      "y": 73
+    },
+    "genoma::Indel": {
+      "x": 698,
+      "y": 135
+    },
+    "genoma::CodingVariant": {
+      "x": 702,
+      "y": 576
+    },
+    "genoma::NonsenseVariant": {
+      "x": 876,
+      "y": 731
+    },
+    "genoma::FrameshiftVariant": {
+      "x": 1058,
+      "y": 731
+    },
+    "genoma::MissenseVariant": {
+      "x": 492,
+      "y": 731
+    },
+    "genoma::SynonymousVariant": {
+      "x": 675,
+      "y": 731
+    },
+    "genoma::SpliceVariant": {
+      "x": 620,
+      "y": 452
+    },
+    "genoma::NoncodingVariant": {
+      "x": 684,
+      "y": 514
+    },
+    "pesquisa::Publication": {
+      "x": 420,
+      "y": 560
+    },
+    "biologia::ProcessOccurrence": {
+      "x": 880,
+      "y": 1200
+    },
+    "biologia::AnatomicalStructure": {
+      "x": 490,
+      "y": 332
+    },
+    "pesquisa::Cohort": {
+      "x": 184,
+      "y": 170
     }
   },
   "edges": {}

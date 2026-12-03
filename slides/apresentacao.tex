@@ -1041,6 +1041,32 @@ para as questões extras.}
 % ************************************************************************
 \section{Extra: outras questões}
 
+% ======================================================================== variantes
+\begin{frame}{Tipos de variante}
+\centering\includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{pkg-variantes}
+\vspace{0.2em}
+
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.44\textwidth}
+\textbf{O que mudou no DNA} (Ensembl)\\
+SNV \num{3.433} \quad Indel 44
+\end{column}
+\begin{column}{0.54\textwidth}
+\textbf{Onde caiu}: a consequência mais grave (VEP)\\
+codificante 318 (226 missense) \quad splicing 38\\
+não codificante \num{3.057} (\num{2.022} intrônicas)
+\end{column}
+\end{columns}
+\note{\textbf{0:45.} Dois critérios independentes, como na Sequence Ontology. O tipo de
+alteração é o que mudou na sequência (SNV ou indel) e não depende de anotação. A
+consequência é onde a variante cai em relação aos genes; depende do transcrito e da
+versão da anotação, por isso vale a mais grave, na ordem do VEP. Os dois concordam onde
+devem: os 3 frameshift são indels (um é o CCR5-delta32) e stop/start lost são SNVs. A
+maioria dos sinais é não codificante, típico de GWAS: o efeito provável é na quantidade
+de proteína, não na proteína.}
+\end{frame}
+
 % ======================================================================== novas QCs
 \begin{frame}{O que mais o grafo responde}
 \footnotesize

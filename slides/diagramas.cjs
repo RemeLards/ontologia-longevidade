@@ -71,6 +71,10 @@ const FIGURAS = {
     "doencas::Disease", "genoma::Gene", "genoma::GenomicElement", "genoma::HumanGene", "organismos::Taxon",
     "organismos::Organism", "organismos::ModelOrganismGene", "organismos::OrthologyPrediction"],
     display: { showAttributes: false } },
+  // subtipos de variante: tipo de alteração e consequência mais grave
+  "pkg-variantes": { classes: ["genoma::Variant", "genoma::SNV", "genoma::Indel",
+    "genoma::CodingVariant", "genoma::NonsenseVariant", "genoma::FrameshiftVariant", "genoma::MissenseVariant",
+    "genoma::SynonymousVariant", "genoma::SpliceVariant", "genoma::NoncodingVariant"], display: { showAttributes: false } },
 };
 
 function acharExtensao() {

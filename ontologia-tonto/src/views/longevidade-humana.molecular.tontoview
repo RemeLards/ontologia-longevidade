@@ -7,6 +7,15 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
+      "genoma::NoncodingVariant",
+      "genoma::CodingVariant",
+      "genoma::SpliceVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::SynonymousVariant",
+      "genoma::MissenseVariant",
+      "genoma::NonsenseVariant",
+      "genoma::SNV",
+      "genoma::Indel",
       "evidencias::EvidenceSubject",
       "evidencias::AgeRelatedExpressionChange",
       "evidencias::AgeingEvidence",
@@ -49,7 +58,11 @@
       "anotacoes::TissueExpression",
       "genoma::Variant",
       "organismos::Taxon",
-      "genoma::HumanGene"
+      "genoma::HumanGene",
+      "biologia::AnatomicalStructure",
+      "pesquisa::Cohort",
+      "biologia::ProcessOccurrence",
+      "pesquisa::Publication"
     ]
   },
   "display": {
@@ -142,6 +155,22 @@
     "molecular::ProteinProcessing": {
       "x": 1160,
       "y": 1100
+    },
+    "pesquisa::Publication": {
+      "x": 692,
+      "y": -6
+    },
+    "biologia::ProcessOccurrence": {
+      "x": 692,
+      "y": -68
+    },
+    "biologia::AnatomicalStructure": {
+      "x": 850,
+      "y": -68
+    },
+    "pesquisa::Cohort": {
+      "x": 692,
+      "y": 98
     }
   },
   "edges": {}

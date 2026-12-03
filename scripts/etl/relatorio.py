@@ -6,6 +6,7 @@ from datetime import date
 
 from .config import GWAS_LIMIAR, HALLMARKS, HCOP_ESPECIES, HCOP_SUPORTE_MIN
 from .contexto import Contexto
+from .fontes.variacao import SUBTIPOS_CONSEQUENCIA
 from .log import br
 
 
@@ -116,6 +117,8 @@ def _tabela_fontes(ctx: Contexto) -> list[str]:
         ("GWAS", "variantes sem rsID", n['gwas_variante_sem_rs']),
         ("Variantes", "total / com rsID / com gene (locatedIn)",
          f"{len(ctx.variantes)} / {n['variantes_rs']} / {n['variantes_com_gene']}"),
+        ("Variantes", "SNV / Indel / sem tipo de alteração", f"{n['var_SNV']} / {n['var_Indel']} / {n['var_sem_alteracao']}"),
+        ("Variantes", "consequência mais grave", " / ".join(f"{c} {n['var_' + c]}" for c in SUBTIPOS_CONSEQUENCIA)),
         # Recorte
         ("QC2", "genes LongevityMap ∩ GenAge", len(ctx.qc2)),
         ("Recorte", f"genes de {' ∪ '.join(ctx.fontes_recorte)} (`--recorte`)", len(ctx.recorte)),
