@@ -41,6 +41,104 @@ kind Variant {
     soType: string [0..*]        // termo(s) da Sequence Ontology, ex.: SO:0001583 missense_variant
 }
 
+// --- Subtipos de variante (2026-12-02) -----------------------------------------
+// Pelo tipo de alteração da sequência, que é rígido (a variante não muda de tipo).
+// A consequência
+// (soType: intrônica, missense...) NÃO é subtipo: depende do transcrito e da versão
+// da anotação (a mesma variante é intrônica num transcrito e missense em outro).
+// Fonte: classe da variante no Ensembl (var_class); sem rsID,
+// pelo rótulo da fonte (scripts/instanciar.py, classificar_variantes).
+
+// Troca de uma única base (SO:0001483 SNV). O Ensembl chama de "SNP", mas SNP
+// pressupõe frequência na população, que não é propriedade da variante.
+/// @label:pt-br SNV
+/// @label:en SNV
+subkind SNV specializes Variant
+
+// Inserção e/ou deleção de bases (SO:1000032 delins; inclui SO:0000667 insertion
+// e SO:0000159 deletion).
+/// @label:pt-br Indel
+/// @label:en Indel
+subkind Indel specializes Variant
+
+// Variação no número de cópias (SO:0001019 copy_number_variation): trecho grande
+// (em geral > 1 kb) duplicado ou perdido. Sem instâncias nas fontes atuais (LongevityMap
+// e GWAS Catalog tratam de variantes pequenas), mas existe no domínio.
+/// @label:pt-br CNV
+/// @label:en CNV
+subkind CNV specializes Variant
+
+// Incompleto: há outros tipos no domínio (repetições em tandem, inversões,
+// translocações) e haplótipos (E2/E3/E4, HLA-DRB1*11) não são uma alteração só.
+disjoint genset VariantAlterationTypes {
+    general Variant
+    specifics SNV, Indel, CNV
+}
+
+// --- Pela consequência (2026-12-02) -----------------------------------------------
+// Segundo critério, independente do tipo de alteração (uma SNV pode ser missense ou
+// intrônica). Vale para a consequência MAIS GRAVE na anotação usada (VEP / CONTEXT do
+// GWAS, Ensembl GRCh38, na ordem de gravidade do VEP): a mesma variante pode ser
+// missense num transcrito e intrônica em outro, e a classificação acompanha a versão da
+// anotação. Os termos SO vão agrupados pela região onde a variante cai.
+
+// Na sequência codificante (CDS). Inclui stop_lost (SO:0001578), start_lost
+// (SO:0002012), inframe e outros, que ficam só como CodingVariant.
+/// @label:pt-br VarianteCodificante
+/// @label:en CodingVariant
+subkind CodingVariant specializes Variant
+
+// Cria um códon de parada prematuro (SO:0001587 stop_gained): proteína truncada.
+/// @label:pt-br VarianteNonsense
+/// @label:en NonsenseVariant
+subkind NonsenseVariant specializes CodingVariant
+
+// Desloca o quadro de leitura (SO:0001589 frameshift_variant): indel cujo tamanho não
+// é múltiplo de 3 numa região codificante; muda todos os aminoácidos seguintes.
+/// @label:pt-br VarianteFrameshift
+/// @label:en FrameshiftVariant
+subkind FrameshiftVariant specializes CodingVariant
+
+// Troca um aminoácido por outro (SO:0001583 missense_variant).
+/// @label:pt-br VarianteMissense
+/// @label:en MissenseVariant
+subkind MissenseVariant specializes CodingVariant
+
+// Silenciosa (SO:0001819 synonymous_variant): troca o códon, mas não o aminoácido.
+/// @label:pt-br VarianteSilenciosa
+/// @label:en SynonymousVariant
+subkind SynonymousVariant specializes CodingVariant
+
+// Incompleto: stop_lost, start_lost, inframe... ficam só como CodingVariant.
+disjoint genset CodingConsequences {
+    general CodingVariant
+    specifics NonsenseVariant, FrameshiftVariant, MissenseVariant, SynonymousVariant
+}
+
+// Na junção éxon-íntron (SO:0001629 splice_site_variant e vizinhos: aceitador, doador,
+// região de splice, trato de polipirimidina): pode mudar o splicing.
+/// @label:pt-br VarianteDeSplicing
+/// @label:en SpliceVariant
+subkind SpliceVariant specializes Variant
+
+// Não codificante: fora da sequência codificante e fora dos sinais de splicing; não
+// muda a proteína (pode, às vezes, mudar quanto o gene é expresso, mas isso é hipótese,
+// não fato: por isso o nome não é "regulatória"). Junta (2026-12-02, para simplificar): UTR 5' e 3'
+// (SO:0001623, SO:0001624), éxon de RNA não codificante (SO:0001792), íntron
+// (SO:0001627), região regulatória e sítio de ligação de fator de transcrição
+// (SO:0001566, SO:0001782), e fora de genes: intergênica (SO:0001628) e até 5 kb antes
+// ou depois de um gene (SO:0001631, SO:0001632). O termo exato fica no soType.
+/// @label:pt-br VarianteNaoCodificante
+/// @label:en NoncodingVariant
+subkind NoncodingVariant specializes Variant
+
+// Disjunto: vale a consequência mais grave. Incompleto: variantes sem rsID ou sem
+// anotação do VEP ficam sem consequência.
+disjoint genset VariantConsequences {
+    general Variant
+    specifics CodingVariant, SpliceVariant, NoncodingVariant
+}
+
 // Incompleto: outros elementos (promotores, enhancers) podem entrar depois.
 // ModelOrganismGene (pacote organismos) também é disjunto: gene de outra espécie.
 disjoint genset GenomicElementTypes {

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "genoma::GenomicElement": {
+      "x": 24,
+      "y": 200
+    },
+    "evidencias::EvidenceSubject": {
+      "x": 32,
+      "y": 16
+    },
+    "genoma::Gene": {
+      "x": -80,
+      "y": 552
+    },
+    "genoma::Variant": {
+      "x": 160,
+      "y": 552
+    },
+    "genoma::NuclearVariant": {
+      "x": -8,
+      "y": 824
+    },
+    "genoma::SNV": {
+      "x": 448,
+      "y": 456
+    },
+    "genoma::Indel": {
+      "x": 448,
+      "y": 520
+    },
+    "genoma::MitochondrialVariant": {
+      "x": 120,
+      "y": 824
+    },
+    "genoma::CNV": {
+      "x": 448,
+      "y": 584
+    },
+    "genoma::NonsenseVariant": {
+      "x": 352,
+      "y": 976
+    },
+    "genoma::SynonymousVariant": {
+      "x": 624,
+      "y": 976
+    },
+    "genoma::MissenseVariant": {
+      "x": 208,
+      "y": 976
+    },
+    "genoma::FrameshiftVariant": {
+      "x": 480,
+      "y": 976
+    },
+    "genoma::SpliceVariant": {
+      "x": 592,
+      "y": 816
+    },
+    "genoma::CodingVariant": {
+      "x": 448,
+      "y": 816
+    },
+    "genoma::UTRVariant": {
+      "x": 128,
+      "y": 808
+    },
+    "genoma::IntronVariant": {
+      "x": -184,
+      "y": 808
+    },
+    "genoma::NoncodingVariant": {
+      "x": 256,
+      "y": 808
+    },
+    "genoma::RegulatoryRegionVariant": {
+      "x": -56,
+      "y": 808
+    },
+    "genoma::IntergenicVariant": {
+      "x": -328,
+      "y": 808
+    }
+  },
+  "edges": {}
+}

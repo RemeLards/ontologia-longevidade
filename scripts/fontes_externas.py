@@ -104,6 +104,34 @@ def titulos_pubmed(pmids: set[str], log=print) -> dict[str, str]:
     return {p: cache.get(p, "") for p in pmids}
 
 
+VARIACAO = "https://rest.ensembl.org/variation/homo_sapiens"
+
+
+def classes_variantes(rsids: set[str], log=print) -> dict[str, dict]:
+    """rsID -> {"var_class": classe no Ensembl (SNP, indel, insertion, deletion...),
+    "chr": cromossomos no GRCh38 (inclui trechos alternativos)} ou {} se o Ensembl não
+    conhece o rsID (retirado). Usado nos subtipos de Variant (SNV/Indel)."""
+    cache = _ler("ensembl_variacao.json")
+    faltam = sorted(r for r in rsids if r not in cache)
+    if faltam:
+        log(f"  Ensembl variation: {len(faltam)} rsIDs a consultar ({len(rsids) - len(faltam)} no cache)")
+    cab = {"Content-Type": "application/json", "Accept": "application/json"}
+    for i in range(0, len(faltam), 100):            # lotes de 200 passam do tempo limite
+        lote = faltam[i:i + 100]
+        res = _post(VARIACAO, headers=cab, data=json.dumps({"ids": lote})).json()
+        for rs in lote:
+            v = res.get(rs)
+            cache[rs] = {} if not v else {
+                "var_class": v.get("var_class"),
+                "chr": sorted({m.get("seq_region_name") for m in v.get("mappings", [])
+                               if m.get("assembly_name") == "GRCh38"}),
+            }
+        _gravar("ensembl_variacao.json", cache)
+        log(f"    Ensembl variation {min(i + 100, len(faltam))}/{len(faltam)}")
+        time.sleep(0.2)
+    return {r: cache.get(r, {}) for r in rsids}
+
+
 def anotar_vep(rsids: set[str], log=print) -> dict[str, dict]:
     """rsID -> {"so": consequência mais grave, "genes": [hgncId...]} ou {} se o VEP
     não conhece o rsID. Genes = transcritos que sobrepõem a variante (exclui

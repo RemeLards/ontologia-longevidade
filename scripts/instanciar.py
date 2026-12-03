@@ -379,7 +379,8 @@ class Instanciador:
         return h
 
     def variante(self, chave: str, rs: str | None, descricao: str) -> ox.NamedNode:
-        v = self.variantes.setdefault(chave, {"rs": rs, "descricoes": set(), "so": set(), "genes": set()})
+        v = self.variantes.setdefault(chave, {"rs": rs, "descricoes": set(), "so": set(), "genes": set(),
+                                              "alteracao": None, "consequencia": None})
         v["descricoes"].add(descricao)
         return self._no_variante(chave)
 
@@ -782,12 +783,91 @@ class Instanciador:
         for c, h in self.lm_var_local:
             self.variantes[c]["genes"].add(h)
 
+    # ---------------- 5b. Subtipos de variante (SNV/Indel)
+    # Com rsID: classe (var_class) e cromossomo do Ensembl. Sem rsID: pelo rótulo da
+    # fonte, só nos padrões claros; o resto fica sem tipo de alteração (genset
+    # incompleto) e é registrado no log.
+    RE_INDEL = re.compile(r"(?i)ins|del|\d+G/\d+G")      # repetição (VNTR, (GT)n) não é indel na SO
+    RE_SNV = re.compile(r"(?i)^(mt)?-?\d{2,5}[ACGT](>|/)?[ACGT]?$|^(mt)?[ACGT]-?\d{2,5}[ACGT]$|^-?\d+[ACGT]>[ACGT]$")
+
+    # Termos SO de consequência na ordem de gravidade do VEP -> subkind de Variant.
+    CONSEQUENCIAS = [
+        ("SO:0001574", "SpliceVariant"),                # splice_acceptor_variant
+        ("SO:0001575", "SpliceVariant"),                # splice_donor_variant
+        ("SO:0001587", "NonsenseVariant"),              # stop_gained
+        ("SO:0001589", "FrameshiftVariant"),            # frameshift_variant
+        ("SO:0001578", "CodingVariant"),                # stop_lost
+        ("SO:0002012", "CodingVariant"),                # start_lost
+        ("SO:0001821", "CodingVariant"),                # inframe_insertion
+        ("SO:0001822", "CodingVariant"),                # inframe_deletion
+        ("SO:0001583", "MissenseVariant"),              # missense_variant
+        ("SO:0001818", "CodingVariant"),                # protein_altering_variant
+        ("SO:0001787", "SpliceVariant"),                # splice_donor_5th_base_variant
+        ("SO:0001630", "SpliceVariant"),                # splice_region_variant
+        ("SO:0002170", "SpliceVariant"),                # splice_donor_region_variant
+        ("SO:0002169", "SpliceVariant"),                # splice_polypyrimidine_tract_variant
+        ("SO:0001626", "CodingVariant"),                # incomplete_terminal_codon_variant
+        ("SO:0002019", "CodingVariant"),                # start_retained_variant
+        ("SO:0001567", "CodingVariant"),                # stop_retained_variant
+        ("SO:0001819", "SynonymousVariant"),            # synonymous_variant
+        ("SO:0001580", "CodingVariant"),                # coding_sequence_variant
+        ("SO:0001620", "NoncodingVariant"),             # mature_miRNA_variant
+        ("SO:0001623", "NoncodingVariant"),             # 5_prime_UTR_variant
+        ("SO:0001624", "NoncodingVariant"),             # 3_prime_UTR_variant
+        ("SO:0001792", "NoncodingVariant"),             # non_coding_transcript_exon_variant
+        ("SO:0001627", "NoncodingVariant"),             # intron_variant
+        ("SO:0001619", "NoncodingVariant"),             # non_coding_transcript_variant
+        ("SO:0001631", "NoncodingVariant"),             # upstream_gene_variant
+        ("SO:0001632", "NoncodingVariant"),             # downstream_gene_variant
+        ("SO:0001782", "NoncodingVariant"),             # TF_binding_site_variant
+        ("SO:0001566", "NoncodingVariant"),             # regulatory_region_variant
+        ("SO:0001628", "NoncodingVariant"),             # intergenic_variant
+    ]
+
+    def classificar_variantes(self):
+        info("Ensembl variation (subtipos de variante)...")
+        rsids = {v["rs"] for v in self.variantes.values() if v["rs"]}
+        if self.offline:
+            cache = fontes_externas._ler("ensembl_variacao.json")
+            res = {r: cache.get(r, {}) for r in rsids}
+        else:
+            res = fontes_externas.classes_variantes(rsids, log=info)
+        classe = {"SNP": "SNV", "indel": "Indel", "insertion": "Indel", "deletion": "Indel",
+                  "CNV": "CNV", "copy_number_variation": "CNV"}
+        for chave, v in self.variantes.items():
+            rotulos = sorted(v["descricoes"])
+            if v["rs"]:
+                d = res.get(v["rs"]) or {}
+                v["alteracao"] = classe.get(d.get("var_class"))
+                if not v["alteracao"]:
+                    self.log.descarta("Ensembl", v["rs"], "classe da variante desconhecida (fica sem SNV/Indel)",
+                                      d.get("var_class") or "rsID retirado")
+            else:
+                r = rotulos[0]
+                if self.RE_INDEL.search(r):
+                    v["alteracao"] = "Indel"
+                elif self.RE_SNV.match(r):
+                    v["alteracao"] = "SNV"
+                else:
+                    self.log.descarta("variantes", r, "rótulo sem tipo de alteração claro (fica sem SNV/Indel)")
+            self.n[f"var_{v['alteracao'] or 'sem_alteracao'}"] += 1
+            # Consequência mais grave (genset VariantConsequences), na ordem do VEP.
+            for so, sub in self.CONSEQUENCIAS:
+                if so in v["so"]:
+                    v["consequencia"] = sub
+                    break
+            if v["consequencia"]:
+                self.n[f"var_{v['consequencia']}"] += 1
+
     def emitir_variantes(self):
         g = self.g
         for chave, v in self.variantes.items():
             no = self._no_variante(chave)
             desc = sorted(v["descricoes"])
             g.individuo(no, "Variant", v["rs"] or desc[0])
+            for sub in (v["alteracao"], v["consequencia"]):
+                if sub:
+                    g.add(no, TIPO, lh(sub))
             if v["rs"]:
                 g.add(no, lh("Variant.rsId"), lit(v["rs"]))
             for d in desc:
@@ -1745,6 +1825,9 @@ class Instanciador:
             f"| GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | {n['gwas_estudos_pop_derivada']} |",
             f"| GWAS | variantes sem rsID | {n['gwas_variante_sem_rs']} |",
             f"| Variantes | total / com rsID / com gene (locatedIn) | {len(self.variantes)} / {n['variantes_rs']} / {n['variantes_com_gene']} |",
+            f"| Variantes | SNV / Indel / CNV / sem tipo de alteração | {n['var_SNV']} / {n['var_Indel']} / {n['var_CNV']} / {n['var_sem_alteracao']} |",
+            "| Variantes | consequência mais grave | " + " / ".join(
+                f"{c} {n['var_' + c]}" for c in dict.fromkeys(c for _, c in self.CONSEQUENCIAS)) + " |",
             f"| QC2 | genes LongevityMap ∩ GenAge | {len(self.qc2)} |",
             f"| Recorte | genes LongevityMap ∪ GenAge | {len(self.recorte)} |",
             f"| GAF | linhas de processo (P) | {br(n['gaf_linhas_P'])} |",
@@ -1786,6 +1869,7 @@ class Instanciador:
         self.hallmarks()
         self.gwas()
         self.vep_longevitymap()
+        self.classificar_variantes()
         self.gaf()
         self.medir_m4()
         self.reactome()

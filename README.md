@@ -70,7 +70,7 @@ servidor da própria extensão; por isso ela precisa estar instalada, mesmo sem 
 | `instancias/` | indivíduos gerados (completo e amostra), `relatorio.md` com os números, `log/` com descartes e normalização |
 | `scripts/consultar.py`, `consultas/` | validação de cardinalidades e uma consulta SPARQL por QC (com variações) |
 | `paper/` | artigo em LaTeX (CEUR-WS, inglês) |
-| `ontologia-tonto/src/views/*.tontoview` | arrumação das quatro vistas do diagrama (núcleo, evidências, parte molecular, organismos); usadas pelo `scripts/diagrama.cjs` |
+| `ontologia-tonto/src/views/*.tontoview` | arrumação das cinco vistas do diagrama (núcleo, evidências, parte molecular, organismos, variantes); usadas pelo `scripts/diagrama.cjs` |
 | `modulos/biologia`, `modulos/pesquisa` | os dois módulos avaliados separadamente |
 | `AVALIACAO_MODELO.md` | estado do modelo, cobertura das QCs e o que falta |
 | `ontologia-tonto/src/PROBLEMAS_JUNCAO.md` | problemas de modelagem e regras de implementação |

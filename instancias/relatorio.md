@@ -39,7 +39,7 @@ Gerado por `scripts/instanciar.py` em 2026-12-02. Não editar: rodar de novo.
 | `Transcript` | 28.469 |
 | `Variant` | 3.604 |
 
-Triplas: 1.818.356 no arquivo completo, 516.401 na amostra.
+Triplas: 1.825.246 no arquivo completo, 523.291 na amostra.
 
 ## Fontes
 
@@ -83,6 +83,8 @@ Triplas: 1.818.356 no arquivo completo, 516.401 na amostra.
 | GWAS | estudos com população derivada (tabela `populacoes_gwas_nr.tsv`) | 3 |
 | GWAS | variantes sem rsID | 15 |
 | Variantes | total / com rsID / com gene (locatedIn) | 3604 / 3425 / 2715 |
+| Variantes | SNV / Indel / CNV / sem tipo de alteração | 3433 / 44 / 0 / 127 |
+| Variantes | consequência mais grave | SpliceVariant 38 / NonsenseVariant 9 / FrameshiftVariant 3 / CodingVariant 3 / MissenseVariant 226 / SynonymousVariant 77 / NoncodingVariant 3057 |
 | QC2 | genes LongevityMap ∩ GenAge | 125 |
 | Recorte | genes LongevityMap ∪ GenAge | 999 |
 | GAF | linhas de processo (P) | 204.919 |
@@ -114,6 +116,7 @@ Triplas: 1.818.356 no arquivo completo, 516.401 na amostra.
 | Fonte | Motivo | Ocorrências |
 |---|---|---|
 | DrugAge | sem variação do tempo de vida | 35 |
+| Ensembl | classe da variante desconhecida (fica sem SNV/Indel) | 24 |
 | Ensembl | gene sem transcritos no Ensembl ou sem hgncId | 128 |
 | GAF | produto sem transcrito no Ensembl (anotação fora) | 72 |
 | GAF | termo GO ausente/obsoleto no go-basic | 2 |
@@ -139,3 +142,4 @@ Triplas: 1.818.356 no arquivo completo, 516.401 na amostra.
 | UniProt | cadeia com posição incerta | 10 |
 | UniProt | isoforma sem transcrito no Ensembl (fora) | 23 |
 | UniProt | transcrito ausente do Ensembl atual | 321 |
+| variantes | rótulo sem tipo de alteração claro (fica sem SNV/Indel) | 103 |

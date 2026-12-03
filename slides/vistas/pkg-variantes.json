@@ -1,0 +1,49 @@
+{
+  "nodes": {
+    "genoma::Variant": {
+      "x": 620,
+      "y": 150
+    },
+    "genoma::SNV": {
+      "x": 20,
+      "y": 380
+    },
+    "genoma::Indel": {
+      "x": 175,
+      "y": 380
+    },
+    "genoma::CNV": {
+      "x": 330,
+      "y": 380
+    },
+    "genoma::CodingVariant": {
+      "x": 575,
+      "y": 380
+    },
+    "genoma::SpliceVariant": {
+      "x": 734,
+      "y": 380
+    },
+    "genoma::NonsenseVariant": {
+      "x": 375,
+      "y": 560
+    },
+    "genoma::FrameshiftVariant": {
+      "x": 550,
+      "y": 560
+    },
+    "genoma::MissenseVariant": {
+      "x": 741,
+      "y": 560
+    },
+    "genoma::SynonymousVariant": {
+      "x": 916,
+      "y": 560
+    },
+    "genoma::NoncodingVariant": {
+      "x": 914,
+      "y": 380
+    }
+  },
+  "edges": {}
+}

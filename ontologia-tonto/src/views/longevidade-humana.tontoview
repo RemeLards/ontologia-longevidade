@@ -7,6 +7,16 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
+      "genoma::NoncodingVariant",
+      "genoma::CNV",
+      "genoma::CodingVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::Indel",
+      "genoma::MissenseVariant",
+      "genoma::NonsenseVariant",
+      "genoma::SNV",
+      "genoma::SpliceVariant",
+      "genoma::SynonymousVariant",
       "evidencias::AgeRelatedExpressionChange",
       "hallmarks::AgeingHallmark",
       "molecular::AlternativeSplicing",
@@ -161,6 +171,46 @@
     "evidencias::EvidenceSubject": {
       "x": 111,
       "y": -156
+    },
+    "genoma::SNV": {
+      "x": 698,
+      "y": 73
+    },
+    "genoma::Indel": {
+      "x": 698,
+      "y": 135
+    },
+    "genoma::CNV": {
+      "x": 492,
+      "y": 452
+    },
+    "genoma::CodingVariant": {
+      "x": 702,
+      "y": 576
+    },
+    "genoma::NonsenseVariant": {
+      "x": 876,
+      "y": 731
+    },
+    "genoma::FrameshiftVariant": {
+      "x": 1058,
+      "y": 731
+    },
+    "genoma::MissenseVariant": {
+      "x": 492,
+      "y": 731
+    },
+    "genoma::SynonymousVariant": {
+      "x": 675,
+      "y": 731
+    },
+    "genoma::SpliceVariant": {
+      "x": 620,
+      "y": 452
+    },
+    "genoma::NoncodingVariant": {
+      "x": 684,
+      "y": 514
     }
   },
   "edges": {}

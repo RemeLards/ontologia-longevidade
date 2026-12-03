@@ -50,6 +50,10 @@ const FIGURAS = {
     "molecular::ProteinIsoform", "molecular::ProteinChain", "molecular::PrimaryTranscript", "molecular::Transcription",
     "molecular::RNAProcessing", "molecular::Splicing", "molecular::Translation", "molecular::ProteinProcessing"],
     display: { showAttributes: false } },
+  // subtipos de variante: tipo de alteração e consequência mais grave
+  "pkg-variantes": { classes: ["genoma::Variant", "genoma::SNV", "genoma::Indel", "genoma::CNV",
+    "genoma::CodingVariant", "genoma::NonsenseVariant", "genoma::FrameshiftVariant", "genoma::MissenseVariant",
+    "genoma::SynonymousVariant", "genoma::SpliceVariant", "genoma::NoncodingVariant"], display: { showAttributes: false } },
 };
 
 function acharExtensao() {

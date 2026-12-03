@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "file",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both"
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": true,
+    "showRoleNames": true,
+    "showColors": true,
+    "transparentBackground": false,
+    "showLegend": false,
+    "showPackageGroups": true,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 60,
+    "rankSpacing": 100,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "evidencias::EvidenceSubject": {
+      "x": 527,
+      "y": 483
+    },
+    "evidencias::AgeingEvidence": {
+      "x": 1107,
+      "y": 246
+    },
+    "evidencias::StudyEvidence": {
+      "x": 1111,
+      "y": 498
+    },
+    "evidencias::Significance": {
+      "x": 248,
+      "y": 572
+    },
+    "evidencias::LongevityAssociation": {
+      "x": 304,
+      "y": 729
+    },
+    "evidencias::CandidateGeneAssociation": {
+      "x": 531,
+      "y": 1021
+    },
+    "evidencias::GenomeWideAssociation": {
+      "x": 58,
+      "y": 1021
+    },
+    "evidencias::GenAgeReason": {
+      "x": 1496,
+      "y": 120
+    },
+    "evidencias::CuratorAssessment": {
+      "x": 2035,
+      "y": 462
+    },
+    "evidencias::LifespanEffect": {
+      "x": 628,
+      "y": 1132
+    },
+    "evidencias::LifespanExperiment": {
+      "x": 675,
+      "y": 716
+    },
+    "evidencias::GeneIntervention": {
+      "x": 1253,
+      "y": 1030
+    },
+    "evidencias::CompoundIntervention": {
+      "x": 1005,
+      "y": 1030
+    },
+    "evidencias::Compound": {
+      "x": 840,
+      "y": 1240
+    },
+    "evidencias::SenescenceEffect": {
+      "x": 1312,
+      "y": 232
+    },
+    "evidencias::SenescenceExperiment": {
+      "x": 1824,
+      "y": 733
+    },
+    "evidencias::ChangeDirection": {
+      "x": 1320,
+      "y": 120
+    },
+    "evidencias::AgeRelatedExpressionChange": {
+      "x": 1226,
+      "y": 727
+    },
+    "evidencias::ProgeroidSyndromeAssociation": {
+      "x": 1520,
+      "y": 750
+    },
+    "pesquisa::Dataset": {
+      "x": 1112,
+      "y": 12
+    },
+    "pesquisa::Study": {
+      "x": 872,
+      "y": 496
+    },
+    "genoma::GenomicElement": {
+      "x": 344,
+      "y": 1072
+    },
+    "pesquisa::Population": {
+      "x": 807,
+      "y": 1021
+    },
+    "genoma::Gene": {
+      "x": 1624,
+      "y": 1240
+    },
+    "organismos::Organism": {
+      "x": 1040,
+      "y": 752
+    }
+  },
+  "edges": {}
+}

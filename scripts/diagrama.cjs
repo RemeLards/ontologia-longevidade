@@ -44,6 +44,7 @@ const FIGURAS = {
   "modelo-evidencias": "longevidade-humana.evidencias.tontoview",              // tipos de evidência de envelhecimento e hallmarks
   "modelo-molecular": "longevidade-humana.molecular.tontoview",                // gene -> transcrito -> isoforma -> cadeia (eventos)
   "modelo-organismos": "longevidade-humana.organismos.tontoview",              // ortólogos, doenças e tecidos
+  "modelo-variantes": "longevidade-humana.variantes.tontoview",                // subtipos de variante (alteração e consequência)
 };
 
 function acharExtensao() {

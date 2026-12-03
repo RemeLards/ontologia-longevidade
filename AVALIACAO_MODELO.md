@@ -99,7 +99,7 @@ autores (tabelas manuais, texto) e abrir no Protégé.
 | 7b | Hallmarks do envelhecimento ligados à `AgeingEvidence` (QC6) | **feito** (2026-12-01): modelo, instâncias, `qc6.rq`; falta revisar `tabelas/opengenes_hallmarks.tsv` e levar ao artigo e ao diagrama |
 | 7c | Extensões com fontes novas (QC7–QC12) e M2 resolvido (`GeneProduct`) | **feito** (2026-12-01): modelo, instâncias, consultas; falta revisar `tabelas/organismos.tsv` e `tabelas/hpa_uberon.tsv` e levar ao artigo e ao diagrama |
 | 7d | Hierarquia de evidências e parte molecular (revisão do modelo) | **feito** (2026-12-02): modelo, instâncias, QC13 e QC14, 4 figuras, artigo (seção 7d); HermiT rodado (consistente); falta revisar as 17 linhas novas de `tabelas/organismos.tsv` |
-| 7e | Merge do `main` (Study evento, Population collective, CellType, correções APOE/ADA) na `extensoes-ontologia`; splicing como parte estrutural | **feito** (2026-12-02, seção 7e); **falta rodar o HermiT de novo** (o de 7d é de antes do merge) |
+| 7e | Merge do `main` (Study evento, Population collective, CellType, correções APOE/ADA) na `extensoes-ontologia`; splicing como parte estrutural | **feito** (2026-12-02, seção 7e); HermiT rodado de novo no modelo final (2026-12-03, seção 7f): consistente |
 | 8 | Texto: classes, relações, limitações (M1–M3, P1–P2 e as notas *texto*) e exemplos de instanciação | **rascunho feito**: `paper/longevidade.tex` (CEUR-WS, inglês); falta revisão e os `TODO(autores)` |
 
 ## 6. Validação no Tonto (2026-11-27)
@@ -312,3 +312,52 @@ fato que o registro afirma some do modelo).
 | Doenças | relator `DiseaseAssociation` trocado por `Gene associatedWithDisease DiseaseType` (relação comum): 541 ligações, 370 tipos de doença; `type DiseaseType` instanciado por `kind Disease` (sem instâncias), como CellType/Cell; QC9 igual (77 genes). Hint aceito: `implied-relation-stereotype` em `associatedWithDisease` (mesmo motivo do `occursIn`) |
 | Teste das consultas (2026-12-02) | 27 consultas rodam no completo e na amostra; sem linhas duplicadas ou malformadas. Vazios conferidos e esperados (p-valor só no GWAS, tipo SO só em variante, 10 variantes compartilhadas sem gene: intergênicas ou em lncRNA sem HGNC, ex. rs9616906). Recalculadas dos arquivos brutos e iguais: QC2 (125 genes), QC9 (77 genes, mesmas contagens), `qc3_dna_repair` (62/95). **Corrigido:** `qc3_dna_repair` contava 63/96 porque, subindo proteína → transcrito → gene, um transcrito de *readthrough* (ENST00000400206, TPTEP2-CSNK1E) traz um gene fora do recorte; agora filtra o recorte, como o comentário dizia. Há 4 genes assim no grafo (3 readthrough e C4A_2, cópia válida da HGNC), nenhum em outra fonte: as demais consultas filtram a QC2 ou não são afetadas. Números do resumo do artigo conferidos (103, 84, 119, 77, 124, 122) |
 | Pendente | HermiT no modelo mesclado (ROBOT ou Protégé) |
+
+### 7f. Subtipos de variante (2026-12-02)
+
+Depois do pull (modelo dividido em pacotes por Breno: `longevidade-humana.tonto` + `pacotes/`),
+`Variant` ganhou dois gensets disjuntos e incompletos, um por ramo da Sequence Ontology:
+
+- **Tipo de alteração** (`VariantAlterationTypes`): `SNV`, `Indel`, `CNV`. Dados: Ensembl
+  variation REST (`var_class` de 3.425 rsIDs: 3.373 SNP, 37 indel, 2 deletion, 1 insertion,
+  24 retirados) + rótulos sem rsID (padrões `A1267G`, `-110A>C`, `ins`, `del`, `4G/5G`).
+  Resultado: 3.433 SNV, 44 Indel, 0 CNV, 127 sem tipo (log).
+- **Consequência mais grave** (`VariantConsequences`): `CodingVariant` (genset
+  `CodingConsequences`: `NonsenseVariant`, `FrameshiftVariant`, `MissenseVariant`,
+  `SynonymousVariant`; stop/start_lost ficam só como codificante), `SpliceVariant` e
+  `NoncodingVariant` (junta UTR, RNA não codificante, íntron, promotor/enhancer/sítio de fator
+  de transcrição e intergênica, a pedido, para simplificar: não muda a proteína. Primeiro se
+  chamou `RegulatoryVariant`; renomeado porque a maioria das intrônicas e intergênicas não
+  tem efeito regulatório conhecido). Depende do transcrito e da anotação, por isso vale a mais grave na ordem do VEP;
+  o termo SO continua no `soType`. Resultado (3.413 com consequência): 3.057 não codificantes
+  (2.022 intrônicas, 552 intergênicas, 309 UTR, 148 RNA não codificante, 26 promotor/enhancer),
+  318 codificantes (226 missense, 77 silenciosas, 9 nonsense, 3 frameshift, 3 outras), 38 splice. Coerência: os 3 frameshift são Indel; stop/start_lost são SNV.
+
+Testado e retirado a pedido: nuclear/mitocondrial (11 explícitas). Nova vista
+`longevidade-humana.variantes.tontoview` e figura `modelo-variantes` no artigo; os subtipos
+ficam escondidos nas outras vistas.
+
+| Item | Resultado |
+|---|---|
+| Tonto | 0 erros, 0 warnings, 3 hints |
+| Export gUFO | 1.231 linhas de Tonto (9 pacotes) → 1.927 de Turtle; 67 classes (23 subkinds), 115 propriedades, 109 restrições |
+| Triplas | 1.825.246 (completo), 523.291 (amostra) |
+| Validação de mundo fechado | 94 restrições, 115 propriedades, disjunções: **sem erros**; consultas idênticas |
+
+**HermiT no modelo final (2026-12-03, ROBOT 1.9.6).** Modelo + gUFO (`robot merge
+--collapse-import-closure`, 680 referências ao gUFO): consistente, nenhuma classe
+insatisfatível (12 s). Recortes fechados em torno de 6 genes (o gene, transcritos,
+isoformas e cadeias, tudo o que aponta para eles e o que esses apontam), todos consistentes:
+
+| Gene | Triplas de instância | Tempo |
+|---|---|---|
+| APOE | 12.180 | 177 s |
+| FOXO3 | 17.161 | 204 s |
+| TP53 | 25.052 | 317 s |
+| SIRT1 | 14.707 | 253 s |
+| IGF1R | 15.519 | 179 s |
+| APP | 12.890 | 233 s |
+
+Teste negativo: recorte do APOE + "o gene também é Variant" → inconsistente em 2 s (disjunção
+Gene/Variant). O grafo inteiro não foi raciocinado (não se afirma a consistência dele).
+
