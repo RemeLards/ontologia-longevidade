@@ -3,7 +3,7 @@
 # Troque o PMID nos VALUES. O gene vem direto da associação ou da variante (locatedIn).
 # Para cada gene: o tipo celular de maior expressão, o nCPM dele e em quantos tipos o
 # gene passa de 100 nCPM.
-# Caminho: Study <- reportedIn - LongevityAssociation - evaluatesElement -> Gene/Variant
+# Caminho: Publication -> describes -> Study <- reportedIn - LongevityAssociation - evaluatesElement -> Gene/Variant
 #          Gene <- expressesGene - GeneExpression (measuredIn HPA) - inCell -> CellType
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -15,11 +15,11 @@ WHERE {
            (MAX(?n) AS ?topNCPM) (COUNT(DISTINCT ?c100) AS ?tiposAcima100)
     WHERE {
       VALUES ?pmid { "24534555" }
-      ?st lh:Study.pubmedId ?pmid .
+      ?pub lh:Publication.pubmedId ?pmid ; lh:Publication.describes ?st .
       ?a lh:StudyEvidence.reportedIn ?st ;
          lh:LongevityAssociation.significance lh:Significance.Significant ;
          lh:AgeingEvidence.recordedIn/lh:Dataset.name ?baseAssociacao .
-      { ?a lh:LongevityAssociation.evaluatesElement ?g . ?g a lh:Gene }
+      { ?a lh:LongevityAssociation.evaluatesElement ?g . ?g a lh:HumanGene }
       UNION { ?a lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?g }
       ?g lh:Gene.symbol ?gene .
       ?e lh:GeneExpression.expressesGene ?g ; lh:GeneExpression.inCell ?c ;

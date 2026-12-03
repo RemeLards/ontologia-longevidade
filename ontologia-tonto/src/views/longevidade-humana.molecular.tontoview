@@ -29,6 +29,7 @@
       "hallmarks::HallmarkCategory",
       "pesquisa::InformationResource",
       "evidencias::LifespanEffect",
+      "evidencias::LifespanBackground",
       "evidencias::LifespanExperiment",
       "evidencias::LongevityAssociation",
       "organismos::ModelOrganismGene",
@@ -46,7 +47,9 @@
       "evidencias::StudyEvidence",
       "biologia::Tissue",
       "anotacoes::TissueExpression",
-      "genoma::Variant"
+      "genoma::Variant",
+      "organismos::Taxon",
+      "genoma::HumanGene"
     ]
   },
   "display": {
@@ -139,10 +142,6 @@
     "molecular::ProteinProcessing": {
       "x": 1160,
       "y": 1100
-    },
-    "molecular::AlternativeSplicing": {
-      "x": 440,
-      "y": 1400
     }
   },
   "edges": {}

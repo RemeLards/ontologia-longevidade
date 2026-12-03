@@ -9,7 +9,6 @@
     "hidden": [
       "evidencias::AgeRelatedExpressionChange",
       "hallmarks::AgeingHallmark",
-      "molecular::AlternativeSplicing",
       "evidencias::CandidateGeneAssociation",
       "evidencias::ChangeDirection",
       "evidencias::Compound",
@@ -20,6 +19,7 @@
       "evidencias::GenomeWideAssociation",
       "hallmarks::HallmarkCategory",
       "evidencias::LifespanEffect",
+      "evidencias::LifespanBackground",
       "evidencias::LifespanExperiment",
       "organismos::ModelOrganismGene",
       "organismos::Organism",
@@ -40,7 +40,8 @@
       "anotacoes::TissueExpression",
       "molecular::Transcript",
       "molecular::Transcription",
-      "molecular::Translation"
+      "molecular::Translation",
+      "organismos::Taxon"
     ]
   },
   "display": {
@@ -161,6 +162,46 @@
     "evidencias::EvidenceSubject": {
       "x": 111,
       "y": -156
+    },
+    "package:biologia": {
+      "x": 704,
+      "y": 376
+    },
+    "package:molecular": {
+      "x": 1032,
+      "y": 544
+    },
+    "package:pesquisa": {
+      "x": 656,
+      "y": 104
+    },
+    "package:evidencias": {
+      "x": 480,
+      "y": 256
+    },
+    "package:hallmarks": {
+      "x": 784,
+      "y": 248
+    },
+    "package:anotacoes": {
+      "x": 1040,
+      "y": 288
+    },
+    "package:organismos": {
+      "x": 168,
+      "y": 256
+    },
+    "package:doencas": {
+      "x": 264,
+      "y": 520
+    },
+    "genoma::HumanGene": {
+      "x": 740,
+      "y": 290
+    },
+    "package:genoma": {
+      "x": 680,
+      "y": 544
     }
   },
   "edges": {}

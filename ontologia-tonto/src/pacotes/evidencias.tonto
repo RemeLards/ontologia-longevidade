@@ -1,21 +1,31 @@
 // ===========================================================================
 // EVIDÊNCIAS DE ENVELHECIMENTO (os fatos: QUEM afirma O QUÊ sobre qual assunto)
+// Os assuntos genômicos (genes e variantes) ficam no pacote genoma.
 // Hierarquia de 2026-12-01. Os subtipos de experimento e observação
 // (LifespanExperiment em diante) vieram com as fontes de 2026-12-01, fora da proposta.
 // ===========================================================================
 
 package evidencias in longevidadehumana
 use genoma
-use pesquisa
 use organismos
+use pesquisa
 
 // Assunto de uma evidência de envelhecimento (AgeingEvidence, abaixo): o que a evidência
 // liga ao envelhecimento. Category (rígida): junta a category GenomicElement (gene,
-// variante, gene de outro organismo) e o kind Compound (DrugAge). Toda evidência tem ao
+// variante) e o kind Compound (DrugAge). Toda evidência tem ao
 // menos um (9.771 de 9.771, 2026-12-02), por isso AgeingEvidence media EvidenceSubject [1..*].
 /// @label:pt-br AssuntoDeEvidencia
 /// @label:en EvidenceSubject
 category EvidenceSubject of functional-complexes
+
+// O que pode ser assunto (2026-12-03). A generalização fica aqui, e não na declaração de
+// GenomicElement (pacote genoma): ser gene não depende de haver evidência, e assim genoma
+// não precisa usar evidencias (era o ciclo evidencias <-> organismos, via Gene).
+// Incompleto: outros assuntos (proteína, via) podem entrar depois.
+disjoint genset EvidenceSubjectTypes {
+    general EvidenceSubject
+    specifics GenomicElement, Compound
+}
 
 // --- Evidências de envelhecimento (hierarquia, 2026-12-01) -------------------
 // Uma evidência é um registro de uma base que liga algo ao envelhecimento ou à
@@ -72,12 +82,17 @@ disjoint genset StudyDesigns {
 // --- Associação genética com longevidade (LongevityMap, GWAS) ---------------
 
 // Os 2 registros da LongevityMap sem significância não entram (vão para o log).
+// Sugestiva (2026-12-03): o GWAS Catalog cataloga toda associação com p <= 1e-5, mas o
+// limiar genômico é 5e-8; entre os dois, a associação é sugestiva, não significativa.
 /// @label:pt-br Significancia
 /// @label:en Significance
 enum Significance {
     /// @label:pt-br Significativa
     /// @label:en Significant
     Significant,
+    /// @label:pt-br Sugestiva
+    /// @label:en Suggestive
+    Suggestive,
     /// @label:pt-br NaoSignificativa
     /// @label:en NotSignificant
     NotSignificant
@@ -97,7 +112,9 @@ subkind LongevityAssociation specializes StudyEvidence {
                                          // GWAS: código GCST + rsID (ex.: GCST005467:rs429358)
     /// @label:pt-br significancia
     /// @label:en significance
-    significance: const Significance [1]     // GWAS: sempre Significant
+    significance: const Significance [1]     // LongevityMap: a do artigo (sim/não).
+                                         // GWAS: pelo pValue, Significant se <= 5e-8,
+                                         // senão Suggestive (o catálogo corta em 1e-5)
     /// @label:pt-br trait
     /// @label:en trait
     trait: const string [1]                    // termo do traço medido. GWAS: EFO de MAPPED_TRAIT_URI
@@ -112,7 +129,8 @@ subkind LongevityAssociation specializes StudyEvidence {
     @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement specializes concerns
     /// @label:pt-br observadaEm
     /// @label:en observedIn
-    @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
+    @mediation [0..*] -- observedIn -- [1..*] (const) Cohort   // a(s) coorte(s) do estudo (2026-12-03;
+                                                                  // antes, a população). GWAS multiancestral: várias
 }
 
 // Gene candidato: testa genes escolhidos antes (hipótese). Genômica ampla (GWAS):
@@ -202,7 +220,7 @@ enum LifespanEffect {
     NoEffect
 }
 
-// Uma intervenção num grupo de animais de um organismo, com o efeito no tempo de
+// Uma intervenção num grupo de animais de uma espécie (táxon), com o efeito no tempo de
 // vida. Genética (Open Genes) ou com composto (DrugAge). Evidência de estudo (acima).
 /// @label:pt-br ExperimentoTempoDeVida
 /// @label:en LifespanExperiment
@@ -222,19 +240,44 @@ subkind LifespanExperiment specializes StudyEvidence {
     /// @label:pt-br linhagem
     /// @label:en strain
     strain: const string [0..1]               // nem todo experimento informa a linhagem
-    /// @label:pt-br emOrganismo
-    /// @label:en inOrganism
-    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+    /// @label:pt-br emTaxon
+    /// @label:en inTaxon
+    @mediation [0..*] -- inTaxon -- [1] (const) Taxon   // a espécie dos animais (2026-12-03; era inOrganism)
+}
+
+// Fundo genético dos animais (2026-12-03). O Open Genes separa a intervenção em animais
+// de tempo de vida normal das feitas em animais de vida já encurtada ou alongada (por
+// outra mutação ou doença). Nesses fundos, o efeito não é sobre o envelhecimento normal:
+//   ShortLived + Increases  resgate de um defeito (devolve a vida perdida)
+//   LongLived  + Decreases  epistasia (ex.: perder daf-16 anula a longevidade do mutante daf-2)
+/// @label:pt-br FundoGenetico
+/// @label:en LifespanBackground
+enum LifespanBackground {
+    /// @label:pt-br Normal
+    /// @label:en Normal
+    Normal,
+    /// @label:pt-br VidaEncurtada
+    /// @label:en ShortLived
+    ShortLived,
+    /// @label:pt-br VidaAlongada
+    /// @label:en LongLived
+    LongLived
 }
 
 // O Open Genes registra o experimento no gene HUMANO, embora o manipulado seja o
-// ortólogo no organismo (M6). O ortólogo sai de OrthologyPrediction (mesmo organismo).
+// ortólogo no organismo (M6). O ortólogo sai de OrthologyPrediction (mesmo táxon).
+// Desde 2026-12-03 targetsGene aponta para Gene de qualquer espécie: o modelo já aceita
+// o gene manipulado de fato (um ModelOrganismGene); só a fonte não o informa.
 /// @label:pt-br IntervencaoGenetica
 /// @label:en GeneIntervention
 subkind GeneIntervention specializes LifespanExperiment {
     /// @label:pt-br metodo
     /// @label:en interventionMethod
     interventionMethod: const string [1..*]   // ex.: gene knockout, gene overexpression
+    /// @label:pt-br fundoGenetico
+    /// @label:en background
+    background: const LifespanBackground [1]  // só o Open Genes diz o fundo (a DrugAge não),
+                                              // por isso fica aqui e não em LifespanExperiment
     /// @label:pt-br alvoGene
     /// @label:en targetsGene
     @mediation [0..*] -- targetsGene -- [1..*] (const) Gene specializes concerns   // [1..*]: duplo nocaute etc.
@@ -259,7 +302,7 @@ disjoint complete genset LifespanExperimentTypes {
 // Composto do DrugAge, identificado pelo nome (a DrugAge não traz ChEBI/PubChem).
 /// @label:pt-br Composto
 /// @label:en Compound
-kind Compound specializes EvidenceSubject {
+kind Compound {
     /// @label:pt-br nome
     /// @label:en name
     name: const string [1]
@@ -335,9 +378,9 @@ subkind AgeRelatedExpressionChange specializes StudyEvidence {
     /// @label:pt-br sobreGene
     /// @label:en concernsGene
     @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
-    /// @label:pt-br emOrganismo
-    /// @label:en inOrganism
-    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+    /// @label:pt-br emTaxon
+    /// @label:en inTaxon
+    @mediation [0..*] -- inTaxon -- [1] (const) Taxon   // a espécie dos animais (2026-12-03; era inOrganism)
 }
 
 // --- Síndromes progeroides (Open Genes) ------------------------------ [2026-12-01]

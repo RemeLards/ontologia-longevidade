@@ -14,9 +14,9 @@ GWAS Catalog	LongevityMap	Gene	52
 GenAge-Human	Human Protein Atlas (single cell type)	Gene	305
 GenAge-Human	LongevityMap	Gene	125
 Human Protein Atlas (single cell type)	LongevityMap	Gene	746
-CellAge	GO Annotations (GAF)	Study	11
-CellAge	Open Genes	Study	1
-DrugAge	Open Genes	Study	13
-GWAS Catalog	LongevityMap	Study	7
-LongevityMap	Open Genes	Study	1
+CellAge	GO Annotations (GAF)	Publication	11
+CellAge	Open Genes	Publication	1
+DrugAge	Open Genes	Publication	13
+GWAS Catalog	LongevityMap	Publication	7
+LongevityMap	Open Genes	Publication	1
 GWAS Catalog	LongevityMap	Variant	29

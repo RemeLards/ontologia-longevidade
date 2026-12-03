@@ -97,7 +97,8 @@ disjoint complete genset GeneProductTypes {
 event Transcription
 
 // Splicing, adição do cap e da cauda poli-A; para transcritos sem íntron, só as duas
-// últimas. GO:0006396 (RNA processing).
+// últimas. GO:0006396 (RNA processing). Só o splicing é modelado como parte: é ele que
+// distingue os transcritos de um gene (o cap e a poli-A ficam implícitos no todo).
 /// @label:pt-br ProcessamentoDeRNA
 /// @label:en RNAProcessing
 event RNAProcessing
@@ -114,14 +115,11 @@ event Splicing
 /// @label:en includesSplicing
 @structural relation RNAProcessing (const) [1] <>-- includesSplicing -- [0..1] (const) Splicing
 
-
-// Splicing alternativo (GO:0000380 alternative mRNA splicing, via spliceosome): o que
-// gera transcritos diferentes do mesmo gene (pular éxon, sítio alternativo, reter íntron).
-// "Alternativo" é relativo aos outros transcritos do gene, não uma propriedade isolada do
-// evento; fica como subkind (rígido) porque o tipo de splicing não muda depois de ocorrer.
-/// @label:pt-br SplicingAlternativo
-/// @label:en AlternativeSplicing
-subkind AlternativeSplicing specializes Splicing
+// Splicing alternativo (GO:0000380) não é um tipo de evento: "alternativo" é a comparação
+// entre os padrões de splicing de um gene, não uma propriedade do evento (o splicing que
+// pula o éxon 7 é o mesmo evento, haja ou não outra isoforma conhecida). Nos dados, ele
+// aparece como um gene com mais de um Transcript (transcribedFrom) e nos transcritos com
+// isCanonical = false; fica nas consultas.
 
 /// @label:pt-br Traducao
 /// @label:en Translation
@@ -138,17 +136,27 @@ event ProteinProcessing
 /// @label:pt-br criadoNaTranscricao
 /// @label:en createdInTranscription
 @creation relation PrimaryTranscript (const) [1] -- createdInTranscription -- [1] (const) Transcription
+// Os eventos são lidos no nível da molécula (como em createdInTranscription): um pré-mRNA
+// é processado no máximo uma vez ([0..1]: pode ser degradado antes). O splicing
+// alternativo acontece em moléculas diferentes de mesma sequência, processadas de formas
+// diferentes, não no mesmo pré-mRNA processado várias vezes.
 /// @label:pt-br processadoEm
 /// @label:en processedIn
-@participation relation PrimaryTranscript (const) [1] -- processedIn -- [0..*] (const) RNAProcessing
-// O pré-mRNA participa também da etapa de splicing (parte do processamento): cada
-// splicing é de um pré-mRNA; [0..*] do lado do transcrito, pois sem íntron não há splicing.
+@participation relation PrimaryTranscript (const) [1] -- processedIn -- [0..1] (const) RNAProcessing
+// O pré-mRNA participa também da etapa de splicing (parte do processamento); [0..1], pois
+// sem íntron não há splicing. Na UFO-B, participar da parte implica participar do todo:
+// splicedIn é a restrição de processedIn à parte. Restrição (não expressável em Tonto):
+// o pré-mRNA de um splicing é o mesmo do processamento que inclui esse splicing.
 /// @label:pt-br processadoNoSplicing
 /// @label:en splicedIn
-@participation relation PrimaryTranscript (const) [1] -- splicedIn -- [0..*] (const) Splicing
+@participation relation PrimaryTranscript (const) [1] -- splicedIn -- [0..1] (const) Splicing
+// [1..*] do lado do transcrito (2026-12-03): um processamento pode gerar vários RNAs
+// maduros. O transcrito mitocondrial é policistrônico (um precursor de cada fita, cortado
+// nos tRNAs em mRNAs, tRNAs e rRNAs; MT-ATP8, MT-ND2 e MT-ND5 estão no recorte), e o
+// miRNA intrônico sai do mesmo pré-mRNA que o mRNA do gene hospedeiro.
 /// @label:pt-br criadoNoProcessamento
 /// @label:en createdInProcessing
-@creation relation Transcript (const) [1] -- createdInProcessing -- [1] (const) RNAProcessing
+@creation relation Transcript (const) [1..*] -- createdInProcessing -- [1] (const) RNAProcessing
 /// @label:pt-br traduzidoEm
 /// @label:en translatedIn
 @participation relation Transcript (const) [1] -- translatedIn -- [0..*] (const) Translation
@@ -158,9 +166,12 @@ event ProteinProcessing
 /// @label:pt-br clivadaEm
 /// @label:en cleavedIn
 @participation relation ProteinIsoform (const) [1] -- cleavedIn -- [0..*] (const) ProteinProcessing
+// [1..*] do lado da cadeia (2026-12-03): um corte gera mais de uma cadeia. A pró-insulina
+// dá as cadeias A e B (e o peptídeo C); a APP, cortada pelas secretases β e γ, dá o Aβ,
+// o AICD e a sAPPβ.
 /// @label:pt-br criadaNoCorte
 /// @label:en createdInCleavage
-@creation relation ProteinChain (const) [1] -- createdInCleavage -- [1] (const) ProteinProcessing
+@creation relation ProteinChain (const) [1..*] -- createdInCleavage -- [1] (const) ProteinProcessing
 
 // Atalhos instanciados. transcribedFrom resume Transcription + RNAProcessing.
 // [1]: um transcrito do Ensembl pertence a um gene (os de leitura contínua têm gene próprio).
@@ -175,7 +186,10 @@ event ProteinProcessing
 /// @label:en translatedFrom
 @historicalDependence relation ProteinIsoform (addOnly) [0..*] -- translatedFrom -- [1..*] (const) Transcript
 
-// As posições das cadeias no UniProt são da isoforma canônica.
+// [1..*] (2026-12-03; era [1]): a mesma cadeia sai de várias isoformas que contêm a sua
+// sequência (o Aβ42 sai da APP695, da APP751 e da APP770). O [1] vinha da convenção do
+// UniProt, não do domínio. Nos dados continua uma ligação só, com a isoforma canônica:
+// as posições das cadeias no UniProt são dela (PROBLEMAS_JUNCAO.md 3.4c).
 /// @label:pt-br clivadaDe
 /// @label:en cleavedFrom
-@historicalDependence relation ProteinChain (addOnly) [0..*] -- cleavedFrom -- [1] (const) ProteinIsoform
+@historicalDependence relation ProteinChain (addOnly) [0..*] -- cleavedFrom -- [1..*] (const) ProteinIsoform

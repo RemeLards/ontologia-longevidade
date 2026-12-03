@@ -3,11 +3,14 @@
 // Os 12 hallmarks de "Hallmarks of aging: An expanding universe" (Cell 186:243,
 // PMID 36599349), nas três categorias do artigo. Cada hallmark é uma instância
 // (como os termos GO), não uma classe: a lista muda entre versões (9 em 2013, 12 em 2023).
+// Desde 2026-12-03 AgeingHallmark é um tipo de alta ordem: "instabilidade genômica" é
+// um tipo de processo, e o que acontece no envelhecimento de alguém é uma ocorrência dele.
 // ===========================================================================
 
 package hallmarks in longevidadehumana
 use pesquisa
 use evidencias
+use biologia
 
 /// @label:pt-br CategoriaHallmark
 /// @label:en HallmarkCategory
@@ -25,7 +28,7 @@ enum HallmarkCategory {
 
 /// @label:pt-br HallmarkEnvelhecimento
 /// @label:en AgeingHallmark
-kind AgeingHallmark {
+type AgeingHallmark {
     /// @label:pt-br nome
     /// @label:en name
     name: const string [1]                 // ex.: genomic instability
@@ -34,11 +37,17 @@ kind AgeingHallmark {
     hallmarkCategory: const HallmarkCategory [1]   // "category" é palavra reservada do Tonto
 }
 
-// O artigo que define o hallmark (fixa a versão da lista).
-// A ponta do lado do AgeingHallmark pertence ao Study (evento), por isso const.
+// As ocorrências de um hallmark (sem instâncias, como as dos termos GO). Uma ocorrência
+// pode não ser de nenhum hallmark ([0..*]); todo hallmark teve ocorrências.
+/// @label:pt-br instanciaDeHallmark
+/// @label:en instanceOfHallmark
+@instantiation relation ProcessOccurrence [1..*] -- instanceOfHallmark -- [0..*] (const) AgeingHallmark
+
+// A publicação que define o hallmark (fixa a versão da lista). É uma revisão, não um
+// estudo: por isso aponta para Publication (2026-12-03; antes, Study).
 /// @label:pt-br descritoEm
 /// @label:en describedIn
-relation AgeingHallmark (const) [0..*] -- describedIn -- [1..*] Study
+relation AgeingHallmark [0..*] -- describedIn -- [1..*] Publication
 
 // Hallmark que explica a evidência. Fica na evidência geral: vale para qualquer tipo.
 // [0..*]: nem sempre se sabe e uma evidência pode envolver vários hallmarks (ex.: TP53).

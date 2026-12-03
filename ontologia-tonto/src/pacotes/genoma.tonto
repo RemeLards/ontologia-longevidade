@@ -1,28 +1,42 @@
 // ===========================================================================
-// GENES E VARIANTES (genoma de referência)                     [mód. biologia]
+// GENES E VARIANTES (genoma de referência)
+// Pacote de base: não usa nenhum outro. Gene é usado por evidencias, molecular,
+// anotacoes, organismos e doencas. Separado de novo de evidencias em 2026-12-03 para
+// desfazer o ciclo evidencias <-> organismos: que gene e variante são assuntos de
+// evidência (GenomicElement specializes EvidenceSubject) é declarado em evidencias
+// (genset EvidenceSubjectTypes), não aqui. Ser gene não depende de haver evidência.
 // ===========================================================================
 
 package genoma in longevidadehumana
-use evidencias
-use organismos
 
 // Category (não-sortal rígido): agrupa dois kinds com identidades diferentes,
 // Gene e Variant, só para o relator poder apontar para "gene ou variante".
 // Não é mixin: mixin é semirrígido; gene e variante são sempre o que são.
+// É assunto de evidência (EvidenceSubject): genset EvidenceSubjectTypes, pacote evidencias.
 /// @label:pt-br ElementoGenomico
 /// @label:en GenomicElement
-category GenomicElement of functional-complexes specializes EvidenceSubject
+category GenomicElement of functional-complexes
 
+// Gene de qualquer espécie (2026-12-03; até então Gene era só o humano, e o gene de
+// camundongo, um kind à parte, não era um Gene). A identidade é a do locus no genoma do
+// táxon (Gene ofTaxon Taxon, pacote organismos); a autoridade (HGNC, MGI, FlyBase...) só
+// dá o identificador, que fica nos subkinds HumanGene e ModelOrganismGene.
 /// @label:pt-br Gene
 /// @label:en Gene
 kind Gene {
     /// @label:pt-br simbolo
     /// @label:en symbol
-    symbol: string [1]          // ex.: APOE (nome oficial da HGNC)
+    symbol: string [1]          // ex.: APOE (HGNC), Apoe (MGI), daf-16 (WormBase)
+}
+
+// Gene humano, identificado pela HGNC. Todos os genes das bases humanas (LongevityMap,
+// GenAge, GWAS, GAF, HPA...) são normalizados na HGNC antes de entrar.
+/// @label:pt-br GeneHumano
+/// @label:en HumanGene
+subkind HumanGene specializes Gene {
     /// @label:pt-br hgncId
     /// @label:en hgncId
-    hgncId: const string [1]           // ex.: HGNC:613. Todo gene é normalizado na HGNC antes de
-                                 // entrar; nome sem solução vai para o log, não vira Gene
+    hgncId: const string [1]           // ex.: HGNC:613. Nome sem solução vai para o log, não vira gene
 }
 
 /// @label:pt-br Variante
@@ -42,10 +56,10 @@ kind Variant {
 }
 
 // Incompleto: outros elementos (promotores, enhancers) podem entrar depois.
-// ModelOrganismGene (pacote organismos) também é disjunto: gene de outra espécie.
+// O gene de organismo modelo é um Gene (subkind ModelOrganismGene, pacote organismos).
 disjoint genset GenomicElementTypes {
     general GenomicElement
-    specifics Gene, Variant, ModelOrganismGene
+    specifics Gene, Variant
 }
 
 // Relação comum: decorre só da posição. 0..* (variantes intergênicas, genes sobrepostos).

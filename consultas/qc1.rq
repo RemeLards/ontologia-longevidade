@@ -26,7 +26,7 @@ WHERE {
      lh:AgeingEvidence.recordedIn/lh:Dataset.name ?source .
   OPTIONAL { ?a lh:LongevityAssociation.pValue ?p }
   {
-    ?evaluated a lh:Gene .
+    ?evaluated a lh:HumanGene .
     BIND(?evaluated AS ?el) BIND("Gene" AS ?type) BIND("direct" AS ?path)
   } UNION {
     ?evaluated a lh:Variant .

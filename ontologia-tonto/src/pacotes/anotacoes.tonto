@@ -38,14 +38,15 @@ relator FunctionalAnnotation {
     @mediation [0..*] -- annotatedIn -- [1] (const) Dataset
 }
 
-// Quando a referência é um PMID, a anotação se apoia num estudo.
-// Dependência histórica: a anotação veio de um estudo já feito, e isso não muda
-// (const); um estudo só acumula anotações (addOnly).
-// [0..1]: uma referência por linha; anotações IEA/GO_REF não vêm de estudo.
+// Quando a referência é um PMID, a anotação se apoia numa publicação (2026-12-03; antes,
+// Study: o GAF cita o artigo, não diz qual estudo dele sustenta a anotação).
+// Dependência histórica: a anotação veio de uma publicação já existente, e isso não muda
+// (const); uma publicação só acumula anotações (addOnly).
+// [0..1]: uma referência por linha; anotações IEA/GO_REF não vêm de publicação.
 // (Não é @mediation: mediation exige mínimo 1.)
 /// @label:pt-br baseadaEm
 /// @label:en basedOn
-@historicalDependence relation FunctionalAnnotation (addOnly) [0..*] -- basedOn -- [0..1] (const) Study
+@historicalDependence relation FunctionalAnnotation (addOnly) [0..*] -- basedOn -- [0..1] (const) Publication
 
 // Contexto celular da própria anotação GO (coluna 16 do GAF: occurs_in(CL:...)).
 // Caminho da QC4 só com GO + CL; convive com o HPA (GeneExpression).

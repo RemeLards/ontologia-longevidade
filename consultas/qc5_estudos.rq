@@ -1,13 +1,16 @@
-# QC5, detalhe: estudos (artigos, por PMID) relatados por mais de uma base.
-# Dataset relata Study é derivado dos relatores (reportedIn, basedOn).
+# QC5, detalhe: publicações (artigos, por PMID) citadas por mais de uma base.
+# Uma base cita a publicação pelo estudo que ela descreve (Dataset relata Study, derivado
+# de reportedIn) ou, no GAF, direto (FunctionalAnnotation basedOn Publication).
 PREFIX lh: <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 
 SELECT ?pubmedId ?title
        (GROUP_CONCAT(DISTINCT ?source; separator=", ") AS ?sources)
        (COUNT(DISTINCT ?source) AS ?nSources)
 WHERE {
-  ?f lh:Dataset.reports ?e ; lh:Dataset.name ?source .
-  ?e lh:Study.pubmedId ?pubmedId ; lh:Study.name ?title .
+  { ?f lh:Dataset.reports ?s . ?p lh:Publication.describes ?s }
+  UNION { ?a lh:FunctionalAnnotation.annotatedIn ?f ; lh:FunctionalAnnotation.basedOn ?p }
+  ?f lh:Dataset.name ?source .
+  ?p lh:Publication.pubmedId ?pubmedId ; lh:Publication.title ?title .
 }
 GROUP BY ?pubmedId ?title
 HAVING (COUNT(DISTINCT ?source) > 1)

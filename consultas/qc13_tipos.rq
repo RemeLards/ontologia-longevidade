@@ -16,7 +16,7 @@ WHERE {
   ?x a ?t ; lh:AgeingEvidence.recordedIn/lh:Dataset.name ?source .
   BIND(STRAFTER(STR(?t), "#") AS ?evidenceType)
   OPTIONAL {
-    { ?x lh:LongevityAssociation.evaluatesElement ?g . ?g a lh:Gene }
+    { ?x lh:LongevityAssociation.evaluatesElement ?g . ?g a lh:HumanGene }
     UNION { ?x lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?g }
     UNION { ?x lh:GeneIntervention.targetsGene ?g }
     UNION { ?x lh:SenescenceExperiment.concernsGene ?g }

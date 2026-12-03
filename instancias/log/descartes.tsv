@@ -1,11 +1,12 @@
 fonte	id	motivo	detalhe
-LongevityMap	242	alelo ADA*2 ligado ao gene ADA2, corrigido para ADA	ADA*2 / ADA2 -> ADA*2 / ADA
+LongevityMap	115	variante é o símbolo antigo do gene (só gene)	IL8 = CXCL8
+LongevityMap	242	erro de curadoria corrigido (correcoes_longevitymap.tsv)	ADA*2 / ADA2 -> ADA*2 / ADA: alelo ADA*2 (polimorfismo G22A, rs73598374) do gene ADA ligado ao gene ADA2 (antigo CECR1)
 LongevityMap	245	gene sem hgncId	LOC105375494
 LongevityMap	279	gene sem hgncId	LOC107987209
 LongevityMap	315	gene sem hgncId	LOC100631378
 LongevityMap	340	sem significância	
 LongevityMap	361	gene sem hgncId	LOC105378102
-LongevityMap	389	alelo do APOE ligado a gene errado, corrigido para APOE	E4 / UBE4B -> E2/E3/E4 / APOE
+LongevityMap	389	erro de curadoria corrigido (correcoes_longevitymap.tsv)	E4 / UBE4B -> E2/E3/E4 / APOE: alelo do APOE ligado ao gene que tem E4 como apelido na HGNC
 LongevityMap	G435	gene sem hgncId	LOC107984390
 LongevityMap	G435	gene sem hgncId	LOC107984897
 LongevityMap	G435	gene sem hgncId	LOC105376823
@@ -27,6 +28,7 @@ LongevityMap	G453	gene sem hgncId	LOC105373938
 LongevityMap	G453	gene sem hgncId	LOC105375856
 LongevityMap	G453	gene sem hgncId	LOC105372507
 LongevityMap	G459	gene sem hgncId	LOC101927245
+LongevityMap	G461	variante é o símbolo antigo do gene (só gene)	C12orf44 = ATG101
 LongevityMap	G463	gene sem hgncId	LOC107987043
 LongevityMap	G469	gene sem hgncId	LOC105378178
 LongevityMap	G469	gene sem hgncId	LOC105370656
@@ -61,16 +63,16 @@ LongevityMap	G507	gene sem hgncId	LOC107986820
 LongevityMap	G508	gene sem hgncId	LOC101059906
 LongevityMap	G508	gene sem hgncId	LOC107987209
 LongevityMap	G508	gene sem hgncId	LOC105375091
-LongevityMap	G535	alelo do APOE ligado a gene errado, corrigido para APOE	E2,E3 / DBT,DLD -> E2/E3/E4 / APOE
-LongevityMap	G536	alelo do APOE ligado a gene errado, corrigido para APOE	E2,E3,E4 / DBT,DLD,UBE4B -> E2/E3/E4 / APOE
-LongevityMap	G537	alelo do APOE ligado a gene errado, corrigido para APOE	E2,E3,E4 / DBT,DLD,UBE4B -> E2/E3/E4 / APOE
+LongevityMap	G535	erro de curadoria corrigido (correcoes_longevitymap.tsv)	E2,E3 / DBT,DLD -> E2/E3/E4 / APOE: alelos do APOE ligados aos genes que têm E2 no nome (DBT) e E3 como apelido (DLD) na HGNC
+LongevityMap	G536	erro de curadoria corrigido (correcoes_longevitymap.tsv)	E2,E3,E4 / DBT,DLD,UBE4B -> E2/E3/E4 / APOE: alelos do APOE ligados a DBT (E2 no nome), DLD (apelido E3) e UBE4B (apelido E4)
+LongevityMap	G537	erro de curadoria corrigido (correcoes_longevitymap.tsv)	E2,E3,E4 / DBT,DLD,UBE4B -> E2/E3/E4 / APOE: alelos do APOE ligados a DBT (E2 no nome), DLD (apelido E3) e UBE4B (apelido E4)
 LongevityMap	G541	gene sem hgncId	LOC400627
 LongevityMap	G546	gene sem hgncId	LOC105371093
 LongevityMap	G547	gene sem hgncId	LOC105378228
 LongevityMap	G547	gene sem hgncId	LOC105372352
 LongevityMap	G547	gene sem hgncId	LOC105376622
 LongevityMap	G547	rsIDs colados, separados	rs3918188rs3918226 -> rs3918188 rs3918226
-LongevityMap	555	alelo do APOE ligado a gene errado, corrigido para APOE	E4 / UBE4B -> E2/E3/E4 / APOE
+LongevityMap	555	erro de curadoria corrigido (correcoes_longevitymap.tsv)	E4 / UBE4B -> E2/E3/E4 / APOE: alelo do APOE ligado ao gene que tem E4 como apelido na HGNC
 GWAS	GCST006697:rs1510224	gene sobreposto sem hgncId (locatedIn)	ENSG00000290613
 GWAS	GCST009450:rs11250076	gene sobreposto sem hgncId (locatedIn)	ENSG00000258724
 GWAS	GCST009448:rs6063377	rsID fundido, usado o atual	rs1130146
@@ -368,79 +370,107 @@ OpenGenes	MDM2 doença 233	doença sem nome ou código CID
 OpenGenes	MTTP doença 1786	doença sem nome ou código CID	
 OpenGenes	PPARG doença 281	doença sem nome ou código CID	
 OpenGenes	PRNP doença 1188	doença sem nome ou código CID	
-OpenGenes	OpenGenes:EGFR:ageRelatedChange:2	registro sem PMID (nem por DOI)	10.1182/blood-2018-99-119929
-OpenGenes	OpenGenes:ELN:ageRelatedChange:12	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:ELN:ageRelatedChange:25	registro sem PMID (nem por DOI)	10.1016/S0021-9258(18)68942-2
-OpenGenes	OpenGenes:EPS8:ageRelatedChange:0	mudança sem amostra	
-OpenGenes	OpenGenes:ERCC3:ageRelatedChange:1	registro sem PMID (nem por DOI)	10.1016/j.eurger.2013.07.320
+OpenGenes	OpenGenes:EGFR:ageRelatedChange:c6efda6a6c	registro sem PMID (nem por DOI)	10.1182/blood-2018-99-119929
+OpenGenes	OpenGenes:ELN:ageRelatedChange:f92e5831ec	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:ELN:ageRelatedChange:3f4358ed36	registro sem PMID (nem por DOI)	10.1016/S0021-9258(18)68942-2
+OpenGenes	OpenGenes:EPS8:ageRelatedChange:d551987fa8	mudança sem amostra	
+OpenGenes	OpenGenes:ERCC3:ageRelatedChange:4c7a846d59	registro sem PMID (nem por DOI)	10.1016/j.eurger.2013.07.320
 OpenGenes	39,5	PMID malformado (usado o DOI)	10.1016/j.jflm.2017.05.005
-OpenGenes	OpenGenes:FGF21:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1073%2Fpnas.1514511113
-OpenGenes	OpenGenes:FLT1:ageRelatedChange:0	mudança sem direção	alterations in alternative mRNA splicing
-OpenGenes	OpenGenes:FOXO1:ageRelatedChange:3	mudança sem direção	alteration of protein localization
-OpenGenes	OpenGenes:GPX1:ageRelatedChange:13	registro sem PMID (nem por DOI)	10.110.1111/acel.12502
-OpenGenes	OpenGenes:HSP90AA1:ageRelatedChange:3	mudança sem amostra	
-OpenGenes	OpenGenes:MAPK14:ageRelatedChange:12	mudança sem direção	alteration of protein localization
-OpenGenes	OpenGenes:MAPT:ageRelatedChange:0	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:MAPT:ageRelatedChange:1	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:MAPT:ageRelatedChange:2	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:MAPT:ageRelatedChange:3	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:MAPT:ageRelatedChange:4	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:MAPT:ageRelatedChange:5	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:MSRA:ageRelatedChange:1	mudança sem amostra	
-OpenGenes	OpenGenes:MSRA:ageRelatedChange:2	mudança sem amostra	
-OpenGenes	OpenGenes:MSRA:ageRelatedChange:3	mudança sem amostra	
-OpenGenes	OpenGenes:NRG1:ageRelatedChange:0	mudança sem direção	alterations in alternative mRNA splicing
-OpenGenes	OpenGenes:PPARA:ageRelatedChange:4	registro sem PMID (nem por DOI)	10.1111%2Facel.13238
-OpenGenes	OpenGenes:PPARA:ageRelatedChange:5	registro sem PMID (nem por DOI)	10.1111%2Facel.13238
-OpenGenes	OpenGenes:PRKCA:ageRelatedChange:3	mudança sem direção	alteration of protein localization
-OpenGenes	OpenGenes:PRKCD:ageRelatedChange:2	mudança sem direção	alteration of protein localization
-OpenGenes	OpenGenes:PRKCD:ageRelatedChange:3	mudança sem direção	alteration of protein localization
-OpenGenes	OpenGenes:RAD51:ageRelatedChange:2	mudança sem amostra	
-OpenGenes	OpenGenes:RAD51:ageRelatedChange:3	mudança sem amostra	
-OpenGenes	OpenGenes:RAD51:ageRelatedChange:7	mudança sem direção	alteration of protein localization
-OpenGenes	OpenGenes:RET:ageRelatedChange:1	registro sem PMID (nem por DOI)	10.1002/(SICI)1097-4547(19990715)57:2<153::AID-JNR1>3.0.CO;2-A
-OpenGenes	OpenGenes:RPA1:progeria:0	síndrome sem nome ou sem PMID (nem por DOI)	10.1182/blood-2020-143006
-OpenGenes	OpenGenes:SERPINE1:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1016/0268-9499(92)90019-E
-OpenGenes	OpenGenes:SOCS2:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1210/en.140.8.3693
-OpenGenes	OpenGenes:SOD1:ageRelatedChange:7	mudança sem amostra	
-OpenGenes	OpenGenes:SP1:ageRelatedChange:2	mudança sem direção	alterations of protein modifications
-OpenGenes	OpenGenes:TERT:ageRelatedChange:0	registro sem PMID (nem por DOI)	10.1002/(SICI)1520-6408(1996)18:2<173::AID-DVG10>3.0.CO;2-3
-OpenGenes	OpenGenes:UCP1:ageRelatedChange:0	organismo fora da tabela	goat
-DrugAge	DrugAge:133	sem variação do tempo de vida	
-DrugAge	DrugAge:610	sem variação do tempo de vida	
-DrugAge	DrugAge:672	sem variação do tempo de vida	
-DrugAge	DrugAge:729	sem variação do tempo de vida	
-DrugAge	DrugAge:940	sem variação do tempo de vida	
-DrugAge	DrugAge:941	sem variação do tempo de vida	
-DrugAge	DrugAge:1074	sem variação do tempo de vida	
-DrugAge	DrugAge:1079	sem variação do tempo de vida	
-DrugAge	DrugAge:1357	sem variação do tempo de vida	
-DrugAge	DrugAge:1358	sem variação do tempo de vida	
-DrugAge	DrugAge:1390	sem variação do tempo de vida	
-DrugAge	DrugAge:1422	sem variação do tempo de vida	
-DrugAge	DrugAge:1436	sem variação do tempo de vida	
-DrugAge	DrugAge:1437	sem variação do tempo de vida	
-DrugAge	DrugAge:1562	sem variação do tempo de vida	
-DrugAge	DrugAge:1563	sem variação do tempo de vida	
-DrugAge	DrugAge:1564	sem variação do tempo de vida	
-DrugAge	DrugAge:1565	sem variação do tempo de vida	
-DrugAge	DrugAge:1566	sem variação do tempo de vida	
-DrugAge	DrugAge:1567	sem variação do tempo de vida	
-DrugAge	DrugAge:1568	sem variação do tempo de vida	
-DrugAge	DrugAge:1569	sem variação do tempo de vida	
-DrugAge	DrugAge:1570	sem variação do tempo de vida	
-DrugAge	DrugAge:1571	sem variação do tempo de vida	
-DrugAge	DrugAge:1594	sem variação do tempo de vida	
-DrugAge	DrugAge:1669	sem variação do tempo de vida	
-DrugAge	DrugAge:2005	sem variação do tempo de vida	
-DrugAge	DrugAge:2242	sem variação do tempo de vida	
-DrugAge	DrugAge:2243	sem variação do tempo de vida	
-DrugAge	DrugAge:2244	sem variação do tempo de vida	
-DrugAge	DrugAge:2245	sem variação do tempo de vida	
-DrugAge	DrugAge:2246	sem variação do tempo de vida	
-DrugAge	DrugAge:2247	sem variação do tempo de vida	
-DrugAge	DrugAge:2248	sem variação do tempo de vida	
-DrugAge	DrugAge:2249	sem variação do tempo de vida	
+OpenGenes	OpenGenes:FGF21:ageRelatedChange:14add86266	registro sem PMID (nem por DOI)	10.1073%2Fpnas.1514511113
+OpenGenes	OpenGenes:FLT1:ageRelatedChange:4051f3c19b	mudança sem direção	alterations in alternative mRNA splicing
+OpenGenes	OpenGenes:FOXO1:ageRelatedChange:1f684a72a3	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:GPX1:ageRelatedChange:d5334d4f25	registro sem PMID (nem por DOI)	10.110.1111/acel.12502
+OpenGenes	7295a0cd06	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	b6b5930220	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	5bb17c76e0	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	49e095992c	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	0323d7d76e	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	416cbc39d3	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	c59e973d7a	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	50057eb20a	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	118b48c61b	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	040dfa5bda	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	702a62dc5b	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	03224da722	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	66fea0735a	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	01ab7fce53	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	d593fedc20	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	f5d9b14483	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	OpenGenes:HSP90AA1:ageRelatedChange:a1bc21b525	mudança sem amostra	
+OpenGenes	187d9d02f7	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	OpenGenes:MAPK14:ageRelatedChange:491580de52	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:4f1ae6dd36	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:004ce4dfaa	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:5ef34e7a5c	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:32828f903c	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:26714854ac	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MAPT:ageRelatedChange:401c322c39	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:MSRA:ageRelatedChange:30bc127e85	mudança sem amostra	
+OpenGenes	OpenGenes:MSRA:ageRelatedChange:8a3ddd5818	mudança sem amostra	
+OpenGenes	OpenGenes:MSRA:ageRelatedChange:cf1354e715	mudança sem amostra	
+OpenGenes	OpenGenes:NRG1:ageRelatedChange:6250003e3c	mudança sem direção	alterations in alternative mRNA splicing
+OpenGenes	ab2b097dc6	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	OpenGenes:PPARA:ageRelatedChange:374ce3759d	registro sem PMID (nem por DOI)	10.1111%2Facel.13238
+OpenGenes	OpenGenes:PPARA:ageRelatedChange:7c1330bab1	registro sem PMID (nem por DOI)	10.1111%2Facel.13238
+OpenGenes	9eb7b84a31	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	OpenGenes:PRKCA:ageRelatedChange:ffd23d7c17	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:PRKCD:ageRelatedChange:951e84edd7	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:PRKCD:ageRelatedChange:9a2730d26f	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:RAD51:ageRelatedChange:0fc7af2f29	mudança sem amostra	
+OpenGenes	OpenGenes:RAD51:ageRelatedChange:fe212e30f9	mudança sem amostra	
+OpenGenes	OpenGenes:RAD51:ageRelatedChange:3cf7e8d565	mudança sem direção	alteration of protein localization
+OpenGenes	OpenGenes:RET:ageRelatedChange:13c2138626	registro sem PMID (nem por DOI)	10.1002/(SICI)1097-4547(19990715)57:2<153::AID-JNR1>3.0.CO;2-A
+OpenGenes	OpenGenes:RPA1:progeria:d41118f46b	síndrome sem nome ou sem PMID (nem por DOI)	10.1182/blood-2020-143006
+OpenGenes	OpenGenes:SERPINE1:ageRelatedChange:eb6719aeb1	registro sem PMID (nem por DOI)	10.1016/0268-9499(92)90019-E
+OpenGenes	5fd902e2d3	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	a59d0b6347	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+OpenGenes	OpenGenes:SOCS2:ageRelatedChange:5dd611a9ce	registro sem PMID (nem por DOI)	10.1210/en.140.8.3693
+OpenGenes	OpenGenes:SOD1:ageRelatedChange:10994649f7	mudança sem amostra	
+OpenGenes	OpenGenes:SP1:ageRelatedChange:fe1357b408	mudança sem direção	alterations of protein modifications
+OpenGenes	OpenGenes:TERT:ageRelatedChange:4bc6cc3a97	registro sem PMID (nem por DOI)	10.1002/(SICI)1520-6408(1996)18:2<173::AID-DVG10>3.0.CO;2-3
+OpenGenes	OpenGenes:UCP1:ageRelatedChange:814490aecf	organismo fora da tabela	goat
+DrugAge	DrugAge:1431939f91 (linha 133)	sem variação do tempo de vida	
+DrugAge	DrugAge:3aeeac64f6 (linha 610)	sem variação do tempo de vida	
+DrugAge	DrugAge:82c82ffd23 (linha 672)	sem variação do tempo de vida	
+DrugAge	DrugAge:602dd447b7 (linha 729)	sem variação do tempo de vida	
+DrugAge	DrugAge:f6417ae5b7 (linha 940)	sem variação do tempo de vida	
+DrugAge	DrugAge:29be0c02c7 (linha 941)	sem variação do tempo de vida	
+DrugAge	DrugAge:b05a2de4ef (linha 1074)	sem variação do tempo de vida	
+DrugAge	DrugAge:28b8598b6e (linha 1079)	sem variação do tempo de vida	
+DrugAge	DrugAge:4567e02410 (linha 1357)	sem variação do tempo de vida	
+DrugAge	DrugAge:58ad1c60bc (linha 1358)	sem variação do tempo de vida	
+DrugAge	DrugAge:825aeaaf13 (linha 1390)	sem variação do tempo de vida	
+DrugAge	DrugAge:e1e220d555 (linha 1422)	sem variação do tempo de vida	
+DrugAge	DrugAge:d064e125a7 (linha 1436)	sem variação do tempo de vida	
+DrugAge	DrugAge:5c31617584 (linha 1437)	sem variação do tempo de vida	
+DrugAge	DrugAge:670861f81b (linha 1562)	sem variação do tempo de vida	
+DrugAge	DrugAge:60d726cc26 (linha 1563)	sem variação do tempo de vida	
+DrugAge	DrugAge:903b7d67b2 (linha 1564)	sem variação do tempo de vida	
+DrugAge	DrugAge:65a1afdb3e (linha 1565)	sem variação do tempo de vida	
+DrugAge	DrugAge:c178a32848 (linha 1566)	sem variação do tempo de vida	
+DrugAge	DrugAge:1d5f38410b (linha 1567)	sem variação do tempo de vida	
+DrugAge	DrugAge:f73827d3b6 (linha 1568)	sem variação do tempo de vida	
+DrugAge	DrugAge:bec8438e11 (linha 1569)	sem variação do tempo de vida	
+DrugAge	DrugAge:c3151c4727 (linha 1570)	sem variação do tempo de vida	
+DrugAge	DrugAge:d4aa6455ee (linha 1571)	sem variação do tempo de vida	
+DrugAge	DrugAge:2faa885116 (linha 1594)	sem variação do tempo de vida	
+DrugAge	DrugAge:cad65c97be (linha 1669)	sem variação do tempo de vida	
+DrugAge	DrugAge:bdefa4700e (linha 2005)	sem variação do tempo de vida	
+DrugAge	2565a5876e	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+DrugAge	4c8b87786c	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+DrugAge	ac8b0ab3d5	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+DrugAge	5a37a2e6f1	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+DrugAge	86b5c74eea	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+DrugAge	DrugAge:b0d94f5a0d (linha 2242)	sem variação do tempo de vida	
+DrugAge	DrugAge:299066a72f (linha 2243)	sem variação do tempo de vida	
+DrugAge	DrugAge:833ed2ff51 (linha 2244)	sem variação do tempo de vida	
+DrugAge	DrugAge:6fc28a8d25 (linha 2245)	sem variação do tempo de vida	
+DrugAge	DrugAge:b471bced16 (linha 2246)	sem variação do tempo de vida	
+DrugAge	DrugAge:5b50cecd78 (linha 2247)	sem variação do tempo de vida	
+DrugAge	DrugAge:7db02ff374 (linha 2248)	sem variação do tempo de vida	
+DrugAge	DrugAge:3b02609fe2 (linha 2249)	sem variação do tempo de vida	
+DrugAge	1157436bc5	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
+DrugAge	b47fa9542d	registro repetido na fonte (mantido à parte, com sufixo)	ocorrência 2
 UniProt	P01375-PRO_0000417233	cadeia com posição incerta	
 UniProt	P01375-PRO_0000417234	cadeia com posição incerta	
 UniProt	P15692-PRO_0000458065	cadeia com posição incerta	
@@ -585,102 +615,102 @@ UniProt	L0R8F8-1	isoforma sem transcrito no Ensembl (fora)
 UniProt	O43316-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	O43708-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	O43739-1	isoforma sem transcrito no Ensembl (fora)	
-UniProt	O60381-1 ENST00000638893	transcrito ausente do Ensembl atual	
-UniProt	O60381-1 ENST00000638303	transcrito ausente do Ensembl atual	
 UniProt	O60381-1 ENST00000640195	transcrito ausente do Ensembl atual	
+UniProt	O60381-1 ENST00000638303	transcrito ausente do Ensembl atual	
+UniProt	O60381-1 ENST00000638893	transcrito ausente do Ensembl atual	
 UniProt	O60930 ENST00000658393	transcrito ausente do Ensembl atual	
 UniProt	O60930 ENST00000654051	transcrito ausente do Ensembl atual	
 UniProt	O75907 ENST00000644790	transcrito ausente do Ensembl atual	
 UniProt	O95229-1 ENST00000318387	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000417261	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000426239	transcrito ausente do Ensembl atual	
 UniProt	P00751-1 ENST00000424727	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000426239	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000455591	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000417261	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000433503	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000436692	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000427888	transcrito ausente do Ensembl atual	
+UniProt	P00751-1 ENST00000399981	transcrito ausente do Ensembl atual	
 UniProt	P00751-1 ENST00000419411	transcrito ausente do Ensembl atual	
 UniProt	P00751-1 ENST00000419920	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000436692	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000399981	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000455591	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000433503	transcrito ausente do Ensembl atual	
-UniProt	P00751-1 ENST00000427888	transcrito ausente do Ensembl atual	
 UniProt	P01112-1 ENST00000631404	transcrito ausente do Ensembl atual	
 UniProt	P01112-1 ENST00000610977	transcrito ausente do Ensembl atual	
 UniProt	P01112-1 ENST00000615062	transcrito ausente do Ensembl atual	
 UniProt	P01112-2 ENST00000634098	transcrito ausente do Ensembl atual	
-UniProt	P01112-2 ENST00000631967	transcrito ausente do Ensembl atual	
 UniProt	P01112-2 ENST00000616241	transcrito ausente do Ensembl atual	
+UniProt	P01112-2 ENST00000631967	transcrito ausente do Ensembl atual	
 UniProt	P01286-1 ENST00000709405	transcrito ausente do Ensembl atual	
 UniProt	P01286-2 ENST00000709406	transcrito ausente do Ensembl atual	
-UniProt	P01374 ENST00000426845	transcrito ausente do Ensembl atual	
 UniProt	P01374 ENST00000436519	transcrito ausente do Ensembl atual	
+UniProt	P01374 ENST00000426845	transcrito ausente do Ensembl atual	
 UniProt	P01374 ENST00000412851	transcrito ausente do Ensembl atual	
 UniProt	P01374 ENST00000454550	transcrito ausente do Ensembl atual	
-UniProt	P01375 ENST00000448781	transcrito ausente do Ensembl atual	
-UniProt	P01375 ENST00000376122	transcrito ausente do Ensembl atual	
 UniProt	P01375 ENST00000420425	transcrito ausente do Ensembl atual	
 UniProt	P01375 ENST00000443707	transcrito ausente do Ensembl atual	
 UniProt	P01375 ENST00000412275	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000448781	transcrito ausente do Ensembl atual	
+UniProt	P01375 ENST00000376122	transcrito ausente do Ensembl atual	
 UniProt	P01375 ENST00000383496	transcrito ausente do Ensembl atual	
-UniProt	P01909 ENST00000383251	transcrito ausente do Ensembl atual	
-UniProt	P01909 ENST00000418023	transcrito ausente do Ensembl atual	
-UniProt	P01909 ENST00000444296	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000399675	transcrito ausente do Ensembl atual	
 UniProt	P01909 ENST00000399678	transcrito ausente do Ensembl atual	
 UniProt	P01909 ENST00000552745	transcrito ausente do Ensembl atual	
-UniProt	P01909 ENST00000399675	transcrito ausente do Ensembl atual	
-UniProt	P01920 ENST00000422950	transcrito ausente do Ensembl atual	
-UniProt	P01920 ENST00000399088	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000444296	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000383251	transcrito ausente do Ensembl atual	
+UniProt	P01909 ENST00000418023	transcrito ausente do Ensembl atual	
 UniProt	P01920 ENST00000424806	transcrito ausente do Ensembl atual	
-UniProt	P01920 ENST00000416192	transcrito ausente do Ensembl atual	
 UniProt	P01920 ENST00000413089	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000399088	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000422950	transcrito ausente do Ensembl atual	
 UniProt	P01920 ENST00000419914	transcrito ausente do Ensembl atual	
+UniProt	P01920 ENST00000416192	transcrito ausente do Ensembl atual	
 UniProt	P01920	isoforma sem transcrito no Ensembl (fora)	
 UniProt	P05549-1	isoforma sem transcrito no Ensembl (fora)	
-UniProt	P06681-1 ENST00000375510	transcrito ausente do Ensembl atual	
 UniProt	P06681-1 ENST00000416252	transcrito ausente do Ensembl atual	
-UniProt	P06681-1 ENST00000413548	transcrito ausente do Ensembl atual	
-UniProt	P06681-1 ENST00000411803	transcrito ausente do Ensembl atual	
-UniProt	P06681-1 ENST00000383362	transcrito ausente do Ensembl atual	
 UniProt	P06681-1 ENST00000448206	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000413548	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000383362	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000411803	transcrito ausente do Ensembl atual	
+UniProt	P06681-1 ENST00000375510	transcrito ausente do Ensembl atual	
 UniProt	P06681-2 ENST00000612228	transcrito ausente do Ensembl atual	
-UniProt	P06681-2 ENST00000618254	transcrito ausente do Ensembl atual	
 UniProt	P06681-2 ENST00000615380	transcrito ausente do Ensembl atual	
 UniProt	P06681-2 ENST00000621558	transcrito ausente do Ensembl atual	
-UniProt	P06681-3 ENST00000551081	transcrito ausente do Ensembl atual	
+UniProt	P06681-2 ENST00000618254	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000550682	transcrito ausente do Ensembl atual	
 UniProt	P06681-3 ENST00000551648	transcrito ausente do Ensembl atual	
 UniProt	P06681-3 ENST00000548995	transcrito ausente do Ensembl atual	
-UniProt	P06681-3 ENST00000550682	transcrito ausente do Ensembl atual	
 UniProt	P06681-3 ENST00000549972	transcrito ausente do Ensembl atual	
+UniProt	P06681-3 ENST00000551081	transcrito ausente do Ensembl atual	
 UniProt	P06681-3 ENST00000548973	transcrito ausente do Ensembl atual	
 UniProt	P0C0L4-1 ENST00000383325	transcrito ausente do Ensembl atual	
-UniProt	P0DMV8-1 ENST00000391555	transcrito ausente do Ensembl atual	
-UniProt	P0DMV8-1 ENST00000430065	transcrito ausente do Ensembl atual	
 UniProt	P0DMV8-1 ENST00000391548	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000400040	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000391555	transcrito ausente do Ensembl atual	
 UniProt	P0DMV8-1 ENST00000450744	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000430065	transcrito ausente do Ensembl atual	
+UniProt	P0DMV8-1 ENST00000433487	transcrito ausente do Ensembl atual	
 UniProt	P0DMV8-1 ENST00000441618	transcrito ausente do Ensembl atual	
 UniProt	P0DMV8-1 ENST00000445736	transcrito ausente do Ensembl atual	
-UniProt	P0DMV8-1 ENST00000433487	transcrito ausente do Ensembl atual	
-UniProt	P0DMV8-1 ENST00000400040	transcrito ausente do Ensembl atual	
-UniProt	P0DMV9 ENST00000391555	transcrito ausente do Ensembl atual	
-UniProt	P0DMV9 ENST00000430065	transcrito ausente do Ensembl atual	
 UniProt	P0DMV9 ENST00000391548	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000391555	transcrito ausente do Ensembl atual	
 UniProt	P0DMV9 ENST00000450744	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000430065	transcrito ausente do Ensembl atual	
+UniProt	P0DMV9 ENST00000433487	transcrito ausente do Ensembl atual	
 UniProt	P0DMV9 ENST00000441618	transcrito ausente do Ensembl atual	
 UniProt	P0DMV9 ENST00000445736	transcrito ausente do Ensembl atual	
-UniProt	P0DMV9 ENST00000433487	transcrito ausente do Ensembl atual	
 UniProt	P10635-1 ENST00000612990	transcrito ausente do Ensembl atual	
 UniProt	P10636-2 ENST00000628393	transcrito ausente do Ensembl atual	
 UniProt	P10636-2 ENST00000633047	transcrito ausente do Ensembl atual	
-UniProt	P10636-5 ENST00000620818	transcrito ausente do Ensembl atual	
 UniProt	P10636-5 ENST00000620981	transcrito ausente do Ensembl atual	
 UniProt	P10636-5 ENST00000631447	transcrito ausente do Ensembl atual	
+UniProt	P10636-5 ENST00000620818	transcrito ausente do Ensembl atual	
 UniProt	P10636-6 ENST00000622728	transcrito ausente do Ensembl atual	
-UniProt	P10636-6 ENST00000622106	transcrito ausente do Ensembl atual	
 UniProt	P10636-6 ENST00000626571	transcrito ausente do Ensembl atual	
+UniProt	P10636-6 ENST00000622106	transcrito ausente do Ensembl atual	
 UniProt	P10636-7 ENST00000613360	transcrito ausente do Ensembl atual	
 UniProt	P10636-7 ENST00000632500	transcrito ausente do Ensembl atual	
 UniProt	P10636-7 ENST00000612872	transcrito ausente do Ensembl atual	
+UniProt	P10636-8 ENST00000621329	transcrito ausente do Ensembl atual	
 UniProt	P10636-8 ENST00000620070	transcrito ausente do Ensembl atual	
 UniProt	P10636-8 ENST00000634049	transcrito ausente do Ensembl atual	
-UniProt	P10636-8 ENST00000621329	transcrito ausente do Ensembl atual	
 UniProt	P13501 ENST00000613606	transcrito ausente do Ensembl atual	
 UniProt	P13501 ENST00000618639	transcrito ausente do Ensembl atual	
 UniProt	P14174 ENST00000613839	transcrito ausente do Ensembl atual	
@@ -696,46 +726,46 @@ UniProt	P28331-1 ENST00000635748	transcrito ausente do Ensembl atual
 UniProt	P28331-3 ENST00000637631	transcrito ausente do Ensembl atual	
 UniProt	P28331-4 ENST00000637298	transcrito ausente do Ensembl atual	
 UniProt	P28331-5 ENST00000637990	transcrito ausente do Ensembl atual	
-UniProt	P34931 ENST00000383390	transcrito ausente do Ensembl atual	
 UniProt	P34931 ENST00000417601	transcrito ausente do Ensembl atual	
+UniProt	P34931 ENST00000383390	transcrito ausente do Ensembl atual	
 UniProt	P34931 ENST00000456772	transcrito ausente do Ensembl atual	
 UniProt	P35680-1 ENST00000610754	transcrito ausente do Ensembl atual	
 UniProt	P35680-2 ENST00000633792	transcrito ausente do Ensembl atual	
 UniProt	P40763-1 ENST00000678044	transcrito ausente do Ensembl atual	
-UniProt	P43629-1 ENST00000616188	transcrito ausente do Ensembl atual	
-UniProt	P43629-1 ENST00000621353	transcrito ausente do Ensembl atual	
 UniProt	P43629-1 ENST00000639353	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000621353	transcrito ausente do Ensembl atual	
 UniProt	P43629-1 ENST00000640788	transcrito ausente do Ensembl atual	
 UniProt	P43629-1 ENST00000612668	transcrito ausente do Ensembl atual	
-UniProt	P43629-2 ENST00000639813	transcrito ausente do Ensembl atual	
+UniProt	P43629-1 ENST00000616188	transcrito ausente do Ensembl atual	
 UniProt	P43629-2 ENST00000640111	transcrito ausente do Ensembl atual	
+UniProt	P43629-2 ENST00000639813	transcrito ausente do Ensembl atual	
 UniProt	P43694-1 ENST00000647274	transcrito ausente do Ensembl atual	
 UniProt	P43694-2 ENST00000643249	transcrito ausente do Ensembl atual	
 UniProt	P49589-1 ENST00000633248	transcrito ausente do Ensembl atual	
 UniProt	P49589-2 ENST00000632612	transcrito ausente do Ensembl atual	
 UniProt	P49589-3 ENST00000612826	transcrito ausente do Ensembl atual	
-UniProt	P50542-1 ENST00000671993	transcrito ausente do Ensembl atual	
 UniProt	P50542-1 ENST00000672694	transcrito ausente do Ensembl atual	
+UniProt	P50542-1 ENST00000671993	transcrito ausente do Ensembl atual	
 UniProt	P50542-2 ENST00000672242	transcrito ausente do Ensembl atual	
 UniProt	P50542-3 ENST00000672776	transcrito ausente do Ensembl atual	
 UniProt	P50542-4 ENST00000672541	transcrito ausente do Ensembl atual	
 UniProt	P50613 ENST00000615305	transcrito ausente do Ensembl atual	
 UniProt	P55008-1 ENST00000425748	transcrito ausente do Ensembl atual	
-UniProt	P55008-1 ENST00000413349	transcrito ausente do Ensembl atual	
 UniProt	P55008-1 ENST00000383474	transcrito ausente do Ensembl atual	
-UniProt	P55008-1 ENST00000440907	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000413349	transcrito ausente do Ensembl atual	
 UniProt	P55008-1 ENST00000414149	transcrito ausente do Ensembl atual	
-UniProt	P55008-2 ENST00000424944	transcrito ausente do Ensembl atual	
-UniProt	P55008-2 ENST00000415830	transcrito ausente do Ensembl atual	
+UniProt	P55008-1 ENST00000440907	transcrito ausente do Ensembl atual	
 UniProt	P55008-2 ENST00000383473	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000424944	transcrito ausente do Ensembl atual	
 UniProt	P55008-2 ENST00000419376	transcrito ausente do Ensembl atual	
+UniProt	P55008-2 ENST00000415830	transcrito ausente do Ensembl atual	
 UniProt	P55008-2 ENST00000416422	transcrito ausente do Ensembl atual	
 UniProt	P59536 ENST00000646750	transcrito ausente do Ensembl atual	
 UniProt	P59541 ENST00000576640	transcrito ausente do Ensembl atual	
 UniProt	P59543 ENST00000570941	transcrito ausente do Ensembl atual	
 UniProt	P59551 ENST00000642941	transcrito ausente do Ensembl atual	
-UniProt	P60484-1 ENST00000710387	transcrito ausente do Ensembl atual	
 UniProt	P60484-1 ENST00000644628	transcrito ausente do Ensembl atual	
+UniProt	P60484-1 ENST00000710387	transcrito ausente do Ensembl atual	
 UniProt	P60484-1 ENST00000710385	transcrito ausente do Ensembl atual	
 UniProt	P60953-2 ENST00000695856	transcrito ausente do Ensembl atual	
 UniProt	P60953-1 ENST00000695855	transcrito ausente do Ensembl atual	
@@ -746,12 +776,12 @@ UniProt	Q13085-1 ENST00000613687	transcrito ausente do Ensembl atual
 UniProt	Q13085-2 ENST00000611803	transcrito ausente do Ensembl atual	
 UniProt	Q13085-3 ENST00000621312	transcrito ausente do Ensembl atual	
 UniProt	Q13085-4 ENST00000619487	transcrito ausente do Ensembl atual	
-UniProt	Q13501-1 ENST00000643389	transcrito ausente do Ensembl atual	
 UniProt	Q13501-1 ENST00000640444	transcrito ausente do Ensembl atual	
-UniProt	Q13888-1 ENST00000612581	transcrito ausente do Ensembl atual	
+UniProt	Q13501-1 ENST00000643389	transcrito ausente do Ensembl atual	
 UniProt	Q13888-1 ENST00000619997	transcrito ausente do Ensembl atual	
-UniProt	Q13888-1 ENST00000628423	transcrito ausente do Ensembl atual	
 UniProt	Q13888-1 ENST00000617228	transcrito ausente do Ensembl atual	
+UniProt	Q13888-1 ENST00000628423	transcrito ausente do Ensembl atual	
+UniProt	Q13888-1 ENST00000612581	transcrito ausente do Ensembl atual	
 UniProt	Q13936-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q13936-11 ENST00000643038	transcrito ausente do Ensembl atual	
 UniProt	Q13936-12 ENST00000644235	transcrito ausente do Ensembl atual	
@@ -772,91 +802,91 @@ UniProt	Q13936-31 ENST00000644048	transcrito ausente do Ensembl atual
 UniProt	Q13936-32 ENST00000644891	transcrito ausente do Ensembl atual	
 UniProt	Q13936-35 ENST00000710479	transcrito ausente do Ensembl atual	
 UniProt	Q13936-37 ENST00000647327	transcrito ausente do Ensembl atual	
-UniProt	Q15109-1 ENST00000447921	transcrito ausente do Ensembl atual	
-UniProt	Q15109-1 ENST00000426138	transcrito ausente do Ensembl atual	
-UniProt	Q15109-1 ENST00000456918	transcrito ausente do Ensembl atual	
 UniProt	Q15109-1 ENST00000436456	transcrito ausente do Ensembl atual	
-UniProt	Q15109-1 ENST00000427822	transcrito ausente do Ensembl atual	
 UniProt	Q15109-1 ENST00000451115	transcrito ausente do Ensembl atual	
-UniProt	Q15109-2 ENST00000412470	transcrito ausente do Ensembl atual	
-UniProt	Q15109-2 ENST00000441180	transcrito ausente do Ensembl atual	
-UniProt	Q15109-2 ENST00000441804	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000427822	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000447921	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000456918	transcrito ausente do Ensembl atual	
+UniProt	Q15109-1 ENST00000426138	transcrito ausente do Ensembl atual	
 UniProt	Q15109-2 ENST00000383279	transcrito ausente do Ensembl atual	
-UniProt	Q15109-3 ENST00000453588	transcrito ausente do Ensembl atual	
-UniProt	Q15109-3 ENST00000383275	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000412470	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000441804	transcrito ausente do Ensembl atual	
+UniProt	Q15109-2 ENST00000441180	transcrito ausente do Ensembl atual	
 UniProt	Q15109-3 ENST00000432831	transcrito ausente do Ensembl atual	
+UniProt	Q15109-3 ENST00000383275	transcrito ausente do Ensembl atual	
 UniProt	Q15109-3 ENST00000449037	transcrito ausente do Ensembl atual	
-UniProt	Q15109-4 ENST00000551827	transcrito ausente do Ensembl atual	
+UniProt	Q15109-3 ENST00000453588	transcrito ausente do Ensembl atual	
 UniProt	Q15109-4 ENST00000551254	transcrito ausente do Ensembl atual	
-UniProt	Q15109-4 ENST00000547651	transcrito ausente do Ensembl atual	
 UniProt	Q15109-4 ENST00000550562	transcrito ausente do Ensembl atual	
-UniProt	Q15109-6 ENST00000549758	transcrito ausente do Ensembl atual	
+UniProt	Q15109-4 ENST00000551827	transcrito ausente do Ensembl atual	
+UniProt	Q15109-4 ENST00000547651	transcrito ausente do Ensembl atual	
 UniProt	Q15109-6 ENST00000551381	transcrito ausente do Ensembl atual	
 UniProt	Q15109-6 ENST00000547328	transcrito ausente do Ensembl atual	
 UniProt	Q15109-6 ENST00000548464	transcrito ausente do Ensembl atual	
+UniProt	Q15109-6 ENST00000549758	transcrito ausente do Ensembl atual	
 UniProt	Q15418-1 ENST00000629832	transcrito ausente do Ensembl atual	
 UniProt	Q15418-2 ENST00000628256	transcrito ausente do Ensembl atual	
 UniProt	Q15418-3 ENST00000631108	transcrito ausente do Ensembl atual	
 UniProt	Q15418-4 ENST00000628081	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000415546	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000439884	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000551175	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000417019	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000433500	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000400671	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000259891	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000414889	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000427289	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000423895	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000383630	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000444674	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000547083	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000440561	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000442629	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000400688	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000430351	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000425145	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000383631	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000449096	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000457626	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000419274	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000412760	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000452233	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000419309	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000452744	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000553111	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000430264	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000550849	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000359539	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000383521	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000426782	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000432271	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000448816	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000442244	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000400691	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000458179	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000551993	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000439634	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000447285	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000383525	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000400669	transcrito ausente do Ensembl atual	
 UniProt	Q16653-1 ENST00000457090	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383630	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000259891	transcrito ausente do Ensembl atual	
 UniProt	Q16653-1 ENST00000442444	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000434177	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000428719	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000551993	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000414889	transcrito ausente do Ensembl atual	
 UniProt	Q16653-1 ENST00000548017	transcrito ausente do Ensembl atual	
-UniProt	Q16653-1 ENST00000438803	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000428719	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000430351	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000433500	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000427289	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400669	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000444674	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000452233	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000547083	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383631	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000457626	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400688	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000553111	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000419274	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000440561	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000551175	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000359539	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000448816	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000432271	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400691	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000434177	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000550849	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000442629	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383525	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000447285	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000383521	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000400671	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000412760	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000452744	transcrito ausente do Ensembl atual	
 UniProt	Q16653-1 ENST00000420045	transcrito ausente do Ensembl atual	
-UniProt	Q5SQ64-1 ENST00000446062	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000439634	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000419309	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000439884	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000415546	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000425145	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000442244	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000449096	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000438803	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000458179	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000423895	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000426782	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000417019	transcrito ausente do Ensembl atual	
+UniProt	Q16653-1 ENST00000430264	transcrito ausente do Ensembl atual	
 UniProt	Q5SQ64-1 ENST00000383420	transcrito ausente do Ensembl atual	
 UniProt	Q5SQ64-1 ENST00000455632	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000446062	transcrito ausente do Ensembl atual	
 UniProt	Q5SQ64-1 ENST00000453044	transcrito ausente do Ensembl atual	
-UniProt	Q5SQ64-1 ENST00000442105	transcrito ausente do Ensembl atual	
 UniProt	Q5SQ64-1 ENST00000447811	transcrito ausente do Ensembl atual	
-UniProt	Q5SQ64-2 ENST00000455955	transcrito ausente do Ensembl atual	
-UniProt	Q5SQ64-2 ENST00000439683	transcrito ausente do Ensembl atual	
-UniProt	Q5SQ64-2 ENST00000430366	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-1 ENST00000442105	transcrito ausente do Ensembl atual	
 UniProt	Q5SQ64-2 ENST00000428105	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000439683	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000455955	transcrito ausente do Ensembl atual	
+UniProt	Q5SQ64-2 ENST00000430366	transcrito ausente do Ensembl atual	
 UniProt	Q5VYK3-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q6V0I7-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q7RTR8 ENST00000619463	transcrito ausente do Ensembl atual	
@@ -865,50 +895,50 @@ UniProt	Q7Z553-1	isoforma sem transcrito no Ensembl (fora)
 UniProt	Q8NDF8-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q8NH05	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q969S2-1 ENST00000710794	transcrito ausente do Ensembl atual	
-UniProt	Q969S2-1 ENST00000710793	transcrito ausente do Ensembl atual	
 UniProt	Q969S2-1 ENST00000710791	transcrito ausente do Ensembl atual	
+UniProt	Q969S2-1 ENST00000710793	transcrito ausente do Ensembl atual	
 UniProt	Q969S2-3 ENST00000710792	transcrito ausente do Ensembl atual	
 UniProt	Q969S2-4 ENST00000710795	transcrito ausente do Ensembl atual	
 UniProt	Q9H227-1 ENST00000709220	transcrito ausente do Ensembl atual	
 UniProt	Q9H227-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q9H227-2 ENST00000709221	transcrito ausente do Ensembl atual	
 UniProt	Q9H227-2	isoforma sem transcrito no Ensembl (fora)	
-UniProt	Q9NU63-1 ENST00000552987	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-1 ENST00000549501	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-1 ENST00000547542	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-1 ENST00000547911	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-1 ENST00000548001	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000547542	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-1 ENST00000552898	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-1 ENST00000552987	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-1	isoforma sem transcrito no Ensembl (fora)	
+UniProt	Q9NU63-2 ENST00000383628	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000446005	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-2 ENST00000435906	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-2 ENST00000437216	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-2 ENST00000448114	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-2 ENST00000435906	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-2 ENST00000446005	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-2 ENST00000416974	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-2 ENST00000383628	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-2	isoforma sem transcrito no Ensembl (fora)	
-UniProt	Q9NU63-3 ENST00000553137	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-3 ENST00000548337	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-3 ENST00000552809	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-3 ENST00000548574	transcrito ausente do Ensembl atual	
-UniProt	Q9NU63-3 ENST00000548769	transcrito ausente do Ensembl atual	
 UniProt	Q9NU63-3 ENST00000549167	transcrito ausente do Ensembl atual	
-UniProt	Q9NYW1 ENST00000616297	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000548769	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000553137	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000552809	transcrito ausente do Ensembl atual	
+UniProt	Q9NU63-3 ENST00000548337	transcrito ausente do Ensembl atual	
 UniProt	Q9NYW1 ENST00000573524	transcrito ausente do Ensembl atual	
-UniProt	Q9NYW3 ENST00000613239	transcrito ausente do Ensembl atual	
+UniProt	Q9NYW1 ENST00000616297	transcrito ausente do Ensembl atual	
 UniProt	Q9NYW3 ENST00000574656	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-7 ENST00000416597	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-7 ENST00000422056	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-7 ENST00000551669	transcrito ausente do Ensembl atual	
+UniProt	Q9NYW3 ENST00000613239	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-7 ENST00000551686	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-7 ENST00000548253	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-7 ENST00000549852	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-7 ENST00000447918	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000551669	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000416597	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-7 ENST00000445928	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000447918	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000549852	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000422056	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-7 ENST00000548253	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-7 ENST00000548717	transcrito ausente do Ensembl atual	
+UniProt	Q9UIR0-1 ENST00000552479	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-1 ENST00000550531	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-1 ENST00000550327	transcrito ausente do Ensembl atual	
-UniProt	Q9UIR0-1 ENST00000552479	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-1 ENST00000551095	transcrito ausente do Ensembl atual	
 UniProt	Q9UIR0-1	isoforma sem transcrito no Ensembl (fora)	
 UniProt	Q9UIR0-4 ENST00000548832	transcrito ausente do Ensembl atual	

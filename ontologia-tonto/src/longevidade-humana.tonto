@@ -1,17 +1,25 @@
 // ONTOLOGIA DE REFERÊNCIA PARA A LONGEVIDADE HUMANA — arquivo da ontologia
 // Este arquivo só tem o cabeçalho (namespace, versão, autores) e a lista de pacotes.
 // As declarações ficam em pacotes/, um arquivo por assunto:
-//   genoma      genes, variantes e elementos genômicos
 //   biologia    processos (GO), tipos celulares (CL), tecidos (UBERON), vias (Reactome)
 //   molecular   do gene à proteína: transcritos, isoformas, cadeias e os eventos
 //   pesquisa    organizações, bases de dados, ontologias, estudos e populações
+//   genoma      genes (de qualquer espécie; HumanGene pela HGNC) e variantes
 //   evidencias  evidências de envelhecimento (associação, experimentos, curadoria)
+//               e os assuntos delas (genes e variantes do genoma, compostos)
 //   hallmarks   hallmarks do envelhecimento (López-Otín et al. 2023)
 //   anotacoes   anotação funcional (GAF), expressão (HPA), participação em via (Reactome)
-//   organismos  organismos, genes de organismos-modelo e ortologia (HCOP)
+//   organismos  táxons (NCBI Taxonomy), organismos, genes de organismos-modelo e ortologia (HCOP)
 //   doencas     tipos de doença (Open Genes)
 // Todos os pacotes compartilham o namespace da ontologia: dividir em arquivos não muda
 // nenhum IRI do OWL exportado. Um pacote só enxerga outro se o declarar em `use`.
+// Dependências (`use`, sem ciclos desde 2026-12-03):
+//   pesquisa, biologia, genoma   nenhuma
+//   molecular, doencas           genoma
+//   organismos                   genoma, pesquisa
+//   evidencias                   genoma, organismos, pesquisa
+//   anotacoes                    genoma, biologia, molecular, pesquisa
+//   hallmarks                    pesquisa, evidencias, biologia
 // História: junção dos módulos biologia (genoma, biologia) e pesquisa (pesquisa),
 // mais os fatos que os ligam (evidencias, anotacoes) e as extensões de 2026-12-01 e
 // 2026-12-02 (molecular, organismos, doencas, hallmarks e parte de evidencias).
@@ -43,9 +51,9 @@
 //   QC6  Gene <- aboutGene <- CuratorAssessment -> explainedBy -> AgeingHallmark
 //        (OPTIONAL no SPARQL: avaliação sem hallmark conhecido também aparece)
 //   Extensões de 2026-12-01 e 2026-12-02 (fora da proposta):
-//   QC7  Gene <- targetsGene <- GeneIntervention -> inOrganism -> Organism
+//   QC7  Gene <- targetsGene <- GeneIntervention -> inTaxon -> Taxon
 //        (+ OrthologyPrediction: o ortólogo do gene naquele organismo)
-//   QC8  Compound <- testsCompound <- CompoundIntervention -> inOrganism -> Organism
+//   QC8  Compound <- testsCompound <- CompoundIntervention -> inTaxon -> Taxon
 //   QC9  Gene -> associatedWithDisease -> Disease
 //   QC10 Gene <- expressesGene <- TissueExpression -> inTissue -> Tissue
 //   QC11 Gene <- P2G <- GeneProduct <- PathwayParticipation -> Pathway
@@ -69,8 +77,8 @@
 /// @creator Rafael Fracalossi Freitas
 /// @creator Breno Uliana De Angelo
 ontology longevidadehumana bundles
-    genoma from <pacotes/genoma.tonto>
     biologia from <pacotes/biologia.tonto>
+    genoma from <pacotes/genoma.tonto>
     molecular from <pacotes/molecular.tonto>
     pesquisa from <pacotes/pesquisa.tonto>
     evidencias from <pacotes/evidencias.tonto>

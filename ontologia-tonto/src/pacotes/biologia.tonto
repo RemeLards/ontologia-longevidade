@@ -1,17 +1,22 @@
 // ===========================================================================
 // PROCESSOS, CÉLULAS, TECIDOS E VIAS                           [mód. biologia]
 // Os termos das ontologias e bases de referência (GO, CL, UBERON, Reactome)
-// entram como instâncias, não como classes (M1).
+// entram como instâncias, não como classes (M1). Desde 2026-12-03 (REVISAO_2026-12-03.md,
+// M-8) todos são tipos de alta ordem (`type`), como CellType: o termo GO "DNA repair" é
+// um TIPO de processo, cujas instâncias são as ocorrências (ProcessOccurrence); o termo
+// UBERON "liver" é um TIPO de estrutura anatômica, cujas instâncias são os fígados.
+// As ocorrências e as estruturas não têm instâncias (nenhuma base as lista).
 // ===========================================================================
 
 package biologia in longevidadehumana
 
 // --- Processos biológicos (GO) ----------------------------------------------
-// Cada termo GO (ex.: GO:0006281 "DNA repair") é uma instância.
+// Cada termo GO (ex.: GO:0006281 "DNA repair") é uma instância de BiologicalProcess, um
+// tipo de processo.
 
 /// @label:pt-br ProcessoBiologico
 /// @label:en BiologicalProcess
-kind BiologicalProcess {
+type BiologicalProcess {
     /// @label:pt-br goId
     /// @label:en goId
     goId: const string [1]             // ID do termo GO (não do gene)
@@ -24,6 +29,19 @@ kind BiologicalProcess {
 /// @label:pt-br subprocessoDe
 /// @label:en subprocessOf
 relation BiologicalProcess [0..*] -- subprocessOf -- [0..*] BiologicalProcess
+
+// Uma ocorrência de processo: o reparo de DNA que aconteceu numa célula, num momento
+// (UFO-B, evento). Instancia os tipos GO (e as vias do Reactome e os hallmarks, que
+// também são tipos de processo). Sem instâncias, como Cell.
+/// @label:pt-br OcorrenciaDeProcesso
+/// @label:en ProcessOccurrence
+event ProcessOccurrence
+
+// Toda ocorrência é de pelo menos um tipo GO (a GO é hierárquica); todo termo anotado
+// teve ocorrências.
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation ProcessOccurrence [1..*] -- instanceOf -- [1..*] (const) BiologicalProcess
 
 // --- Tipos celulares (CL) ---------------------------------------------------
 // Cada termo CL (ex.: CL:0000182 "hepatocyte") é uma instância de CellType.
@@ -55,20 +73,32 @@ kind Cell
 
 // --- Tecidos (UBERON) -------------------------------------------------- [2026-12-01]
 
+// Cada termo UBERON (ex.: UBERON:0002107 "liver") é um tipo de estrutura anatômica.
 /// @label:pt-br Tecido
 /// @label:en Tissue
-kind Tissue {
+type Tissue {
     /// @label:pt-br uberonId
     /// @label:en uberonId
     uberonId: const string [1]         // ex.: UBERON:0002107 (liver)
 }
 
+// A estrutura concreta (o fígado de uma pessoa). O HPA mede amostras e publica o
+// agregado por tecido, então AnatomicalStructure não tem instâncias.
+/// @label:pt-br EstruturaAnatomica
+/// @label:en AnatomicalStructure
+kind AnatomicalStructure
+
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation AnatomicalStructure [1..*] -- instanceOf -- [1..*] Tissue
+
 // --- Vias (Reactome) --------------------------------------------------- [2026-12-01]
 
-// Cada via do Reactome (ex.: R-HSA-165159 "MTOR signalling") é uma instância.
+// Cada via do Reactome (ex.: R-HSA-165159 "MTOR signalling") é um tipo de processo;
+// as instâncias são as ocorrências da via (ProcessOccurrence).
 /// @label:pt-br Via
 /// @label:en Pathway
-kind Pathway {
+type Pathway {
     /// @label:pt-br reactomeId
     /// @label:en reactomeId
     reactomeId: const string [1]
@@ -78,3 +108,8 @@ kind Pathway {
 /// @label:pt-br subviaDe
 /// @label:en subpathwayOf
 relation Pathway [0..*] -- subpathwayOf -- [0..*] Pathway
+
+// Uma ocorrência pode não ser de nenhuma via do Reactome ([0..*]); toda via teve ocorrências.
+/// @label:pt-br instanciaDeVia
+/// @label:en instanceOfPathway
+@instantiation relation ProcessOccurrence [1..*] -- instanceOfPathway -- [0..*] (const) Pathway

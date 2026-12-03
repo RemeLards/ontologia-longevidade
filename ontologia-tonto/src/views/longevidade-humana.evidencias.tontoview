@@ -7,7 +7,6 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
-      "molecular::AlternativeSplicing",
       "biologia::BiologicalProcess",
       "biologia::Cell",
       "biologia::CellType",
@@ -22,6 +21,7 @@
       "hallmarks::HallmarkCategory",
       "pesquisa::InformationResource",
       "evidencias::LifespanEffect",
+      "evidencias::LifespanBackground",
       "organismos::ModelOrganismGene",
       "pesquisa::Ontology",
       "pesquisa::Organization",
@@ -44,7 +44,9 @@
       "molecular::Transcript",
       "molecular::Transcription",
       "molecular::Translation",
-      "genoma::Variant"
+      "genoma::Variant",
+      "organismos::Organism",
+      "genoma::HumanGene"
     ]
   },
   "display": {
@@ -130,7 +132,7 @@
       "x": 1150,
       "y": 700
     },
-    "organismos::Organism": {
+    "organismos::Taxon": {
       "x": 1208,
       "y": 448
     },

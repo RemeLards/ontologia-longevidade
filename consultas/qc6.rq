@@ -13,7 +13,7 @@ SELECT ?symbol ?genAgeId
 WHERE {
   ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
      lh:LongevityAssociation.evaluatesElement ?g .
-  ?g a lh:Gene ; lh:Gene.symbol ?symbol .
+  ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
   ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge ;
      lh:CuratorAssessment.sourceId ?genAgeId .
   OPTIONAL {

@@ -1,195 +1,204 @@
-symbol	organism	effect	experiments	maxMeanChangePercent	orthologs
-ADCY5	Mus musculus	Increases	1	31.6	Adcy5
-AGTR1	Mus musculus	Increases	1	25.8	Agtr1a, Agtr1b
-AKT1	Caenorhabditis elegans	Increases	3	68.4	akt-1, akt-2
-AKT1	Drosophila melanogaster	Decreases	3	-7.4	Akt
-AKT1	Mus musculus	Increases	2	14.8	Akt2, Akt1
-APEX1	Caenorhabditis elegans	Decreases	1	-16.8	exo-3
-APOE	Mus musculus	Decreases	1		Apoe
-ATR	Caenorhabditis elegans	Increases	1	35	atl-1
-ATR	Mus musculus	Decreases	3		Atr
-BAX	Mus musculus	Increases	6	109.5	Bax
-BLM	Caenorhabditis elegans	Decreases	2	-5.8	him-6
-BLM	Drosophila melanogaster	Decreases	2	-35	Blm
-BMAL1	Mus musculus	Decreases	1		Bmal1
-BRCA1	Mus musculus	Decreases	1	-7.6	Brca1
-BRCA1	Mus musculus	Increases	2		Brca1
-CAT	Caenorhabditis elegans	Decreases	1	-21.3	ctl-1, ctl-2, ctl-3
-CAT	Drosophila melanogaster	Decreases	20	-0.37	Cat, CG9314
-CAT	Drosophila melanogaster	Increases	11	33	Cat, CG9314
-CAT	Mus musculus	Increases	10	26.5	Cat
-CDKN1A	Mus musculus	Increases	1	33	Cdkn1a
-CDKN2A	Mus musculus	Increases	5	35.1	Cdkn2b, Cdkn2a
-CDKN2B	Mus musculus	Increases	1	15	Cdkn2b
-CLOCK	Mus musculus	Decreases	1	-12.7	Clock
-CLU	Drosophila melanogaster	Increases	6	32.5	
-COQ7	Caenorhabditis elegans	Decreases	1	-47	clk-1
-COQ7	Caenorhabditis elegans	Increases	12	50.8	clk-1
-COQ7	Mus musculus	Increases	3	31	Coq7
-ERBB2	Mus musculus	Decreases	1	-53.7	Erbb2
-ERBB2	Mus musculus	Increases	1	4.1	Erbb2
-ERCC1	Caenorhabditis elegans	Increases	1	31.3	ercc-1
-ERCC1	Caenorhabditis elegans	NoEffect	1	0	ercc-1
-ERCC1	Mus musculus	Decreases	5		Ercc1
-ERCC2	Mus musculus	Decreases	3		Ercc2
-ERCC4	Caenorhabditis elegans	Increases	1	37.5	xpf-1
-ERCC4	Drosophila melanogaster	Decreases	2	-5.5	mei-9
-ERCC4	Drosophila melanogaster	Increases	6	28	mei-9
-ERCC5	Mus musculus	Decreases	4		Ercc5
-FEN1	Saccharomyces cerevisiae	Decreases	1		RAD27
-FOXO1	Caenorhabditis elegans	Decreases	3	10	daf-16
-FOXO1	Caenorhabditis elegans	Increases	1	27	daf-16
-FOXO1	Caenorhabditis elegans	NoEffect	1	0	daf-16
-FOXO1	Drosophila melanogaster	Decreases	8	6.6	foxo
-FOXO1	Drosophila melanogaster	Increases	35	75	foxo
-FOXO1	Drosophila melanogaster	NoEffect	15	18.75	foxo
-FOXO3	Caenorhabditis elegans	Decreases	22	10	daf-16
-FOXO3	Caenorhabditis elegans	Increases	1	31.1	daf-16
-FOXO3	Caenorhabditis elegans	NoEffect	1	0	daf-16
-FOXO3	Drosophila melanogaster	Decreases	8	6.6	foxo
-FOXO3	Drosophila melanogaster	Increases	37	75	foxo
-FOXO3	Drosophila melanogaster	NoEffect	15	18.75	foxo
-FOXO4	Caenorhabditis elegans	Decreases	3	10	daf-16
-FOXO4	Caenorhabditis elegans	NoEffect	1	0	daf-16
-FOXO4	Drosophila melanogaster	Decreases	8	6.6	foxo
-FOXO4	Drosophila melanogaster	Increases	35	75	foxo
-FOXO4	Drosophila melanogaster	NoEffect	15	18.75	foxo
-GCLC	Drosophila melanogaster	Decreases	7	50	Gclc
-GCLC	Drosophila melanogaster	Increases	27	43.5	Gclc
-GH1	Mus musculus	Decreases	2	-54	Gh
-GH1	Rattus norvegicus	Decreases	1	-5.6	Gh1
-GH1	Rattus norvegicus	Increases	3	10.6	Gh1
-GHR	Mus musculus	Increases	13	73.9	Ghr
-GHR	Mus musculus	NoEffect	1	-0.8	Ghr
-GHRHR	Mus musculus	Increases	1	38.9	Ghrhr
-GPX4	Mus musculus	Increases	1	5.4	Gpx4
-GSR	Caenorhabditis elegans	Decreases	1	-14.5	gsr-1
-GSR	Caenorhabditis elegans	Increases	1	18	gsr-1
-GSR	Drosophila melanogaster	Increases	1	2.6	
-GSTA4	Caenorhabditis elegans	Increases	1	13	gst-32, W10C8.4
-GSTA4	Mus musculus	Increases	1	13	
-GSTP1	Caenorhabditis elegans	Decreases	2	-17.1	gst-1, gst-10, gst-23, gst-25, gst-41, F56A4.4, Y45G12C.3
-GSTP1	Caenorhabditis elegans	Increases	1	24.2	gst-1, gst-10, gst-23, gst-25, gst-41, F56A4.4, Y45G12C.3
-HIF1A	Caenorhabditis elegans	Decreases	4	-0.9	hif-1
-HIF1A	Caenorhabditis elegans	Increases	34	51.6	hif-1
-HRAS	Caenorhabditis elegans	Decreases	5	-0.4	let-60
-HSPA1A	Mus musculus	Increases	2	17.6	Hspa1a, Hspa1b
-HSPA1B	Mus musculus	Increases	2	17.6	Hspa1l, Hspa1a, Hspa1b
-IGF1	Drosophila melanogaster	Increases	3	33.5	
-IGF1	Mus musculus	Decreases	2	-8.3	Igf1
-IGF1	Mus musculus	Increases	6	23	Igf1
-IGF1R	Caenorhabditis elegans	Decreases	21	-0.4	daf-2
-IGF1R	Caenorhabditis elegans	Increases	54	226.5	daf-2
-IGF1R	Drosophila melanogaster	Decreases	8	-14	InR
-IGF1R	Drosophila melanogaster	Increases	3	86	InR
-IGF1R	Drosophila melanogaster	NoEffect	1	-0.6	InR
-IGF1R	Mus musculus	Increases	2	33.1	Igf1r
-IGF2	Drosophila melanogaster	Increases	3	33.5	
-IL2	Mus musculus	Decreases	1		Il2
-IL2	Mus musculus	Increases	1	101	Il2
-INS	Caenorhabditis elegans	Increases	2	23.4	
-INSR	Caenorhabditis elegans	Decreases	7	-0.4	daf-2
-INSR	Caenorhabditis elegans	Increases	46	226.5	daf-2
-INSR	Drosophila melanogaster	Decreases	8	-14	InR
-INSR	Drosophila melanogaster	Increases	3	86	InR
-INSR	Drosophila melanogaster	NoEffect	1	-0.6	InR
-INSR	Mus musculus	Increases	1	18	Insr
-IRS1	Drosophila melanogaster	Decreases	1	-15	chico
-IRS1	Drosophila melanogaster	Increases	8	54	chico
-IRS1	Mus musculus	Decreases	1	-1	Irs1
-IRS1	Mus musculus	Increases	3	27	Irs1
-IRS2	Drosophila melanogaster	Decreases	1	-15	chico
-IRS2	Drosophila melanogaster	Increases	8	54	chico
-IRS2	Mus musculus	Decreases	2	-24	Irs2
-IRS2	Mus musculus	Increases	5	23.1	Irs2
-JAK2	Drosophila melanogaster	Decreases	1	-28	hop
-JAK2	Drosophila melanogaster	Increases	1	32	hop
-KL	Mus musculus	Decreases	1		Kl
-KL	Mus musculus	Increases	8		Kl
-LEP	Mus musculus	Increases	1	28.3	Lep
-LMNA	Drosophila melanogaster	Decreases	8	-38.7	Lam, LamC
-LMNA	Mus musculus	Decreases	2		Lmna
-LMNA	Mus musculus	Increases	6		Lmna
-LMNA	Oryctolagus cuniculus	Decreases	1		
-MTOR	Caenorhabditis elegans	Increases	3	150	let-363
-MTOR	Drosophila melanogaster	Increases	3	24.1	Tor
-MTOR	Mus musculus	Increases	10	35.6	Mtor
-MTOR	Mus musculus	NoEffect	1	0.7	Mtor
-NFKB1	Mus musculus	Decreases	2		Nfkb1
-NR3C1	Mus musculus	Decreases	2		Nr3c1
-PARP1	Mus musculus	Decreases	3	-10.2	Parp1
-PIK3CA	Caenorhabditis elegans	Increases	10	748	age-1
-PIK3CA	Drosophila melanogaster	Decreases	2	-2.8	Pi3K92E
-PIK3CA	Drosophila melanogaster	Increases	1	7.3	Pi3K92E
-PIK3CA	Mus musculus	Increases	2	35	Pik3ca
-PIK3CB	Caenorhabditis elegans	Increases	10	748	age-1
-PIK3CB	Drosophila melanogaster	Decreases	2	-2.8	Pi3K92E
-PIK3CB	Drosophila melanogaster	Increases	1	7.3	Pi3K92E
-POLG	Mus musculus	Decreases	4		Polg
-PPARA	Mus musculus	Decreases	1	-10	Ppara
-PPARG	Mus musculus	Decreases	2	-8.9	Pparg
-PPARG	Mus musculus	Increases	2	13	Pparg
-PPARGC1A	Drosophila melanogaster	Decreases	2	-10	srl
-PPARGC1A	Drosophila melanogaster	Increases	4	49	srl
-PRKDC	Mus musculus	Decreases	1	-33.3	Prkdc
-RAD51	Saccharomyces cerevisiae	Decreases	2		RAD51
-RAD51	Saccharomyces cerevisiae	Increases	1	15	RAD51
-RAD52	Saccharomyces cerevisiae	Decreases	1		RAD59, RAD52
-RICTOR	Caenorhabditis elegans	Decreases	22	-1	rict-1
-RICTOR	Caenorhabditis elegans	Increases	12	22	rict-1
-RICTOR	Mus musculus	Decreases	7		Rictor
-RPA1	Caenorhabditis elegans	Increases	1	5.1	rpa-1, R03H10.6, R03H10.7
-SERPINE1	Mus musculus	Increases	2	350	Serpine1
-SHC1	Caenorhabditis elegans	Decreases	1	-38	shc-1
-SHC1	Mus musculus	Decreases	4	-3.6	Shc1
-SHC1	Mus musculus	Increases	3	11	Shc1
-SHC1	Mus musculus	NoEffect	1	0	Shc1
-SIRT1	Caenorhabditis elegans	Decreases	8	0	sir-2.1
-SIRT1	Caenorhabditis elegans	Increases	13	51	sir-2.1
-SIRT1	Caenorhabditis elegans	NoEffect	1	0.34	sir-2.1
-SIRT1	Drosophila melanogaster	Decreases	12	-1.7	Sirt1
-SIRT1	Drosophila melanogaster	Increases	22	60.5	Sirt1
-SIRT1	Drosophila melanogaster	NoEffect	2	0	Sirt1
-SIRT1	Mus musculus	Decreases	1	0.1	Sirt1
-SIRT1	Mus musculus	Increases	3	13	Sirt1
-SIRT3	Mus musculus	Decreases	1	-18.7	Sirt3
-SIRT6	Mus musculus	Decreases	2		Sirt6
-SIRT6	Mus musculus	Increases	4	16.9	Sirt6
-SOCS2	Mus musculus	Decreases	1	-35.4	Socs2, Gm9847
-SOD1	Caenorhabditis elegans	Decreases	3	-2	sod-1, sod-4, sod-5
-SOD1	Caenorhabditis elegans	Increases	15		sod-1, sod-4, sod-5
-SOD1	Drosophila melanogaster	Decreases	28	-0.37	Sod1, Sod3
-SOD1	Drosophila melanogaster	Increases	40	41	Sod1, Sod3
-SOD1	Drosophila melanogaster	NoEffect	2	0.9	Sod1, Sod3
-SOD1	Mus musculus	Decreases	1	-23.2	Sod1
-SOD1	Mus musculus	Increases	1	23.8	Sod1
-SOD2	Caenorhabditis elegans	Increases	17	120	sod-2, sod-3
-SOD2	Drosophila melanogaster	Decreases	2	-2	Sod2
-SOD2	Drosophila melanogaster	Increases	30	40.22	Sod2
-SOD2	Drosophila melanogaster	NoEffect	4	0.8	Sod2
-SOD2	Mus musculus	Decreases	1	-43.4	Sod2
-TERC	Mus musculus	Decreases	7	-11.3	
-TERC	Mus musculus	Increases	2		
-TERT	Mus musculus	Increases	5	41.5	Tert
-TGFB1	Caenorhabditis elegans	Increases	9	35.8	daf-7
-TGFB1	Drosophila melanogaster	Decreases	1	-15.38	
-TGFB1	Drosophila melanogaster	Increases	4	35.3	
-TP53	Drosophila melanogaster	Decreases	11	-3	p53
-TP53	Drosophila melanogaster	Increases	28	51	p53
-TP53	Drosophila melanogaster	NoEffect	2	0	p53
-TP53	Mus musculus	Decreases	15		Trp53
-TP53	Mus musculus	Increases	5	58	Trp53
-UCP1	Mus musculus	Increases	8	40.7	Ucp1
-UCP2	Drosophila melanogaster	Increases	8	17.5	
-UCP2	Mus musculus	Decreases	3	-18	Ucp2
-UCP2	Mus musculus	Increases	2	19	Ucp2
-UCP3	Drosophila melanogaster	Decreases	4	-8.9	
-UCP3	Drosophila melanogaster	Increases	4	13.5	
-VEGFA	Mus musculus	Increases	2	51.7	Vegfa
-XPA	Caenorhabditis elegans	Decreases	2	-31	xpa-1
-XPA	Mus musculus	Decreases	1		Xpa
-XRCC5	Mus musculus	Decreases	5		Xrcc5
-XRCC6	Caenorhabditis elegans	Decreases	1	10	cku-70
-XRCC6	Caenorhabditis elegans	Increases	2	34.7	cku-70
-XRCC6	Mus musculus	Decreases	4	-65.9	Xrcc6
-XRCC6	Mus musculus	Increases	6	109.5	Xrcc6
+symbol	organism	effect	background	experiments	maxMeanChangePercent	orthologs
+ADCY5	Mus musculus	Increases	Normal	1	31.6	Adcy5
+AGTR1	Mus musculus	Increases	Normal	1	25.8	Agtr1a, Agtr1b
+AKT1	Caenorhabditis elegans	Increases	Normal	3	68.4	akt-1, akt-2
+AKT1	Drosophila melanogaster	Decreases	Normal	3	-7.4	Akt
+AKT1	Mus musculus	Increases	Normal	2	14.8	Akt2, Akt1
+APEX1	Caenorhabditis elegans	Decreases	Normal	1	-16.8	exo-3
+APOE	Mus musculus	Decreases	Normal	1		Apoe
+ATR	Caenorhabditis elegans	Increases	Normal	1	35	atl-1
+ATR	Mus musculus	Decreases	Normal	3		Atr
+BAX	Mus musculus	Increases	ShortLived	6	109.5	Bax
+BLM	Caenorhabditis elegans	Decreases	Normal	2	-5.8	him-6
+BLM	Drosophila melanogaster	Decreases	Normal	2	-35	Blm
+BMAL1	Mus musculus	Decreases	Normal	1		Bmal1
+BRCA1	Mus musculus	Decreases	Normal	1	-7.6	Brca1
+BRCA1	Mus musculus	Increases	ShortLived	2		Brca1
+CAT	Caenorhabditis elegans	Decreases	Normal	1	-21.3	ctl-1, ctl-2, ctl-3
+CAT	Drosophila melanogaster	Decreases	Normal	20	-0.37	Cat, CG9314
+CAT	Drosophila melanogaster	Increases	Normal	11	33	Cat, CG9314
+CAT	Mus musculus	Increases	Normal	10	26.5	Cat
+CDKN1A	Mus musculus	Increases	ShortLived	1	33	Cdkn1a
+CDKN2A	Mus musculus	Increases	Normal	5	35.1	Cdkn2b, Cdkn2a
+CDKN2B	Mus musculus	Increases	Normal	1	15	Cdkn2b
+CLOCK	Mus musculus	Decreases	Normal	1	-12.7	Clock
+CLU	Drosophila melanogaster	Increases	Normal	6	32.5	
+COQ7	Caenorhabditis elegans	Decreases	Normal	1	-47	clk-1
+COQ7	Caenorhabditis elegans	Increases	Normal	12	50.8	clk-1
+COQ7	Mus musculus	Increases	Normal	3	31	Coq7
+ERBB2	Mus musculus	Decreases	Normal	1	-53.7	Erbb2
+ERBB2	Mus musculus	Increases	Normal	1	4.1	Erbb2
+ERCC1	Caenorhabditis elegans	Increases	Normal	1	31.3	ercc-1
+ERCC1	Caenorhabditis elegans	NoEffect	Normal	1	0	ercc-1
+ERCC1	Mus musculus	Decreases	Normal	5		Ercc1
+ERCC2	Mus musculus	Decreases	Normal	3		Ercc2
+ERCC4	Caenorhabditis elegans	Increases	Normal	1	37.5	xpf-1
+ERCC4	Drosophila melanogaster	Decreases	Normal	2	-5.5	mei-9
+ERCC4	Drosophila melanogaster	Increases	Normal	6	28	mei-9
+ERCC5	Mus musculus	Decreases	Normal	4		Ercc5
+FEN1	Saccharomyces cerevisiae	Decreases	Normal	1		RAD27
+FOXO1	Caenorhabditis elegans	Decreases	Normal	3	10	daf-16
+FOXO1	Caenorhabditis elegans	Increases	ShortLived	1	27	daf-16
+FOXO1	Caenorhabditis elegans	NoEffect	Normal	1	0	daf-16
+FOXO1	Drosophila melanogaster	Decreases	Normal	8	6.6	foxo
+FOXO1	Drosophila melanogaster	Increases	Normal	35	75	foxo
+FOXO1	Drosophila melanogaster	NoEffect	Normal	15	18.75	foxo
+FOXO3	Caenorhabditis elegans	Decreases	LongLived	1	-25.9	daf-16
+FOXO3	Caenorhabditis elegans	Decreases	Normal	21	10	daf-16
+FOXO3	Caenorhabditis elegans	Increases	Normal	1	31.1	daf-16
+FOXO3	Caenorhabditis elegans	NoEffect	Normal	1	0	daf-16
+FOXO3	Drosophila melanogaster	Decreases	Normal	8	6.6	foxo
+FOXO3	Drosophila melanogaster	Increases	Normal	37	75	foxo
+FOXO3	Drosophila melanogaster	NoEffect	Normal	15	18.75	foxo
+FOXO4	Caenorhabditis elegans	Decreases	Normal	3	10	daf-16
+FOXO4	Caenorhabditis elegans	NoEffect	Normal	1	0	daf-16
+FOXO4	Drosophila melanogaster	Decreases	Normal	8	6.6	foxo
+FOXO4	Drosophila melanogaster	Increases	Normal	35	75	foxo
+FOXO4	Drosophila melanogaster	NoEffect	Normal	15	18.75	foxo
+GCLC	Drosophila melanogaster	Decreases	Normal	7	50	Gclc
+GCLC	Drosophila melanogaster	Increases	Normal	27	43.5	Gclc
+GH1	Mus musculus	Decreases	Normal	2	-54	Gh
+GH1	Rattus norvegicus	Decreases	Normal	1	-5.6	Gh1
+GH1	Rattus norvegicus	Increases	Normal	3	10.6	Gh1
+GHR	Mus musculus	Increases	Normal	13	73.9	Ghr
+GHR	Mus musculus	NoEffect	Normal	1	-0.8	Ghr
+GHRHR	Mus musculus	Increases	Normal	1	38.9	Ghrhr
+GPX4	Mus musculus	Increases	Normal	1	5.4	Gpx4
+GSR	Caenorhabditis elegans	Decreases	Normal	1	-14.5	gsr-1
+GSR	Caenorhabditis elegans	Increases	Normal	1	18	gsr-1
+GSR	Drosophila melanogaster	Increases	Normal	1	2.6	
+GSTA4	Caenorhabditis elegans	Increases	Normal	1	13	gst-32, W10C8.4
+GSTA4	Mus musculus	Increases	Normal	1	13	
+GSTP1	Caenorhabditis elegans	Decreases	Normal	2	-17.1	gst-1, gst-10, gst-23, gst-25, gst-41, F56A4.4, Y45G12C.3
+GSTP1	Caenorhabditis elegans	Increases	Normal	1	24.2	gst-1, gst-10, gst-23, gst-25, gst-41, F56A4.4, Y45G12C.3
+HIF1A	Caenorhabditis elegans	Decreases	Normal	4	-0.9	hif-1
+HIF1A	Caenorhabditis elegans	Increases	Normal	32	51.6	hif-1
+HIF1A	Caenorhabditis elegans	Increases	ShortLived	2	27	hif-1
+HRAS	Caenorhabditis elegans	Decreases	Normal	5	-0.4	let-60
+HSPA1A	Mus musculus	Increases	Normal	2	17.6	Hspa1a, Hspa1b
+HSPA1B	Mus musculus	Increases	Normal	2	17.6	Hspa1l, Hspa1a, Hspa1b
+IGF1	Drosophila melanogaster	Increases	Normal	3	33.5	
+IGF1	Mus musculus	Decreases	Normal	2	-8.3	Igf1
+IGF1	Mus musculus	Increases	Normal	5	23	Igf1
+IGF1	Mus musculus	Increases	ShortLived	1	21	Igf1
+IGF1R	Caenorhabditis elegans	Decreases	LongLived	13	-2	daf-2
+IGF1R	Caenorhabditis elegans	Decreases	Normal	8	-0.4	daf-2
+IGF1R	Caenorhabditis elegans	Increases	Normal	54	226.5	daf-2
+IGF1R	Drosophila melanogaster	Decreases	Normal	8	-14	InR
+IGF1R	Drosophila melanogaster	Increases	Normal	3	86	InR
+IGF1R	Drosophila melanogaster	NoEffect	Normal	1	-0.6	InR
+IGF1R	Mus musculus	Increases	Normal	2	33.1	Igf1r
+IGF2	Drosophila melanogaster	Increases	Normal	3	33.5	
+IL2	Mus musculus	Decreases	Normal	1		Il2
+IL2	Mus musculus	Increases	ShortLived	1	101	Il2
+INS	Caenorhabditis elegans	Increases	Normal	2	23.4	
+INSR	Caenorhabditis elegans	Decreases	Normal	7	-0.4	daf-2
+INSR	Caenorhabditis elegans	Increases	Normal	46	226.5	daf-2
+INSR	Drosophila melanogaster	Decreases	Normal	8	-14	InR
+INSR	Drosophila melanogaster	Increases	Normal	3	86	InR
+INSR	Drosophila melanogaster	NoEffect	Normal	1	-0.6	InR
+INSR	Mus musculus	Increases	Normal	1	18	Insr
+IRS1	Drosophila melanogaster	Decreases	Normal	1	-15	chico
+IRS1	Drosophila melanogaster	Increases	Normal	8	54	chico
+IRS1	Mus musculus	Decreases	Normal	1	-1	Irs1
+IRS1	Mus musculus	Increases	Normal	3	27	Irs1
+IRS2	Drosophila melanogaster	Decreases	Normal	1	-15	chico
+IRS2	Drosophila melanogaster	Increases	Normal	8	54	chico
+IRS2	Mus musculus	Decreases	Normal	2	-24	Irs2
+IRS2	Mus musculus	Increases	Normal	5	23.1	Irs2
+JAK2	Drosophila melanogaster	Decreases	Normal	1	-28	hop
+JAK2	Drosophila melanogaster	Increases	Normal	1	32	hop
+KL	Mus musculus	Decreases	Normal	1		Kl
+KL	Mus musculus	Increases	Normal	4	30.9	Kl
+KL	Mus musculus	Increases	ShortLived	4		Kl
+LEP	Mus musculus	Increases	ShortLived	1	28.3	Lep
+LMNA	Drosophila melanogaster	Decreases	Normal	8	-38.7	Lam, LamC
+LMNA	Mus musculus	Decreases	Normal	2		Lmna
+LMNA	Mus musculus	Increases	ShortLived	6		Lmna
+LMNA	Oryctolagus cuniculus	Decreases	Normal	1		
+MTOR	Caenorhabditis elegans	Increases	Normal	3	150	let-363
+MTOR	Drosophila melanogaster	Increases	Normal	3	24.1	Tor
+MTOR	Mus musculus	Increases	Normal	7	22	Mtor
+MTOR	Mus musculus	Increases	ShortLived	3	35.6	Mtor
+MTOR	Mus musculus	NoEffect	Normal	1	0.7	Mtor
+NFKB1	Mus musculus	Decreases	Normal	2		Nfkb1
+NR3C1	Mus musculus	Decreases	Normal	2		Nr3c1
+PARP1	Mus musculus	Decreases	Normal	3	-10.2	Parp1
+PIK3CA	Caenorhabditis elegans	Increases	Normal	10	748	age-1
+PIK3CA	Drosophila melanogaster	Decreases	Normal	2	-2.8	Pi3K92E
+PIK3CA	Drosophila melanogaster	Increases	Normal	1	7.3	Pi3K92E
+PIK3CA	Mus musculus	Increases	Normal	2	35	Pik3ca
+PIK3CB	Caenorhabditis elegans	Increases	Normal	10	748	age-1
+PIK3CB	Drosophila melanogaster	Decreases	Normal	2	-2.8	Pi3K92E
+PIK3CB	Drosophila melanogaster	Increases	Normal	1	7.3	Pi3K92E
+POLG	Mus musculus	Decreases	Normal	4		Polg
+PPARA	Mus musculus	Decreases	Normal	1	-10	Ppara
+PPARG	Mus musculus	Decreases	Normal	2	-8.9	Pparg
+PPARG	Mus musculus	Increases	Normal	2	13	Pparg
+PPARGC1A	Drosophila melanogaster	Decreases	Normal	2	-10	srl
+PPARGC1A	Drosophila melanogaster	Increases	Normal	4	49	srl
+PRKDC	Mus musculus	Decreases	Normal	1	-33.3	Prkdc
+RAD51	Saccharomyces cerevisiae	Decreases	Normal	2		RAD51
+RAD51	Saccharomyces cerevisiae	Increases	Normal	1	15	RAD51
+RAD52	Saccharomyces cerevisiae	Decreases	Normal	1		RAD59, RAD52
+RICTOR	Caenorhabditis elegans	Decreases	Normal	22	-1	rict-1
+RICTOR	Caenorhabditis elegans	Increases	Normal	12	22	rict-1
+RICTOR	Mus musculus	Decreases	Normal	7		Rictor
+RPA1	Caenorhabditis elegans	Increases	Normal	1	5.1	rpa-1, R03H10.6, R03H10.7
+SERPINE1	Mus musculus	Increases	ShortLived	2	350	Serpine1
+SHC1	Caenorhabditis elegans	Decreases	Normal	1	-38	shc-1
+SHC1	Mus musculus	Decreases	Normal	4	-3.6	Shc1
+SHC1	Mus musculus	Increases	Normal	3	11	Shc1
+SHC1	Mus musculus	NoEffect	Normal	1	0	Shc1
+SIRT1	Caenorhabditis elegans	Decreases	Normal	8	0	sir-2.1
+SIRT1	Caenorhabditis elegans	Increases	Normal	13	51	sir-2.1
+SIRT1	Caenorhabditis elegans	NoEffect	Normal	1	0.34	sir-2.1
+SIRT1	Drosophila melanogaster	Decreases	Normal	12	-1.7	Sirt1
+SIRT1	Drosophila melanogaster	Increases	Normal	22	60.5	Sirt1
+SIRT1	Drosophila melanogaster	NoEffect	Normal	2	0	Sirt1
+SIRT1	Mus musculus	Decreases	Normal	1	0.1	Sirt1
+SIRT1	Mus musculus	Increases	Normal	3	13	Sirt1
+SIRT3	Mus musculus	Decreases	Normal	1	-18.7	Sirt3
+SIRT6	Mus musculus	Decreases	Normal	2		Sirt6
+SIRT6	Mus musculus	Increases	Normal	4	16.9	Sirt6
+SOCS2	Mus musculus	Decreases	Normal	1	-35.4	Socs2, Gm9847
+SOD1	Caenorhabditis elegans	Decreases	Normal	3	-2	sod-1, sod-4, sod-5
+SOD1	Caenorhabditis elegans	Increases	Normal	14		sod-1, sod-4, sod-5
+SOD1	Caenorhabditis elegans	Increases	ShortLived	1	66.7	sod-1, sod-4, sod-5
+SOD1	Drosophila melanogaster	Decreases	Normal	28	-0.37	Sod1, Sod3
+SOD1	Drosophila melanogaster	Increases	Normal	40	41	Sod1, Sod3
+SOD1	Drosophila melanogaster	NoEffect	Normal	2	0.9	Sod1, Sod3
+SOD1	Mus musculus	Decreases	Normal	1	-23.2	Sod1
+SOD1	Mus musculus	Increases	Normal	1	23.8	Sod1
+SOD2	Caenorhabditis elegans	Increases	Normal	17	120	sod-2, sod-3
+SOD2	Drosophila melanogaster	Decreases	Normal	2	-2	Sod2
+SOD2	Drosophila melanogaster	Increases	Normal	30	40.22	Sod2
+SOD2	Drosophila melanogaster	NoEffect	Normal	4	0.8	Sod2
+SOD2	Mus musculus	Decreases	Normal	1	-43.4	Sod2
+TERC	Mus musculus	Decreases	Normal	7	-11.3	
+TERC	Mus musculus	Increases	ShortLived	2		
+TERT	Mus musculus	Increases	Normal	5	41.5	Tert
+TGFB1	Caenorhabditis elegans	Increases	Normal	9	35.8	daf-7
+TGFB1	Drosophila melanogaster	Decreases	Normal	1	-15.38	
+TGFB1	Drosophila melanogaster	Increases	Normal	4	35.3	
+TP53	Drosophila melanogaster	Decreases	Normal	11	-3	p53
+TP53	Drosophila melanogaster	Increases	Normal	28	51	p53
+TP53	Drosophila melanogaster	NoEffect	Normal	2	0	p53
+TP53	Mus musculus	Decreases	Normal	15		Trp53
+TP53	Mus musculus	Increases	Normal	2	26	Trp53
+TP53	Mus musculus	Increases	ShortLived	3	58	Trp53
+UCP1	Mus musculus	Increases	Normal	5	40.7	Ucp1
+UCP1	Mus musculus	Increases	ShortLived	3	27	Ucp1
+UCP2	Drosophila melanogaster	Increases	Normal	8	17.5	
+UCP2	Mus musculus	Decreases	Normal	3	-18	Ucp2
+UCP2	Mus musculus	Increases	Normal	2	19	Ucp2
+UCP3	Drosophila melanogaster	Decreases	Normal	4	-8.9	
+UCP3	Drosophila melanogaster	Increases	Normal	4	13.5	
+VEGFA	Mus musculus	Increases	Normal	2	51.7	Vegfa
+XPA	Caenorhabditis elegans	Decreases	Normal	2	-31	xpa-1
+XPA	Mus musculus	Decreases	Normal	1		Xpa
+XRCC5	Mus musculus	Decreases	Normal	5		Xrcc5
+XRCC6	Caenorhabditis elegans	Decreases	Normal	1	10	cku-70
+XRCC6	Caenorhabditis elegans	Increases	Normal	2	34.7	cku-70
+XRCC6	Mus musculus	Decreases	Normal	4	-65.9	Xrcc6
+XRCC6	Mus musculus	Increases	ShortLived	6	109.5	Xrcc6

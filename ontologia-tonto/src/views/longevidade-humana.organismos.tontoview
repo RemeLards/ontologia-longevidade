@@ -11,7 +11,6 @@
       "evidencias::AgeRelatedExpressionChange",
       "evidencias::AgeingEvidence",
       "hallmarks::AgeingHallmark",
-      "molecular::AlternativeSplicing",
       "biologia::BiologicalProcess",
       "evidencias::CandidateGeneAssociation",
       "biologia::Cell",
@@ -30,6 +29,7 @@
       "hallmarks::HallmarkCategory",
       "pesquisa::InformationResource",
       "evidencias::LifespanEffect",
+      "evidencias::LifespanBackground",
       "evidencias::LifespanExperiment",
       "evidencias::LongevityAssociation",
       "pesquisa::Ontology",
@@ -88,37 +88,45 @@
       "x": 330,
       "y": 0
     },
-    "organismos::ModelOrganismGene": {
-      "x": 80,
-      "y": 180
-    },
     "genoma::Gene": {
-      "x": 600,
-      "y": 180
+      "x": 330,
+      "y": 170
     },
-    "organismos::Organism": {
-      "x": -220,
-      "y": 380
+    "organismos::ModelOrganismGene": {
+      "x": 40,
+      "y": 360
+    },
+    "genoma::HumanGene": {
+      "x": 600,
+      "y": 360
     },
     "organismos::OrthologyPrediction": {
-      "x": 300,
-      "y": 380
-    },
-    "anotacoes::TissueExpression": {
-      "x": 640,
-      "y": 380
-    },
-    "biologia::Tissue": {
-      "x": 640,
+      "x": 330,
       "y": 560
     },
+    "organismos::Taxon": {
+      "x": -300,
+      "y": 170
+    },
+    "organismos::Organism": {
+      "x": -300,
+      "y": 420
+    },
+    "anotacoes::TissueExpression": {
+      "x": 900,
+      "y": 170
+    },
+    "biologia::Tissue": {
+      "x": 900,
+      "y": 380
+    },
     "doencas::DiseaseType": {
-      "x": 904,
-      "y": 432
+      "x": 1180,
+      "y": 170
     },
     "doencas::Disease": {
-      "x": 904,
-      "y": 664
+      "x": 1180,
+      "y": 420
     }
   },
   "edges": {}

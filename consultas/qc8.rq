@@ -12,10 +12,10 @@ SELECT ?compound
 WHERE {
   ?x a lh:CompoundIntervention ; lh:CompoundIntervention.testsCompound ?c ;
      lh:LifespanExperiment.effect lh:LifespanEffect.Increases ;
-     lh:LifespanExperiment.inOrganism ?o ; lh:StudyEvidence.reportedIn ?s .
+     lh:LifespanExperiment.inTaxon ?o ; lh:StudyEvidence.reportedIn ?s .
   OPTIONAL { ?x lh:LifespanExperiment.meanChangePercent ?pct }
   ?c lh:Compound.name ?compound .
-  ?o lh:Organism.name ?organism .
+  ?o lh:Taxon.name ?organism .
 }
 GROUP BY ?compound
 ORDER BY DESC(?studies) DESC(?experimentsIncreasing) ?compound

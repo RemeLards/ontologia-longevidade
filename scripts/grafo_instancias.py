@@ -27,6 +27,9 @@ SAIDA = RAIZ / "paper" / "figuras" / "instancias"
 LH = "https://remelards.github.io/ontologia-longevidade/longevidadehumana#"
 I = "https://remelards.github.io/ontologia-longevidade/instancias/"
 GUFO = "http://purl.org/nemo/gufo#"
+MEDIACOES_PARA_TIPO = ("GeneExpression.inCell", "FunctionalAnnotation.inProcess", "TissueExpression.inTissue",
+                       "PathwayParticipation.inPathway", "LifespanExperiment.inTaxon",
+                       "AgeRelatedExpressionChange.inTaxon")
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 RDFS_LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
 
@@ -43,7 +46,7 @@ NOS = {
     "OpenGenes_APOE": "evidence/OpenGenes_APOE",
     "AlteredIntercellularCommunication": "hallmark/AlteredIntercellularCommunication",
     "OpenGenes_1402": "experiment/OpenGenes_1402",
-    "Mus_musculus": "organism/NCBITaxon_10090",
+    "Mus_musculus": "taxon/NCBITaxon_10090",
     "APOE~Apoe": "orthology/HGNC_613_MGI_88057",
     "Apoe": "model-gene/MGI_88057",
     "ENST00000252486": "transcript/ENST00000252486",
@@ -84,6 +87,10 @@ def main():
             estereotipo[r["p"].value] = "mediation"
         elif sup == "historicallyDependsOn":
             estereotipo.setdefault(r["p"].value, "historicalDependence")
+    # Mediações para um `type` (alta ordem): o export não as alinha a gufo:mediates
+    # (gufo-alignment-dropped), mas no modelo continuam @mediation
+    for p in MEDIACOES_PARA_TIPO:
+        estereotipo[LH + p] = "mediation"
     relatores = {r["c"].value for r in s.query(
         f"SELECT ?c WHERE {{ ?c <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <{GUFO}Relator> }}")}
     linhas = [

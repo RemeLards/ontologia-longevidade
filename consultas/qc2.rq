@@ -12,7 +12,7 @@ SELECT ?symbol ?hgncId
 WHERE {
   ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
      lh:LongevityAssociation.evaluatesElement ?g .
-  ?g a lh:Gene ; lh:Gene.symbol ?symbol ; lh:Gene.hgncId ?hgncId .
+  ?g a lh:HumanGene ; lh:Gene.symbol ?symbol ; lh:HumanGene.hgncId ?hgncId .
   FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge }
   ?e lh:CuratorAssessment.aboutGene ?g ; lh:CuratorAssessment.reason ?m .
   BIND(STRAFTER(STR(?m), "GenAgeReason.") AS ?reason)

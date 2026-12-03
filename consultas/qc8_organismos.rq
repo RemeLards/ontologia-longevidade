@@ -9,15 +9,15 @@ SELECT ?organism ?taxonId
        (COUNT(DISTINCT ?xc) AS ?compoundExperiments)
        (COUNT(DISTINCT ?xci) AS ?compoundExperimentsIncreasing)
 WHERE {
-  ?o a lh:Organism ; lh:Organism.name ?organism ; lh:Organism.taxonId ?taxonId .
+  ?o a lh:Taxon ; lh:Taxon.name ?organism ; lh:Taxon.taxonId ?taxonId .
   OPTIONAL {
-    ?xg a lh:GeneIntervention ; lh:LifespanExperiment.inOrganism ?o ; lh:GeneIntervention.targetsGene ?g .
+    ?xg a lh:GeneIntervention ; lh:LifespanExperiment.inTaxon ?o ; lh:GeneIntervention.targetsGene ?g .
     FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge .
                     ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
                        lh:LongevityAssociation.evaluatesElement ?g }
   }
   OPTIONAL {
-    ?xc a lh:CompoundIntervention ; lh:LifespanExperiment.inOrganism ?o .
+    ?xc a lh:CompoundIntervention ; lh:LifespanExperiment.inTaxon ?o .
     OPTIONAL { ?xc lh:LifespanExperiment.effect lh:LifespanEffect.Increases . BIND(?xc AS ?xci) }
   }
 }

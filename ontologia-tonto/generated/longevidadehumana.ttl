@@ -50,7 +50,7 @@ longevidadehumana:FunctionalAnnotation a owl:Class, gufo:Kind ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:FunctionalAnnotation.basedOn ;
-          owl:onClass longevidadehumana:Study ;
+          owl:onClass longevidadehumana:Publication ;
           owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
 longevidadehumana:GeneExpression a owl:Class, gufo:Kind ;
@@ -116,14 +116,20 @@ longevidadehumana:PathwayParticipation a owl:Class, gufo:Kind ;
           owl:onClass longevidadehumana:Dataset ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
-longevidadehumana:BiologicalProcess a owl:Class, gufo:Kind ;
+longevidadehumana:BiologicalProcess a owl:Class ;
     rdfs:label "ProcessoBiologico"@pt-br, "BiologicalProcess"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf
-        gufo:FunctionalComplex,
+        gufo:Type,
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:BiologicalProcess.goId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    gufo:categorizes longevidadehumana:ProcessOccurrence .
+
+longevidadehumana:ProcessOccurrence a owl:Class, gufo:EventType ;
+    rdfs:label "OcorrenciaDeProcesso"@pt-br, "ProcessOccurrence"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf gufo:Event .
 
 longevidadehumana:CellType a owl:Class ;
     rdfs:label "TipoCelular"@pt-br, "CellType"@en ;
@@ -140,23 +146,30 @@ longevidadehumana:Cell a owl:Class, gufo:Kind ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf gufo:FunctionalComplex .
 
-longevidadehumana:Tissue a owl:Class, gufo:Kind ;
+longevidadehumana:Tissue a owl:Class ;
     rdfs:label "Tecido"@pt-br, "Tissue"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf
-        gufo:FunctionalComplex,
+        gufo:Type,
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:Tissue.uberonId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    gufo:categorizes longevidadehumana:AnatomicalStructure .
 
-longevidadehumana:Pathway a owl:Class, gufo:Kind ;
+longevidadehumana:AnatomicalStructure a owl:Class, gufo:Kind ;
+    rdfs:label "EstruturaAnatomica"@pt-br, "AnatomicalStructure"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf gufo:FunctionalComplex .
+
+longevidadehumana:Pathway a owl:Class ;
     rdfs:label "Via"@pt-br, "Pathway"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf
-        gufo:FunctionalComplex,
+        gufo:Type,
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:Pathway.reactomeId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    gufo:categorizes longevidadehumana:ProcessOccurrence .
 
 longevidadehumana:DiseaseType a owl:Class ;
     rdfs:label "TipoDeDoenca"@pt-br, "DiseaseType"@en ;
@@ -217,10 +230,15 @@ longevidadehumana:Significance a owl:Class, gufo:AbstractIndividualType ;
                           owl:oneOf (
                               longevidadehumana:Significance.NotSignificant
                               longevidadehumana:Significance.Significant
+                              longevidadehumana:Significance.Suggestive
                           ) ] .
 
 longevidadehumana:Significance.Significant a owl:NamedIndividual, longevidadehumana:Significance ;
     rdfs:label "Significativa"@pt-br, "Significant"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+longevidadehumana:Significance.Suggestive a owl:NamedIndividual, longevidadehumana:Significance ;
+    rdfs:label "Sugestiva"@pt-br, "Suggestive"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
 
 longevidadehumana:Significance.NotSignificant a
@@ -233,6 +251,7 @@ longevidadehumana:Significance.NotSignificant a
     owl:distinctMembers (
         longevidadehumana:Significance.NotSignificant
         longevidadehumana:Significance.Significant
+        longevidadehumana:Significance.Suggestive
     ) .
 
 longevidadehumana:LongevityAssociation a owl:Class, gufo:SubKind ;
@@ -258,7 +277,7 @@ longevidadehumana:LongevityAssociation a owl:Class, gufo:SubKind ;
           owl:someValuesFrom longevidadehumana:GenomicElement ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:LongevityAssociation.observedIn ;
-          owl:someValuesFrom longevidadehumana:Population ] ;
+          owl:someValuesFrom longevidadehumana:Cohort ] ;
     owl:equivalentClass [ a owl:Class ;
                           owl:unionOf (
                               longevidadehumana:CandidateGeneAssociation
@@ -406,14 +425,50 @@ longevidadehumana:LifespanExperiment a owl:Class, gufo:SubKind ;
           owl:onProperty longevidadehumana:LifespanExperiment.strain ;
           owl:maxCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:LifespanExperiment.inOrganism ;
-          owl:onClass longevidadehumana:Organism ;
+          owl:onProperty longevidadehumana:LifespanExperiment.inTaxon ;
+          owl:onClass longevidadehumana:Taxon ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:equivalentClass [ a owl:Class ;
                           owl:unionOf (
                               longevidadehumana:CompoundIntervention
                               longevidadehumana:GeneIntervention
                           ) ] .
+
+longevidadehumana:LifespanBackground a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:label "FundoGenetico"@pt-br, "LifespanBackground"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf gufo:QualityValue ;
+    owl:equivalentClass [ a owl:Class ;
+                          owl:oneOf (
+                              longevidadehumana:LifespanBackground.LongLived
+                              longevidadehumana:LifespanBackground.Normal
+                              longevidadehumana:LifespanBackground.ShortLived
+                          ) ] .
+
+longevidadehumana:LifespanBackground.Normal a
+        owl:NamedIndividual,
+        longevidadehumana:LifespanBackground ;
+    rdfs:label "Normal"@pt-br, "Normal"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+longevidadehumana:LifespanBackground.ShortLived a
+        owl:NamedIndividual,
+        longevidadehumana:LifespanBackground ;
+    rdfs:label "VidaEncurtada"@pt-br, "ShortLived"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+longevidadehumana:LifespanBackground.LongLived a
+        owl:NamedIndividual,
+        longevidadehumana:LifespanBackground ;
+    rdfs:label "VidaAlongada"@pt-br, "LongLived"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        longevidadehumana:LifespanBackground.LongLived
+        longevidadehumana:LifespanBackground.Normal
+        longevidadehumana:LifespanBackground.ShortLived
+    ) .
 
 longevidadehumana:GeneIntervention a owl:Class, gufo:SubKind ;
     rdfs:label "IntervencaoGenetica"@pt-br, "GeneIntervention"@en ;
@@ -423,6 +478,10 @@ longevidadehumana:GeneIntervention a owl:Class, gufo:SubKind ;
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:GeneIntervention.interventionMethod ;
           owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:GeneIntervention.background ;
+          owl:onClass longevidadehumana:LifespanBackground ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:GeneIntervention.targetsGene ;
           owl:someValuesFrom longevidadehumana:Gene ] .
@@ -556,8 +615,8 @@ longevidadehumana:AgeRelatedExpressionChange a owl:Class, gufo:SubKind ;
           owl:onClass longevidadehumana:Gene ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:AgeRelatedExpressionChange.inOrganism ;
-          owl:onClass longevidadehumana:Organism ;
+          owl:onProperty longevidadehumana:AgeRelatedExpressionChange.inTaxon ;
+          owl:onClass longevidadehumana:Taxon ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
 longevidadehumana:ProgeroidSyndromeAssociation a owl:Class, gufo:SubKind ;
@@ -587,7 +646,16 @@ longevidadehumana:Gene a owl:Class, gufo:Kind ;
           owl:onProperty longevidadehumana:Gene.symbol ;
           owl:minCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:Gene.hgncId ;
+          owl:onProperty longevidadehumana:Gene.ofTaxon ;
+          owl:someValuesFrom longevidadehumana:Taxon ] .
+
+longevidadehumana:HumanGene a owl:Class, gufo:SubKind ;
+    rdfs:label "GeneHumano"@pt-br, "HumanGene"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf
+        longevidadehumana:Gene,
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:HumanGene.hgncId ;
           owl:cardinality "1"^^xsd:nonNegativeInteger ] .
 
 longevidadehumana:Variant a owl:Class, gufo:Kind ;
@@ -638,11 +706,11 @@ longevidadehumana:HallmarkCategory.Integrative a
         longevidadehumana:HallmarkCategory.Primary
     ) .
 
-longevidadehumana:AgeingHallmark a owl:Class, gufo:Kind ;
+longevidadehumana:AgeingHallmark a owl:Class ;
     rdfs:label "HallmarkEnvelhecimento"@pt-br, "AgeingHallmark"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf
-        gufo:FunctionalComplex,
+        gufo:Type,
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:AgeingHallmark.name ;
           owl:cardinality "1"^^xsd:nonNegativeInteger ],
@@ -652,7 +720,8 @@ longevidadehumana:AgeingHallmark a owl:Class, gufo:Kind ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:AgeingHallmark.describedIn ;
-          owl:someValuesFrom longevidadehumana:Study ] .
+          owl:someValuesFrom longevidadehumana:Publication ] ;
+    gufo:categorizes longevidadehumana:ProcessOccurrence .
 
 longevidadehumana:GeneProduct a owl:Class, gufo:Category ;
     rdfs:label "ProdutoGenico"@pt-br, "GeneProduct"@en ;
@@ -669,7 +738,15 @@ longevidadehumana:PrimaryTranscript a owl:Class, gufo:Kind ;
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:PrimaryTranscript.createdInTranscription ;
           owl:onClass longevidadehumana:Transcription ;
-          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:PrimaryTranscript.processedIn ;
+          owl:onClass longevidadehumana:RNAProcessing ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:PrimaryTranscript.splicedIn ;
+          owl:onClass longevidadehumana:Splicing ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
 
 longevidadehumana:Transcript a owl:Class, gufo:Kind ;
     rdfs:label "Transcrito"@pt-br, "Transcript"@en ;
@@ -741,8 +818,7 @@ longevidadehumana:ProteinChain a owl:Class, gufo:SubKind ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:ProteinChain.cleavedFrom ;
-          owl:onClass longevidadehumana:ProteinIsoform ;
-          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:someValuesFrom longevidadehumana:ProteinIsoform ] .
 
 longevidadehumana:Transcription a owl:Class, gufo:EventType ;
     rdfs:label "Transcricao"@pt-br, "Transcription"@en ;
@@ -773,8 +849,7 @@ longevidadehumana:RNAProcessing a owl:Class, gufo:EventType ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty [ owl:inverseOf longevidadehumana:Transcript.createdInProcessing ] ;
-          owl:onClass longevidadehumana:Transcript ;
-          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:someValuesFrom longevidadehumana:Transcript ] .
 
 longevidadehumana:Splicing a owl:Class, gufo:EventType ;
     rdfs:label "Splicing"@pt-br, "Splicing"@en ;
@@ -789,11 +864,6 @@ longevidadehumana:Splicing a owl:Class, gufo:EventType ;
           owl:onProperty [ owl:inverseOf longevidadehumana:PrimaryTranscript.splicedIn ] ;
           owl:onClass longevidadehumana:PrimaryTranscript ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
-
-longevidadehumana:AlternativeSplicing a owl:Class, gufo:EventType ;
-    rdfs:label "SplicingAlternativo"@pt-br, "AlternativeSplicing"@en ;
-    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:subClassOf longevidadehumana:Splicing .
 
 longevidadehumana:Translation a owl:Class, gufo:EventType ;
     rdfs:label "Traducao"@pt-br, "Translation"@en ;
@@ -820,35 +890,34 @@ longevidadehumana:ProteinProcessing a owl:Class, gufo:EventType ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty [ owl:inverseOf longevidadehumana:ProteinChain.createdInCleavage ] ;
-          owl:onClass longevidadehumana:ProteinChain ;
-          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:someValuesFrom longevidadehumana:ProteinChain ] .
+
+longevidadehumana:Taxon a owl:Class ;
+    rdfs:label "Taxon"@pt-br, "Taxon"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf
+        gufo:Type,
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Taxon.taxonId ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Taxon.name ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ] ;
+    gufo:categorizes longevidadehumana:Organism .
 
 longevidadehumana:Organism a owl:Class, gufo:Kind ;
     rdfs:label "Organismo"@pt-br, "Organism"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:subClassOf
-        gufo:FunctionalComplex,
-        [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:Organism.taxonId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:Organism.name ;
-          owl:minCardinality "1"^^xsd:nonNegativeInteger ] .
+    rdfs:subClassOf gufo:FunctionalComplex .
 
-longevidadehumana:ModelOrganismGene a owl:Class, gufo:Kind ;
+longevidadehumana:ModelOrganismGene a owl:Class, gufo:SubKind ;
     rdfs:label "GeneOrganismoModelo"@pt-br, "ModelOrganismGene"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf
-        longevidadehumana:GenomicElement,
-        [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:ModelOrganismGene.symbol ;
-          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        longevidadehumana:Gene,
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:ModelOrganismGene.sourceId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:ModelOrganismGene.ofOrganism ;
-          owl:someValuesFrom longevidadehumana:Organism ] .
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
 
 longevidadehumana:OrthologyPrediction a owl:Class, gufo:Kind ;
     rdfs:label "PredicaoOrtologia"@pt-br, "OrthologyPrediction"@en ;
@@ -864,7 +933,7 @@ longevidadehumana:OrthologyPrediction a owl:Class, gufo:Kind ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:OrthologyPrediction.orthologGene ;
-          owl:onClass longevidadehumana:ModelOrganismGene ;
+          owl:onClass longevidadehumana:Gene ;
           owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
         [ a owl:Restriction ;
           owl:onProperty longevidadehumana:OrthologyPrediction.predictedIn ;
@@ -931,17 +1000,52 @@ longevidadehumana:Population a owl:Class, gufo:Kind ;
           owl:onClass longevidadehumana:Person ;
           owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] .
 
+longevidadehumana:Cohort a owl:Class, gufo:Kind ;
+    rdfs:label "Coorte"@pt-br, "Cohort"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf
+        gufo:Collection,
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Cohort.name ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Cohort.size ;
+          owl:maxCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Cohort.hasMember ;
+          owl:onClass longevidadehumana:Person ;
+          owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Cohort.recruitedFrom ;
+          owl:someValuesFrom longevidadehumana:Population ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Cohort.participatedIn ;
+          owl:onClass longevidadehumana:Study ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+longevidadehumana:Publication a owl:Class, gufo:Kind ;
+    rdfs:label "Publicacao"@pt-br, "Publication"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:subClassOf
+        gufo:FunctionalComplex,
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Publication.title ;
+          owl:minCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+          owl:onProperty longevidadehumana:Publication.pubmedId ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
 longevidadehumana:Study a owl:Class, gufo:EventType ;
     rdfs:label "Estudo"@pt-br, "Study"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:subClassOf
         gufo:Event,
         [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:Study.name ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ],
-        [ a owl:Restriction ;
-          owl:onProperty longevidadehumana:Study.pubmedId ;
-          owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+          owl:onProperty [ owl:inverseOf longevidadehumana:Publication.describes ] ;
+          owl:someValuesFrom longevidadehumana:Publication ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( longevidadehumana:Compound longevidadehumana:GenomicElement ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( longevidadehumana:CuratorAssessment longevidadehumana:StudyEvidence ) .
@@ -965,17 +1069,16 @@ longevidadehumana:Study a owl:Class, gufo:EventType ;
     owl:members ( longevidadehumana:CompoundIntervention longevidadehumana:GeneIntervention ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members (
-        longevidadehumana:Gene
-        longevidadehumana:ModelOrganismGene
-        longevidadehumana:Variant
-    ) .
+    owl:members ( longevidadehumana:Gene longevidadehumana:Variant ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( longevidadehumana:ProteinChain longevidadehumana:ProteinIsoform ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( longevidadehumana:Protein longevidadehumana:Transcript ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( longevidadehumana:HumanGene longevidadehumana:ModelOrganismGene ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( longevidadehumana:Dataset longevidadehumana:Ontology ) .
@@ -1019,8 +1122,7 @@ longevidadehumana:BiologicalProcess.goId a owl:DatatypeProperty, owl:FunctionalP
     rdfs:label "goId"@pt-br, "goId"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:BiologicalProcess ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
+    rdfs:range xsd:string .
 
 longevidadehumana:CellType.clId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "tipoCelular_idCL"@pt-br, "clId"@en ;
@@ -1032,15 +1134,13 @@ longevidadehumana:Tissue.uberonId a owl:DatatypeProperty, owl:FunctionalProperty
     rdfs:label "uberonId"@pt-br, "uberonId"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:Tissue ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
+    rdfs:range xsd:string .
 
 longevidadehumana:Pathway.reactomeId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "reactomeId"@pt-br, "reactomeId"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:Pathway ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
+    rdfs:range xsd:string .
 
 longevidadehumana:DiseaseType.name a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "nome"@pt-br, "name"@en ;
@@ -1142,6 +1242,13 @@ longevidadehumana:GeneIntervention.interventionMethod a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
+longevidadehumana:GeneIntervention.background a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "fundoGenetico"@pt-br, "background"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:GeneIntervention ;
+    rdfs:range longevidadehumana:LifespanBackground ;
+    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+
 longevidadehumana:CompoundIntervention.dosage a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "dose"@pt-br, "dosage"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -1229,10 +1336,10 @@ longevidadehumana:Gene.symbol a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
-longevidadehumana:Gene.hgncId a owl:DatatypeProperty, owl:FunctionalProperty ;
+longevidadehumana:HumanGene.hgncId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "hgncId"@pt-br, "hgncId"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:Gene ;
+    rdfs:domain longevidadehumana:HumanGene ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
@@ -1261,15 +1368,13 @@ longevidadehumana:AgeingHallmark.name a owl:DatatypeProperty, owl:FunctionalProp
     rdfs:label "nome"@pt-br, "name"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:AgeingHallmark ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
+    rdfs:range xsd:string .
 
 longevidadehumana:AgeingHallmark.hallmarkCategory a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "categoria"@pt-br, "hallmarkCategory"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:AgeingHallmark ;
-    rdfs:range longevidadehumana:HallmarkCategory ;
-    rdfs:subPropertyOf gufo:hasReifiedQualityValue .
+    rdfs:range longevidadehumana:HallmarkCategory .
 
 longevidadehumana:Transcript.ensemblId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "ensemblId"@pt-br, "ensemblId"@en ;
@@ -1320,26 +1425,17 @@ longevidadehumana:ProteinChain.name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
-longevidadehumana:Organism.taxonId a owl:DatatypeProperty, owl:FunctionalProperty ;
+longevidadehumana:Taxon.taxonId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "taxonId"@pt-br, "taxonId"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:Organism ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
+    rdfs:domain longevidadehumana:Taxon ;
+    rdfs:range xsd:string .
 
-longevidadehumana:Organism.name a owl:DatatypeProperty ;
+longevidadehumana:Taxon.name a owl:DatatypeProperty ;
     rdfs:label "nome"@pt-br, "name"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:Organism ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
-
-longevidadehumana:ModelOrganismGene.symbol a owl:DatatypeProperty ;
-    rdfs:label "simbolo"@pt-br, "symbol"@en ;
-    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:ModelOrganismGene ;
-    rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQualityValue .
+    rdfs:domain longevidadehumana:Taxon ;
+    rdfs:range xsd:string .
 
 longevidadehumana:ModelOrganismGene.sourceId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "idNaFonte"@pt-br, "sourceId"@en ;
@@ -1397,17 +1493,31 @@ longevidadehumana:Population.name a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
-longevidadehumana:Study.name a owl:DatatypeProperty, owl:FunctionalProperty ;
+longevidadehumana:Cohort.name a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "nome"@pt-br, "name"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:Study ;
+    rdfs:domain longevidadehumana:Cohort ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
-longevidadehumana:Study.pubmedId a owl:DatatypeProperty, owl:FunctionalProperty ;
+longevidadehumana:Cohort.size a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "tamanho"@pt-br, "size"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:Cohort ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+longevidadehumana:Publication.title a owl:DatatypeProperty ;
+    rdfs:label "titulo"@pt-br, "title"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:Publication ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf gufo:hasQualityValue .
+
+longevidadehumana:Publication.pubmedId a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:label "pubmedId"@pt-br, "pubmedId"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:Study ;
+    rdfs:domain longevidadehumana:Publication ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf gufo:hasQualityValue .
 
@@ -1424,8 +1534,7 @@ longevidadehumana:FunctionalAnnotation.inProcess a owl:ObjectProperty, owl:Funct
     rdfs:label "emProcesso"@pt-br, "inProcess"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:FunctionalAnnotation ;
-    rdfs:range longevidadehumana:BiologicalProcess ;
-    rdfs:subPropertyOf gufo:mediates .
+    rdfs:range longevidadehumana:BiologicalProcess .
 
 longevidadehumana:FunctionalAnnotation.annotatedIn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "anotadaEm"@pt-br, "annotatedIn"@en ;
@@ -1438,7 +1547,7 @@ longevidadehumana:FunctionalAnnotation.basedOn a owl:ObjectProperty, owl:Functio
     rdfs:label "baseadaEm"@pt-br, "basedOn"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:FunctionalAnnotation ;
-    rdfs:range longevidadehumana:Study ;
+    rdfs:range longevidadehumana:Publication ;
     rdfs:subPropertyOf gufo:historicallyDependsOn .
 
 longevidadehumana:FunctionalAnnotation.occursIn a owl:ObjectProperty ;
@@ -1478,8 +1587,7 @@ longevidadehumana:TissueExpression.inTissue a owl:ObjectProperty, owl:Functional
     rdfs:label "emTecido"@pt-br, "inTissue"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:TissueExpression ;
-    rdfs:range longevidadehumana:Tissue ;
-    rdfs:subPropertyOf gufo:mediates .
+    rdfs:range longevidadehumana:Tissue .
 
 longevidadehumana:TissueExpression.measuredIn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "medidaEm"@pt-br, "measuredIn"@en ;
@@ -1499,8 +1607,7 @@ longevidadehumana:PathwayParticipation.inPathway a owl:ObjectProperty, owl:Funct
     rdfs:label "naVia"@pt-br, "inPathway"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:PathwayParticipation ;
-    rdfs:range longevidadehumana:Pathway ;
-    rdfs:subPropertyOf gufo:mediates .
+    rdfs:range longevidadehumana:Pathway .
 
 longevidadehumana:PathwayParticipation.recordedIn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "registradaEm"@pt-br, "recordedIn"@en ;
@@ -1559,7 +1666,7 @@ longevidadehumana:LongevityAssociation.observedIn a owl:ObjectProperty ;
     rdfs:label "observadaEm"@pt-br, "observedIn"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:LongevityAssociation ;
-    rdfs:range longevidadehumana:Population ;
+    rdfs:range longevidadehumana:Cohort ;
     rdfs:subPropertyOf gufo:mediates .
 
 longevidadehumana:CuratorAssessment.aboutGene a owl:ObjectProperty, owl:FunctionalProperty ;
@@ -1569,12 +1676,11 @@ longevidadehumana:CuratorAssessment.aboutGene a owl:ObjectProperty, owl:Function
     rdfs:range longevidadehumana:Gene ;
     rdfs:subPropertyOf gufo:mediates, longevidadehumana:AgeingEvidence.concerns .
 
-longevidadehumana:LifespanExperiment.inOrganism a owl:ObjectProperty, owl:FunctionalProperty ;
-    rdfs:label "emOrganismo"@pt-br, "inOrganism"@en ;
+longevidadehumana:LifespanExperiment.inTaxon a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "emTaxon"@pt-br, "inTaxon"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:LifespanExperiment ;
-    rdfs:range longevidadehumana:Organism ;
-    rdfs:subPropertyOf gufo:mediates .
+    rdfs:range longevidadehumana:Taxon .
 
 longevidadehumana:GeneIntervention.targetsGene a owl:ObjectProperty ;
     rdfs:label "alvoGene"@pt-br, "targetsGene"@en ;
@@ -1606,14 +1712,11 @@ longevidadehumana:AgeRelatedExpressionChange.concernsGene a
     rdfs:range longevidadehumana:Gene ;
     rdfs:subPropertyOf gufo:mediates, longevidadehumana:AgeingEvidence.concerns .
 
-longevidadehumana:AgeRelatedExpressionChange.inOrganism a
-        owl:ObjectProperty,
-        owl:FunctionalProperty ;
-    rdfs:label "emOrganismo"@pt-br, "inOrganism"@en ;
+longevidadehumana:AgeRelatedExpressionChange.inTaxon a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "emTaxon"@pt-br, "inTaxon"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:AgeRelatedExpressionChange ;
-    rdfs:range longevidadehumana:Organism ;
-    rdfs:subPropertyOf gufo:mediates .
+    rdfs:range longevidadehumana:Taxon .
 
 longevidadehumana:ProgeroidSyndromeAssociation.concernsGene a
         owl:ObjectProperty,
@@ -1634,7 +1737,7 @@ longevidadehumana:AgeingHallmark.describedIn a owl:ObjectProperty ;
     rdfs:label "descritoEm"@pt-br, "describedIn"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:AgeingHallmark ;
-    rdfs:range longevidadehumana:Study .
+    rdfs:range longevidadehumana:Publication .
 
 longevidadehumana:AgeingEvidence.explainedBy a owl:ObjectProperty ;
     rdfs:label "explicadaPor"@pt-br, "explainedBy"@en ;
@@ -1671,6 +1774,7 @@ longevidadehumana:PrimaryTranscript.createdInTranscription a
 
 longevidadehumana:PrimaryTranscript.processedIn a
         owl:ObjectProperty,
+        owl:FunctionalProperty,
         owl:InverseFunctionalProperty ;
     rdfs:label "processadoEm"@pt-br, "processedIn"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
@@ -1678,17 +1782,17 @@ longevidadehumana:PrimaryTranscript.processedIn a
     rdfs:range longevidadehumana:RNAProcessing ;
     rdfs:subPropertyOf gufo:participatedIn .
 
-longevidadehumana:PrimaryTranscript.splicedIn a owl:ObjectProperty, owl:InverseFunctionalProperty ;
+longevidadehumana:PrimaryTranscript.splicedIn a
+        owl:ObjectProperty,
+        owl:FunctionalProperty,
+        owl:InverseFunctionalProperty ;
     rdfs:label "processadoNoSplicing"@pt-br, "splicedIn"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:PrimaryTranscript ;
     rdfs:range longevidadehumana:Splicing ;
     rdfs:subPropertyOf gufo:participatedIn .
 
-longevidadehumana:Transcript.createdInProcessing a
-        owl:ObjectProperty,
-        owl:FunctionalProperty,
-        owl:InverseFunctionalProperty ;
+longevidadehumana:Transcript.createdInProcessing a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "criadoNoProcessamento"@pt-br, "createdInProcessing"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:Transcript ;
@@ -1719,10 +1823,7 @@ longevidadehumana:ProteinIsoform.cleavedIn a owl:ObjectProperty, owl:InverseFunc
     rdfs:range longevidadehumana:ProteinProcessing ;
     rdfs:subPropertyOf gufo:participatedIn .
 
-longevidadehumana:ProteinChain.createdInCleavage a
-        owl:ObjectProperty,
-        owl:FunctionalProperty,
-        owl:InverseFunctionalProperty ;
+longevidadehumana:ProteinChain.createdInCleavage a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "criadaNoCorte"@pt-br, "createdInCleavage"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:ProteinChain ;
@@ -1743,18 +1844,18 @@ longevidadehumana:ProteinIsoform.translatedFrom a owl:ObjectProperty ;
     rdfs:range longevidadehumana:Transcript ;
     rdfs:subPropertyOf gufo:historicallyDependsOn .
 
-longevidadehumana:ProteinChain.cleavedFrom a owl:ObjectProperty, owl:FunctionalProperty ;
+longevidadehumana:ProteinChain.cleavedFrom a owl:ObjectProperty ;
     rdfs:label "clivadaDe"@pt-br, "cleavedFrom"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:ProteinChain ;
     rdfs:range longevidadehumana:ProteinIsoform ;
     rdfs:subPropertyOf gufo:historicallyDependsOn .
 
-longevidadehumana:ModelOrganismGene.ofOrganism a owl:ObjectProperty ;
-    rdfs:label "deOrganismo"@pt-br, "ofOrganism"@en ;
+longevidadehumana:Gene.ofTaxon a owl:ObjectProperty ;
+    rdfs:label "doTaxon"@pt-br, "ofTaxon"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:ModelOrganismGene ;
-    rdfs:range longevidadehumana:Organism .
+    rdfs:domain longevidadehumana:Gene ;
+    rdfs:range longevidadehumana:Taxon .
 
 longevidadehumana:OrthologyPrediction.humanGene a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "geneHumano"@pt-br, "humanGene"@en ;
@@ -1767,7 +1868,7 @@ longevidadehumana:OrthologyPrediction.orthologGene a owl:ObjectProperty, owl:Fun
     rdfs:label "geneOrtologo"@pt-br, "orthologGene"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
     rdfs:domain longevidadehumana:OrthologyPrediction ;
-    rdfs:range longevidadehumana:ModelOrganismGene ;
+    rdfs:range longevidadehumana:Gene ;
     rdfs:subPropertyOf gufo:mediates .
 
 longevidadehumana:OrthologyPrediction.predictedIn a owl:ObjectProperty, owl:FunctionalProperty ;
@@ -1796,10 +1897,30 @@ longevidadehumana:Population.hasMember a owl:ObjectProperty ;
     rdfs:range longevidadehumana:Person ;
     rdfs:subPropertyOf [ owl:inverseOf gufo:isCollectionMemberOf ] .
 
-longevidadehumana:Population.participatedIn a owl:ObjectProperty ;
+longevidadehumana:Cohort.hasMember a owl:ObjectProperty ;
+    rdfs:label "temMembro"@pt-br, "hasMember"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:Cohort ;
+    rdfs:range longevidadehumana:Person ;
+    rdfs:subPropertyOf [ owl:inverseOf gufo:isCollectionMemberOf ] .
+
+longevidadehumana:Cohort.recruitedFrom a owl:ObjectProperty ;
+    rdfs:label "recrutadaDe"@pt-br, "recruitedFrom"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:Cohort ;
+    rdfs:range longevidadehumana:Population .
+
+longevidadehumana:Publication.describes a owl:ObjectProperty ;
+    rdfs:label "descreve"@pt-br, "describes"@en ;
+    rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
+    rdfs:domain longevidadehumana:Publication ;
+    rdfs:range longevidadehumana:Study ;
+    rdfs:subPropertyOf gufo:historicallyDependsOn .
+
+longevidadehumana:Cohort.participatedIn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "participouDe"@pt-br, "participatedIn"@en ;
     rdfs:isDefinedBy <https://remelards.github.io/ontologia-longevidade/longevidadehumana> ;
-    rdfs:domain longevidadehumana:Population ;
+    rdfs:domain longevidadehumana:Cohort ;
     rdfs:range longevidadehumana:Study ;
     rdfs:subPropertyOf gufo:participatedIn .
 
@@ -1813,9 +1934,11 @@ longevidadehumana:Dataset.reports a owl:ObjectProperty ;
     owl:members (
         longevidadehumana:AgeingEvidence
         longevidadehumana:AgeingHallmark
+        longevidadehumana:AnatomicalStructure
         longevidadehumana:BiologicalProcess
         longevidadehumana:Cell
         longevidadehumana:CellType
+        longevidadehumana:Cohort
         longevidadehumana:Compound
         longevidadehumana:Dataset
         longevidadehumana:Disease
@@ -1823,7 +1946,6 @@ longevidadehumana:Dataset.reports a owl:ObjectProperty ;
         longevidadehumana:FunctionalAnnotation
         longevidadehumana:Gene
         longevidadehumana:GeneExpression
-        longevidadehumana:ModelOrganismGene
         longevidadehumana:Ontology
         longevidadehumana:Organism
         longevidadehumana:Organization
@@ -1833,11 +1955,14 @@ longevidadehumana:Dataset.reports a owl:ObjectProperty ;
         longevidadehumana:Person
         longevidadehumana:Population
         longevidadehumana:PrimaryTranscript
+        longevidadehumana:ProcessOccurrence
         longevidadehumana:Protein
         longevidadehumana:ProteinProcessing
+        longevidadehumana:Publication
         longevidadehumana:RNAProcessing
         longevidadehumana:Splicing
         longevidadehumana:Study
+        longevidadehumana:Taxon
         longevidadehumana:Tissue
         longevidadehumana:TissueExpression
         longevidadehumana:Transcript

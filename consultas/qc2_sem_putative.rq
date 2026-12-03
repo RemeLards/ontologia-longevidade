@@ -7,7 +7,7 @@ SELECT DISTINCT ?symbol ?hgncId
 WHERE {
   ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
      lh:LongevityAssociation.evaluatesElement ?g .
-  ?g a lh:Gene ; lh:Gene.symbol ?symbol ; lh:Gene.hgncId ?hgncId .
+  ?g a lh:HumanGene ; lh:Gene.symbol ?symbol ; lh:HumanGene.hgncId ?hgncId .
   ?e lh:CuratorAssessment.aboutGene ?g ; lh:CuratorAssessment.reason ?m .
   FILTER(?m != lh:GenAgeReason.Putative)
 }

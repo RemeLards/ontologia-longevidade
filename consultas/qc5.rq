@@ -2,8 +2,8 @@
 # Resumo: para cada par de bases, quantos genes, variantes e estudos as duas citam.
 # Um gene "está" numa base quando algum relator dela o media (associação, evidência,
 # anotação ou expressão); nas associações do GWAS, também pela variante localizada
-# no gene. Variant: avaliada por associações das duas bases. Study: relatado pelas
-# duas (Dataset relata Study). Detalhe em qc5_variantes.rq e qc5_estudos.rq.
+# no gene. Variant: avaliada por associações das duas bases. Publication: citada pelas
+# duas (pelo estudo que descreve, ou pelo basedOn do GAF). Detalhe em qc5_variantes.rq e qc5_estudos.rq.
 # Das extensões de 2026-12-01 só a CellAge entra: as outras (Reactome, HCOP, HPA
 # tecidos, Open Genes, inclusive as avaliações de curador do Open Genes) são
 # recortadas nos genes da LongevityMap e da GenAge, e a interseção com elas seria a
@@ -17,7 +17,7 @@ WHERE {
     SELECT DISTINCT ?f ?x ?type WHERE {
       {
         ?r lh:AgeingEvidence.recordedIn ?f ; lh:LongevityAssociation.evaluatesElement ?x .
-        ?x a lh:Gene .
+        ?x a lh:HumanGene .
       } UNION {
         ?r lh:AgeingEvidence.recordedIn ?f ;
            lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?x .
@@ -41,8 +41,9 @@ WHERE {
     }
   } UNION {
     SELECT DISTINCT ?f ?x ?type WHERE {
-      ?f lh:Dataset.reports ?x .
-      BIND("Study" AS ?type)
+      { ?f lh:Dataset.reports ?s . ?x lh:Publication.describes ?s }
+      UNION { ?a lh:FunctionalAnnotation.annotatedIn ?f ; lh:FunctionalAnnotation.basedOn ?x }
+      BIND("Publication" AS ?type)
     }
   }
   ?f lh:Dataset.name ?sourceA .
@@ -50,7 +51,7 @@ WHERE {
     SELECT DISTINCT ?f2 ?x ?type WHERE {
       {
         ?r lh:AgeingEvidence.recordedIn ?f2 ; lh:LongevityAssociation.evaluatesElement ?x .
-        ?x a lh:Gene .
+        ?x a lh:HumanGene .
       } UNION {
         ?r lh:AgeingEvidence.recordedIn ?f2 ;
            lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?x .
@@ -72,8 +73,9 @@ WHERE {
     }
   } UNION {
     SELECT DISTINCT ?f2 ?x ?type WHERE {
-      ?f2 lh:Dataset.reports ?x .
-      BIND("Study" AS ?type)
+      { ?f2 lh:Dataset.reports ?s . ?x lh:Publication.describes ?s }
+      UNION { ?a lh:FunctionalAnnotation.annotatedIn ?f2 ; lh:FunctionalAnnotation.basedOn ?x }
+      BIND("Publication" AS ?type)
     }
   }
   ?f2 lh:Dataset.name ?sourceB .

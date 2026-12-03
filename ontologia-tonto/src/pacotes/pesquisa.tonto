@@ -59,19 +59,22 @@ relation InformationResource [0..*] -- maintainedBy -- [1..*] Organization
 /// @label:en usesVocabulary
 relation Dataset [0..*] -- usesVocabulary -- [0..*] Ontology
 
-// --- Estudos e populações ---------------------------------------------------
+// --- Publicações, estudos, coortes e populações (revisto em 2026-12-03) -----
+// REVISAO_2026-12-03.md, M-10 e M-11: o artigo (Publication) não é o estudo (Study, um
+// evento), e quem participa do estudo não é a população inteira ("Italian" participava
+// de 41 estudos), mas a coorte do estudo, recrutada de uma população.
 
-// Pessoa: membro de uma população. Os dados não identificam indivíduos (as bases só
-// publicam o agregado), então Person não tem instâncias; mas as pessoas existiram e
-// o modelo diz isso (mundo aberto: os membros existem, só não são listados).
+// Pessoa: membro de populações e de coortes. Os dados não identificam indivíduos (as
+// bases só publicam o agregado), então Person não tem instâncias; mas as pessoas
+// existiram e o modelo diz isso (mundo aberto: os membros existem, só não são listados).
 /// @label:pt-br Pessoa
 /// @label:en Person
 kind Person
 
-// LongevityMap: rótulo tirado do artigo pelo curador (81 rótulos, texto livre).
-// GWAS: ancestralidade + país de recrutamento (gwas-catalog-ancestry.tsv).
-// Collective: um grupo de pessoas cujos membros têm o mesmo papel no todo.
-// A população é identificada pelo rótulo do estudo.
+// População de referência: ancestralidade, nacionalidade ou região ("Italian",
+// "European (U.K.)"). LongevityMap: rótulo tirado do artigo pelo curador (81 rótulos,
+// texto livre, normalizados por tabela). GWAS: ancestralidade + país de recrutamento
+// (gwas-catalog-ancestry.tsv). Identificada pelo nome; a mesma em vários estudos.
 /// @label:pt-br Populacao
 /// @label:en Population
 collective Population {
@@ -86,28 +89,66 @@ collective Population {
 /// @label:en hasMember
 @membership relation Population [0..*] <>-- hasMember -- [2..*] Person
 
-// Um estudo = um artigo (PMID). No GWAS, as análises (GCST) do mesmo artigo viram um
-// Study só; o que as diferencia (população, traço) já fica na LongevityAssociation.
-// Event: o estudo acontece num intervalo de tempo e termina; depende das populações
-// que participaram dele. Tudo num evento é const (ele não muda depois de ocorrer).
-/// @label:pt-br Estudo
-/// @label:en Study
-event Study {
+// Coorte: o grupo de pessoas que participou de um estudo (a amostra), recrutado de uma
+// população. É dela que sai a associação (observedIn). Identidade: o estudo (no GWAS, a
+// análise GCST) e a população; "Italian" em dois estudos são duas coortes.
+/// @label:pt-br Coorte
+/// @label:en Cohort
+collective Cohort {
     /// @label:pt-br nome
     /// @label:en name
-    name: const string [1]       // título do artigo (via PubMed)
-    /// @label:pt-br pubmedId
-    /// @label:en pubmedId
-    pubmedId: const string [1]         // LongevityMap: 550/550; GWAS: 708/708; GAF: só quando PMID
+    name: const string [1]             // população e estudo, ex.: "European (U.K.), GCST009890"
+    /// @label:pt-br tamanho
+    /// @label:en size
+    size: const number [0..1]          // nº de participantes (GWAS: NUMBER OF INDIVIDUALS do
+                                       // estágio initial); a LongevityMap não publica
 }
 
-// Participação: a população participou do estudo (o estudo a observou).
-// [0..*] do lado da população: nem todo estudo tem população humana (os artigos citados
-// pelo GAF costumam ser experimentos em célula ou modelo animal). Associação de
-// longevidade sempre tem: observedIn [1..*].
+/// @label:pt-br temMembro
+/// @label:en hasMember
+@membership relation Cohort [0..*] <>-- hasMember -- [2..*] Person
+
+// A população de onde a coorte foi recrutada: os membros da coorte são membros dela.
+// [1]: a coorte multiancestral de um estudo vira uma coorte por população. Relação comum,
+// não @subCollection: na UFO um coletivo tem uma só subcoleção de cada tipo (o Tonto
+// exige [1] na ponta da parte), e uma população tem muitas coortes.
+/// @label:pt-br recrutadaDe
+/// @label:en recruitedFrom
+relation Cohort [0..*] -- recruitedFrom -- [1] Population
+
+// Publicação científica (artigo original ou revisão), identificada pelo PMID. É um
+// objeto de informação, não um evento: relata estudos (um artigo original) ou nenhum
+// (a revisão dos hallmarks, López-Otín et al. 2023).
+/// @label:pt-br Publicacao
+/// @label:en Publication
+kind Publication {
+    /// @label:pt-br titulo
+    /// @label:en title
+    title: string [1]                  // título (via PubMed)
+    /// @label:pt-br pubmedId
+    /// @label:en pubmedId
+    pubmedId: const string [1]
+}
+
+// O estudo: a investigação que aconteceu (recrutamento, medidas, análise) e terminou.
+// Event: depende das coortes que participaram dele. Nos dados, um estudo por artigo
+// (as análises GCST do mesmo artigo viram um Study; o que as diferencia, coorte e traço,
+// fica na LongevityAssociation). Sem atributos próprios: é identificado pela publicação.
+/// @label:pt-br Estudo
+/// @label:en Study
+event Study
+
+// A publicação relata o estudo. Dependência histórica: só existe depois dele. [1..*]:
+// todo estudo foi publicado; [0..*]: uma revisão não relata estudo próprio.
+/// @label:pt-br descreve
+/// @label:en describes
+@historicalDependence relation Publication (addOnly) [1..*] -- describes -- [0..*] (const) Study
+
+// Participação: a coorte participou do estudo (foi recrutada e medida nele). [1]: a
+// coorte é de um estudo; [0..*]: estudos em células ou animais não têm coorte humana.
 /// @label:pt-br participouDe
 /// @label:en participatedIn
-@participation relation Population (const) [0..*] -- participatedIn -- [0..*] (addOnly) Study
+@participation relation Cohort (const) [0..*] -- participatedIn -- [1] (const) Study
 
 // A ponta do lado do Dataset pertence ao Study (evento), por isso const.
 /// @label:pt-br relata

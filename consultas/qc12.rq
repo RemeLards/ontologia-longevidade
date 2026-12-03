@@ -14,7 +14,7 @@ WHERE {
   { SELECT DISTINCT ?g ?symbol WHERE {
       ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
          lh:LongevityAssociation.evaluatesElement ?g .
-      ?g a lh:Gene ; lh:Gene.symbol ?symbol .
+      ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
       FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
   ?s lh:SenescenceExperiment.concernsGene ?g ; lh:SenescenceExperiment.effect ?ef ;
      lh:SenescenceExperiment.senescenceType ?type .

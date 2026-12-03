@@ -12,11 +12,12 @@ Carrega o modelo (ontologia-tonto/generated/longevidadehumana.ttl) e as instânc
 consultas/resultados/<consulta>.tsv.
 
 Validação (mundo fechado, que o raciocinador OWL não faz): para cada restrição de
-cardinalidade do modelo exportado (owl:cardinality, min, max, qualified,
-someValuesFrom), conta os valores de cada indivíduo da classe (inclusive os das
+cardinalidade do modelo exportado (owl:cardinality, min, max, qualified e
+min/maxQualified, someValuesFrom), conta os valores de cada indivíduo da classe (inclusive os das
 subpropriedades: aboutGene etc. especializam AgeingEvidence.concerns). Pula as restrições
-sobre eventos (Transcription, Translation...), que o modelo descreve mas as bases
-não registram (PROBLEMAS_JUNCAO.md, M8). Confere também o
+sobre classes sem instâncias por desenho: os eventos (Transcription, Translation...),
+que o modelo descreve mas as bases não registram (PROBLEMAS_JUNCAO.md, M8), e Person,
+Cell, Disease, Organism e AnatomicalStructure, que existem no domínio mas nenhuma base lista (SEM_INSTANCIAS). Confere também o
 domínio e a imagem (range) de cada propriedade usada.
 """
 from __future__ import annotations
@@ -39,6 +40,9 @@ OWL = "http://www.w3.org/2002/07/owl#"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 LH = "https://remelards.github.io/ontologia-longevidade/longevidadehumana#"
+# Endurants que o modelo declara sem instâncias (Person, Cell, Disease, Organism,
+# AnatomicalStructure): ver validar()
+SEM_INSTANCIAS = ("Person", "Cell", "Disease", "Organism", "AnatomicalStructure")
 
 
 def carregar(amostra: bool) -> ox.Store:
@@ -73,25 +77,44 @@ def validar(s: ox.Store) -> int:
           ?c rdfs:subClassOf ?r . ?r a owl:Restriction ; owl:onProperty ?p .
           FILTER(STRSTARTS(STR(?c), STR(lh:)))
           OPTIONAL { ?r owl:cardinality ?card }
-          OPTIONAL { ?r owl:minCardinality ?min }
-          OPTIONAL { ?r owl:maxCardinality ?max }
+          OPTIONAL { ?r owl:minCardinality|owl:minQualifiedCardinality ?min }
+          OPTIONAL { ?r owl:maxCardinality|owl:maxQualifiedCardinality ?max }
           OPTIONAL { ?r owl:qualifiedCardinality ?qcard }
           OPTIONAL { ?r owl:someValuesFrom ?some }
         }"""))
-    # Eventos (gufo:Event) não têm instâncias (M8): as bases registram o resultado do
-    # processo (transcribedFrom...), não o processo. Restrições sobre eles ficam de fora.
-    # Study também é evento (2026-12-02), mas é instanciado: só os eventos SEM instâncias
-    # ficam de fora.
-    eventos = {x["c"] for x in s.query(pre + """PREFIX gufo: <http://purl.org/nemo/gufo#>
+    sem_limite = [r for r in restricoes if not any(r[k] for k in ("card", "min", "max", "qcard", "some"))]
+    for r in sem_limite:     # tipo de restrição que a validação não sabe ler: avisa, não engole
+        erros += 1
+        print(f"  ERRO restrição não reconhecida: {valor(r['c'])} {valor(r['p'])}")
+    # Classes sem instâncias por desenho, cujas restrições o mundo fechado não pode checar:
+    #   - eventos (gufo:Event) sem instâncias (M8): as bases registram o resultado do
+    #     processo (transcribedFrom...), não o processo. Study também é evento, mas é
+    #     instanciado, por isso a lista sai dos dados e não só do modelo;
+    #   - SEM_INSTANCIAS: endurants que existem no domínio mas que nenhuma base lista
+    #     (regra "a ontologia descreve o domínio", longevidade-humana.tonto).
+    # Uma classe da lista que ganhar instâncias volta a ser checada.
+    pre_gufo = pre + "PREFIX gufo: <http://purl.org/nemo/gufo#>\n"
+    eventos = {x["c"] for x in s.query(pre_gufo + """
         SELECT ?c WHERE { ?c rdfs:subClassOf+ gufo:Event
                           FILTER NOT EXISTS { ?x a/rdfs:subClassOf* ?c } }""")}
-    para_evento = {x["p"] for x in s.query(pre + "SELECT ?p ?r WHERE { ?p rdfs:range ?r }") if x["r"] in eventos}
-    pulei = [r for r in restricoes if r["c"] in eventos or r["p"] in para_evento]
-    restricoes = [r for r in restricoes if r not in pulei]
+    vazias = {ox.NamedNode(LH + c) for c in SEM_INSTANCIAS
+              if not bool(s.query(f"ASK {{ ?x a/<{RDFS}subClassOf>* <{LH}{c}> }}"))}
+    nao_instanciadas = eventos | vazias
+    para_vazia = {x["p"] for x in s.query(pre + "SELECT ?p ?r WHERE { ?p rdfs:range ?r }") if x["r"] in nao_instanciadas}
+    pulei = [r for r in restricoes if r["c"] in nao_instanciadas or r["p"] in para_vazia]
+    restricoes = [r for r in restricoes if r not in pulei and r not in sem_limite]
     print(f"\nValidação: {len(restricoes)} restrições de cardinalidade "
-          f"({len(pulei)} sobre eventos não instanciados, puladas: {', '.join(sorted(valor(e) for e in eventos))})")
+          f"({len(pulei)} sobre classes sem instâncias por desenho, puladas: "
+          f"{', '.join(sorted(valor(e) for e in nao_instanciadas))})")
+    # propriedade inversa (nó anônimo owl:inverseOf P): a restrição conta os ?o com ?o P ?x
+    # (ex.: todo Study é descrito por >= 1 Publication: inverso de Publication.describes)
+    inversa = {x["b"]: x["q"] for x in s.query(pre + "SELECT ?b ?q WHERE { ?b owl:inverseOf ?q FILTER(isBlank(?b)) }")}
     for r in restricoes:
         c, p = r["c"], r["p"]
+        if p in inversa:
+            padrao = f"?o ?sp ?x . ?sp <{RDFS}subPropertyOf>* {inversa[p]}"
+        else:
+            padrao = f"?x ?sp ?o . ?sp <{RDFS}subPropertyOf>* {p}"
         n = r["card"] or r["qcard"]
         lo = int(n.value) if n else (int(r["min"].value) if r["min"] else (1 if r["some"] else 0))
         hi = int(n.value) if n else (int(r["max"].value) if r["max"] else None)
@@ -101,14 +124,15 @@ def validar(s: ox.Store) -> int:
         # AgeingEvidence.concerns, que não é gravada: vem por inferência)
         q = f"""SELECT ?x ?n WHERE {{
                   {{ SELECT ?x (COUNT(?o) AS ?n) WHERE {{ {{ SELECT DISTINCT ?x WHERE {{ {membro} }} }}
-                                                       OPTIONAL {{ ?x ?sp ?o . ?sp <{RDFS}subPropertyOf>* {p} }} }} GROUP BY ?x }}
+                                                       OPTIONAL {{ {padrao} }} }} GROUP BY ?x }}
                   FILTER({' || '.join(cond)}) }} LIMIT 5"""
         ruins = list(s.query(q))
         total = next(iter(s.query(f"SELECT (COUNT(DISTINCT ?x) AS ?n) WHERE {{ {membro} }}")))["n"].value
         if ruins:
             erros += 1
             ex = ", ".join(f"{valor(x['x'])} ({x['n'].value})" for x in ruins)
-            print(f"  ERRO {valor(c)} {valor(p)} [{lo}..{hi if hi is not None else '*'}]: {ex}")
+            nome_p = f"inverso de {valor(inversa[p])}" if p in inversa else valor(p)
+            print(f"  ERRO {valor(c)} {nome_p} [{lo}..{hi if hi is not None else '*'}]: {ex}")
         elif int(total) == 0:
             print(f"  aviso: nenhuma instância de {valor(c)}")
     # domínio e imagem
