@@ -1,0 +1,7 @@
+id	genes_fonte	variantes_fonte	genes_corrigidos	variantes_corrigidas	motivo	evidencia
+242	ADA2	ADA*2	ADA	ADA*2	alelo ADA*2 (polimorfismo G22A, rs73598374) do gene ADA ligado ao gene ADA2 (antigo CECR1)	PMID 20174870; o mesmo grupo registra rs73598374 no ADA (PMID 21865054)
+389	UBE4B	E4	APOE	E2/E3/E4	alelo do APOE ligado ao gene que tem E4 como apelido na HGNC	PMID 24534555
+555	UBE4B	E4	APOE	E2/E3/E4	alelo do APOE ligado ao gene que tem E4 como apelido na HGNC	PMID 24746514
+G535	DBT,DLD	E2,E3	APOE	E2/E3/E4	alelos do APOE ligados aos genes que têm E2 no nome (DBT) e E3 como apelido (DLD) na HGNC	PMID 24534555
+G536	DBT,DLD,UBE4B	E2,E3,E4	APOE	E2/E3/E4	alelos do APOE ligados a DBT (E2 no nome), DLD (apelido E3) e UBE4B (apelido E4)	PMID 24534555
+G537	DBT,DLD,UBE4B	E2,E3,E4	APOE	E2/E3/E4	alelos do APOE ligados a DBT (E2 no nome), DLD (apelido E3) e UBE4B (apelido E4)	PMID 24534555

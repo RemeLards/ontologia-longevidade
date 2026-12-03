@@ -20,19 +20,20 @@
   correspondente e as cadeias/peptídeos (PRO_) de cada proteína. Lotes de 100.
 
 O cache fica em dados/cache/ (fora do git, como o resto de dados/). Apague o arquivo
-para consultar de novo.
+para consultar de novo. Com offline=True nenhuma função vai à rede: devolve só o que
+está no cache.
 """
 from __future__ import annotations
 
 import json
 import os
 import time
-from pathlib import Path
 
 import requests
 
-RAIZ = Path(__file__).resolve().parent.parent
-CACHE = RAIZ / "dados" / "cache"
+from .config import DADOS
+
+CACHE = DADOS / "cache"
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 VEP = "https://rest.ensembl.org/vep/human/id"
@@ -83,10 +84,10 @@ def _get(url: str, tentativas: int = 5, **kw) -> requests.Response:
     raise RuntimeError(f"falhou depois de {tentativas} tentativas: {url}")
 
 
-def titulos_pubmed(pmids: set[str], log=print) -> dict[str, str]:
+def titulos_pubmed(pmids: set[str], log=print, offline: bool = False) -> dict[str, str]:
     """PMID -> título. PMIDs sem título (retirados, inválidos) ficam com ""."""
     cache = _ler("pubmed.json")
-    faltam = sorted(p for p in pmids if p not in cache)
+    faltam = [] if offline else sorted(p for p in pmids if p not in cache)
     if faltam:
         log(f"  PubMed: {len(faltam)} PMIDs a consultar ({len(pmids) - len(faltam)} no cache)")
     chave = os.environ.get("NCBI_API_KEY")
@@ -104,12 +105,12 @@ def titulos_pubmed(pmids: set[str], log=print) -> dict[str, str]:
     return {p: cache.get(p, "") for p in pmids}
 
 
-def anotar_vep(rsids: set[str], log=print) -> dict[str, dict]:
+def anotar_vep(rsids: set[str], log=print, offline: bool = False) -> dict[str, dict]:
     """rsID -> {"so": consequência mais grave, "genes": [hgncId...]} ou {} se o VEP
     não conhece o rsID. Genes = transcritos que sobrepõem a variante (exclui
     upstream/downstream/intergênico, que são só vizinhança)."""
     cache = _ler("vep.json")
-    faltam = sorted(r for r in rsids if r not in cache)
+    faltam = [] if offline else sorted(r for r in rsids if r not in cache)
     if faltam:
         log(f"  VEP: {len(faltam)} rsIDs a consultar ({len(rsids) - len(faltam)} no cache)")
     vizinhanca = {"upstream_gene_variant", "downstream_gene_variant", "intergenic_variant"}
@@ -242,7 +243,7 @@ BIOMART_CONSULTA = ('<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE Query><Quer
                     '<Attribute name="ensembl_gene_id"/><Attribute name="ensembl_transcript_id"/>'
                     '<Attribute name="transcript_biotype"/><Attribute name="transcript_is_canonical"/>'
                     '</Dataset></Query>')
-ARQ_TRANSCRITOS = RAIZ / "dados" / "ensembl" / "transcritos.tsv"
+ARQ_TRANSCRITOS = DADOS / "ensembl" / "transcritos.tsv"
 
 
 def transcritos_ensembl(genes: set[str], log=print, offline: bool = False) -> dict[str, dict]:
