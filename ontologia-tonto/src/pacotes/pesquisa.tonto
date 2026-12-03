@@ -1,0 +1,115 @@
+// ===========================================================================
+// ORGANIZAÇÕES, RECURSOS, ESTUDOS E POPULAÇÕES                 [mód. pesquisa]
+// ===========================================================================
+
+package pesquisa in longevidadehumana
+
+// --- Organizações e recursos ------------------------------------------------
+
+/// @label:pt-br Organizacao
+/// @label:en Organization
+kind Organization {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]             // ex.: HAGR, NHGRI-EBI, HGNC, GO Consortium
+}
+
+// Category: base de dados e ontologia têm identidades diferentes (como Gene e Variant).
+// Kinds, não subkinds: o relator media Dataset, e um subkind mediado vira
+// "role" para o Tonto (subkind-founded-on-relator). Ser base de dados é rígido.
+/// @label:pt-br RecursoInformacional
+/// @label:en InformationResource
+category InformationResource of functional-complexes
+
+// Instâncias: LongevityMap, GenAge-Human, GWAS Catalog, HGNC, GO Annotations (GAF), HPA
+/// @label:pt-br ConjuntoDeDados
+/// @label:en Dataset
+kind Dataset specializes InformationResource {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]
+    /// @label:pt-br url
+    /// @label:en url
+    url: string [1]
+}
+
+// Instâncias: GO, CL, SO
+/// @label:pt-br Ontologia
+/// @label:en Ontology
+kind Ontology specializes InformationResource {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]
+    /// @label:pt-br url
+    /// @label:en url
+    url: string [1]
+}
+
+disjoint genset InformationResourceTypes {
+    general InformationResource
+    specifics Dataset, Ontology
+}
+
+/// @label:pt-br mantidoPor
+/// @label:en maintainedBy
+relation InformationResource [0..*] -- maintainedBy -- [1..*] Organization
+
+// Ex.: GAF -> GO. O HPA NÃO usa a CL (o mapeamento é nosso).
+/// @label:pt-br usaVocabulario
+/// @label:en usesVocabulary
+relation Dataset [0..*] -- usesVocabulary -- [0..*] Ontology
+
+// --- Estudos e populações ---------------------------------------------------
+
+// Pessoa: membro de uma população. Os dados não identificam indivíduos (as bases só
+// publicam o agregado), então Person não tem instâncias; mas as pessoas existiram e
+// o modelo diz isso (mundo aberto: os membros existem, só não são listados).
+/// @label:pt-br Pessoa
+/// @label:en Person
+kind Person
+
+// LongevityMap: rótulo tirado do artigo pelo curador (81 rótulos, texto livre).
+// GWAS: ancestralidade + país de recrutamento (gwas-catalog-ancestry.tsv).
+// Collective: um grupo de pessoas cujos membros têm o mesmo papel no todo.
+// A população é identificada pelo rótulo do estudo.
+/// @label:pt-br Populacao
+/// @label:en Population
+collective Population {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]
+}
+
+// Agregação (membership): a população é composta de pessoas; uma pessoa pode estar
+// em várias populações (ex.: holandeses e europeus). [2..*]: um grupo tem mais de um membro.
+/// @label:pt-br temMembro
+/// @label:en hasMember
+@membership relation Population [0..*] <>-- hasMember -- [2..*] Person
+
+// Um estudo = um artigo (PMID). No GWAS, as análises (GCST) do mesmo artigo viram um
+// Study só; o que as diferencia (população, traço) já fica na LongevityAssociation.
+// Event: o estudo acontece num intervalo de tempo e termina; depende das populações
+// que participaram dele. Tudo num evento é const (ele não muda depois de ocorrer).
+/// @label:pt-br Estudo
+/// @label:en Study
+event Study {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]       // título do artigo (via PubMed)
+    /// @label:pt-br pubmedId
+    /// @label:en pubmedId
+    pubmedId: const string [1]         // LongevityMap: 550/550; GWAS: 708/708; GAF: só quando PMID
+}
+
+// Participação: a população participou do estudo (o estudo a observou).
+// [0..*] do lado da população: nem todo estudo tem população humana (os artigos citados
+// pelo GAF costumam ser experimentos em célula ou modelo animal). Associação de
+// longevidade sempre tem: observedIn [1..*].
+/// @label:pt-br participouDe
+/// @label:en participatedIn
+@participation relation Population (const) [0..*] -- participatedIn -- [0..*] (addOnly) Study
+
+// A ponta do lado do Dataset pertence ao Study (evento), por isso const.
+/// @label:pt-br relata
+/// @label:en reports
+relation Dataset (const) [0..*] -- reports -- [0..*] Study

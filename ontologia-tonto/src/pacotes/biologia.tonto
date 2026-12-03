@@ -1,0 +1,80 @@
+// ===========================================================================
+// PROCESSOS, CÉLULAS, TECIDOS E VIAS                           [mód. biologia]
+// Os termos das ontologias e bases de referência (GO, CL, UBERON, Reactome)
+// entram como instâncias, não como classes (M1).
+// ===========================================================================
+
+package biologia in longevidadehumana
+
+// --- Processos biológicos (GO) ----------------------------------------------
+// Cada termo GO (ex.: GO:0006281 "DNA repair") é uma instância.
+
+/// @label:pt-br ProcessoBiologico
+/// @label:en BiologicalProcess
+kind BiologicalProcess {
+    /// @label:pt-br goId
+    /// @label:en goId
+    goId: const string [1]             // ID do termo GO (não do gene)
+}
+
+// Hierarquia da GO entre os termos (is_a e part_of do go-basic). Auto-relação:
+// cada termo aponta para o(s) pai(s); a GO é acíclica (DAG, pode ter vários pais).
+// Sem ela, "DNA repair" acha 217 genes em vez de 475 (anotações vão no termo mais
+// específico). No SPARQL: ?p :subprocessOf* go:GO_0006281
+/// @label:pt-br subprocessoDe
+/// @label:en subprocessOf
+relation BiologicalProcess [0..*] -- subprocessOf -- [0..*] BiologicalProcess
+
+// --- Tipos celulares (CL) ---------------------------------------------------
+// Cada termo CL (ex.: CL:0000182 "hepatocyte") é uma instância de CellType.
+// `type` (alta ordem): o termo CL não é uma célula, é um TIPO de célula; as células
+// individuais (kind Cell) instanciam o tipo (@instantiation, abaixo).
+
+/// @label:pt-br TipoCelular
+/// @label:en CellType
+type CellType {
+    /// @label:pt-br tipoCelular_idCL
+    /// @label:en clId
+    clId: const string [1]     // ex.: CL:0000182 (hepatocyte)
+                                     // tipo do HPA sem termo exato -> termo CL mais geral
+                                     // (ex.: "other brain neurons" -> CL:0000540 neuron)
+}
+
+// Célula individual (a que foi de fato estudada/medida). Os dados não dizem qual
+// célula foi, só o tipo, então Cell não tem instâncias; mas ela existiu, e o modelo
+// diz isso (a ontologia descreve o domínio, não a lacuna dos dados).
+/// @label:pt-br Celula
+/// @label:en Cell
+kind Cell
+
+// Instanciação: toda célula é de pelo menos um tipo (a CL é hierárquica: um hepatócito
+// também é célula epitelial), e todo tipo estudado teve células que o instanciam.
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation Cell [1..*] -- instanceOf -- [1..*] CellType
+
+// --- Tecidos (UBERON) -------------------------------------------------- [2026-12-01]
+
+/// @label:pt-br Tecido
+/// @label:en Tissue
+kind Tissue {
+    /// @label:pt-br uberonId
+    /// @label:en uberonId
+    uberonId: const string [1]         // ex.: UBERON:0002107 (liver)
+}
+
+// --- Vias (Reactome) --------------------------------------------------- [2026-12-01]
+
+// Cada via do Reactome (ex.: R-HSA-165159 "MTOR signalling") é uma instância.
+/// @label:pt-br Via
+/// @label:en Pathway
+kind Pathway {
+    /// @label:pt-br reactomeId
+    /// @label:en reactomeId
+    reactomeId: const string [1]
+}
+
+// Hierarquia do Reactome (ReactomePathwaysRelation.txt), como subprocessOf da GO.
+/// @label:pt-br subviaDe
+/// @label:en subpathwayOf
+relation Pathway [0..*] -- subpathwayOf -- [0..*] Pathway

@@ -1,0 +1,181 @@
+// ===========================================================================
+// DO GENE À PROTEÍNA: parte molecular (2026-12-02)
+// Substitui o atalho GeneProduct -- encodedBy -- Gene (versão de 2026-12-01).
+// Uma proteína nem sempre sai "direto" de um gene: o gene é transcrito num pré-mRNA,
+// o pré-mRNA é processado (splicing) num transcrito maduro, o transcrito é traduzido
+// numa isoforma e a isoforma pode ser cortada em cadeias menores. Exemplos do recorte:
+//   APP   -> 63 transcritos -> isoformas P05067-1..-11 -> cadeia "Amyloid-beta protein 42"
+//   INS   -> pré-pró-insulina P01308 -> cadeias A e B (peptídeos PRO_0000015819/21)
+//   ERCC6 -> splicing alternativo que inclui o transposon PGBD3 -> proteína quimérica P0DP91
+//   HSPA1A, HSPA1B -> a mesma isoforma P0DMV8-1 traduzida de transcritos dos dois genes
+//
+// Processos (UFO-B, event): estão no modelo para dizer o que as dependências
+// significam, mas não têm instâncias (M8): nenhuma base registra um evento de
+// transcrição, só o resultado ("este transcrito vem deste gene"). O pré-mRNA também
+// não é instanciado (as bases só têm transcritos maduros). A validação de mundo
+// fechado (scripts/consultar.py) pula as restrições sobre eventos.
+//
+// Instâncias: as dependências históricas (transcribedFrom, translatedFrom, cleavedFrom),
+// que resumem a cadeia de eventos. Histórica, não existencial: a proteína continua a
+// existir depois que o mRNA é degradado.
+// Os produtos (transcritos, isoformas e cadeias) são tipos de sequência tratados como
+// indivíduos, como os genes (M1): "o transcrito ENST00000252486", não uma molécula.
+// ===========================================================================
+
+package molecular in longevidadehumana
+use genoma
+
+/// @label:pt-br ProdutoGenico
+/// @label:en GeneProduct
+category GeneProduct of functional-complexes
+
+/// @label:pt-br TranscritoPrimario
+/// @label:en PrimaryTranscript
+kind PrimaryTranscript
+
+// Transcrito maduro (Ensembl ENST): codificante (traduzido) ou não codificante
+// (lncRNA etc., que já é o produto final). Splicing alternativo = vários transcritos
+// do mesmo gene.
+/// @label:pt-br Transcrito
+/// @label:en Transcript
+kind Transcript specializes GeneProduct {
+    /// @label:pt-br ensemblId
+    /// @label:en ensemblId
+    ensemblId: const string [1]        // ex.: ENST00000252486 (sem a versão)
+    /// @label:pt-br biotipo
+    /// @label:en biotype
+    biotype: string [1]                // protein_coding, lncRNA, retained_intron, nonsense_mediated_decay...
+    /// @label:pt-br canonico
+    /// @label:en isCanonical
+    isCanonical: boolean [1]           // canônico do Ensembl (MANE Select quando há)
+    /// @label:pt-br rnacentralId
+    /// @label:en rnacentralId
+    rnacentralId: const string [0..1]  // RNA não codificante anotado no GAF pelo RNAcentral
+}
+
+// Polipeptídeo, identificado pelo UniProt. Dois subtipos pela origem.
+/// @label:pt-br Proteina
+/// @label:en Protein
+kind Protein specializes GeneProduct {
+    /// @label:pt-br uniprotId
+    /// @label:en uniprotId
+    uniprotId: const string [1]        // isoforma: P05067-1 (ou P02649 se só há uma);
+                                       // cadeia: P05067-PRO_0000000092
+}
+
+// Produto direto da tradução de um transcrito.
+/// @label:pt-br IsoformaProteica
+/// @label:en ProteinIsoform
+subkind ProteinIsoform specializes Protein {
+    /// @label:pt-br canonica
+    /// @label:en isCanonical
+    isCanonical: boolean [1]           // isoforma canônica do UniProt (a sequência exibida)
+}
+
+// Produto do corte de uma isoforma (cadeia madura, peptídeo): CHAIN e PEPTIDE do
+// UniProt que não cobrem a isoforma inteira.
+/// @label:pt-br CadeiaProteica
+/// @label:en ProteinChain
+subkind ProteinChain specializes Protein {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]                   // ex.: Amyloid-beta protein 42
+}
+
+disjoint complete genset ProteinOrigins {
+    general Protein
+    specifics ProteinIsoform, ProteinChain
+}
+
+disjoint complete genset GeneProductTypes {
+    general GeneProduct
+    specifics Transcript, Protein
+}
+
+/// @label:pt-br Transcricao
+/// @label:en Transcription
+event Transcription
+
+// Splicing, adição do cap e da cauda poli-A; para transcritos sem íntron, só as duas
+// últimas. GO:0006396 (RNA processing).
+/// @label:pt-br ProcessamentoDeRNA
+/// @label:en RNAProcessing
+event RNAProcessing
+
+// O splicing (GO:0008380) é uma ETAPA do processamento, não um tipo dele: um
+// processamento que tem splicing contém um splicing (com o cap e a poli-A).
+/// @label:pt-br Splicing
+/// @label:en Splicing
+event Splicing
+
+// Parte estrutural (UFO-B): a etapa pertence à definição do todo. [0..1]: transcrito
+// sem íntron não tem splicing. Partes de evento não mudam (const nas duas pontas).
+/// @label:pt-br incluiSplicing
+/// @label:en includesSplicing
+@structural relation RNAProcessing (const) [1] <>-- includesSplicing -- [0..1] (const) Splicing
+
+
+// Splicing alternativo (GO:0000380 alternative mRNA splicing, via spliceosome): o que
+// gera transcritos diferentes do mesmo gene (pular éxon, sítio alternativo, reter íntron).
+// "Alternativo" é relativo aos outros transcritos do gene, não uma propriedade isolada do
+// evento; fica como subkind (rígido) porque o tipo de splicing não muda depois de ocorrer.
+/// @label:pt-br SplicingAlternativo
+/// @label:en AlternativeSplicing
+subkind AlternativeSplicing specializes Splicing
+
+/// @label:pt-br Traducao
+/// @label:en Translation
+event Translation
+
+// Proteólise que gera cadeias (GO:0016485 protein processing).
+/// @label:pt-br ProcessamentoDeProteina
+/// @label:en ProteinProcessing
+event ProteinProcessing
+
+/// @label:pt-br moldeEm
+/// @label:en templateIn
+@participation relation Gene (const) [1] -- templateIn -- [0..*] (const) Transcription
+/// @label:pt-br criadoNaTranscricao
+/// @label:en createdInTranscription
+@creation relation PrimaryTranscript (const) [1] -- createdInTranscription -- [1] (const) Transcription
+/// @label:pt-br processadoEm
+/// @label:en processedIn
+@participation relation PrimaryTranscript (const) [1] -- processedIn -- [0..*] (const) RNAProcessing
+// O pré-mRNA participa também da etapa de splicing (parte do processamento): cada
+// splicing é de um pré-mRNA; [0..*] do lado do transcrito, pois sem íntron não há splicing.
+/// @label:pt-br processadoNoSplicing
+/// @label:en splicedIn
+@participation relation PrimaryTranscript (const) [1] -- splicedIn -- [0..*] (const) Splicing
+/// @label:pt-br criadoNoProcessamento
+/// @label:en createdInProcessing
+@creation relation Transcript (const) [1] -- createdInProcessing -- [1] (const) RNAProcessing
+/// @label:pt-br traduzidoEm
+/// @label:en translatedIn
+@participation relation Transcript (const) [1] -- translatedIn -- [0..*] (const) Translation
+/// @label:pt-br criadaNaTraducao
+/// @label:en createdInTranslation
+@creation relation ProteinIsoform (const) [1] -- createdInTranslation -- [1] (const) Translation
+/// @label:pt-br clivadaEm
+/// @label:en cleavedIn
+@participation relation ProteinIsoform (const) [1] -- cleavedIn -- [0..*] (const) ProteinProcessing
+/// @label:pt-br criadaNoCorte
+/// @label:en createdInCleavage
+@creation relation ProteinChain (const) [1] -- createdInCleavage -- [1] (const) ProteinProcessing
+
+// Atalhos instanciados. transcribedFrom resume Transcription + RNAProcessing.
+// [1]: um transcrito do Ensembl pertence a um gene (os de leitura contínua têm gene próprio).
+/// @label:pt-br transcritoDe
+/// @label:en transcribedFrom
+@historicalDependence relation Transcript (addOnly) [0..*] -- transcribedFrom -- [1] (const) Gene
+
+// [1..*]: transcritos diferentes podem dar a mesma sequência, até de genes diferentes
+// (HSPA1A e HSPA1B; a histona H4 vem de 14 genes).
+// Fonte: referências cruzadas UniProt -> Ensembl (com a isoforma, quando há mais de uma).
+/// @label:pt-br traduzidaDe
+/// @label:en translatedFrom
+@historicalDependence relation ProteinIsoform (addOnly) [0..*] -- translatedFrom -- [1..*] (const) Transcript
+
+// As posições das cadeias no UniProt são da isoforma canônica.
+/// @label:pt-br clivadaDe
+/// @label:en cleavedFrom
+@historicalDependence relation ProteinChain (addOnly) [0..*] -- cleavedFrom -- [1] (const) ProteinIsoform

@@ -1,0 +1,52 @@
+// ===========================================================================
+// HALLMARKS DO ENVELHECIMENTO (López-Otín et al. 2023)
+// Os 12 hallmarks de "Hallmarks of aging: An expanding universe" (Cell 186:243,
+// PMID 36599349), nas três categorias do artigo. Cada hallmark é uma instância
+// (como os termos GO), não uma classe: a lista muda entre versões (9 em 2013, 12 em 2023).
+// ===========================================================================
+
+package hallmarks in longevidadehumana
+use pesquisa
+use evidencias
+
+/// @label:pt-br CategoriaHallmark
+/// @label:en HallmarkCategory
+enum HallmarkCategory {
+    /// @label:pt-br Primario
+    /// @label:en Primary
+    Primary,          // causa dano (instabilidade genômica, telômeros, epigenética, proteostase, macroautofagia)
+    /// @label:pt-br Antagonista
+    /// @label:en Antagonistic
+    Antagonistic,     // resposta ao dano, benéfica em nível baixo (nutrientes, mitocôndria, senescência)
+    /// @label:pt-br Integrativo
+    /// @label:en Integrative
+    Integrative       // consequência no tecido (células-tronco, comunicação, inflamação, disbiose)
+}
+
+/// @label:pt-br HallmarkEnvelhecimento
+/// @label:en AgeingHallmark
+kind AgeingHallmark {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]                 // ex.: genomic instability
+    /// @label:pt-br categoria
+    /// @label:en hallmarkCategory
+    hallmarkCategory: const HallmarkCategory [1]   // "category" é palavra reservada do Tonto
+}
+
+// O artigo que define o hallmark (fixa a versão da lista).
+// A ponta do lado do AgeingHallmark pertence ao Study (evento), por isso const.
+/// @label:pt-br descritoEm
+/// @label:en describedIn
+relation AgeingHallmark (const) [0..*] -- describedIn -- [1..*] Study
+
+// Hallmark que explica a evidência. Fica na evidência geral: vale para qualquer tipo.
+// [0..*]: nem sempre se sabe e uma evidência pode envolver vários hallmarks (ex.: TP53).
+// Relação comum, como occursIn: opcional não pode ser @mediation (mínimo 1).
+// Instâncias (2026-12-01): só nas avaliações do Open Genes, que atribui mecanismos de
+// envelhecimento a cada gene (via termos GO); a tabela tabelas/opengenes_hallmarks.tsv
+// liga mecanismo a hallmark (PROBLEMAS_JUNCAO.md 3.3b). Nenhuma fonte atual diz o
+// hallmark de um estudo, de um experimento ou da entrada da GenAge.
+/// @label:pt-br explicadaPor
+/// @label:en explainedBy
+relation AgeingEvidence [0..*] -- explainedBy -- [0..*] AgeingHallmark

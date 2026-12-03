@@ -7,46 +7,46 @@
     "showGensets": true,
     "derivedMaterialMode": "both",
     "hidden": [
-      "longevidadehumana::EvidenceSubject",
-      "longevidadehumana::AgeRelatedExpressionChange",
-      "longevidadehumana::AgeingEvidence",
-      "longevidadehumana::AgeingHallmark",
-      "longevidadehumana::CandidateGeneAssociation",
-      "longevidadehumana::Cell",
-      "longevidadehumana::CellType",
-      "longevidadehumana::ChangeDirection",
-      "longevidadehumana::Compound",
-      "longevidadehumana::CompoundIntervention",
-      "longevidadehumana::CuratorAssessment",
-      "longevidadehumana::Dataset",
-      "longevidadehumana::Disease",
-      "longevidadehumana::DiseaseType",
-      "longevidadehumana::GenAgeReason",
-      "longevidadehumana::GeneExpression",
-      "longevidadehumana::GeneIntervention",
-      "longevidadehumana::GenomeWideAssociation",
-      "longevidadehumana::GenomicElement",
-      "longevidadehumana::HallmarkCategory",
-      "longevidadehumana::InformationResource",
-      "longevidadehumana::LifespanEffect",
-      "longevidadehumana::LifespanExperiment",
-      "longevidadehumana::LongevityAssociation",
-      "longevidadehumana::ModelOrganismGene",
-      "longevidadehumana::Ontology",
-      "longevidadehumana::Organism",
-      "longevidadehumana::Organization",
-      "longevidadehumana::OrthologyPrediction",
-      "longevidadehumana::Person",
-      "longevidadehumana::Population",
-      "longevidadehumana::ProgeroidSyndromeAssociation",
-      "longevidadehumana::SenescenceEffect",
-      "longevidadehumana::SenescenceExperiment",
-      "longevidadehumana::Significance",
-      "longevidadehumana::Study",
-      "longevidadehumana::StudyEvidence",
-      "longevidadehumana::Tissue",
-      "longevidadehumana::TissueExpression",
-      "longevidadehumana::Variant"
+      "evidencias::EvidenceSubject",
+      "evidencias::AgeRelatedExpressionChange",
+      "evidencias::AgeingEvidence",
+      "hallmarks::AgeingHallmark",
+      "evidencias::CandidateGeneAssociation",
+      "biologia::Cell",
+      "biologia::CellType",
+      "evidencias::ChangeDirection",
+      "evidencias::Compound",
+      "evidencias::CompoundIntervention",
+      "evidencias::CuratorAssessment",
+      "pesquisa::Dataset",
+      "doencas::Disease",
+      "doencas::DiseaseType",
+      "evidencias::GenAgeReason",
+      "anotacoes::GeneExpression",
+      "evidencias::GeneIntervention",
+      "evidencias::GenomeWideAssociation",
+      "genoma::GenomicElement",
+      "hallmarks::HallmarkCategory",
+      "pesquisa::InformationResource",
+      "evidencias::LifespanEffect",
+      "evidencias::LifespanExperiment",
+      "evidencias::LongevityAssociation",
+      "organismos::ModelOrganismGene",
+      "pesquisa::Ontology",
+      "organismos::Organism",
+      "pesquisa::Organization",
+      "organismos::OrthologyPrediction",
+      "pesquisa::Person",
+      "pesquisa::Population",
+      "evidencias::ProgeroidSyndromeAssociation",
+      "evidencias::SenescenceEffect",
+      "evidencias::SenescenceExperiment",
+      "evidencias::Significance",
+      "pesquisa::Study",
+      "evidencias::StudyEvidence",
+      "biologia::Tissue",
+      "anotacoes::TissueExpression",
+      "genoma::Variant"
     ]
   },
   "display": {
@@ -76,71 +76,71 @@
     "groupByPackage": false
   },
   "nodes": {
-    "longevidadehumana::Pathway": {
+    "biologia::Pathway": {
       "x": 0,
       "y": 0
     },
-    "longevidadehumana::PathwayParticipation": {
+    "anotacoes::PathwayParticipation": {
       "x": 260,
       "y": 0
     },
-    "longevidadehumana::GeneProduct": {
+    "molecular::GeneProduct": {
       "x": 640,
       "y": 260
     },
-    "longevidadehumana::FunctionalAnnotation": {
+    "anotacoes::FunctionalAnnotation": {
       "x": 900,
       "y": 0
     },
-    "longevidadehumana::BiologicalProcess": {
+    "biologia::BiologicalProcess": {
       "x": 1220,
       "y": 0
     },
-    "longevidadehumana::Protein": {
+    "molecular::Protein": {
       "x": 1080,
       "y": 420
     },
-    "longevidadehumana::Gene": {
+    "genoma::Gene": {
       "x": 0,
       "y": 640
     },
-    "longevidadehumana::Transcript": {
+    "molecular::Transcript": {
       "x": 560,
       "y": 600
     },
-    "longevidadehumana::ProteinIsoform": {
+    "molecular::ProteinIsoform": {
       "x": 960,
       "y": 640
     },
-    "longevidadehumana::ProteinChain": {
+    "molecular::ProteinChain": {
       "x": 1340,
       "y": 640
     },
-    "longevidadehumana::PrimaryTranscript": {
+    "molecular::PrimaryTranscript": {
       "x": 260,
       "y": 880
     },
-    "longevidadehumana::Transcription": {
+    "molecular::Transcription": {
       "x": 60,
       "y": 1100
     },
-    "longevidadehumana::RNAProcessing": {
+    "molecular::RNAProcessing": {
       "x": 440,
       "y": 1100
     },
-    "longevidadehumana::Splicing": {
+    "molecular::Splicing": {
       "x": 440,
       "y": 1250
     },
-    "longevidadehumana::Translation": {
+    "molecular::Translation": {
       "x": 780,
       "y": 1100
     },
-    "longevidadehumana::ProteinProcessing": {
+    "molecular::ProteinProcessing": {
       "x": 1160,
       "y": 1100
     },
-    "longevidadehumana::AlternativeSplicing": {
+    "molecular::AlternativeSplicing": {
       "x": 440,
       "y": 1400
     }

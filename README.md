@@ -54,7 +54,7 @@ progeroides gene a gene, ~465 genes, cerca de 1 h na 1ª vez); as respostas fica
 `--offline` (usa só o cache). `consultar.py qc2` roda só as consultas que começam com
 `qc2`; os resultados vão para `consultas/resultados/*.tsv`.
 
-O export também pode ser feito no VS Code: abra `ontologia-tonto/src/ontologia-nova.tonto` e
+O export também pode ser feito no VS Code: abra `ontologia-tonto/src/ontologia-nova.tonto` (o arquivo da ontologia) e
 rode **Tonto: Export to gUFO...** (Ctrl+Shift+P). O script dá o mesmo resultado, porque usa o
 servidor da própria extensão; por isso ela precisa estar instalada, mesmo sem abrir o VS Code.
 
@@ -62,7 +62,8 @@ servidor da própria extensão; por isso ela precisa estar instalada, mesmo sem 
 
 | Caminho | Conteúdo |
 |---|---|
-| `ontologia-tonto/src/ontologia-nova.tonto` | o modelo atual (nomes em inglês; rótulos `@label:en` e `@label:pt-br`) |
+| `ontologia-tonto/src/ontologia-nova.tonto` | arquivo da ontologia: cabeçalho (namespace, versão, autores), regras do modelo, caminhos das QCs e a lista de pacotes |
+| `ontologia-tonto/src/pacotes/*.tonto` | o modelo (nomes em inglês; rótulos `@label:en` e `@label:pt-br`), um pacote por assunto: `genoma`, `biologia`, `molecular`, `pesquisa`, `evidencias`, `hallmarks`, `anotacoes`, `organismos`, `doencas`. Todos no mesmo namespace: os IRIs do OWL não dependem do pacote |
 | `ontologia-tonto/generated/` | o OWL exportado (não editar; gerar de novo) |
 | `scripts/instanciar.py` | instanciação (regras de `PROBLEMAS_JUNCAO.md` seção 3); `scripts/fontes_externas.py`: VEP, PubMed, Open Genes, UniProt e Ensembl BioMart |
 | `tabelas/` | tabelas manuais: HPA → CL, HPA tecido → UBERON, populações da LongevityMap, populações do GWAS sem ancestralidade, mecanismos do Open Genes → hallmarks de 2023, organismos (DrugAge, Open Genes, HCOP) → NCBI Taxonomy |

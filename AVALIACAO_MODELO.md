@@ -1,7 +1,8 @@
 # Avaliação do modelo
 
 Modelo avaliado: `ontologia-tonto/src/ontologia-nova.tonto` (ontologia
-`longevidadehumana`), em 2026-11-26.
+`longevidadehumana`), em 2026-11-26. Desde 2026-12-02 esse arquivo só tem o cabeçalho e a
+lista de pacotes; as declarações estão em `ontologia-tonto/src/pacotes/` (um arquivo por assunto).
 
 Documentos relacionados:
 
@@ -196,7 +197,7 @@ AgeingHallmark` (12 instâncias, `describedIn` o artigo de López-Otín et al. 2
 
 ## 7c. Extensões com fontes novas (2026-12-01)
 
-Modelo: seção 7 do `ontologia-nova.tonto`. Decisões, M2 (resolvido), M6 e M7 em
+Modelo: pacotes `molecular`, `organismos`, `doencas`, `anotacoes` (tecidos e vias) e `evidencias` (experimentos), em `ontologia-tonto/src/pacotes/`. Decisões, M2 (resolvido), M6 e M7 em
 `PROBLEMAS_JUNCAO.md`; regras de implementação em 3.8; fontes e referências [13]–[20] em
 `FONTES.md`.
 
@@ -226,7 +227,7 @@ Modelo: seção 7 do `ontologia-nova.tonto`. Decisões, M2 (resolvido), M6 e M7 
 Revisão pedida depois de ver a ontologia: (1) uma proteína nem sempre é codificada
 direto por um gene; (2) incluir splicing, transcrição e tradução; (3) evidência de
 envelhecimento não é sempre sobre um gene, e o modelo estava preso ao formato do GWAS.
-Modelo: seções 6.1, 6.2 e 7.1 do `ontologia-nova.tonto`. Decisões, M2 refinado, M5
+Modelo: pacotes `evidencias` e `molecular` (`ontologia-tonto/src/pacotes/`). Decisões, M2 refinado, M5
 revisto, M8 e M9 em `PROBLEMAS_JUNCAO.md`; regras em 3.4c e 3.8b; fontes e referências
 [21]–[23] em `FONTES.md`.
 

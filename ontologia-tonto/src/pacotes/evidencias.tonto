@@ -1,0 +1,356 @@
+// ===========================================================================
+// EVIDÊNCIAS DE ENVELHECIMENTO (os fatos: QUEM afirma O QUÊ sobre qual assunto)
+// Hierarquia de 2026-12-01. Os subtipos de experimento e observação
+// (LifespanExperiment em diante) vieram com as fontes de 2026-12-01, fora da proposta.
+// ===========================================================================
+
+package evidencias in longevidadehumana
+use genoma
+use pesquisa
+use organismos
+
+// Assunto de uma evidência de envelhecimento (AgeingEvidence, abaixo): o que a evidência
+// liga ao envelhecimento. Category (rígida): junta a category GenomicElement (gene,
+// variante, gene de outro organismo) e o kind Compound (DrugAge). Toda evidência tem ao
+// menos um (9.771 de 9.771, 2026-12-02), por isso AgeingEvidence media EvidenceSubject [1..*].
+/// @label:pt-br AssuntoDeEvidencia
+/// @label:en EvidenceSubject
+category EvidenceSubject of functional-complexes
+
+// --- Evidências de envelhecimento (hierarquia, 2026-12-01) -------------------
+// Uma evidência é um registro de uma base que liga algo ao envelhecimento ou à
+// longevidade. Não é sempre sobre um gene: pode ser sobre uma variante (GWAS),
+// um composto (DrugAge) ou um gene manipulado em outro organismo. O que a
+// evidência liga depende do tipo: o topo media o assunto geral (concerns ->
+// EvidenceSubject) e cada subtipo especializa essa mediação com o seu alvo.
+// Duas divisões, como no Evidence & Conclusion Ontology (ECO):
+//   StudyEvidence      relatada num estudo (artigo): associação, experimento, observação
+//   CuratorAssessment  juízo de curador de uma base (GenAge, Open Genes), sem estudo único
+// Os subtipos de StudyEvidence seguem o desenho do estudo, não a base de origem.
+/// @label:pt-br EvidenciaEnvelhecimento
+/// @label:en AgeingEvidence
+relator AgeingEvidence {
+    /// @label:pt-br registradaEm
+    /// @label:en recordedIn
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+    // O assunto da evidência (gene, variante ou composto), obrigatório. Cada subtipo diz
+    // qual, com uma mediação própria que especializa esta (aboutGene, evaluatesElement...):
+    // nos dados há uma só ligação; concerns vem por inferência (rdfs:subPropertyOf).
+    /// @label:pt-br dizRespeitoA
+    /// @label:en concerns
+    @mediation [0..*] -- concerns -- [1..*] (const) EvidenceSubject
+}
+
+/// @label:pt-br EvidenciaDeEstudo
+/// @label:en StudyEvidence
+subkind StudyEvidence specializes AgeingEvidence {
+    // Dependência histórica (não @mediation: mediation só aponta para endurant, e
+    // Study é evento). A evidência vem de um estudo que já aconteceu.
+    /// @label:pt-br relatadaEm
+    /// @label:en reportedIn
+    @historicalDependence (addOnly) [0..*] -- reportedIn -- [1] (const) Study
+}
+
+disjoint complete genset AgeingEvidenceKinds {
+    general AgeingEvidence
+    specifics StudyEvidence, CuratorAssessment
+}
+
+// Desenho do estudo. Os cinco subtipos vêm de fontes diferentes:
+//   LongevityAssociation         LongevityMap, GWAS Catalog      (observacional, humanos)
+//   LifespanExperiment           Open Genes, DrugAge             (intervenção em organismo)
+//   SenescenceExperiment         CellAge                         (intervenção em células)
+//   AgeRelatedExpressionChange   Open Genes                      (observacional, idade)
+//   ProgeroidSyndromeAssociation Open Genes                      (clínico, mendeliano)
+// Completo para as fontes atuais; incompleto no domínio (ex.: randomização mendeliana).
+disjoint genset StudyDesigns {
+    general StudyEvidence
+    specifics LongevityAssociation, LifespanExperiment, SenescenceExperiment,
+              AgeRelatedExpressionChange, ProgeroidSyndromeAssociation
+}
+
+// --- Associação genética com longevidade (LongevityMap, GWAS) ---------------
+
+// Os 2 registros da LongevityMap sem significância não entram (vão para o log).
+/// @label:pt-br Significancia
+/// @label:en Significance
+enum Significance {
+    /// @label:pt-br Significativa
+    /// @label:en Significant
+    Significant,
+    /// @label:pt-br NaoSignificativa
+    /// @label:en NotSignificant
+    NotSignificant
+}
+
+// Resultado de um estudo de associação, em uma ou mais populações, sobre um ou mais
+// genes/variantes. Media a category GenomicElement: cada registro avalia ao menos um
+// elemento, mas não necessariamente um gene nem uma variante.
+//   LongevityMap (550): 432 gene + variante | 116 só gene | 2 só variante
+//   GWAS (708): avalia a variante; o gene vem pela posição (locatedIn)
+/// @label:pt-br AssociacaoLongevidade
+/// @label:en LongevityAssociation
+subkind LongevityAssociation specializes StudyEvidence {
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]                // LongevityMap: coluna id (ex.: G481);
+                                         // GWAS: código GCST + rsID (ex.: GCST005467:rs429358)
+    /// @label:pt-br significancia
+    /// @label:en significance
+    significance: const Significance [1]     // GWAS: sempre Significant
+    /// @label:pt-br trait
+    /// @label:en trait
+    trait: const string [1]                    // termo do traço medido. GWAS: EFO de MAPPED_TRAIT_URI
+                                         // (442 de 708 são EFO_0007796 parental longevity);
+                                         // LongevityMap: sempre OBA_VT0005372 (life span)
+    /// @label:pt-br pValor
+    /// @label:en pValue
+    pValue: const number [0..1]                // GWAS: p-valor (todas <= 1e-5). A LongevityMap não
+                                         // publica o valor (só a significância)
+    /// @label:pt-br avaliaElemento
+    /// @label:en evaluatesElement
+    @mediation [0..*] -- evaluatesElement -- [1..*] (const) GenomicElement specializes concerns
+    /// @label:pt-br observadaEm
+    /// @label:en observedIn
+    @mediation [0..*] -- observedIn -- [1..*] (const) Population   // GWAS: 4 estudos multiancestrais
+}
+
+// Gene candidato: testa genes escolhidos antes (hipótese). Genômica ampla (GWAS):
+// testa o genoma todo, sem hipótese, com correção para múltiplos testes.
+// A LongevityMap mistura os dois e não diz qual: o registro é GWAS quando o artigo
+// (PMID) está no GWAS Catalog, que só cataloga GWAS (PROBLEMAS_JUNCAO.md 3.2c).
+/// @label:pt-br AssociacaoGeneCandidato
+/// @label:en CandidateGeneAssociation
+subkind CandidateGeneAssociation specializes LongevityAssociation
+
+/// @label:pt-br AssociacaoGenomaInteiro
+/// @label:en GenomeWideAssociation
+subkind GenomeWideAssociation specializes LongevityAssociation
+
+disjoint complete genset AssociationDesigns {
+    general LongevityAssociation
+    specifics CandidateGeneAssociation, GenomeWideAssociation
+}
+
+// --- Avaliação de curador (GenAge, Open Genes) -------------------------------
+
+// Coluna "why" da GenAge (um gene pode ter vários motivos).
+/// @label:pt-br MotivoGenAge
+/// @label:en GenAgeReason
+enum GenAgeReason {
+    /// @label:pt-br Funcional
+    /// @label:en Functional
+    Functional,
+    /// @label:pt-br Putativo
+    /// @label:en Putative
+    Putative,
+    /// @label:pt-br Mamifero
+    /// @label:en Mammal
+    Mammal,
+    /// @label:pt-br Downstream
+    /// @label:en Downstream
+    Downstream,
+    /// @label:pt-br Upstream
+    /// @label:en Upstream
+    Upstream,
+    /// @label:pt-br Modelo
+    /// @label:en Model
+    Model,
+    /// @label:pt-br Celula
+    /// @label:en Cell
+    Cell,
+    /// @label:pt-br LigacaoHumana
+    /// @label:en HumanLink
+    HumanLink,
+    /// @label:pt-br Humano
+    /// @label:en Human
+    Human
+}
+
+// "Este gene tem relação com o envelhecimento": o curador da base pesa as evidências
+// e decide. Sem Study: a fonte citada é a própria base (ECO: curator inference).
+// GenAge: com os motivos (Human, Model, Cell...), que nomeiam os tipos de evidência
+// que o curador usou. Open Genes: sem motivos, mas com os mecanismos de envelhecimento
+// do gene, que viram hallmarks (explainedBy, pacote hallmarks).
+/// @label:pt-br AvaliacaoDeCurador
+/// @label:en CuratorAssessment
+subkind CuratorAssessment specializes AgeingEvidence {
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]                // GenAge ID; no Open Genes, o símbolo do gene
+    /// @label:pt-br motivo
+    /// @label:en reason
+    reason: GenAgeReason [0..*]               // só a GenAge registra motivos
+    /// @label:pt-br sobreGene
+    /// @label:en aboutGene
+    @mediation [0..*] -- aboutGene -- [1] (const) Gene specializes concerns
+}
+
+// --- Experimentos de tempo de vida (Open Genes, DrugAge) ------------ [2026-12-01]
+
+/// @label:pt-br EfeitoNoTempoDeVida
+/// @label:en LifespanEffect
+enum LifespanEffect {
+    /// @label:pt-br Aumenta
+    /// @label:en Increases
+    Increases,
+    /// @label:pt-br Diminui
+    /// @label:en Decreases
+    Decreases,
+    /// @label:pt-br SemEfeito
+    /// @label:en NoEffect
+    NoEffect
+}
+
+// Uma intervenção num grupo de animais de um organismo, com o efeito no tempo de
+// vida. Genética (Open Genes) ou com composto (DrugAge). Evidência de estudo (acima).
+/// @label:pt-br ExperimentoTempoDeVida
+/// @label:en LifespanExperiment
+subkind LifespanExperiment specializes StudyEvidence {
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]
+    /// @label:pt-br efeito
+    /// @label:en effect
+    effect: const LifespanEffect [1]
+    /// @label:pt-br variacaoMediaPct
+    /// @label:en meanChangePercent
+    meanChangePercent: const number [0..1]    // variação do tempo de vida médio (ou mediano) em %
+    /// @label:pt-br variacaoMaximaPct
+    /// @label:en maxChangePercent
+    maxChangePercent: const number [0..1]     // variação do tempo de vida máximo em %
+    /// @label:pt-br linhagem
+    /// @label:en strain
+    strain: const string [0..1]               // nem todo experimento informa a linhagem
+    /// @label:pt-br emOrganismo
+    /// @label:en inOrganism
+    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+}
+
+// O Open Genes registra o experimento no gene HUMANO, embora o manipulado seja o
+// ortólogo no organismo (M6). O ortólogo sai de OrthologyPrediction (mesmo organismo).
+/// @label:pt-br IntervencaoGenetica
+/// @label:en GeneIntervention
+subkind GeneIntervention specializes LifespanExperiment {
+    /// @label:pt-br metodo
+    /// @label:en interventionMethod
+    interventionMethod: const string [1..*]   // ex.: gene knockout, gene overexpression
+    /// @label:pt-br alvoGene
+    /// @label:en targetsGene
+    @mediation [0..*] -- targetsGene -- [1..*] (const) Gene specializes concerns   // [1..*]: duplo nocaute etc.
+}
+
+/// @label:pt-br IntervencaoComComposto
+/// @label:en CompoundIntervention
+subkind CompoundIntervention specializes LifespanExperiment {
+    /// @label:pt-br dose
+    /// @label:en dosage
+    dosage: const string [0..1]
+    /// @label:pt-br testaComposto
+    /// @label:en testsCompound
+    @mediation [0..*] -- testsCompound -- [1] (const) Compound specializes concerns
+}
+
+disjoint complete genset LifespanExperimentTypes {
+    general LifespanExperiment
+    specifics GeneIntervention, CompoundIntervention
+}
+
+// Composto do DrugAge, identificado pelo nome (a DrugAge não traz ChEBI/PubChem).
+/// @label:pt-br Composto
+/// @label:en Compound
+kind Compound specializes EvidenceSubject {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]
+}
+
+// --- Senescência celular (CellAge) ---------------------------------- [2026-12-01]
+
+/// @label:pt-br EfeitoSenescencia
+/// @label:en SenescenceEffect
+enum SenescenceEffect {
+    /// @label:pt-br Induz
+    /// @label:en Induces
+    Induces,
+    /// @label:pt-br Inibe
+    /// @label:en Inhibits
+    Inhibits,
+    /// @label:pt-br Incerto
+    /// @label:en Unclear
+    Unclear
+}
+
+// Uma linha da CellAge: o gene, manipulado em células, induz ou inibe senescência.
+// Evidência de estudo (acima): intervenção em células.
+/// @label:pt-br ExperimentoSenescencia
+/// @label:en SenescenceExperiment
+subkind SenescenceExperiment specializes StudyEvidence {
+    /// @label:pt-br efeito
+    /// @label:en effect
+    effect: const SenescenceEffect [1]
+    /// @label:pt-br tipoSenescencia
+    /// @label:en senescenceType
+    senescenceType: const string [1]   // Replicative, Stress-induced, Oncogene-induced, Unclear
+    /// @label:pt-br emCelulaCancerosa
+    /// @label:en inCancerCell
+    inCancerCell: const boolean [1]
+    /// @label:pt-br sobreGene
+    /// @label:en concernsGene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
+}
+
+// --- Mudança com a idade (Open Genes) -------------------------------- [2026-12-01]
+
+/// @label:pt-br DirecaoDaMudanca
+/// @label:en ChangeDirection
+enum ChangeDirection {
+    /// @label:pt-br Aumenta
+    /// @label:en Increased
+    Increased,
+    /// @label:pt-br Diminui
+    /// @label:en Decreased
+    Decreased
+}
+
+// Comparação entre animais (ou pessoas) jovens e velhos: a expressão ou a atividade
+// do gene muda com a idade. Evidência observacional de estudo (acima).
+// Como em LifespanExperiment, o Open Genes registra no gene humano mesmo quando o
+// organismo é outro (M6).
+/// @label:pt-br MudancaComAIdade
+/// @label:en AgeRelatedExpressionChange
+subkind AgeRelatedExpressionChange specializes StudyEvidence {
+    /// @label:pt-br direcao
+    /// @label:en direction
+    direction: const ChangeDirection [1]
+    /// @label:pt-br tipoDeMudanca
+    /// @label:en changeType
+    changeType: const string [1]       // ex.: decreased gene expression, increased level of activated protein
+    /// @label:pt-br medidaPor
+    /// @label:en measuredBy
+    measuredBy: const string [0..1]    // mRNA, protein, number of cells expressing the gene
+    /// @label:pt-br amostra
+    /// @label:en sample
+    sample: const string [1]           // texto livre do Open Genes (ex.: liver, hippocampus)
+    /// @label:pt-br sobreGene
+    /// @label:en concernsGene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
+    /// @label:pt-br emOrganismo
+    /// @label:en inOrganism
+    @mediation [0..*] -- inOrganism -- [1] (const) Organism
+}
+
+// --- Síndromes progeroides (Open Genes) ------------------------------ [2026-12-01]
+
+// Mutação no gene causa uma síndrome de envelhecimento precoce (ex.: WRN e síndrome
+// de Werner, LMNA e progéria de Hutchinson-Gilford). Evidência clínica de estudo (acima).
+/// @label:pt-br AssociacaoSindromeProgeroide
+/// @label:en ProgeroidSyndromeAssociation
+subkind ProgeroidSyndromeAssociation specializes StudyEvidence {
+    /// @label:pt-br sindrome
+    /// @label:en syndrome
+    syndrome: const string [1]         // nome no Open Genes (sem código CID na API)
+    /// @label:pt-br sobreGene
+    /// @label:en concernsGene
+    @mediation [0..*] -- concernsGene -- [1] (const) Gene specializes concerns
+}

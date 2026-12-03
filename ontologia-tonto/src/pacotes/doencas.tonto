@@ -1,0 +1,39 @@
+// ===========================================================================
+// DOENÇAS (Open Genes)                                              [2026-12-01]
+// ===========================================================================
+
+package doencas in longevidadehumana
+use genoma
+
+// Como CellType/Cell (pacote biologia): cada doença do Open Genes (ex.: "Dilated
+// cardiomyopathy") é um TIPO de doença, não a doença de alguém. `type` (alta ordem),
+// com o código CID-10 (às vezes uma faixa).
+/// @label:pt-br TipoDeDoenca
+/// @label:en DiseaseType
+type DiseaseType {
+    /// @label:pt-br nome
+    /// @label:en name
+    name: const string [1]
+    /// @label:pt-br codigoCID
+    /// @label:en icdCode
+    icdCode: const string [1]          // ex.: G30.0; F30-F39 (faixa)
+}
+
+// A doença concreta (a de uma pessoa). Nenhuma base lista casos, então Disease não tem
+// instâncias; mas existe no domínio (a ontologia descreve o domínio, não os dados).
+/// @label:pt-br Doenca
+/// @label:en Disease
+kind Disease
+
+// Instanciação: toda doença concreta é de pelo menos um tipo; todo tipo registrado teve casos.
+/// @label:pt-br instanciaDe
+/// @label:en instanceOf
+@instantiation relation Disease [1..*] -- instanceOf -- [1..*] DiseaseType
+
+// Ligação direta gene -> tipo de doença (2026-12-02; antes era o relator DiseaseAssociation).
+// Relação comum: o Open Genes não diz o tipo da ligação (causa, risco, marcador), e a
+// fonte não fica registrada no fato (exceção à regra "todo fato media a base"; a única
+// fonte de doenças é o Open Genes).
+/// @label:pt-br associadoADoenca
+/// @label:en associatedWithDisease
+relation Gene [0..*] -- associatedWithDisease -- [0..*] DiseaseType

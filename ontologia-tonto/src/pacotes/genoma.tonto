@@ -1,0 +1,54 @@
+// ===========================================================================
+// GENES E VARIANTES (genoma de referência)                     [mód. biologia]
+// ===========================================================================
+
+package genoma in longevidadehumana
+use evidencias
+use organismos
+
+// Category (não-sortal rígido): agrupa dois kinds com identidades diferentes,
+// Gene e Variant, só para o relator poder apontar para "gene ou variante".
+// Não é mixin: mixin é semirrígido; gene e variante são sempre o que são.
+/// @label:pt-br ElementoGenomico
+/// @label:en GenomicElement
+category GenomicElement of functional-complexes specializes EvidenceSubject
+
+/// @label:pt-br Gene
+/// @label:en Gene
+kind Gene {
+    /// @label:pt-br simbolo
+    /// @label:en symbol
+    symbol: string [1]          // ex.: APOE (nome oficial da HGNC)
+    /// @label:pt-br hgncId
+    /// @label:en hgncId
+    hgncId: const string [1]           // ex.: HGNC:613. Todo gene é normalizado na HGNC antes de
+                                 // entrar; nome sem solução vai para o log, não vira Gene
+}
+
+/// @label:pt-br Variante
+/// @label:en Variant
+kind Variant {
+    /// @label:pt-br rsId
+    /// @label:en rsId
+    rsId: const string [0..1]          // ex.: rs7412 (falta em parte da LongevityMap)
+                                 // haplótipo (E2/E3/E4 = rs429358+rs7412) fica sem rsId,
+                                 // só com descricao (PROBLEMAS_JUNCAO.md, seção 1)
+    /// @label:pt-br descricao
+    /// @label:en sourceLabel
+    sourceLabel: string [1]        // rótulo da fonte (ex.: -308G/A, E2/E3/E4)
+    /// @label:pt-br tipoSO
+    /// @label:en soType
+    soType: string [0..*]        // termo(s) da Sequence Ontology, ex.: SO:0001583 missense_variant
+}
+
+// Incompleto: outros elementos (promotores, enhancers) podem entrar depois.
+// ModelOrganismGene (pacote organismos) também é disjunto: gene de outra espécie.
+disjoint genset GenomicElementTypes {
+    general GenomicElement
+    specifics Gene, Variant, ModelOrganismGene
+}
+
+// Relação comum: decorre só da posição. 0..* (variantes intergênicas, genes sobrepostos).
+/// @label:pt-br localizadaEm
+/// @label:en locatedIn
+relation Variant [0..*] -- locatedIn -- [0..*] Gene

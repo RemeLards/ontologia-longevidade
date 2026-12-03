@@ -1,0 +1,120 @@
+// ===========================================================================
+// ANOTAÇÕES E EXPRESSÃO: o que as bases dizem sobre a função e a expressão
+// dos genes e produtos (GAF, HPA, Reactome). Todo relator media a base.
+// ===========================================================================
+
+package anotacoes in longevidadehumana
+use genoma
+use biologia
+use molecular
+use pesquisa
+
+// --- GAF: anotação funcional (produto participa de processo) ----------------
+
+// Uma linha do goa_human.gaf (aspecto P, sem qualificador NOT). Anota o PRODUTO
+// (proteína ou RNA, colunas 1-2 do GAF), não o gene (M2, resolvido em 2026-12-01).
+// Desde 2026-12-02 o produto é o nível certo (pacote molecular): a coluna 17 do GAF
+// diz a isoforma ou a cadeia (ex.: P05067-PRO_0000000092, β-amiloide 42); sem ela, a
+// anotação vai para a isoforma canônica do UniProt; RNAcentral vai para o transcrito
+// canônico. O caminho até o gene passa pela cadeia molecular (P2G, cabeçalho de
+// ontologia-nova.tonto).
+/// @label:pt-br AnotacaoFuncional
+/// @label:en FunctionalAnnotation
+relator FunctionalAnnotation {
+    /// @label:pt-br codigoEvidencia
+    /// @label:en evidenceCode
+    evidenceCode: const string [1]  // GO Evidence Code: IDA, IMP ... IEA (talvez ECO)
+    /// @label:pt-br referencia
+    /// @label:en reference
+    reference: const string [1]       // PMID:... ou GO_REF:... (método)
+    /// @label:pt-br anotaProduto
+    /// @label:en annotatesProduct
+    @mediation [0..*] -- annotatesProduct -- [1] (const) GeneProduct
+    /// @label:pt-br emProcesso
+    /// @label:en inProcess
+    @mediation [0..*] -- inProcess -- [1] (const) BiologicalProcess
+    /// @label:pt-br anotadaEm
+    /// @label:en annotatedIn
+    @mediation [0..*] -- annotatedIn -- [1] (const) Dataset
+}
+
+// Quando a referência é um PMID, a anotação se apoia num estudo.
+// Dependência histórica: a anotação veio de um estudo já feito, e isso não muda
+// (const); um estudo só acumula anotações (addOnly).
+// [0..1]: uma referência por linha; anotações IEA/GO_REF não vêm de estudo.
+// (Não é @mediation: mediation exige mínimo 1.)
+/// @label:pt-br baseadaEm
+/// @label:en basedOn
+@historicalDependence relation FunctionalAnnotation (addOnly) [0..*] -- basedOn -- [0..1] (const) Study
+
+// Contexto celular da própria anotação GO (coluna 16 do GAF: occurs_in(CL:...)).
+// Caminho da QC4 só com GO + CL; convive com o HPA (GeneExpression).
+// Parcial: 46 dos 125 genes da QC2 têm esse contexto (124 tipos CL).
+// Relação comum (hint implied-relation-stereotype aceito): não é @mediation (opcional,
+// mínimo 0) nem dependência histórica; é só o contexto em que o processo ocorre.
+// M4 decidido (2026-11-30): continua relação comum. Só 4% das anotações do recorte têm
+// célula; exigir célula derrubaria a QC3 de 124 para 45 genes (instancias/relatorio.md).
+/// @label:pt-br ocorreEm
+/// @label:en occursIn
+relation FunctionalAnnotation [0..*] -- occursIn -- [0..*] CellType
+
+// --- HPA: expressão do gene por tipo celular --------------------------------
+// Recorte: só genes da LongevityMap/GenAge e nCPM >= 1 (o HPA tem 3,1 mi linhas).
+
+/// @label:pt-br ExpressaoGenica
+/// @label:en GeneExpression
+relator GeneExpression {
+    /// @label:pt-br nCPM
+    /// @label:en nCPM
+    nCPM: const number [1]             // nível de expressão (unidade do HPA: normalized counts per million)
+    /// @label:pt-br expressaGene
+    /// @label:en expressesGene
+    @mediation [0..*] -- expressesGene -- [1] (const) Gene
+    /// @label:pt-br emCelula
+    /// @label:en inCell
+    @mediation [0..*] -- inCell -- [1] (const) CellType
+    /// @label:pt-br medidaEm
+    /// @label:en measuredIn
+    @mediation [0..*] -- measuredIn -- [1] (const) Dataset
+}
+
+// --- HPA: expressão do gene por tecido (tissue consensus) ----------- [2026-12-01]
+
+// Recorte: genes da LongevityMap/GenAge e nTPM >= 1 (como GeneExpression).
+/// @label:pt-br ExpressaoTecidual
+/// @label:en TissueExpression
+relator TissueExpression {
+    /// @label:pt-br nTPM
+    /// @label:en nTPM
+    nTPM: const number [1]             // unidade do HPA para tecido: normalized TPM
+    /// @label:pt-br expressaGene
+    /// @label:en expressesGene
+    @mediation [0..*] -- expressesGene -- [1] (const) Gene
+    /// @label:pt-br emTecido
+    /// @label:en inTissue
+    @mediation [0..*] -- inTissue -- [1] (const) Tissue
+    /// @label:pt-br medidaEm
+    /// @label:en measuredIn
+    @mediation [0..*] -- measuredIn -- [1] (const) Dataset
+}
+
+// --- Reactome: participação em via ----------------------------------- [2026-12-01]
+
+// Uma linha do UniProt2Reactome (nível mais baixo da via; os níveis de cima
+// vêm por subpathwayOf).
+/// @label:pt-br ParticipacaoEmVia
+/// @label:en PathwayParticipation
+relator PathwayParticipation {
+    /// @label:pt-br codigoEvidencia
+    /// @label:en evidenceCode
+    evidenceCode: const string [1]     // TAS (curado) ou IEA (inferido por ortologia)
+    /// @label:pt-br participante
+    /// @label:en participant
+    @mediation [0..*] -- participant -- [1] (const) GeneProduct
+    /// @label:pt-br naVia
+    /// @label:en inPathway
+    @mediation [0..*] -- inPathway -- [1] (const) Pathway
+    /// @label:pt-br registradaEm
+    /// @label:en recordedIn
+    @mediation [0..*] -- recordedIn -- [1] (const) Dataset
+}

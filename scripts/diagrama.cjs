@@ -30,7 +30,8 @@ const Module = require("module");
 const { execFileSync } = require("child_process");
 
 const raiz = path.resolve(__dirname, "..");
-const modelo = path.join(raiz, "ontologia-tonto/src/ontologia-nova.tonto");
+const modelo = path.join(raiz, "ontologia-tonto/src/ontologia-nova.tonto");   // cabeçalho + lista de pacotes
+const pacotes = path.join(raiz, "ontologia-tonto/src/pacotes");
 const vistas = path.join(raiz, "ontologia-tonto/src/views");
 const saida = path.join(raiz, "paper/figuras");
 const legenda = process.argv.includes("--legenda");
@@ -96,18 +97,25 @@ function acharChrome() {
   console.log(`Tonto Visualizer: ${ext}`);
   const h = carregar(ext);
 
-  // Só o arquivo do modelo: a pasta src/ tem também o ontologia.tonto antigo.
+  // Cópia do arquivo da ontologia e dos pacotes que ele junta (pacotes/*.tonto).
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), "diagrama-"));
-  fs.mkdirSync(path.join(ws, "src"));
+  fs.mkdirSync(path.join(ws, "src", "pacotes"), { recursive: true });
   fs.copyFileSync(path.join(raiz, "ontologia-tonto/tonto.json"), path.join(ws, "tonto.json"));
   const copia = path.join(ws, "src", path.basename(modelo));
   fs.copyFileSync(modelo, copia);
+  const arquivos = [copia];
+  for (const n of fs.readdirSync(pacotes).filter((n) => n.endsWith(".tonto"))) {
+    const destino = path.join(ws, "src", "pacotes", n);
+    fs.copyFileSync(path.join(pacotes, n), destino);
+    arquivos.push(destino);
+  }
 
   const session = new h.ViewSession({ workspace: [ws] });
-  const uri = "file://" + copia;
-  await session.update(uri, fs.readFileSync(copia, "utf8"));
-  const erros = await session.parseErrors(uri);
-  if (erros.length) { console.error("o modelo não compila:", erros[0]); process.exit(1); }
+  for (const arquivo of arquivos) await session.update("file://" + arquivo, fs.readFileSync(arquivo, "utf8"));
+  for (const arquivo of arquivos) {
+    const erros = await session.parseErrors("file://" + arquivo);
+    if (erros.length) { console.error(`${path.basename(arquivo)} não compila:`, erros[0]); process.exit(1); }
+  }
   const models = await session.models();
 
   const chrome = acharChrome();

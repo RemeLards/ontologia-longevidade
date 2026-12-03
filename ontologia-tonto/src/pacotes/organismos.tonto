@@ -1,0 +1,57 @@
+// ===========================================================================
+// ORGANISMOS E ORTÓLOGOS (NCBI Taxonomy, HCOP)                     [2026-12-01]
+// ===========================================================================
+
+package organismos in longevidadehumana
+use genoma
+use pesquisa
+
+// Cada táxon é uma instância (NCBI Taxonomy). Homo sapiens só entra como organismo
+// das mudanças com a idade medidas em pessoas (AgeRelatedExpressionChange, pacote
+// evidencias); Gene é sempre humano.
+/// @label:pt-br Organismo
+/// @label:en Organism
+kind Organism {
+    /// @label:pt-br taxonId
+    /// @label:en taxonId
+    taxonId: const string [1]          // ex.: NCBITaxon:10090 (Mus musculus)
+    /// @label:pt-br nome
+    /// @label:en name
+    name: string [1]                   // nome científico
+}
+
+// Gene de outra espécie. Kind separado de Gene (M6): a identidade vem de outra
+// autoridade (MGI, RGD, ZFIN, FlyBase, WormBase, SGD), não da HGNC.
+/// @label:pt-br GeneOrganismoModelo
+/// @label:en ModelOrganismGene
+kind ModelOrganismGene specializes GenomicElement {
+    /// @label:pt-br simbolo
+    /// @label:en symbol
+    symbol: string [1]
+    /// @label:pt-br idNaFonte
+    /// @label:en sourceId
+    sourceId: const string [1]         // ex.: MGI:88057, FBgn0000017, WBGene00000898
+}
+
+/// @label:pt-br deOrganismo
+/// @label:en ofOrganism
+relation ModelOrganismGene [0..*] -- ofOrganism -- [1] Organism
+
+// Predição de ortologia do HCOP: gene humano x gene de outra espécie, com o número
+// de recursos (Ensembl, NCBI, OMA, PANTHER...) que concordam.
+/// @label:pt-br PredicaoOrtologia
+/// @label:en OrthologyPrediction
+relator OrthologyPrediction {
+    /// @label:pt-br suporte
+    /// @label:en supportCount
+    supportCount: const number [1]
+    /// @label:pt-br geneHumano
+    /// @label:en humanGene
+    @mediation [0..*] -- humanGene -- [1] (const) Gene
+    /// @label:pt-br geneOrtologo
+    /// @label:en orthologGene
+    @mediation [0..*] -- orthologGene -- [1] (const) ModelOrganismGene
+    /// @label:pt-br preditaEm
+    /// @label:en predictedIn
+    @mediation [0..*] -- predictedIn -- [1] (const) Dataset
+}
