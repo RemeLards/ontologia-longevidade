@@ -551,7 +551,7 @@ minutos, e há um modo \texttt{--offline}.}
 \begin{frame}{A lógica do pipeline}
 \centering
 \begin{tikzpicture}[node distance=0.5cm,etapa/.append style={anchor=center,text width=2.75cm,minimum height=4.1cm}]
-  \node[etapa] (a) {\textbf{1. Bases de \mbox{longevidade}}\\[2pt]LongevityMap e GenAge
+  \node[etapa] (a) {\textbf{1. Bases de \mbox{longevidade}}\\[2pt]LongevityMap e \mbox{GenAge}, com os \mbox{nomes} da HGNC
     $\Rightarrow$ \num{999} genes\\[4pt]
     \textcolor{destaque}{Os genes que guiam as etapas seguintes}};
   \node[etapa,right=of a] (b) {\textbf{2. Buscar dados dos genes}\\[2pt]
@@ -560,17 +560,17 @@ minutos, e há um modo \texttt{--offline}.}
   \node[etapa,right=of b] (c) {\textbf{3. Buscar \mbox{transcritos} e \mbox{proteínas}}\\[2pt]
     Ensembl, UniProt\\[4pt]
     \textcolor{destaque}{Só os citados na etapa 2}};
-  \node[etapa,right=of c] (d) {\textbf{4. Buscar genes, artigos, células, tecidos e táxons}\\[2pt]
-    HGNC, PubMed, Cell Ontology, Uberon, NCBI Taxonomy\\[4pt]
+  \node[etapa,right=of c] (d) {\textbf{4. Registrar artigos, células, \mbox{tecidos} e táxons}\\[2pt]
+    PubMed, \mbox{Cell Ontology}, \mbox{Uberon}, \mbox{NCBI Taxonomy}\\[4pt]
     \textcolor{destaque}{Só os citados nas etapas 1 a 3, uma vez cada}};
   \draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
 \end{tikzpicture}\par
 \vspace{1.2em}
 \caixa{Cada etapa apenas acrescenta informações ao que já está presente no grafo.}
 \note{\textbf{0:45.} A ordem importa. Primeiro as fontes que definem o recorte de genes;
-depois as que dependem dele; os produtos gênicos só depois de ler todos os do GAF e do
-Reactome; e as entidades compartilhadas (gene, estudo) no fim, quando todos os que as citam
-já passaram. Como cada etapa só traz o que se liga ao que já entrou, as bases grandes não
+a HGNC entra já aí, normalizando o nome de cada gene; depois as que dependem dele; os produtos gênicos só depois de ler todos os do GAF e do
+Reactome; e as entidades compartilhadas (artigo, célula, tecido, táxon) no fim, quando todos
+os que as citam já passaram. Como cada etapa só traz o que se liga ao que já entrou, as bases grandes não
 entram inteiras (do HPA, por exemplo, ficam 145 mil de 4,1 milhões de linhas), e o pipeline
 roda num notebook. Linhas sem identificador na fonte (DrugAge, CellAge) recebem um hash do
 conteúdo, para uma linha nova numa versão futura não renomear as outras.}
@@ -680,8 +680,8 @@ experimentos com dois genes violavam um máximo de 1 em targetsGene.}
   \item Grafo carregado em memória por \textbf{Oxigraph}.
   \item Uma consulta \textbf{SPARQL} por QC.
   \item Resultados salvos em \textbf{TSV}.
-  \item Nos slides: sem os \texttt{PREFIX} e sem as colunas de rótulo; o texto completo
-  está em \texttt{consultas/qc\textit{N}.rq}.
+  \item Nos slides, os resultados das consultas aparecem resumidos; as consultas completas
+  estão em \texttt{consultas/qc\textit{N}.rq} e os resultados em \texttt{consultas/resultados/}.
 \end{itemize}
 \end{column}
 \begin{column}{0.46\textwidth}
@@ -762,7 +762,6 @@ SELECT DISTINCT ?symbol WHERE {
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
   \item 108 sem os ``putativos'' da GenAge.
-  \item A fonte entra na consulta: \texttt{recordedIn}.
 \end{itemize}
 \end{column}
 \end{columns}
