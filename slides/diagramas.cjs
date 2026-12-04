@@ -34,7 +34,7 @@ const FIGURAS = {
     "evidencias::StudyEvidence", "evidencias::CuratorAssessment", "evidencias::LongevityAssociation",
     "evidencias::CandidateGeneAssociation", "evidencias::GenomeWideAssociation",
     "genoma::GenomicElement", "genoma::Gene", "genoma::Variant", "pesquisa::Dataset", "pesquisa::Study",
-    "pesquisa::Cohort", "genoma::HumanGene"] },
+    "pesquisa::Cohort"] },
   "pkg-genoma": { classes: ["genoma::GenomicElement", "genoma::Gene", "genoma::HumanGene", "genoma::Variant", "genoma::HumanVariant"] },
   "pkg-pesquisa": { classes: ["pesquisa::Organization", "pesquisa::InformationResource", "pesquisa::Dataset",
     "pesquisa::Ontology", "pesquisa::Publication", "pesquisa::Study", "pesquisa::Cohort", "pesquisa::Population",

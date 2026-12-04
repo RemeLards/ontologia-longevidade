@@ -136,12 +136,12 @@ como respondemos às cinco questões.}
 \begin{column}{0.48\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{6pt}
-  \item Perda progressiva das funções do organismo, com mais doença e mais risco de morte
-  \item \textbf{Longevidade}: quanto tempo se vive; uma parte vem dos genes
-  \item Como se estuda:
+  \item Perda progressiva das funções do organismo, acompanhada pelo aumento da incidência de doenças e do risco de mortalidade
+  \item \textbf{Longevidade}: tempo de vida de um organismo, o qual é influenciado por fatores genéticos e ambientais.
+  \item Como é feito o estudo:
   \begin{itemize}\footnotesize
-    \item Comparar o DNA de quem vive muito (centenários) com o de controles
-    \item Mudar um gene num verme, numa mosca ou num camundongo e medir o tempo de vida
+    \item \textbullet \quad Comparação do DNA de grupos longevos (centenários) com os grupos de controles.
+    \item \textbullet \quad Alteração de genes em organismos-modelo para investigar seus efeitos sobre o tempo de vida.
   \end{itemize}
 \end{itemize}
 \end{column}
@@ -153,8 +153,10 @@ como respondemos às cinco questões.}
 \toprule
 \textbf{Dano} & Instabilidade genômica, encurtamento dos telômeros, alterações
 epigenéticas, perda da proteostase, autofagia deficiente \\[2pt]
+\\
 \textbf{Resposta} & Sensores de nutrientes desregulados, disfunção mitocondrial,
 senescência celular \\[2pt]
+\\
 \textbf{Integração} & Exaustão das células-tronco, comunicação intercelular alterada,
 inflamação crônica, disbiose \\
 \bottomrule
@@ -195,9 +197,9 @@ primário, a resposta a ele e o que acontece quando a resposta não dá conta.}
 \begin{column}{0.46\textwidth}
 \footnotesize
 \begin{itemize}\setlength\itemsep{3pt}
-  \item Cerca de 20 mil genes codificam proteínas
-  \item Cada gene tem um nome oficial (HGNC), mas as bases usam nomes antigos
-  \item Uma variante pode cair dentro de um gene, ou entre genes
+  \item Cerca de 20 mil genes codificam proteínas.
+  \item Cada gene tem um nome oficial (HGNC), mas as bases usam nomes antigos.
+  \item Uma variante pode cair dentro de um gene, ou entre genes.
 \end{itemize}
 \end{column}
 \begin{column}{0.5\textwidth}
@@ -245,7 +247,7 @@ LongevityMap registra ``E2/E3/E4'', que não tem rsID.}
 \end{tikzpicture}
 \vspace{0.8em}
 
-\footnotesize Um gene pode dar vários transcritos e várias isoformas (\emph{splicing}):
+\footnotesize Um gene pode resultar em vários transcritos e várias isoformas (\emph{splicing}):
 as bases de função anotam a \textbf{proteína}, não o gene.
 \note{\textbf{0:45.} O dogma central em uma linha: o gene é transcrito em RNA, o RNA é
 traduzido em proteína, a proteína pode ser cortada numa cadeia madura, e é ela que participa
@@ -261,7 +263,7 @@ percorrer esse caminho. A APP, por exemplo, tem 8 isoformas e 15 cadeias.}
 \begin{frame}[fragile]{Ontologias de referência}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.44\textwidth}
-\footnotesize Termos com identificador e hierarquia,\\distribuídos em OBO:\\[4pt]
+\footnotesize Termos com identificador e hierarquia,\\distribuídos no padrão OBO (Open Biological and Biomedical Ontologies):\\[4pt]
 \begin{lstlisting}[basicstyle=\ttfamily\tiny,frame=single,rulecolor=\color{azul!40},
   backgroundcolor=\color{azul!4}]
 [Term]
@@ -299,7 +301,7 @@ fatos.}
 \begin{frame}{Bases de conhecimento sobre longevidade}
 \footnotesize
 \textbf{LongevityMap} — associações de estudos (gene candidato e GWAS)\\
-\reg{G454, significant, Danish, "rs429358,rs7412", APOE, 23051975}
+\reg{G458, significant, Dutch, "rs2075650,rs429358,rs7412", "TOMM40,APOE", 21418511}
 \vspace{0.6em}
 
 \textbf{GenAge-Human} — genes ligados ao envelhecimento, por curadoria\\
@@ -315,8 +317,8 @@ $\to$ efeito no tempo de vida ou na senescência\\
 \reg{APOE, mouse, C57BL/6J, gene knockout, decreases lifespan, 10.1096/fj.01-0463com}
 \vspace{1em}
 
-\small Tabelas sem um modelo comum: cada uma tem seu identificador e sua ideia de
-``associação''.
+\small Tabelas sem um modelo comum: cada uma tem seu identificador e sua
+associação.
 \note{\textbf{1:00.} Mostrar \emph{como} cada base registra o APOE: um CSV de registros
 (significativo ou não, população em texto livre), uma lista curada com o motivo, uma tabela
 de associações com p-valor e traço EFO. As três primeiras são da proposta; Open Genes,
@@ -353,8 +355,8 @@ DrugAge e CellAge vieram depois, com os experimentos em organismos modelo.}
 \end{columns}
 \vspace{1em}
 
-\centering\small Cada fato tem uma \alert{fonte}, uma \alert{evidência} e às vezes um
-\alert{estudo}: queremos isso no modelo.
+Cada informação deve estar associada à sua fonte, à evidência que a sustenta e, quando disponível, 
+ao estudo científico. Queremos preservar essa rastreabilidade no modelo.
 \note{\textbf{0:45.} O GAF conecta os genes à GO: cada linha diz produto, termo, código de
 evidência (IMP) e referência. O HPA dá a expressão. A HGNC resolve os símbolos antigos: é
 o eixo da integração. Ensembl e UniProt dão o caminho gene $\to$ proteína do slide
@@ -367,7 +369,7 @@ anterior; o HCOP liga o gene humano ao do camundongo.}
 \begin{column}{0.5\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{6pt}
-  \item Todo resultado vem de um \textbf{artigo}, identificado pelo PMID
+  \item Todo resultado vem de um \textbf{artigo}, identificado pelo PMID (PubMed Identifier).
   \item As bases citam o PMID (LongevityMap, GWAS, GAF, DrugAge, CellAge) ou o DOI
   (Open Genes)
   \item API \textbf{E-utilities}: título do artigo e conversão DOI $\to$ PMID
@@ -376,7 +378,7 @@ anterior; o HCOP liga o gene humano ao do camundongo.}
 \begin{column}{0.46\textwidth}
 \centering
 \begin{tikzpicture}[node distance=0.35cm]
-  \node[passo,text width=3.6cm,minimum height=0.9cm] (a) {\textbf{PMID 23051975}\\\scriptsize artigo};
+  \node[passo,text width=3.6cm,minimum height=0.9cm] (a) {\textbf{PMID 21418511}\\\scriptsize artigo};
   \node[passo,font=\scriptsize,text width=1.9cm,minimum height=0.8cm,below left=0.9cm and -1.55cm of a] (lm) {LongevityMap};
   \node[passo,font=\scriptsize,text width=1.9cm,minimum height=0.8cm,below right=0.9cm and -1.55cm of a] (gw) {GWAS Catalog};
   \draw[seta] (lm) -- node[font=\tiny,left] {cita} (a);
@@ -390,8 +392,8 @@ anterior; o HCOP liga o gene humano ao do camundongo.}
 \end{columns}
 \vspace{1em}
 
-\centering\footnotesize O PMID é o que permite dizer que duas bases falam \alert{do mesmo
-estudo} (QC5).
+\centering\footnotesize O PMID é o que permite dizer que duas bases falam do mesmo
+estudo (QC5).
 \note{\textbf{0:40.} O PubMed não é uma base de longevidade, é o repositório dos artigos.
 Usamos as E-utilities para o título e para converter os DOIs do Open Genes em PMID. O
 artigo não é o estudo: o artigo descreve o estudo, e essa separação aparece no pacote
@@ -417,7 +419,7 @@ pesquisa.}
 \end{columns}
 \vspace{1.5em}
 
-\caixa{Para cruzar as bases é preciso dizer \alert{o que} é cada fato e \alert{quem} o afirma.}
+\caixa{Para cruzar diferentes bases de dados, é necessário identificar precisamente cada informação, sua origem e a fonte que a sustenta.}
 \note{\textbf{0:40.} As três bases dizem ``associado'', mas são três fatos diferentes: um
 registro binário, uma curadoria e um GWAS com outro traço. Não existe hoje um modelo que
 junte isso com a proveniência.}
@@ -528,11 +530,15 @@ gene''.}
 \toprule
 \textbf{Tonto} + Node.js & Valida o modelo e exporta para gUFO, pelo servidor da própria
 extensão (\texttt{exportar\_gufo.mjs}) \\
+\\
 \textbf{pyoxigraph} & Termos RDF, gravação em Turtle e o banco SPARQL em memória \\
+\\
 \textbf{requests} & APIs REST: Ensembl VEP e BioMart, PubMed, Open Genes, UniProt
 (respostas em cache) \\
+\\
 Biblioteca padrão & \texttt{csv}, \texttt{gzip}; um leitor de OBO próprio para GO, CL, SO e
 Uberon \\
+\\
 \textbf{HermiT} & Consistência do modelo e de recortes do grafo \\
 \bottomrule
 \end{tabular}
@@ -562,8 +568,7 @@ minutos, e há um modo \texttt{--offline}.}
   \draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
 \end{tikzpicture}\par
 \vspace{1.2em}
-\caixa{Cada etapa só incorpora o que se liga ao que já está no grafo.\\
-É isso que permite rodar o pipeline inteiro num notebook.}
+\caixa{Cada etapa só incorpora ao que já está no grafo.}
 \note{\textbf{0:45.} A ordem importa. Primeiro as fontes que definem o recorte de genes;
 depois as que dependem dele; os produtos gênicos só depois de ler todos os do GAF e do
 Reactome; e as entidades compartilhadas (gene, estudo) no fim, quando todos os que as citam
@@ -580,12 +585,12 @@ conteúdo, para uma linha nova numa versão futura não renomear as outras.}
 {\base{LongevityMap}{548 associações}{%
   Alelos ligados ao gene errado (6)\\
   Sem significância \fora{2}\\
-  Gene sem HGNC \fora{63}}}
+  Gene sem HGNC \fora{62}}}
 {\base{GenAge}{307 avaliações}{%
   Tudo entra (4 símbolos antigos)}}
 {\base{GWAS Catalog}{708 associações}{%
   Só traços de longevidade\\
-  ``aging'' (relógios epigenéticos) \fora{391}\\
+  ``aging'' (idade biológica, relógio epigenético) \fora{391}\\
   rsID fundido $\to$ rsID atual (4)}}
 {\textbf{Identidade comum}\\[2pt]HGNC $\to$ gene\\rsID $\to$ variante\\PMID $\to$ artigo}
 {\base{Open Genes}{1.645 experimentos}{%
@@ -601,8 +606,8 @@ comum: é ela que faz duas bases falarem do mesmo gene, da mesma variante ou do 
 Na HGNC, a ordem é: identificador Entrez ou Ensembl (2.431 nomes), símbolo atual (789),
 símbolo anterior (25) e apelido (3), esses dois só se forem únicos; 62 ficam fora. A
 GenAge sozinha tem 4 símbolos antigos: sem isso a QC2 perderia genes. O GWAS de 2026 mapeia
-391 associações só para ``aging'': são relógios epigenéticos, que medem envelhecimento, não
-longevidade. No Open Genes, sobrevivência a estresse não é tempo de vida.}
+391 associações só para ``aging'': idade biológica e relógios epigenéticos (metade delas), que
+medem envelhecimento, não longevidade. No Open Genes, sobrevivência a estresse não é tempo de vida.}
 \end{frame}
 
 % ======================================================================== filtros: anotação
@@ -642,7 +647,7 @@ CL e Uberon por tabela.}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{0.4\textwidth}
 \centering
-{\huge\num{1,84 mi}}\\[2pt]\small triplas
+{\huge $\sim$\num{1,84 mi}}\\[2pt]\small triplas
 \end{column}
 \begin{column}{0.56\textwidth}
 \small
@@ -658,7 +663,7 @@ Estudos & 2.469 \\
 \vspace{1.5em}
 
 \centering\small Validação: Tonto sem erros · HermiT sem inconsistência ·
-cardinalidades conferidas em \alert{mundo fechado}
+cardinalidades verificadas considerando o conjunto de dados utilizado.
 \note{\textbf{0:45.} O grafo completo tem 82 MB de Turtle. A validação em mundo fechado
 existe porque o raciocinador, em mundo aberto, não acha uma mediação que falta: o script lê
 as restrições do OWL e conta os valores de cada indivíduo. Ela pegou um erro de modelagem:
@@ -759,7 +764,7 @@ SELECT DISTINCT ?symbol WHERE {
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
   \item 108 sem os ``putativos'' da GenAge
-  \item A fonte \alert{entra na consulta}: \texttt{recordedIn}
+  \item A fonte entra na consulta: \texttt{recordedIn}
 \end{itemize}
 \end{column}
 \end{columns}
@@ -806,7 +811,7 @@ Regulação da apoptose & 46 \\
 Reparo de DNA & 33 \\
 Resposta à insulina & 20 \\
 \end{tabular}\\[6pt]
-\footnotesize \emph{DNA repair}: 62 genes direto,\\\alert{95} com os subprocessos
+\footnotesize Dos 999 genes do recorte (todas as evidências):\\\emph{DNA repair}: 62 genes direto,\\95 com os subprocessos
 \end{column}
 \end{columns}
 \note{\textbf{0:50.} A anotação aponta para a cadeia, a isoforma ou o transcrito; os
@@ -858,7 +863,7 @@ FILTER(?ncpm >= 100)
 \end{columns}
 \vspace{0.6em}
 
-\caixa{(a) diz \alert{onde o processo foi observado}; (b) diz \alert{onde o gene é expresso}.}
+\caixa{(a) diz onde o processo foi observado; (b) diz onde o gene é expresso.}
 \note{\textbf{0:45.} O caminho curado é parcial: só 4\% das anotações têm célula. O da
 expressão alcança todos os tipos, mas responde outra pergunta. Para reparo de DNA, os
 tipos com mais genes acima de 100 nCPM são todos de células que proliferam, o que faz
@@ -907,7 +912,7 @@ artigos: o mesmo padrão, por \texttt{Dataset.reports} e
 \vspace{0.6em}
 
 \footnotesize Das 29 variantes comuns, a LongevityMap marca 20 como significativas, mas só
-\alert{6} atingem $p \le 5\times10^{-8}$ no GWAS Catalog.
+6 atingem $p \le 5\times10^{-8}$ no GWAS Catalog.
 \note{\textbf{0:45.} Como todo fato media a sua base, ``o que duas bases compartilham'' vira
 uma consulta comum, o mesmo padrão duas vezes. O resultado mais interessante: a
 LongevityMap chama de significativo o que o GWAS Catalog lista como sugestivo. O grafo em
@@ -917,9 +922,9 @@ torno do APOE está no backup.}
 % ======================================================================== conclusão
 \begin{frame}{Conclusão}
 \begin{itemize}\setlength\itemsep{8pt}
-  \item Ontologia de referência na UFO em que \alert{cada fato carrega a sua fonte}
+  \item Ontologia fundamentada na UFO, com rastreabilidade da origem e das evidências de cada informação.
   \item 9 pacotes, do gene à proteína, ao processo e à evidência
-  \item Grafo de 1,8 milhão de triplas, construído a partir de 16 bases e 4 serviços, com as
+  \item Grafo de $\sim$1,84 milhão de triplas, construído a partir de 16 bases e 4 serviços, com as
   correções registradas
   \item As 5 QCs da proposta respondidas em SPARQL
 \end{itemize}

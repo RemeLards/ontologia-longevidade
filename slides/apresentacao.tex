@@ -295,7 +295,7 @@ fatos.}
 \begin{frame}{Bases de conhecimento sobre longevidade}
 \footnotesize
 \textbf{LongevityMap} — associações de estudos (gene candidato e GWAS)\\
-\reg{G454, significant, Danish, "rs429358,rs7412", APOE, 23051975}
+\reg{G458, significant, Dutch, "rs2075650,rs429358,rs7412", "TOMM40,APOE", 21418511}
 \vspace{0.6em}
 
 \textbf{GenAge-Human} — genes ligados ao envelhecimento, por curadoria\\
@@ -372,7 +372,7 @@ anterior; o HCOP liga o gene humano ao do camundongo.}
 \begin{column}{0.46\textwidth}
 \centering
 \begin{tikzpicture}[node distance=0.35cm]
-  \node[passo,text width=3.6cm,minimum height=0.9cm] (a) {\textbf{PMID 23051975}\\\scriptsize artigo};
+  \node[passo,text width=3.6cm,minimum height=0.9cm] (a) {\textbf{PMID 21418511}\\\scriptsize artigo};
   \node[passo,font=\scriptsize,text width=1.9cm,minimum height=0.8cm,below left=0.9cm and -1.55cm of a] (lm) {LongevityMap};
   \node[passo,font=\scriptsize,text width=1.9cm,minimum height=0.8cm,below right=0.9cm and -1.55cm of a] (gw) {GWAS Catalog};
   \draw[seta] (lm) -- node[font=\tiny,left] {cita} (a);
@@ -677,12 +677,12 @@ conteúdo, para uma linha nova numa versão futura não renomear as outras.}
 {\base{LongevityMap}{548 associações}{%
   alelos ligados ao gene errado (6)\\
   sem significância \fora{2}\\
-  gene sem HGNC \fora{63}}}
+  Gene sem HGNC (LOC…) \fora{62}}}
 {\base{GenAge}{307 avaliações}{%
   tudo entra (4 símbolos antigos)}}
 {\base{GWAS Catalog}{708 associações}{%
   só traços de longevidade\\
-  ``aging'' (relógios epigenéticos) \fora{391}\\
+  ``aging'' (idade biológica) \fora{391}\\
   rsID fundido $\to$ rsID atual (4)}}
 {\textbf{identidade comum}\\[2pt]HGNC $\to$ gene\\rsID $\to$ variante\\PMID $\to$ artigo}
 {\base{Open Genes}{1.645 experimentos}{%
@@ -698,8 +698,8 @@ comum: é ela que faz duas bases falarem do mesmo gene, da mesma variante ou do 
 Na HGNC, a ordem é: identificador Entrez ou Ensembl (2.431 nomes), símbolo atual (789),
 símbolo anterior (25) e apelido (3), esses dois só se forem únicos; 62 ficam fora. A
 GenAge sozinha tem 4 símbolos antigos: sem isso a QC2 perderia genes. O GWAS de 2026 mapeia
-391 associações só para ``aging'': são relógios epigenéticos, que medem envelhecimento, não
-longevidade. No Open Genes, sobrevivência a estresse não é tempo de vida.}
+391 associações só para ``aging'': idade biológica e relógios epigenéticos (metade delas), que
+medem envelhecimento, não longevidade. No Open Genes, sobrevivência a estresse não é tempo de vida.}
 \end{frame}
 
 % ======================================================================== filtros: anotação
