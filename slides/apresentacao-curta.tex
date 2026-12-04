@@ -136,7 +136,7 @@ como respondemos às cinco questões.}
 \begin{column}{0.48\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{6pt}
-  \item Perda progressiva das funções do organismo, acompanhada pelo aumento da incidência de doenças e do risco de mortalidade
+  \item Perda progressiva das funções do organismo, acompanhada pelo aumento da incidência de doenças e do risco de mortalidade.
   \item \textbf{Longevidade}: tempo de vida de um organismo, o qual é influenciado por fatores genéticos e ambientais.
   \item Como é feito o estudo:
   \begin{itemize}\footnotesize
@@ -198,7 +198,7 @@ primário, a resposta a ele e o que acontece quando a resposta não dá conta.}
 \footnotesize
 \begin{itemize}\setlength\itemsep{3pt}
   \item Cerca de 20 mil genes codificam proteínas.
-  \item Cada gene tem um nome oficial (HGNC), mas as bases usam nomes antigos.
+  \item Cada gene tem um nome oficial (HGNC), mas algumas bases de dados utilizam nomes antigos.
   \item Uma variante pode cair dentro de um gene, ou entre genes.
 \end{itemize}
 \end{column}
@@ -212,7 +212,7 @@ primário, a resposta a ele e o que acontece quando a resposta não dá conta.}
 \midrule
 $\varepsilon$2 & T & T \\
 $\varepsilon$3 & T & C \\
-$\varepsilon$4 & \alert{C} & C \\
+$\varepsilon$4 & C & C \\
 \bottomrule
 \end{tabular}
 \end{column}
@@ -247,8 +247,7 @@ LongevityMap registra ``E2/E3/E4'', que não tem rsID.}
 \end{tikzpicture}
 \vspace{0.8em}
 
-\footnotesize Um gene pode resultar em vários transcritos e várias isoformas (\emph{splicing}):
-as bases de função anotam a \textbf{proteína}, não o gene.
+\footnotesize Um gene pode resultar em vários transcritos e várias isoformas (\emph{splicing}).
 \note{\textbf{0:45.} O dogma central em uma linha: o gene é transcrito em RNA, o RNA é
 traduzido em proteína, a proteína pode ser cortada numa cadeia madura, e é ela que participa
 dos processos, dentro de células, que formam tecidos. Importa para a ontologia porque a GO
@@ -287,8 +286,7 @@ is_a: GO:0006974 ! DNA damage response
 \end{tabular}
 \vspace{1em}
 
-\footnotesize Dizem \alert{o que é} um processo ou uma célula,\\mas não quais genes
-participam dele.
+\footnotesize Definem e organizam conceitos biológicos, mas não estabelecem, por si só, quais genes estão associados a cada conceito.
 \end{column}
 \end{columns}
 \note{\textbf{0:45.} Termos com id, nome e pai (is\_a, part\_of), num DAG, no formato OBO.
@@ -334,7 +332,7 @@ DrugAge e CellAge vieram depois, com os experimentos em organismos modelo.}
 \reg{UniProtKB P02649 APOE involved\_in GO:0006641 PMID:3771793 IMP}
 \vspace{0.7em}
 
-\textbf{Human Protein Atlas} — expressão por célula e tecido\\
+\textbf{Human Protein Atlas (HPA)} — expressão por célula e tecido\\
 \reg{ENSG00000130203 APOE hepatocytes 10246.2}
 \vspace{0.7em}
 
@@ -342,14 +340,14 @@ DrugAge e CellAge vieram depois, com os experimentos em organismos modelo.}
 \reg{P02649 R-HSA-8964058 HDL remodeling}
 \end{column}
 \begin{column}{0.46\textwidth}
-\textbf{HGNC} — nome oficial e identificador de cada gene\\
+\textbf{HUGO Gene Nomenclature Committee (HGNC)} — nome oficial e identificador de cada gene\\
 \reg{HGNC:613 APOE \dots\ prev\_symbol: AD2}
 \vspace{0.7em}
 
 \textbf{Ensembl · UniProt} — transcritos, isoformas, cadeias
 \vspace{0.7em}
 
-\textbf{HCOP} — ortólogos em 6 organismos modelo\\
+\textbf{HGNC Comparison of Orthology Predictions (HCOP)} — ortólogos em 6 organismos modelo\\
 \reg{APOE \textrightarrow\ Apoe (Mus musculus), 12 fontes}
 \end{column}
 \end{columns}
@@ -369,10 +367,10 @@ anterior; o HCOP liga o gene humano ao do camundongo.}
 \begin{column}{0.5\textwidth}
 \small
 \begin{itemize}\setlength\itemsep{6pt}
-  \item Todo resultado vem de um \textbf{artigo}, identificado pelo PMID (PubMed Identifier).
+  \item Todo resultado vem de um artigo, identificado pelo PMID (PubMed Identifier).
   \item As bases citam o PMID (LongevityMap, GWAS, GAF, DrugAge, CellAge) ou o DOI
-  (Open Genes)
-  \item API \textbf{E-utilities}: título do artigo e conversão DOI $\to$ PMID
+  (Open Genes).
+  \item API E-utilities: título do artigo e conversão DOI $\to$ PMID.
 \end{itemize}
 \end{column}
 \begin{column}{0.46\textwidth}
@@ -387,7 +385,7 @@ anterior; o HCOP liga o gene humano ao do camundongo.}
 \vspace{6pt}
 
 \footnotesize\num{7.912} artigos no grafo\\
-\num{1.441} de 1.645 experimentos do Open Genes\\ganharam PMID pelo DOI
+\num{1.441} de 1.645 experimentos do Open Genes\\ganharam PMID pelo DOI.
 \end{column}
 \end{columns}
 \vspace{1em}
@@ -408,13 +406,13 @@ pesquisa.}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.32\textwidth}\centering
-\textbf{LongevityMap}\\[2pt]\footnotesize Registro ``significativo'',\\sem $p$-valor
+\textbf{LongevityMap}\\[2pt]\footnotesize Registro ``significativo''.
 \end{column}
 \begin{column}{0.32\textwidth}\centering
-\textbf{GenAge}\\[2pt]\footnotesize Gene escolhido\\por um curador
+\textbf{GenAge}\\[2pt]\footnotesize Gene escolhido\\por um curador.
 \end{column}
 \begin{column}{0.32\textwidth}\centering
-\textbf{GWAS Catalog}\\[2pt]\footnotesize $p = 10^{-74}$, mas para a\\longevidade \emph{dos pais}
+\textbf{GWAS Catalog}\\[2pt]\footnotesize $p = 10^{-74}$, mas para a\\longevidade \emph{dos pais}.
 \end{column}
 \end{columns}
 \vspace{1.5em}
@@ -431,9 +429,9 @@ junte isso com a proveniência.}
 \begin{column}{0.36\textwidth}
 \small\textbf{Objetivo}
 \begin{itemize}\footnotesize
-  \item Ontologia de referência fundamentada na \textbf{UFO}
-  \item Modelo em \textbf{OntoUML} (Tonto), exportado para OWL (\textbf{gUFO})
-  \item Instanciada com dados reais e consultada em \textbf{SPARQL}
+  \item Ontologia de referência fundamentada na \textbf{UFO}.
+  \item Modelo em \textbf{OntoUML} (Tonto), exportado para OWL (\textbf{gUFO}).
+  \item Instanciada com dados reais e consultada em \textbf{SPARQL}.
 \end{itemize}
 \end{column}
 \begin{column}{0.6\textwidth}
@@ -568,7 +566,7 @@ minutos, e há um modo \texttt{--offline}.}
   \draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
 \end{tikzpicture}\par
 \vspace{1.2em}
-\caixa{Cada etapa só incorpora ao que já está no grafo.}
+\caixa{Cada etapa apenas acrescenta informações ao que já está presente no grafo.}
 \note{\textbf{0:45.} A ordem importa. Primeiro as fontes que definem o recorte de genes;
 depois as que dependem dele; os produtos gênicos só depois de ler todos os do GAF e do
 Reactome; e as entidades compartilhadas (gene, estudo) no fim, quando todos os que as citam
@@ -647,7 +645,7 @@ CL e Uberon por tabela.}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{0.4\textwidth}
 \centering
-{\huge $\sim$\num{1,84 mi}}\\[2pt]\small triplas
+{\huge $\sim$\num{1.84 mi}}\\[2pt]\small triplas
 \end{column}
 \begin{column}{0.56\textwidth}
 \small
@@ -679,11 +677,11 @@ experimentos com dois genes violavam um máximo de 1 em targetsGene.}
 \begin{column}{0.5\textwidth}
 \footnotesize
 \begin{itemize}\setlength\itemsep{6pt}
-  \item Grafo carregado em memória por \textbf{Oxigraph}
-  \item Uma consulta \textbf{SPARQL} por QC
-  \item Resultados salvos em \textbf{TSV}
+  \item Grafo carregado em memória por \textbf{Oxigraph}.
+  \item Uma consulta \textbf{SPARQL} por QC.
+  \item Resultados salvos em \textbf{TSV}.
   \item Nos slides: sem os \texttt{PREFIX} e sem as colunas de rótulo; o texto completo
-  está em \texttt{consultas/qc\textit{N}.rq}
+  está em \texttt{consultas/qc\textit{N}.rq}.
 \end{itemize}
 \end{column}
 \begin{column}{0.46\textwidth}
@@ -731,9 +729,9 @@ GROUP BY ?t
 \num{706} variantes\\[8pt]
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
-  \item O GWAS avalia só a variante: o gene vem por \texttt{locatedIn}
-  \item APOE: 45 associações pela variante, 24 direto
-  \item Só 6 variantes significativas nas duas fontes
+  \item O GWAS avalia só a variante: o gene vem por \texttt{locatedIn}.
+  \item APOE: 45 associações pelas variantes, 24 direto.
+  \item Só 6 variantes significativas nas duas fontes.
 \end{itemize}
 \end{column}
 \end{columns}
@@ -763,8 +761,8 @@ SELECT DISTINCT ?symbol WHERE {
 \num{125} genes\\[6pt]
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
-  \item 108 sem os ``putativos'' da GenAge
-  \item A fonte entra na consulta: \texttt{recordedIn}
+  \item 108 sem os ``putativos'' da GenAge.
+  \item A fonte entra na consulta: \texttt{recordedIn}.
 \end{itemize}
 \end{column}
 \end{columns}
@@ -811,7 +809,7 @@ Regulação da apoptose & 46 \\
 Reparo de DNA & 33 \\
 Resposta à insulina & 20 \\
 \end{tabular}\\[6pt]
-\footnotesize Dos 999 genes do recorte (todas as evidências):\\\emph{DNA repair}: 62 genes direto,\\95 com os subprocessos
+\footnotesize Dos 999 genes do recorte (todas as evidências):\\\emph{DNA repair}: 62 genes direto,\\95 com os subprocessos.
 \end{column}
 \end{columns}
 \note{\textbf{0:50.} A anotação aponta para a cadeia, a isoforma ou o transcrito; os
@@ -847,8 +845,8 @@ GROUP BY ?c ORDER BY DESC(?genes)
 \begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
 ?an lh:FunctionalAnnotation.occursIn ?c .
 \end{lstlisting}
-\footnotesize \num{44} genes, \num{72} tipos celulares; o mais frequente, endotélio da veia
-umbilical (11), é um sistema experimental\\[6pt]
+\scriptsize \num{44} genes, \num{72} tipos celulares; o mais frequente, endotélio da veia
+umbilical (11), o qual é alvo de experimentos.\\[3pt]
 \small\textbf{(b) Expressão: HPA}
 \begin{lstlisting}[language=sparql,basicstyle=\ttfamily\tiny]
 ?p lh:BiologicalProcess.subprocessOf*
@@ -858,10 +856,10 @@ umbilical (11), é um sistema experimental\\[6pt]
    lh:GeneExpression.nCPM ?ncpm .
 FILTER(?ncpm >= 100)
 \end{lstlisting}
-\footnotesize mais expressos em progenitores (granulócito-monócito 14, eritroide 13)
+\scriptsize Mais expressos em progenitores (granulócito-monócito 14, eritroide 13).
 \end{column}
 \end{columns}
-\vspace{0.6em}
+\vspace{0.3em}
 
 \caixa{(a) diz onde o processo foi observado; (b) diz onde o gene é expresso.}
 \note{\textbf{0:45.} O caminho curado é parcial: só 4\% das anotações têm célula. O da
@@ -905,8 +903,8 @@ GWAS e GenAge & 5 genes \\
 DrugAge e Open Genes & 13 artigos \\
 \bottomrule
 \end{tabular}\\[6pt]
-artigos: o mesmo padrão, por \texttt{Dataset.reports} e
-\texttt{Publication.describes}
+Artigos: o mesmo padrão, por \texttt{Dataset.reports} e
+\texttt{Publication.describes}.
 \end{column}
 \end{columns}
 \vspace{0.6em}
@@ -923,10 +921,10 @@ torno do APOE está no backup.}
 \begin{frame}{Conclusão}
 \begin{itemize}\setlength\itemsep{8pt}
   \item Ontologia fundamentada na UFO, com rastreabilidade da origem e das evidências de cada informação.
-  \item 9 pacotes, do gene à proteína, ao processo e à evidência
-  \item Grafo de $\sim$1,84 milhão de triplas, construído a partir de 16 bases e 4 serviços, com as
-  correções registradas
-  \item As 5 QCs da proposta respondidas em SPARQL
+  \item 9 pacotes, do gene à proteína, ao processo e à evidência.
+  \item Grafo de $\sim$1.84 milhão de triplas, construído a partir de 16 bases e 4 serviços, com as
+  correções registradas.
+  \item As 5 QCs da proposta respondidas em SPARQL.
 \end{itemize}
 \vspace{2em}
 \centering{\Large\textbf{Obrigado!}}\\[4pt]

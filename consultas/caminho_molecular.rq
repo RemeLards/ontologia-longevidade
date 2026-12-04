@@ -1,0 +1,37 @@
+# Caminho molecular de um gene (slide "Do gene à função"): gene -> transcrito canônico ->
+# isoforma -> cadeia madura -> processo biológico (GO) -> tipo celular e tecido onde o gene
+# é expresso (HPA) -> organismo. Troque os valores do VALUES para outro gene/processo.
+# A célula e o tecido saem da expressão do gene (HPA): o grafo não liga tipo celular a
+# tecido (essa parte é da Cell Ontology e do Uberon, fora do grafo).
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?simbolo ?transcrito ?isoforma ?cadeia ?processo
+       (GROUP_CONCAT(DISTINCT ?ev; separator=", ") AS ?evidencias)
+       ?celula (MAX(?ncpm) AS ?nCPM) ?tecido ?nTPM ?organismo
+WHERE {
+  VALUES (?simbolo ?goId ?clId ?uberonId) {
+    ("APOE" "GO:0006641" "CL:0000182" "UBERON:0002107")   # triglicerídeos, hepatócito, fígado
+  }
+  # gene e organismo
+  ?g a lh:HumanGene ; lh:Gene.symbol ?simbolo ; lh:Gene.ofTaxon/lh:Taxon.name ?organismo .
+  # transcrito canônico (Ensembl) e a isoforma traduzida dele (UniProt)
+  ?t lh:Transcript.transcribedFrom ?g ; lh:Transcript.isCanonical true ;
+     lh:Transcript.ensemblId ?transcrito .
+  ?i lh:ProteinIsoform.translatedFrom ?t ; lh:Protein.uniprotId ?isoforma .
+  # cadeia madura cortada da isoforma, se houver
+  OPTIONAL { ?c lh:ProteinChain.cleavedFrom ?i ; lh:ProteinChain.name ?cn ;
+                lh:Protein.uniprotId ?cid .
+             BIND(CONCAT(?cn, " (", ?cid, ")") AS ?cadeia) }
+  # processo: anotação na isoforma ou numa cadeia dela
+  ?a lh:FunctionalAnnotation.annotatesProduct/(lh:ProteinChain.cleavedFrom?) ?i ;
+     lh:FunctionalAnnotation.inProcess ?p ; lh:FunctionalAnnotation.evidenceCode ?ev .
+  ?p lh:BiologicalProcess.goId ?goId ; rdfs:label ?processo .
+  # onde o gene é expresso: tipo celular (HPA, nCPM) e tecido (HPA, nTPM)
+  ?x lh:GeneExpression.expressesGene ?g ; lh:GeneExpression.inCell ?ct ;
+     lh:GeneExpression.nCPM ?ncpm .
+  ?ct lh:CellType.clId ?clId ; rdfs:label ?celula .
+  ?y lh:TissueExpression.expressesGene ?g ; lh:TissueExpression.inTissue ?ti ;
+     lh:TissueExpression.nTPM ?nTPM .
+  ?ti lh:Tissue.uberonId ?uberonId ; rdfs:label ?tecido .
+}
+GROUP BY ?simbolo ?transcrito ?isoforma ?cadeia ?processo ?celula ?tecido ?nTPM ?organismo
