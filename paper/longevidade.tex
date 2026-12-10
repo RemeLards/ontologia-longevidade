@@ -559,7 +559,7 @@ restricted to the 999 genes of LongevityMap or GenAge; DrugAge and CellAge enter
 The versions and checksums of all downloads are recorded, and every discarded record is
 logged with its reason. The decisions below affect the results most.
 
-\begin{table}
+\begin{table}[!ht]
   \caption{Resources used to populate the ontology (downloads of November and December
     2026).}
   \label{tab:sources}
@@ -628,7 +628,7 @@ assess the gene, and only the Open Genes assessment is explained by a hallmark. 
 experiment targets the gene, whose mouse orthologue is also shown, and a GO annotation reaches
 it through the protein isoform and the transcript.
 
-\begin{table}
+\begin{table}[!ht]
   \caption{Individuals per class in the full graph (main classes).}
   \label{tab:counts}
   \small
@@ -693,20 +693,24 @@ reasoner on the full graph.
 \section{Answering the Competency Questions}
 \label{sec:eval}
 
-All queries and their results are in the repository. They run on the full graph with
-Oxigraph~\cite{oxigraph}, each in about 16 seconds or less. Prefixes are
-omitted below: \texttt{lh:} is the ontology, and \texttt{res:}, \texttt{var:} and
-\texttt{process:} are individuals.
+We answered each question with one or more SPARQL queries, which run on the full graph with
+Oxigraph~\cite{oxigraph} in about 16 seconds or less. Only the queries for CQ1 and CQ2 are printed
+here, as examples. All of them are in the repository, with their results. In the listings,
+prefixes are omitted: \texttt{lh:} is the ontology, and \texttt{res:} and \texttt{var:} are
+individuals.
 
 \subsection{Who claims what, and from which study (CQ1, CQ2, CQ5)}
 
-Listing~\ref{lst:claims} retrieves the context of each claim about a variant. For rs429358, which
-defines the $\varepsilon$4 allele of APOE, it returns 17 genome-wide associations from the
-GWAS Catalog and four records from LongevityMap. Ten of the 17 are about the lifespan of the
-participants' \emph{parents}, and two of the four come from candidate-gene studies. Each row also lists the populations.
+\paragraph{CQ1.} Significant associations involve 706 variants: 585 only in LongevityMap,
+115 only in the GWAS Catalog and 6 in both. They reach 453 genes, either evaluated directly
+(329) or through a variant located in the gene (379). Only 8 genes have significant evidence
+in both sources. The context of each claim can be retrieved as well. Listing~\ref{lst:claims} does
+this for rs429358, the variant that defines the $\varepsilon$4 allele of APOE. It returns 17
+genome-wide associations from the GWAS Catalog, 10 of them about the lifespan of the participants'
+\emph{parents}, and four records from LongevityMap, two of them from candidate-gene studies.
 
 \par\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[language=sparql,caption={The claims about one variant, by source, design, trait and population.},label={lst:claims}]
+\begin{lstlisting}[language=sparql,caption={CQ1: claims about the variant rs429358, by source, design, trait and population.},label={lst:claims}]
 SELECT ?source ?design ?trait (COUNT(DISTINCT ?a) AS ?claims)
        (GROUP_CONCAT(DISTINCT ?pop; separator="; ") AS ?populations)
 WHERE {
@@ -719,12 +723,6 @@ WHERE {
 GROUP BY ?source ?design ?trait
 \end{lstlisting}
 \end{minipage}
-
-
-\paragraph{CQ1.} Significant associations involve 706 variants: 585 only in LongevityMap,
-115 only in the GWAS Catalog and 6 in both. They reach 453 genes, either evaluated directly
-(329) or through a variant located in the gene (379). Only 8 genes have significant evidence
-in both sources.
 
 \paragraph{CQ2.} LongevityMap and GenAge share 125 genes (Listing~\ref{lst:cq2}), or 108 if
 we ignore genes that GenAge lists only as putative. Being in LongevityMap means that a gene was
@@ -744,7 +742,6 @@ SELECT DISTINCT ?symbol WHERE {
 \end{lstlisting}
 \end{minipage}
 
-
 \paragraph{CQ5.} LongevityMap and the GWAS Catalog share 29 variants, 52 genes and 7
 articles. LongevityMap marks 20 of the 29 variants as significant, but only 6 of these reach
 genome-wide significance in the catalogue. The two sources apply
@@ -753,13 +750,29 @@ LongevityMap, 62 variants have both significant and non-significant records.
 
 \subsection{How strong and how varied the evidence is (CQ6, CQ7, CQ8, CQ12, CQ13)}
 
+\paragraph{CQ6 and CQ12.} Of the 125 genes, 103 have at least one hallmark, most often
+epigenetic alterations (48), genomic instability (40) and deregulated nutrient-sensing
+(28). CellAge covers 48 of the genes: 28 inhibit senescence, 18 induce it and 2 are
+unclear. Of the 16 genes that Open Genes links to the hallmark \emph{cellular senescence},
+14 are also in CellAge, but 34 of the 48 CellAge genes lack that hallmark.
+
+\paragraph{CQ7.} Lifespan experiments target 84 of the 125 genes, with 1,088 experiments,
+mostly in \emph{D.~melanogaster} (499), \emph{C.~elegans} (355) and mice (224). For 42
+genes the experiments point in both directions. The background explains part of this:
+of the 21 experiments in which interventions on \emph{daf-2}, the nematode orthologue of
+IGF1R, shorten life, 13 are epistasis in animals that were already long-lived.
+
+\paragraph{CQ8.} In DrugAge, 704 of 1,043 compounds extend lifespan in at least one
+experiment. Resveratrol is supported by the most articles (28), followed by rapamycin (16),
+quercetin and metformin (11 each).
+
 \paragraph{CQ13.} Table~\ref{tab:evidence} counts the records of each kind of evidence and the
 genes they reach. By construction, every CQ2 gene has a
 LongevityMap record and a curator assessment; 119 of the 125 have at least three kinds of
 evidence, or 97 if non-significant associations are left out. Ten genes, among them FOXO3, TP53, LMNA, WRN and SOD2, have six of the seven kinds
 that can concern a gene. Six (APOC3, APTX, CETP, EGF, GRB2 and H2AX) have only two.
 
-\begin{table}
+\begin{table}[!ht]
   \caption{Records and genes per kind of evidence (CQ13). Associations also reach a gene
     through a variant located in it.}
   \label{tab:evidence}
@@ -780,44 +793,12 @@ that can concern a gene. Six (APOC3, APTX, CETP, EGF, GRB2 and H2AX) have only t
   \end{tabular}
 \end{table}
 
-\paragraph{CQ7.} Lifespan experiments target 84 of the 125 genes, with 1,088 experiments,
-mostly in \emph{D.~melanogaster} (499), \emph{C.~elegans} (355) and mice (224). For 42
-genes the experiments point in both directions. The background explains part of this:
-of the 21 experiments in which interventions on \emph{daf-2}, the nematode orthologue of
-IGF1R, shorten life, 13 are epistasis in animals that were already long-lived.
-
-\paragraph{CQ8.} In DrugAge, 704 of 1,043 compounds extend lifespan in at least one
-experiment. Resveratrol is supported by the most articles (28), followed by rapamycin (16),
-quercetin and metformin (11 each).
-
-\paragraph{CQ6 and CQ12.} Of the 125 genes, 103 have at least one hallmark, most often
-epigenetic alterations (48), genomic instability (40) and deregulated nutrient-sensing
-(28). CellAge covers 48 of the genes: 28 inhibit senescence, 18 induce it and 2 are
-unclear. Of the 16 genes that Open Genes links to the hallmark \emph{cellular senescence},
-14 are also in CellAge, but 34 of the 48 CellAge genes lack that hallmark.
-
 \subsection{Where the genes act (CQ3, CQ4, CQ9, CQ10, CQ11, CQ14)}
 
-Processes and pathways are annotated to gene products, so these queries climb from the
-product to the gene, as in Listing~\ref{lst:repair}. The first two steps of the path are optional,
-so it covers annotations on a chain, an isoform or a transcript. The GO hierarchy also matters:
-among the 999 genes in scope, 62 are annotated directly to DNA repair, and 95 to it or
-to one of its subprocesses. (The query returns 96: one gene outside the scope encodes a
-protein shared with a gene in it.)
-
-\par\noindent\begin{minipage}{\linewidth}
-\begin{lstlisting}[language=sparql,caption={Genes whose products take part in DNA repair (GO:0006281) or in a subprocess of it.},label={lst:repair}]
-SELECT DISTINCT ?symbol WHERE {
-  ?ann lh:FunctionalAnnotation.annotatesProduct ?product ;
-       lh:FunctionalAnnotation.inProcess/lh:BiologicalProcess.subprocessOf*
-         process:GO_0006281 .
-  ?product lh:ProteinChain.cleavedFrom?/lh:ProteinIsoform.translatedFrom?
-           /lh:Transcript.transcribedFrom ?g .
-  ?g lh:Gene.symbol ?symbol .
-}
-\end{lstlisting}
-\end{minipage}
-
+Processes and pathways are annotated to gene products, so these queries go from the product to the
+gene, through the chain, the isoform and the transcript. They also follow the GO hierarchy, which
+makes a difference: among the 999 genes in scope, 62 are annotated directly to DNA repair, and 95 to
+it or to one of its subprocesses.
 
 \paragraph{CQ3.} Counting only experimental and phylogenetic evidence codes, 124 of the 125
 genes have a process annotation. Shared themes include regulation of apoptosis (46 genes),
