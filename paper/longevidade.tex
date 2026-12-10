@@ -874,16 +874,21 @@ are kept apart. Populated with public data, it answers fourteen competency quest
 that a join on gene names hides. The clearest case is that half of the genes shared by LongevityMap
 and GenAge have no significant association in LongevityMap.
 
-Future work has three directions. The first is \emph{application}. The graph holds only what
-curators have already put in databases, and the next step is to add claims directly from articles.
-In GEM~\cite{bouzinier2026gem}, an AI system drafts annotations of genetic evidence under the
-supervision of a curator; a similar workflow could use our ontology as its target. With clinical
-data, the ontology could also support the interpretation of variants. The second is \emph{the
-model}: the strength of a claim, an ontological analysis of the longevity traits, and the reactions
-inside a pathway, for which the work of García et al.~\cite{garcia2023unpacking} is a basis. The
-third is \emph{evaluation and interoperability}: an assessment by independent experts, alignment
-with ECO, SEPIO and the HANCESTRO ontology of ancestry, SHACL shapes in place of our validator, and
-identifiers and targets for the compounds.
+We plan two lines of future work. The first is to expand and improve the ontology: to represent how
+strong a claim is, to distinguish the longevity traits more precisely, and to describe the reactions
+inside a pathway, for which the work of García et al.~\cite{garcia2023unpacking} is a good basis. New
+sources can also be added, including claims taken directly from articles, as
+GEM~\cite{bouzinier2026gem} does for genetic evidence.
+
+The second, and the more important one, is to use the ontology as the basis for an artificial
+intelligence (AI) system that queries the graph and proposes experiments. EvoAge~\cite{ahuja2026evoage} already has an
+agent, based on a language model, that answers questions and tests hypotheses on its graph. Our
+ontology would add the explicit structure of the claims: the system could translate a researcher's
+question into SPARQL and support its answer with the source, the study design and the result of each
+claim. It could also look for what is missing. Of the 125 genes shared
+by LongevityMap and GenAge, for example, 41 have no lifespan experiment in the graph. The system could
+combine this gap with the other evidence on each gene, its orthologues and its pathways to suggest which
+gene to test next and in which organism, and a researcher would then judge the proposal.
 
 \section*{Availability}
 The ontology, the pipeline, the queries and their results are at
