@@ -6,23 +6,23 @@
   conferidos de novo em 2026-12-03, depois da significância do GWAS e do fundo genético).
   Se os dados mudarem, conferir.
 - `referencias.bib`: referências conferidas no PubMed e no Crossref.
-- `figuras/*.pdf` (e `.svg`): as quatro figuras do modelo, desenhadas pelo Tonto
+- `figuras/*.pdf` (e `.svg`): as cinco figuras do modelo, desenhadas pelo Tonto
   Visualizer a partir do `.tonto`, uma por vista em `ontologia-tonto/src/views/`:
   - `modelo` (Figura 1, núcleo): `longevidade-humana.tontoview`;
   - `modelo-evidencias` (Figura 2: tipos de evidência e hallmarks): `longevidade-humana.evidencias.tontoview`;
-  - `modelo-molecular` (Figura 3: gene → transcrito → isoforma → cadeia, com os
+  - `modelo-molecular` (Figura 4: gene → transcrito → isoforma → cadeia, com os
     eventos): `longevidade-humana.molecular.tontoview`;
-  - `modelo-organismos` (Figura 4: ortólogos, doenças e tecidos): `longevidade-humana.organismos.tontoview`.
-  - `modelo-variantes` (Figura 5: subtipos de variante, alteração e consequência): `longevidade-humana.variantes.tontoview`.
+  - `modelo-organismos` (Figura 5: ortólogos, doenças e tecidos): `longevidade-humana.organismos.tontoview`.
+  - `modelo-variantes` (Figura 3: subtipos de variante, alteração e consequência): `longevidade-humana.variantes.tontoview`.
 
-  Cada vista esconde parte das classes (`content.hidden`); as Figuras 2 a 4 escondem
-  `Dataset`, que a Figura 1 já mostra (a 2 esconde também `Population`). Para mudar uma figura, arrume o diagrama no VS
+  Cada vista esconde parte das classes (`content.hidden`); as Figuras 2, 4 e 5 escondem
+  `Dataset`, que a Figura 1 já mostra (a 2 esconde também `Cohort`). Para mudar uma figura, arrume o diagrama no VS
   Code (**Tonto: Open Diagram**, arrastando as classes) e rode
   `node scripts/diagrama.cjs` (`--legenda` inclui a legenda de cores; um nome, como
   `modelo-organismos`, desenha só essa figura). Classe nova sem posição na vista é
   arrumada pelo layout automático da extensão, e a posição fica gravada na vista.
   Não editar o PDF à mão.
-- `figuras/instancias.pdf` (e `.svg`, `.dot`): a Figura 5, um grafo de instâncias em
+- `figuras/instancias.pdf` (e `.svg`, `.dot`): a Figura 6, um grafo de instâncias em
   torno da APOE, gerado do arquivo de instâncias por
   `.venv/bin/python scripts/grafo_instancias.py` (precisa do Graphviz, `dot`). Os
   indivíduos e a arrumação em níveis estão no começo do script; as ligações saem do

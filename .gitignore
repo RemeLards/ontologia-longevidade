@@ -17,3 +17,5 @@ ontologia-tonto/src/*.svg
 # vistas que o Visualizer cria ao abrir um pacote isolado (as usadas ficam em src/views/)
 ontologia-tonto/src/pacotes/views/
 *.synctex(busy)
+# PDFs dos artigos citados (direitos autorais): scripts/baixar_referencias.py
+paper/referencias/

@@ -6,7 +6,8 @@ arquivo de instâncias os tipos, os rótulos e TODAS as ligações entre eles, e
 um DOT para o Graphviz. O traço de cada aresta mostra o estereótipo que o modelo
 exportado dá à propriedade (subpropriedade de gufo:mediates -> contínuo,
 gufo:historicallyDependsOn -> tracejado; relação comum -> pontilhado), e o rótulo, o nome.
-Cores como no Tonto Visualizer: objetos em vermelho, relatores em verde.
+Cores como no Tonto Visualizer: objetos em vermelho, relatores em verde, eventos em
+amarelo e tipos de alta ordem em azul.
 
 Uso:  .venv/bin/python scripts/grafo_instancias.py
 Saída: paper/figuras/instancias.dot e, se houver o Graphviz (dot), .pdf e .svg
@@ -27,11 +28,15 @@ SAIDA = RAIZ / "paper" / "figuras" / "instancias"
 LH = "https://remelards.github.io/ontologia-longevidade/longevidadehumana#"
 I = "https://remelards.github.io/ontologia-longevidade/instancias/"
 GUFO = "http://purl.org/nemo/gufo#"
-MEDIACOES_PARA_TIPO = ("GeneExpression.inCell", "FunctionalAnnotation.inProcess", "TissueExpression.inTissue",
+MEDIACOES_PARA_TIPO = ("GeneExpression.inCell", "FunctionalAnnotation.inProcess", "FunctionalAnnotation.annotatesProduct",
+                       "PathwayParticipation.participant", "TissueExpression.inTissue",
                        "PathwayParticipation.inPathway", "LifespanExperiment.inTaxon",
                        "AgeRelatedExpressionChange.inTaxon")
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 RDFS_LABEL = "http://www.w3.org/2000/01/rdf-schema#label"
+
+ALTA_ORDEM = {"AgeingHallmark", "Taxon", "Transcript", "ProteinIsoform", "ProteinChain", "BiologicalProcess"}
+EVENTOS = {"Study"}
 
 # nome curto no desenho -> IRI do indivíduo
 NOS = {
@@ -40,7 +45,9 @@ NOS = {
     "LM_G480": "association/LM_G480",
     "GWAS_GCST009890": "association/GWAS_GCST009890_rs429358",
     "PMID_21498624": "study/PMID_21498624",
+    "cohort_European": "cohort/PMID_21498624_European",
     "European": "population/European",
+    "PubMed_21498624": "publication/PMID_21498624",
     "LongevityMap": "resource/LongevityMap",
     "GenAge_138": "evidence/GenAge_138",
     "OpenGenes_APOE": "evidence/OpenGenes_APOE",
@@ -60,15 +67,15 @@ NOS = {
 # (dir=back): só arrumação; a direção da seta continua a da relação.
 NIVEIS = [
     ["LM_G480", "GWAS_GCST009890"],
-    ["LongevityMap", "OpenGenes_APOE", "GenAge_138", "rs429358"],
-    ["PMID_21498624", "AlteredIntercellularCommunication", "APOE"],
-    ["European", "APOE~Apoe", "OpenGenes_1402", "ENST00000252486"],
+    ["LongevityMap", "cohort_European", "OpenGenes_APOE", "GenAge_138", "rs429358"],
+    ["PMID_21498624", "European", "AlteredIntercellularCommunication", "APOE"],
+    ["PubMed_21498624", "APOE~Apoe", "OpenGenes_1402", "ENST00000252486"],
     ["Apoe", "Mus_musculus", "P02649"],
     ["P02649-PRO_0000001987", "annotation_GO_0006641"],
     ["GO_0006641"],
 ]
 INVERTIDAS = {("OpenGenes_1402", "APOE"), ("APOE~Apoe", "APOE"),
-              ("ENST00000252486", "APOE"), ("P02649", "ENST00000252486"),
+              ("PubMed_21498624", "PMID_21498624"), ("ENST00000252486", "APOE"), ("P02649", "ENST00000252486"),
               ("P02649-PRO_0000001987", "P02649"), ("annotation_GO_0006641", "P02649")}
 
 
@@ -105,7 +112,9 @@ def main():
         if not tipos:
             raise SystemExit(f"{k}: indivíduo sem tipo no grafo ({n.value})")
         tipo = tipos[0]
-        cor = "#b9f2a8" if tipo in relatores else "#ffc0c5"
+        classe = tipo.split("#")[1]
+        cor = ("#b9f2a8" if tipo in relatores else "#d6d4ff" if classe in ALTA_ORDEM
+               else "#fcfad0" if classe in EVENTOS else "#ffc0c5")
         lab = [q.object.value for q in s.quads_for_pattern(n, ox.NamedNode(RDFS_LABEL), None)]
         extra = ""
         if k in ("GO_0006641", "AlteredIntercellularCommunication") and lab:
