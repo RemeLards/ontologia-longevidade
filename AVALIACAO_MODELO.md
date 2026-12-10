@@ -459,9 +459,9 @@ são humanas (LongevityMap e GWAS Catalog; 3.413 mapeadas no GRCh38, 24 retirada
 | HermiT (ROBOT 1.9.6) | Resultado |
 |---|---|
 | modelo + gUFO | consistente, nenhuma classe insatisfatível |
-| recorte APOE (6.552 triplas) | consistente, 64 s |
-| recorte APP (7.441; 63 transcritos, 8 isoformas, 15 cadeias) | consistente, 71 s |
-| recorte TP53 (19.669) | consistente, 172 s |
+| recorte APOE (6.559 triplas; refeito em 2026-12-10 no grafo final) | consistente, 79 s |
+| recorte APP (7.441; 63 transcritos, 8 isoformas, 15 cadeias; idem) | consistente, 97 s |
+| recorte TP53 (20.588; idem) | consistente, 227 s |
 | negativo: variante do APOE em gene de peixe-zebra | inconsistente, 1 s |
 | negativo: rs429358 (SNV) também Frameshift | inconsistente, 1 s |
 
