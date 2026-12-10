@@ -179,25 +179,34 @@ compares the works on ageing closest to ours, based on what their papers report.
 their relevance and did not carry out a systematic review.
 
 \begin{table}
-  \caption{Works on ageing compared by what they represent. ``Not reported'' means that
-    the paper mentions no foundational ontology.}
+  \caption{Works on ageing compared by what they represent. A dash means that the work does not
+    cover the aspect, and ``not reported'' that the paper mentions no foundational ontology.}
   \label{tab:related}
   \footnotesize
-  \begin{tabular}{>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.5cm}}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
     \toprule
-    Work & Subject and artefact & Foundational ontology & Genes or variants & How the support for a fact is represented \\
+    Work & Subject & Artefact & Foundational ontology & Genetic and molecular entities & Support for each fact \\
     \midrule
-    Toyoshima et al.~\cite{toyoshima2022aging} & defining features of ageing; analysis & BFO & no & not covered \\
-    Yamagata et al.~\cite{yamagata2024senescence} & mechanisms of senescence; OWL ontology & BFO & molecules in processes & PMID as an annotation \\
-    NESTORE~\cite{mastropietro2023nestore} & healthy ageing, for IoT; OWL ontology & not reported & no & not covered \\
-    Age-Phenome KB~\cite{geifman2011apk} & ages and phenotypes; OWL ontology and database & not reported & no & evidence records linked to publications \\
-    Callahan et al.~\cite{callahan2015aging} & ageing genes of \emph{C.~elegans}; linked data & not reported & genes & rules that score data from each source \\
-    HALD~\cite{wu2023hald} & ageing and longevity; text-mined graph & not reported & genes, mutations & PMID and sentence on each edge \\
-    HALDxAI~\cite{zhang2026haldxai} & ageing; text-mined graph and 19 databases & not reported & genes & PMID and sentence on each edge; no study design or evidence class \\
-    EvoAge~\cite{ahuja2026evoage} & ageing in six species; graph from 48 datasets & not reported & genes & source identifiers \\
-    LACA~\cite{chen2026laca} & single-cell atlas of 134 species, with a graph & not reported & genes & PMID on curated records \\
+    Toyoshima et al.~\cite{toyoshima2022aging} & defining features of ageing & ontological analysis & BFO & -- & -- \\
+    \addlinespace
+    Yamagata et al.~\cite{yamagata2024senescence} & mechanisms of cellular senescence & OWL ontology & BFO & proteins & PMID, as an annotation \\
+    \addlinespace
+    NESTORE~\cite{mastropietro2023nestore} & healthy ageing, for IoT & OWL ontology & not reported & -- & -- \\
+    \addlinespace
+    Age-Phenome KB~\cite{geifman2011apk} & phenotypes by age & OWL ontology and database & not reported & -- & evidence records linked to publications \\
+    \addlinespace
+    Callahan et al.~\cite{callahan2015aging} & ageing genes of \emph{C.~elegans} & linked data & not reported & genes & score computed by rules from each source \\
+    \addlinespace
+    HALD~\cite{wu2023hald} & human ageing and longevity & text-mined graph & not reported & genes, mutations, RNAs, proteins & PMID and sentence \\
+    \addlinespace
+    HALDxAI~\cite{zhang2026haldxai} & ageing and longevity & graph from text and 19 databases & not reported & genes, proteins & PMID and sentence \\
+    \addlinespace
+    EvoAge~\cite{ahuja2026evoage} & ageing in six species & graph from 48 datasets & not reported & genes, proteins & source identifiers \\
+    \addlinespace
+    LACA~\cite{chen2026laca} & lifespan and gene expression in 134 species & single-cell atlas with a graph & not reported & genes & PMID, on curated records \\
     \midrule
-    This work & genetics of human longevity; OntoUML and OWL, instantiated & UFO & genes, variants, transcripts, proteins & evidence as relators typed by study design, with source, cohort or species \\
+    This work & genetics of human longevity & OntoUML and OWL ontology, populated & UFO & genes, variants, transcripts, proteins & relator with source, study design, and cohort or species \\
     \bottomrule
   \end{tabular}
 \end{table}
