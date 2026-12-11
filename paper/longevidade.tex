@@ -156,8 +156,8 @@ fact. The paper makes three contributions:
 \FloatBarrier
 \subsection{UFO, OntoUML and gUFO}
 
-UFO is a foundational ontology developed to support conceptual modelling, and OntoUML is the UML
-profile that brings its distinctions to class diagrams, in the form of
+UFO is a foundational ontology developed to support conceptual modelling, and OntoUML is the profile
+of the Unified Modeling Language (UML) that brings its distinctions to class diagrams, in the form of
 stereotypes~\cite{guizzardi2005,guizzardi2022ufo}. We first define the ones that the model uses and
 then show how they apply to our domain.
 
@@ -233,7 +233,7 @@ its records links an age to a phenotype and to the publication that supports the
 cover genes.
 
 \paragraph{Knowledge graphs of ageing.}
-Several graphs deal with the evidence on genes. Callahan et al.~\cite{callahan2015aging} integrated GenAge, GenDR and WormBase as linked data and gave each \emph{C.~elegans} gene a score for
+Several graphs deal with the evidence on genes. Callahan et al.~\cite{callahan2015aging} integrated GenAge, GenDR (genes related to dietary restriction) and WormBase (the database of \emph{C.~elegans}) as linked data and gave each \emph{C.~elegans} gene a score for
 its role in ageing. The score combines nine evaluation functions, one of which, for example, checks whether GenAge reports that the gene increases lifespan, and another whether its protein interacts with
 proteins annotated to ageing. The kinds of evidence are therefore criteria for computing the score, and
 the study behind each result is not described. Later graphs aim at scale:
@@ -360,7 +360,7 @@ members, but it has no instances, since the sources publish only aggregates.
 \texttt{Gene} and \texttt{Variant} are kinds, grouped by the category \texttt{GenomicElement} because a
 study may evaluate either (Figure~\ref{fig:genome}). A gene is a locus in the genome of a taxon. A
 \texttt{HumanGene} is identified by the HUGO Gene Nomenclature Committee (HGNC), and the genes of other species are in the package Organisms. A
-variant is referred to by its identifier in dbSNP (rsID) when it has one, and otherwise by the label that the source gives
+variant is referred to by its identifier in the variant database dbSNP (rsID) when it has one, and otherwise by the label that the source gives
 it. The relation \texttt{locatedIn} depends only on position, so a variant may be in no gene, when it lies between genes, or in more than one, when genes overlap, and a gene may have no known variant. A \texttt{HumanVariant} is associated only with human genes, through the relation \texttt{locatedInHumanGene}, a restricted form of \texttt{locatedIn}.
 
 \begin{figure}[!ht]
