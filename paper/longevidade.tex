@@ -97,7 +97,7 @@ Candidate-gene studies look at a few genes chosen beforehand, while genome-wide 
 $p \le 5\times10^{-8}$. In both cases the result is a statistical association observed in a given
 population, and not a proof that the gene affects lifespan.
 
-The databases of the field treat these results in different ways. The GWAS
+The databases of the field collect different kinds of evidence. The GWAS
 Catalog~\cite{cerezo2025gwas} collects associations with any trait, and in many of those on
 longevity the trait is how long the participants' parents lived.
 LongevityMap~\cite{budovsky2013longevitymap} covers only studies of human longevity and also records
@@ -124,7 +124,7 @@ claims on a much larger scale and record where each one comes from. In HALDxAI, 
 the intervention and the study design may appear only in a supporting sentence, where, as its authors
 note, they ``cannot be used for systematic filtering or reasoning''~\cite{zhang2026haldxai}.
 
-An ontology can make these differences explicit, because it states what a claim is, what it depends
+An ontology can make this detail explicit, because it states what a claim is, what it depends
 on and what it can be about. Existing ontologies of ageing describe ageing
 itself~\cite{toyoshima2022aging}, cellular senescence~\cite{yamagata2024senescence} or the health of
 older adults~\cite{mastropietro2023nestore}, and leave out the genetic evidence. We therefore ask:
@@ -143,7 +143,7 @@ fact. The paper makes three contributions:
     and describes the path from gene to protein both for molecules and for the types of
     molecule that databases list (Section~\ref{sec:model}).
   \item An implementation in the Web Ontology Language (OWL), generated with Tonto~\cite{coutinho2024tonto} and
-    gUFO~\cite{almeida2019gufo}, populated from public resources by a reproducible ETL pipeline
+    gUFO~\cite{almeida2019gufo}, populated from public resources by a reproducible Extract, Transform, Load (ETL) pipeline
     and validated under closed-world and open-world semantics (Section~\ref{sec:impl}).
   \item An evaluation with eight competency questions, answered in
     SPARQL~\cite{sparql11} over the populated ontology (Section~\ref{sec:eval}).
@@ -361,7 +361,7 @@ members, but it has no instances, since the sources publish only aggregates.
 study may evaluate either (Figure~\ref{fig:genome}). A gene is a locus in the genome of a taxon. A
 \texttt{HumanGene} is identified by the HUGO Gene Nomenclature Committee (HGNC), and the genes of other species are in the package Organisms. A
 variant is referred to by its identifier in dbSNP (rsID) when it has one, and otherwise by the label that the source gives
-it. The relation \texttt{locatedIn} follows from position. A variant may be in no gene, when it lies between genes, or in more than one, when genes overlap, and a gene may have no known variant. A \texttt{HumanVariant} is associated only with human genes, through the relation \texttt{locatedInHumanGene}, a restricted form of \texttt{locatedIn}.
+it. The relation \texttt{locatedIn} depends only on position, so a variant may be in no gene, when it lies between genes, or in more than one, when genes overlap, and a gene may have no known variant. A \texttt{HumanVariant} is associated only with human genes, through the relation \texttt{locatedInHumanGene}, a restricted form of \texttt{locatedIn}.
 
 \begin{figure}[!ht]
   \centering
@@ -416,8 +416,8 @@ two matters. The amyloid-beta precursor protein (APP) is cut into chains such as
 functions are not those of the whole protein, and the heat shock protein HSP70-1A is encoded by two
 paralogues, HSPA1A and HSPA1B, which are genes that arose by duplication and still give the same protein. Linking each protein to one gene, and each annotation to the gene, would lose both facts.
 
-The package therefore has two levels (Figure~\ref{fig:molecular}), and the upper one contains what databases list. A UniProt or Ensembl entry is not a molecule but a \emph{kind} of molecule: the instances of P05067-1
-are the APP molecules in cells. \texttt{Transcript} and \texttt{Protein} are thus high-order types, grouped
+The package therefore has two levels (Figure~\ref{fig:molecular}), and the upper one contains what databases list. A UniProt or Ensembl entry is not a molecule but a \emph{kind} of molecule: the instances of P05067-1,
+an isoform of APP, are the molecules of that isoform in cells. \texttt{Transcript} and \texttt{Protein} are thus high-order types, grouped
 as \texttt{GeneProduct}, and a protein is either a \texttt{ProteinIsoform} or a \texttt{ProteinChain} cut
 from one. Three relations connect them: \texttt{transcribedFrom} (from transcript to gene),
 \texttt{translatedFrom} (from isoform to transcripts) and \texttt{cleavedFrom} (from chain to isoforms).
@@ -501,7 +501,7 @@ database that records it:
 \end{figure}
 
 What a claim is about varies with its kind, as Figure~\ref{fig:evidencelinks} shows. An association is about
-genes or variants, a DrugAge experiment about a compound, and a CellAge experiment about a gene. These
+genes or variants, a compound intervention about a compound, and a senescence experiment about a gene. These
 subjects are grouped by the category \texttt{EvidenceSubject}, and each kind of evidence specialises the
 general relation \texttt{concerns} with its own target. The context also varies, since an association is observed in cohorts, while a lifespan experiment or a change in expression refers to a taxon.
 
@@ -746,7 +746,7 @@ validator, such as disjointness inherited from a superclass, which we fixed. An
 assessment moved to the wrong gene passes, as expected: it is well formed, and only a comparison
 with the source reveals the error.
 
-\paragraph{Open world.} HermiT, run through ROBOT~1.9.6, finds the model together with gUFO
+\paragraph{Open world.} The OWL reasoner HermiT~\cite{glimm2014hermit}, run through the tool ROBOT~1.9.6~\cite{jackson2019robot}, finds the model together with gUFO
 consistent and without unsatisfiable classes. It also finds consistent the subsets of the
 graph around APOE, APP and TP53 (6,559 to 20,588 instance triples each). Two errors added to
 the APOE subset, a human variant located in a zebrafish gene and an SNV that is also a frameshift, are reported as
@@ -791,8 +791,8 @@ omitted: \texttt{lh:} is the ontology, and \texttt{res:} and \texttt{var:} are i
 \subsection{Who claims what, and from which study (CQ1, CQ2, CQ5)}
 
 \paragraph{CQ1.} Significant associations involve 706 variants: 585 only in LongevityMap,
-115 only in the GWAS Catalog and 6 in both. They reach 453 genes, either evaluated directly
-(329) or through a variant located in the gene (379), and only 8 genes have significant evidence in both sources. The context of each claim can be retrieved as well, as Listing~\ref{lst:claims} does for rs429358, the variant that defines the $\varepsilon$4 allele of APOE. It returns 17
+115 only in the GWAS Catalog and 6 in both. They reach 453 genes: 329 are evaluated directly, 379 have an
+associated variant located in them, and 255 of these are reached in both ways. Only 8 genes have significant evidence in both sources. The context of each claim can be retrieved as well, as Listing~\ref{lst:claims} does for rs429358, the variant that defines the $\varepsilon$4 allele of APOE. It returns 17
 genome-wide associations from the GWAS Catalog, 10 of them about how long the parents of the participants lived, and four records from LongevityMap, two of them from candidate-gene studies.
 
 \par\noindent\begin{minipage}{\linewidth}
@@ -837,7 +837,7 @@ LongevityMap, 62 variants have both significant and non-significant records.
 \FloatBarrier
 \subsection{Where the genes act (CQ3, CQ4)}
 
-Processes and pathways are annotated to gene products, so these queries go from the product to the
+GO processes are annotated to gene products, so these queries go from the product to the
 gene, through the chain, the isoform and the transcript. They also follow the GO hierarchy, which
 makes a difference: among the 999 genes in scope, 62 are annotated directly to DNA repair, and 95 to
 it or to one of its subprocesses.
@@ -847,8 +847,8 @@ genes have a process annotation. Shared themes include regulation of apoptosis (
 DNA repair (33), response to insulin (20), response to oxidative stress (18) and telomere
 maintenance (17).
 
-\paragraph{CQ4.} Two routes lead to cell types. GO annotations say where a process was \emph{observed}, and they reach 72 cell types but only 44 of the genes. The most frequent type, an endothelial cell of the umbilical vein, is common in laboratory work. The Human Protein Atlas says where the genes are \emph{expressed}: the
-36 CQ2 genes in DNA repair (any evidence code) are most often highly expressed in
+\paragraph{CQ4.} Two routes lead to cell types. GO annotations say where a process was \emph{observed}, and they reach 72 cell types but only 44 of the genes. The most frequent type, an endothelial cell of the umbilical vein, is common in laboratory work. The Human Protein Atlas says where the genes are \emph{expressed}, whatever the process. Taking DNA repair as an
+example, the 36 CQ2 genes annotated to it with any evidence code are most often highly expressed in
 proliferating cells, such as progenitors of blood cells.
 
 \FloatBarrier
@@ -884,9 +884,10 @@ LongevityMap record and a curator assessment. Of the 125, 119 have at least thre
 \end{table}
 \FloatBarrier
 
-\paragraph{CQ8.} The CQ2 genes have a median of 28 transcripts, 67 of them have more than one protein isoform, and 60 have at least one processed chain. In the whole graph, 477 annotations
-concern a chain and not the full protein, 74 of them amyloid-beta~42. If annotations were
-linked directly to genes, these functions would be attributed to APP as a whole.
+\paragraph{CQ8.} The CQ2 genes have a median of 28 transcripts, 67 of them have more than one protein isoform, and 60 have at least one processed chain. Nine of these genes have
+GO annotations on a chain and not on the full protein, 50 in total. In the whole graph there are 477, and 74 of
+them concern amyloid-beta~42. If annotations were linked directly to genes, the functions of this chain would be
+attributed to APP as a whole.
 
 \FloatBarrier
 \subsection{Other questions (CQ9 to CQ14)}
@@ -894,8 +895,8 @@ linked directly to genes, these functions would be attributed to APP as a whole.
 Six more questions are answered in Appendix~\ref{app:cqs}, where Table~\ref{tab:cqsextra} gives each question
 with its answer. CQ9 asks which hallmarks explain the evidence on the CQ2 genes, CQ10 to CQ12 ask in which
 pathways, tissues and diseases these genes appear, and CQ13 and CQ14 ask which compounds extend lifespan and
-which of them do so in more than one taxon. Of the 125 genes, for example, 103 have at least one hallmark, and 90
-compounds extend lifespan in more than one taxon.
+which of them do so in more than one taxon. For example, 103 of the 125 genes have at least one
+hallmark, and 90 compounds extend lifespan in more than one taxon.
 
 %% ===========================================================================
 \section{Discussion}
@@ -905,10 +906,11 @@ compounds extend lifespan in more than one taxon.
 Three decisions came from UFO. Treating a claim as a relator gave it identity, so conflicting
 claims coexist and can be counted (CQ5), and a negative result is not mistaken for support (CQ2). Asking what each kind of evidence depends on separated
 the study, the publication and the dataset. Asking what a database entry is an instance of led
-to the two levels of gene products, which CQ8 requires. The analysis also exposed errors in
+to the two levels of gene products, which CQ8 requires. This has a cost, since 16 of the 77 classes have no
+instances, because no source lists molecules, cells, people or molecular events. We keep them because they define
+the meaning of the instantiated ones. Building the ontology also exposed errors in
 the sources, such as alleles linked to the wrong gene, and gaps: LongevityMap does not say
-which variant belongs to which gene in records with several genes. One cost is that 16 of the 77
-classes have no instances, because no source lists molecules, cells, people or molecular events. We keep them because they define the meaning of the instantiated ones.
+which variant belongs to which gene in records with several genes. 
 
 \paragraph{Limitations of the model.}
 \emph{Longevity} is not one trait. Of the 708 GWAS associations, 442 include parental
@@ -1017,7 +1019,8 @@ Table~\ref{tab:cqsextra} answers six further questions over the same graph, abou
     LMNA and TP53 to the most (12 each). \\
     \addlinespace
     CQ13 & Which compounds extend lifespan, and in which organisms? & In DrugAge, 704 of 1,043 compounds
-    extend lifespan in at least one experiment. Resveratrol is supported by the most articles (28),
+    extend lifespan in at least one experiment, mostly in \emph{C.~elegans} (479 compounds),
+    \emph{D.~melanogaster} (179) and mice (68). Resveratrol is supported by the most articles (28),
     followed by rapamycin (16), quercetin and metformin (11 each). \\
     \addlinespace
     CQ14 & Which compounds extend lifespan in more than one taxon? & 90 of the 704 compounds do. Resveratrol
