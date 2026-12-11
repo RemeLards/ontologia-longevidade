@@ -676,22 +676,20 @@ decisions. Most of them normalise free text: populations, organisms, and the cel
 one. One table corrects six LongevityMap records that link an allele to the wrong gene, such as
 APOE~E4 to UBE4B.
 
-\medskip
-The resulting graph has 1,839,010 triples and about 256,000 individuals
+\FloatBarrier
+\subsection{Resulting graph}
+\label{sec:graph}
+
+The graph that the pipeline produces has 1,839,010 triples and about 256,000 individuals
 (Table~\ref{tab:counts}). Of the 3,602 variants, 3,433 are SNVs and 44 are indels. Among the
 3,413 with a known consequence, 3,057 are non-coding, 318 coding and 38 at splice sites. Most
 of them therefore do not alter a coding sequence, and 888 lie in no gene, so the gene behind an
 association is often uncertain.
 
-Figure~\ref{fig:instances} shows a fragment around APOE, in which two associations, from different sources and with different designs, evaluate the same variant. GenAge and Open Genes each
-assess the gene, and only the Open Genes assessment is explained by a hallmark. A mouse
-experiment targets the gene, whose mouse orthologue is also shown, and a GO annotation reaches
-it through the protein isoform and the transcript.
-
 \begin{table}[!ht]
   \caption{Individuals per class in the full graph (main classes).}
   \label{tab:counts}
-  \small
+  \footnotesize
   \begin{tabular}{lrlr}
     \toprule
     Evidence and provenance & & Genes and biological context & \\
@@ -713,7 +711,12 @@ it through the protein isoform and the transcript.
   \end{tabular}
 \end{table}
 
-\begin{figure}[!tp]
+Figure~\ref{fig:instances} shows a fragment around APOE, in which two associations, from different sources and with different designs, evaluate the same variant. GenAge and Open Genes each
+assess the gene, and only the Open Genes assessment is explained by a hallmark. A mouse
+experiment targets the gene, whose mouse orthologue is also shown, and a GO annotation reaches
+it through the protein isoform and the transcript.
+
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=\linewidth]{figuras/instancias}
   \caption{Fragment of the graph around the gene APOE, generated from the instance file.
