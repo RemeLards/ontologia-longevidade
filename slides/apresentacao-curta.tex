@@ -114,7 +114,7 @@
 % ---------------------------------------------------------------- título
 \title[Ontologia de referência para a longevidade humana]{Uma ontologia de referência\\para a genética da longevidade humana}
 \subtitle{OntoUML/UFO, gUFO e um grafo de conhecimento}
-\author{Rafael Fracalossi Freitas e Breno Uliana De Angelo}
+\author{Rafael Fracalossi Freitas e Breno Uliana de Angelo}
 \institute{Ontologias e Grafos de Conhecimento\\Mestrado em Informática — UFES}
 \date{Dezembro de 2026}
 
@@ -762,6 +762,7 @@ SELECT DISTINCT ?symbol WHERE {
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
   \item 108 sem os ``putativos'' da GenAge.
+  \item Em 62 dos 125, a LongevityMap só tem registros \textbf{não significativos}.
 \end{itemize}
 \end{column}
 \end{columns}
@@ -770,7 +771,9 @@ SELECT DISTINCT ?symbol WHERE {
 \centering\footnotesize Esses 125 genes são o ponto de partida das QC3, QC4 e das questões
 extras.
 \note{\textbf{0:40.} Sem a proveniência no modelo, a QC2 não teria como ser escrita: ``estar
-na GenAge'' é ``ter uma avaliação de curador registrada na GenAge''.}
+na GenAge'' é ``ter uma avaliação de curador registrada na GenAge''.
+Estar na LongevityMap quer dizer que o gene foi testado, não que a associação apareceu: 63 dos
+125 têm algum registro significativo e 62 (entre eles IGF1, SOD1 e BRCA1) não têm nenhum.}
 \end{frame}
 
 % ======================================================================== QC3

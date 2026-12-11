@@ -112,7 +112,7 @@
 % ---------------------------------------------------------------- título
 \title[Ontologia de referência para a longevidade humana]{Uma ontologia de referência\\para a genética da longevidade humana}
 \subtitle{OntoUML/UFO, gUFO e um grafo de conhecimento}
-\author{Rafael Fracalossi Freitas e Breno Uliana De Angelo}
+\author{Rafael Fracalossi Freitas e Breno Uliana de Angelo}
 \institute{Ontologias e Grafos de Conhecimento\\Mestrado em Informática — UFES}
 \date{Dezembro de 2026}
 
@@ -905,6 +905,7 @@ SELECT DISTINCT ?symbol WHERE {
 \footnotesize
 \begin{itemize}\setlength\itemsep{2pt}
   \item 108 sem os ``putativos'' da GenAge.
+  \item Em 62 dos 125, a LongevityMap só tem registros \textbf{não significativos}.
 \end{itemize}
 \end{column}
 \end{columns}
@@ -913,7 +914,9 @@ SELECT DISTINCT ?symbol WHERE {
 \centering\footnotesize Esses 125 genes são o ponto de partida das QC3, QC4 e das questões
 extras.
 \note{\textbf{0:40.} Sem a proveniência no modelo, a QC2 não teria como ser escrita: ``estar
-na GenAge'' é ``ter uma avaliação de curador registrada na GenAge''.}
+na GenAge'' é ``ter uma avaliação de curador registrada na GenAge''.
+Estar na LongevityMap quer dizer que o gene foi testado, não que a associação apareceu: 63 dos
+125 têm algum registro significativo e 62 (entre eles IGF1, SOD1 e BRCA1) não têm nenhum.}
 \end{frame}
 
 % ======================================================================== QC3
@@ -1110,20 +1113,22 @@ de proteína, não na proteína.}
 \footnotesize
 \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{8.6cm} r@{}}
 \toprule
-& Sobre os 125 genes da QC2 & Resposta \\
+& Sobre os 125 genes da QC2 (QC13 e QC14: sobre compostos) & Resposta \\
 \midrule
-QC6 & Quais hallmarks do envelhecimento explicam a evidência? & 103 genes \\
-QC7 & Que experimentos em organismos modelo, e por qual ortólogo? & 84 genes \\
-QC8 & Que compostos prolongam a vida, e em quais organismos? & 704 compostos \\
-QC9 & A que doenças os genes se associam? & 77 genes \\
-QC10 & Em que tecidos são mais expressos? & 122 genes \\
-QC11 & De que vias participam os seus produtos? & 122 genes \\
-QC12 & Quais induzem ou inibem a senescência? & 48 genes \\
-QC13 & Que tipos de evidência apoiam cada gene? & 119 genes \\
-QC14 & Que transcritos, isoformas e cadeias vêm de cada gene? & 125 genes \\
+QC6 & Que experimentos em organismos modelo, e por qual ortólogo? & 84 genes \\
+QC7 & Que tipos de evidência apoiam cada gene? & 119 com 3 ou mais \\
+QC8 & Que transcritos, isoformas e cadeias vêm de cada gene? & 125 genes \\
+\midrule
+QC9 & Quais hallmarks explicam a evidência, e concordam com a senescência? & 103 e 48 genes \\
+QC10 & De que vias participam os seus produtos? & 122 genes \\
+QC11 & Em que tecidos são mais expressos? & 122 genes \\
+QC12 & A que doenças os genes se associam? & 77 genes \\
+QC13 & Que compostos prolongam a vida, e em quais organismos? & 704 compostos \\
+QC14 & Que compostos fazem isso em mais de um táxon? & 90 compostos \\
 \bottomrule
 \end{tabular}
-\note{\textbf{0:45.} Escolher duas ou três. QC13: 119 dos 125 genes têm evidência além de
+\note{\textbf{0:45.} Escolher duas ou três. As QC6 a QC8 estão no texto do artigo e as
+QC9 a QC14, no apêndice. QC7: 119 dos 125 genes têm evidência além de
 associação e curadoria; só é possível porque as evidências formam uma hierarquia.}
 \end{frame}
 
@@ -1131,7 +1136,7 @@ associação e curadoria; só é possível porque as evidências formam uma hier
 \begin{frame}{Três respostas}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.34\textwidth}
-\small\textbf{QC6} · hallmarks\\[4pt]
+\small\textbf{QC9} · hallmarks\\[4pt]
 \scriptsize
 \begin{tabular}{@{}l r@{}}
 \toprule
@@ -1146,7 +1151,7 @@ Telômeros & 20 \\
 \end{tabular}
 \end{column}
 \begin{column}{0.3\textwidth}
-\small\textbf{QC7} · por ortólogo\\[4pt]
+\small\textbf{QC6} · por ortólogo\\[4pt]
 \scriptsize
 FOXO3 $\to$ \emph{daf-16} (\emph{C.~elegans})\\
 21 experimentos em que mexer no gene encurta a vida.\\[6pt]
@@ -1154,7 +1159,7 @@ APOE $\to$ \emph{Apoe} (camundongo)\\
 Nocaute encurta a vida.
 \end{column}
 \begin{column}{0.32\textwidth}
-\small\textbf{QC8} · compostos\\[4pt]
+\small\textbf{QC13} · compostos\\[4pt]
 \scriptsize
 \begin{tabular}{@{}l r@{}}
 \toprule
@@ -1173,10 +1178,10 @@ Rapamicina: camundongo, verme e mosca.
 
 \centering\footnotesize Todas reusam o mesmo padrão: relator $\to$ fonte, relator $\to$
 gene, e a hierarquia certa.
-\note{\textbf{1:00.} QC6: o hallmark vem só do Open Genes, por uma tabela nossa que liga os
-23 mecanismos aos 12 hallmarks; disbiose não tem nenhum gene. QC7: o Open Genes registra o
+\note{\textbf{1:00.} QC9: o hallmark vem só do Open Genes, por uma tabela nossa que liga os
+23 mecanismos aos 12 hallmarks; disbiose não tem nenhum gene. QC6: o Open Genes registra o
 experimento no gene humano, e o HCOP diz qual é o gene do organismo; o daf-16 só aparece
-porque baixamos o limiar do HCOP para 2 fontes. QC8: contagem de experimentos que aumentam
+porque baixamos o limiar do HCOP para 2 fontes. QC13: contagem de experimentos que aumentam
 o tempo de vida no DrugAge.}
 \end{frame}
 
