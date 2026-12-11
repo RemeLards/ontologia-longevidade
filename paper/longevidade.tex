@@ -112,7 +112,7 @@ Italians~\cite{anselmi2009foxo3}, and report a significant association. The fift
 a Danish cohort, does not, although that study found an association for eight other variants of the
 same gene~\cite{soerensen2010foxo3}. In flies, increasing the activity of the orthologous gene in the
 fat body of adults can extend life~\cite{hwangbo2004dfoxo,giannakou2004dfoxo}, and in worms,
-mutations in the orthologous gene shorten the life of long-lived mutants~\cite{chen2015daf16}, while GenAge includes FOXO3 among its human genes. A geneticist who asks whether FOXO3 is a longevity gene
+mutations in the orthologous gene shorten the life of long-lived mutants~\cite{chen2015daf16}. FOXO3 is also one of the genes that the curators of GenAge relate to human ageing. A geneticist who asks whether FOXO3 is a longevity gene
 would want to see all of this, and would not give the same weight to a cohort, a fly and a curator's
 opinion.
 
@@ -139,13 +139,13 @@ can have a source, a type and a result, and the Italian and the Danish findings 
 both be in the graph without contradiction, since they are two claims and not two values of one
 fact. The paper makes three contributions:
 \begin{enumerate}
-  \item a conceptual model in OntoUML that classifies the evidence on ageing by study design
+  \item A conceptual model in OntoUML that classifies the evidence on ageing by study design
     and describes the path from gene to protein both for molecules and for the types of
     molecule that databases list (Section~\ref{sec:model}).
-  \item an implementation in the Web Ontology Language (OWL), generated with Tonto~\cite{coutinho2024tonto} and
+  \item An implementation in the Web Ontology Language (OWL), generated with Tonto~\cite{coutinho2024tonto} and
     gUFO~\cite{almeida2019gufo}, populated from public resources by a reproducible ETL pipeline
     and validated under closed-world and open-world semantics (Section~\ref{sec:impl}).
-  \item an evaluation with eight competency questions, answered in
+  \item An evaluation with eight competency questions, answered in
     SPARQL~\cite{sparql11} over the populated ontology (Section~\ref{sec:eval}).
 \end{enumerate}
 
@@ -187,7 +187,7 @@ OWL~2~DL~\cite{almeida2019gufo}.
 
 Our work lies between three lines of research: ontologies and knowledge graphs of ageing,
 ontological analyses of the genome, and models of scientific evidence. Table~\ref{tab:related}
-compares the works on ageing closest to ours, chosen for their relevance, based on what their papers report.
+compares the works on ageing that are most relevant to ours, based on what their papers report.
 
 \begin{table}[!ht]
   \caption{Works on ageing compared by what they represent. A dash means that the work does not
@@ -339,8 +339,7 @@ vocabulary that a dataset uses, such as the Gene Ontology (GO). Both are informa
 \texttt{Organization}, and since they have different identity criteria they are two kinds grouped by the
 category \texttt{InformationResource}. A \texttt{Study} is an event, the investigation that took place.
 A \texttt{Publication}, identified by its PubMed identifier (PMID), describes studies and can only exist after them, so it
-depends on them historically. A review describes no study of its own, and for this reason the relation is
-optional on the side of the study.
+depends on them historically. A review describes no study of its own, and for this reason a publication may have no study linked to it.
 
 People enter as two collectives: a \texttt{Population} is a group such as ``Danish'', and a
 \texttt{Cohort} is the group of people recruited from one population for one study, so ``Italian'' in two
@@ -399,8 +398,7 @@ is a species and not a mouse, so \texttt{Taxon} is a high-order type whose insta
 \texttt{Organism}. No source lists the individual animals, so \texttt{Organism} has no instances. Every gene belongs to one taxon, and a \texttt{ModelOrganismGene} is identified by the authority of its species, such
 as WormBase or FlyBase.
 
-Orthology is a prediction made by computational resources, which may disagree, and is therefore a relator, \texttt{OrthologyPrediction}. It connects a human gene to a gene of another species, is recorded in a
-dataset and has the number of resources that support it.
+Orthology is a prediction made by computational resources, which may disagree, and is therefore a relator, \texttt{OrthologyPrediction}. It connects a human gene to a gene of another species, is recorded in a dataset and states how many resources support it.
 
 \begin{figure}[!ht]
   \centering
@@ -426,12 +424,12 @@ from one. Three relations connect them: \texttt{transcribedFrom} (from transcrip
 
 The lower level contains the molecules and the events that produce them. In \texttt{Transcription}, the
 gene participates as template and a \texttt{PrimaryTranscript} is created. In \texttt{RNAProcessing}, that
-transcript participates and one or more instances of \texttt{RNAMolecule} are created. In
-\texttt{Translation}, an RNA molecule participates and one \texttt{TranslatedProtein} is created, which
-\texttt{ProteinProcessing} may cut into several instances of \texttt{CleavedProtein}. \texttt{Splicing} is
-a structural part of RNA processing~\cite{guizzardi2013events} and is optional, because transcripts without
-introns are not spliced. \emph{Alternative} splicing is not an event type, because it results from comparing
-the transcripts of a gene, and a query can retrieve it.
+transcript participates and one or more instances of \texttt{RNAMolecule} are created. \texttt{Splicing} is a
+structural part of this event~\cite{guizzardi2013events}, and it is optional because transcripts without introns
+are not spliced. \emph{Alternative} splicing is not a type of event, because it is only seen when the
+transcripts of a gene are compared, which a query can do. In \texttt{Translation}, an RNA molecule participates
+and one \texttt{TranslatedProtein} is created, which \texttt{ProteinProcessing} may then cut into several
+instances of \texttt{CleavedProtein}.
 
 Only the upper level has instances, since no database lists individual molecules or events. The lower level
 gives it its meaning: a transcript is transcribed from a gene when some molecule of that type was produced
@@ -654,8 +652,9 @@ logged with its reason. The decisions below affect the results most.
 the source gives one, then by current symbol, then by a previous symbol or alias if it is
 unique. Of the 879 gene names in LongevityMap, 90 are not current symbols. We could resolve 28 of these, and the other 62, mostly placeholders for uncharacterised loci, are left out.
 
-\paragraph{Study design.} LongevityMap does not record the design of a study, so a record counts as a genome-wide association when its article is in the GWAS Catalog, and as a
-candidate-gene association otherwise (22 and 526 records).
+\paragraph{Study design and results.} LongevityMap does not record the design of a study, so a record counts as a genome-wide association when its article is in the GWAS Catalog, and as a
+candidate-gene association otherwise (22 and 526 records). When a lifespan experiment reports no mean
+change in lifespan, we store the median.
 
 \paragraph{Longevity traits.} From the GWAS Catalog we keep the traits life span, parental
 longevity, healthspan and age at death. We exclude the broader trait \emph{aging} when it
@@ -668,13 +667,13 @@ qualifier \texttt{involved\_in} and drop negated ones. An annotation that names 
 chain goes to the canonical isoform or, in 14 proteins whose canonical isoform has no
 transcript in Ensembl, to another isoform. Expression values below one normalised count (nCPM) or transcript (nTPM) per million are dropped. HCOP gathers the orthologues predicted by several resources, and we
 keep a pair of genes when at least two of them agree. This excludes predictions made by a
-single resource and still includes pairs such as FOXO3 and \emph{daf-16}, a well-known longevity gene of \emph{C.~elegans}, which only two
-resources support. When an experiment reports no mean change in lifespan, we store the median.
+single resource and still includes pairs such as FOXO3 and \emph{daf-16}, a well-known longevity gene of \emph{C.~elegans}, which only two resources support.
 
 \paragraph{Manual mappings.} Seven small tables, kept in the repository, hold the manual
-decisions. Most of them normalise free text: populations, organisms, and the cell types and tissues of the Human Protein Atlas, and another maps the 23 mechanisms of Open Genes to the hallmarks. Of the 155 cell types, 33 have no exact term in the Cell Ontology and are mapped to a more general
-one. One table corrects six LongevityMap records that link an allele to the wrong gene, such as
-APOE~E4 to UBE4B.
+decisions. Five of them normalise free text (populations, organisms, and the cell types and tissues of the Human
+Protein Atlas), one maps the 23 mechanisms of Open Genes to the hallmarks, and one corrects six LongevityMap
+records that link an allele to the wrong gene, such as APOE~E4 to UBE4B. Of the 155 cell types, 33 have no exact
+term in the Cell Ontology and are mapped to a more general one.
 
 \FloatBarrier
 \subsection{Resulting graph}
@@ -753,9 +752,8 @@ consistent and without unsatisfiable classes. It also finds consistent the subse
 graph around APOE, APP and TP53 (6,559 to 20,588 instance triples each). Two errors added to
 the APOE subset, a human variant located in a zebrafish gene and an SNV that is also a frameshift, are reported as
 inconsistencies. We did not run the
-reasoner on the full graph because of the time it would take. Each of the three subsets took between
-one and four minutes, and an earlier test with a sample of 294,000 triples had not finished after 25
-minutes, while the full graph has 1.84 million, so this check is left for future work.
+reasoner on the full graph because of the time it would take. Each of the three subsets took between one and four minutes, but an earlier test with a sample of 294,000 triples had not finished after 25
+minutes, and the full graph has 1.84 million. We therefore leave this check for future work.
 
 %% ===========================================================================
 \section{Competency Questions}
@@ -911,8 +909,7 @@ the study, the publication and the dataset. Asking what a database entry is an i
 to the two levels of gene products, which CQ8 requires. The analysis also exposed errors in
 the sources, such as alleles linked to the wrong gene, and gaps: LongevityMap does not say
 which variant belongs to which gene in records with several genes. One cost is that 16 of the 77
-classes have no instances, because no source lists molecules, cells, people or molecular events, but they are kept because they define the
-meaning of the instantiated ones.
+classes have no instances, because no source lists molecules, cells, people or molecular events. We keep them because they define the meaning of the instantiated ones.
 
 \paragraph{Limitations of the model.}
 \emph{Longevity} is not one trait. Of the 708 GWAS associations, 442 include parental
