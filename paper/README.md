@@ -5,24 +5,25 @@
   evidências, a parte molecular e as QC6 a QC14; QC1, QC5, QC7 e os totais do modelo
   conferidos de novo em 2026-12-03, depois da significância do GWAS e do fundo genético).
   Se os dados mudarem, conferir.
+- As questões de competência foram renumeradas em 2026-12-10: oito no texto (CQ1 a CQ8)
+  e seis no Apêndice A (CQ9 a CQ14). Da numeração antiga para a nova: 1 a 5 iguais;
+  7 → 6; 13 → 7; 14 → 8; 6 e 12 → 9; 11 → 10; 10 → 11; 9 → 12; 8 → 13. A CQ14 é nova.
 - `referencias.bib`: referências conferidas no PubMed e no Crossref.
-- `figuras/*.pdf` (e `.svg`): as cinco figuras do modelo, desenhadas pelo Tonto
-  Visualizer a partir do `.tonto`, uma por vista em `ontologia-tonto/src/views/`:
-  - `modelo` (Figura 1, núcleo): `longevidade-humana.tontoview`;
-  - `modelo-evidencias` (Figura 2: tipos de evidência e hallmarks): `longevidade-humana.evidencias.tontoview`;
-  - `modelo-molecular` (Figura 4: gene → transcrito → isoforma → cadeia, com os
-    eventos): `longevidade-humana.molecular.tontoview`;
-  - `modelo-organismos` (Figura 5: ortólogos, doenças e tecidos): `longevidade-humana.organismos.tontoview`.
-  - `modelo-variantes` (Figura 3: subtipos de variante, alteração e consequência): `longevidade-humana.variantes.tontoview`.
+- `figuras/pacotes.pdf` e `figuras/pacote-*.pdf` (e `.svg`): os diagramas do modelo,
+  desenhados pelo Tonto Visualizer a partir do `.tonto`. A Figura 1 (`pacotes`) usa
+  `ontologia-tonto/src/views/artigo.pacotes.json`; cada uma das outras usa a vista
+  `artigo.<nome>.tontoview` da mesma pasta:
+  - Figura 2 `pacote-pesquisa`, 3 `pacote-genoma`, 4 `pacote-genoma-variantes`,
+    5 `pacote-organismos`, 6 `pacote-molecular`, 7 `pacote-biologia`;
+  - Figura 8 `pacote-evidencias` (hierarquia), 9 `pacote-evidencias-ligacoes` (o que cada
+    tipo de evidência liga), 10 `pacote-hallmarks`, 11 `pacote-doencas`, 12 `pacote-anotacoes`.
 
-  Cada vista esconde parte das classes (`content.hidden`); as Figuras 2, 4 e 5 escondem
-  `Dataset`, que a Figura 1 já mostra (a 2 esconde também `Cohort`). Para mudar uma figura, arrume o diagrama no VS
-  Code (**Tonto: Open Diagram**, arrastando as classes) e rode
-  `node scripts/diagrama.cjs` (`--legenda` inclui a legenda de cores; um nome, como
-  `modelo-organismos`, desenha só essa figura). Classe nova sem posição na vista é
-  arrumada pelo layout automático da extensão, e a posição fica gravada na vista.
+  Os nomes dos pacotes estão em inglês só no artigo; os arquivos Tonto continuam em
+  português. Para mudar uma figura, arrume a vista no VS Code (**Tonto: Open Diagram**,
+  arrastando as classes) e rode `node scripts/diagrama.cjs` (no Node 20, com
+  `-r ./scripts/polyfill.cjs`; um nome, como `pacote-genoma`, desenha só essa figura).
   Não editar o PDF à mão.
-- `figuras/instancias.pdf` (e `.svg`, `.dot`): a Figura 6, um grafo de instâncias em
+- `figuras/instancias.pdf` (e `.svg`, `.dot`): a Figura 13, um grafo de instâncias em
   torno da APOE, gerado do arquivo de instâncias por
   `.venv/bin/python scripts/grafo_instancias.py` (precisa do Graphviz, `dot`). Os
   indivíduos e a arrumação em níveis estão no começo do script; as ligações saem do
