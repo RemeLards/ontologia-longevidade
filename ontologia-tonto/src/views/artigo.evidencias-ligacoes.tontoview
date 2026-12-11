@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "workspace",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "anotacoes::FunctionalAnnotation",
+      "pesquisa::Publication",
+      "biologia::CellType",
+      "anotacoes::GeneExpression",
+      "anotacoes::TissueExpression",
+      "anotacoes::PathwayParticipation",
+      "molecular::GeneProduct",
+      "biologia::BiologicalProcess",
+      "pesquisa::InformationResource",
+      "biologia::Tissue",
+      "biologia::Pathway",
+      "biologia::ProcessOccurrence",
+      "biologia::Cell",
+      "biologia::AnatomicalStructure",
+      "doencas::DiseaseType",
+      "doencas::Disease",
+      "evidencias::Significance",
+      "evidencias::CandidateGeneAssociation",
+      "evidencias::GenomeWideAssociation",
+      "evidencias::GenAgeReason",
+      "evidencias::LifespanEffect",
+      "evidencias::LifespanBackground",
+      "evidencias::SenescenceEffect",
+      "evidencias::ChangeDirection",
+      "genoma::HumanGene",
+      "genoma::Variant",
+      "genoma::SNV",
+      "genoma::Indel",
+      "genoma::CodingVariant",
+      "genoma::NonsenseVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::MissenseVariant",
+      "genoma::SynonymousVariant",
+      "genoma::SpliceVariant",
+      "genoma::NoncodingVariant",
+      "genoma::HumanVariant",
+      "hallmarks::HallmarkCategory",
+      "hallmarks::AgeingHallmark",
+      "molecular::Transcript",
+      "molecular::Protein",
+      "molecular::ProteinIsoform",
+      "molecular::ProteinChain",
+      "molecular::PrimaryTranscript",
+      "molecular::RNAMolecule",
+      "molecular::ProteinMolecule",
+      "molecular::TranslatedProtein",
+      "molecular::CleavedProtein",
+      "molecular::Transcription",
+      "molecular::RNAProcessing",
+      "molecular::Splicing",
+      "molecular::Translation",
+      "molecular::ProteinProcessing",
+      "organismos::Organism",
+      "organismos::ModelOrganismGene",
+      "organismos::OrthologyPrediction",
+      "pesquisa::Organization",
+      "pesquisa::Ontology",
+      "pesquisa::Person",
+      "pesquisa::Population"
+    ]
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "orthogonal",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": false,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": false,
+    "showRoleNames": false,
+    "showColors": true,
+    "transparentBackground": true,
+    "showLegend": false,
+    "showPackageGroups": false,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 50,
+    "rankSpacing": 80,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "pesquisa::Dataset": {
+      "x": 16,
+      "y": -1
+    },
+    "pesquisa::Study": {
+      "x": 16,
+      "y": 79
+    },
+    "pesquisa::Cohort": {
+      "x": 16,
+      "y": 159
+    },
+    "organismos::Taxon": {
+      "x": 16,
+      "y": 519
+    },
+    "evidencias::AgeingEvidence": {
+      "x": 321,
+      "y": -1
+    },
+    "evidencias::StudyEvidence": {
+      "x": 325,
+      "y": 79
+    },
+    "evidencias::LongevityAssociation": {
+      "x": 302,
+      "y": 159
+    },
+    "evidencias::CuratorAssessment": {
+      "x": 311,
+      "y": 239
+    },
+    "evidencias::ProgeroidSyndromeAssociation": {
+      "x": 273,
+      "y": 309
+    },
+    "evidencias::SenescenceExperiment": {
+      "x": 298,
+      "y": 379
+    },
+    "evidencias::GeneIntervention": {
+      "x": 318,
+      "y": 449
+    },
+    "evidencias::AgeRelatedExpressionChange": {
+      "x": 278,
+      "y": 519
+    },
+    "evidencias::LifespanExperiment": {
+      "x": 308,
+      "y": 589
+    },
+    "evidencias::CompoundIntervention": {
+      "x": 301,
+      "y": 659
+    },
+    "evidencias::EvidenceSubject": {
+      "x": 699,
+      "y": -1
+    },
+    "genoma::GenomicElement": {
+      "x": 640,
+      "y": 159
+    },
+    "genoma::Gene": {
+      "x": 646,
+      "y": 379
+    },
+    "evidencias::Compound": {
+      "x": 776,
+      "y": 659
+    }
+  },
+  "edges": {}
+}

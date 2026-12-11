@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "workspace",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "anotacoes::FunctionalAnnotation",
+      "pesquisa::Publication",
+      "biologia::CellType",
+      "anotacoes::GeneExpression",
+      "anotacoes::TissueExpression",
+      "anotacoes::PathwayParticipation",
+      "biologia::BiologicalProcess",
+      "pesquisa::Dataset",
+      "pesquisa::InformationResource",
+      "biologia::Tissue",
+      "biologia::Pathway",
+      "biologia::ProcessOccurrence",
+      "biologia::Cell",
+      "biologia::AnatomicalStructure",
+      "doencas::DiseaseType",
+      "doencas::Disease",
+      "evidencias::EvidenceSubject",
+      "evidencias::AgeingEvidence",
+      "evidencias::StudyEvidence",
+      "evidencias::Significance",
+      "evidencias::LongevityAssociation",
+      "evidencias::CandidateGeneAssociation",
+      "evidencias::GenomeWideAssociation",
+      "evidencias::GenAgeReason",
+      "evidencias::CuratorAssessment",
+      "evidencias::LifespanEffect",
+      "evidencias::LifespanExperiment",
+      "evidencias::LifespanBackground",
+      "evidencias::GeneIntervention",
+      "evidencias::CompoundIntervention",
+      "evidencias::Compound",
+      "evidencias::SenescenceEffect",
+      "evidencias::SenescenceExperiment",
+      "evidencias::ChangeDirection",
+      "evidencias::AgeRelatedExpressionChange",
+      "evidencias::ProgeroidSyndromeAssociation",
+      "pesquisa::Study",
+      "genoma::GenomicElement",
+      "pesquisa::Cohort",
+      "organismos::Taxon",
+      "genoma::HumanGene",
+      "genoma::Variant",
+      "genoma::SNV",
+      "genoma::Indel",
+      "genoma::CodingVariant",
+      "genoma::NonsenseVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::MissenseVariant",
+      "genoma::SynonymousVariant",
+      "genoma::SpliceVariant",
+      "genoma::NoncodingVariant",
+      "genoma::HumanVariant",
+      "hallmarks::HallmarkCategory",
+      "hallmarks::AgeingHallmark",
+      "organismos::Organism",
+      "organismos::ModelOrganismGene",
+      "organismos::OrthologyPrediction",
+      "pesquisa::Organization",
+      "pesquisa::Ontology",
+      "pesquisa::Person",
+      "pesquisa::Population"
+    ]
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "orthogonal",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": false,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": false,
+    "showRoleNames": false,
+    "showColors": true,
+    "transparentBackground": true,
+    "showLegend": false,
+    "showPackageGroups": false,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 50,
+    "rankSpacing": 80,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "molecular::GeneProduct": {
+      "x": 366,
+      "y": -1
+    },
+    "molecular::Protein": {
+      "x": 626,
+      "y": 89
+    },
+    "genoma::Gene": {
+      "x": 16,
+      "y": 199
+    },
+    "molecular::Transcript": {
+      "x": 276,
+      "y": 199
+    },
+    "molecular::ProteinIsoform": {
+      "x": 516,
+      "y": 199
+    },
+    "molecular::ProteinChain": {
+      "x": 746,
+      "y": 199
+    },
+    "molecular::ProteinMolecule": {
+      "x": 625,
+      "y": 299
+    },
+    "molecular::PrimaryTranscript": {
+      "x": 106,
+      "y": 399
+    },
+    "molecular::RNAMolecule": {
+      "x": 276,
+      "y": 399
+    },
+    "molecular::TranslatedProtein": {
+      "x": 506,
+      "y": 399
+    },
+    "molecular::CleavedProtein": {
+      "x": 744,
+      "y": 399
+    },
+    "molecular::Transcription": {
+      "x": 16,
+      "y": 539
+    },
+    "molecular::RNAProcessing": {
+      "x": 195,
+      "y": 539
+    },
+    "molecular::Splicing": {
+      "x": 116,
+      "y": 659
+    },
+    "molecular::Translation": {
+      "x": 396,
+      "y": 539
+    },
+    "molecular::ProteinProcessing": {
+      "x": 619,
+      "y": 539
+    }
+  },
+  "edges": {}
+}

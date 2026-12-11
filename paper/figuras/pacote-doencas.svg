@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 -20 390 258" width="390" height="258">
+<style>
+/* Everything that is text, before anything specialises it. The label layer sits
+   above the boxes and outside every other group, so a rule that reached labels
+   through their edge stopped reaching them the day they were lifted out of it --
+   and an SVG with no font-family on a text element falls back to a 16px serif.
+   Stated once at the top, no layer can lose it again. */
+text {
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    font-stretch: normal;
+    font-size: 11px;
+    fill: #1f1c17;
+    font-variant-numeric: tabular-nums;
+}
+
+.tv-node rect { stroke: #4a453c; stroke-width: 1; }
+.tv-node text { fill: #1f1c17; }
+.tv-name { font-weight: 600; font-size: 13px; letter-spacing: 0.005em; }
+.tv-tagged-value { font-size: 12px; }
+.tv-legend text { font-size: 13px; fill: #1f1c17; }
+.tv-stereotype { font-size: 11px; fill-opacity: 0.72; letter-spacing: 0.01em; }
+.tv-attribute { font-size: 12px; }
+.tv-edge path { fill: none; stroke: #4a453c; stroke-width: 1.2; }
+/* A tree is drawn as separate strokes -- stem, bus, one path per leg -- that
+   meet end to end. Butt caps stop each one dead on the shared point, so where
+   the bus ends and a leg turns down neither covers the outer corner, and the
+   joint shows a bite out of it. A square cap reaches half a stroke past the end,
+   which is exactly that corner; elsewhere it lands inside another stroke or
+   under the box the leg runs to. */
+.tv-tree path { stroke-linecap: square; }
+.tv-end { fill: #6e6658; }
+/* No letter-spacing on a label drawn with a halo: WebKit places letter-spaced
+   SVG text glyph by glyph and then draws no halo, so in Safari, and in an
+   exported SVG opened in Preview, the line ran through the label and its
+   letters came out uneven. Chromium and Firefox never showed it. */
+.tv-edge-stereotype { font-size: 9.5px; fill-opacity: 0.78; }
+.tv-marker { fill: #ffffff; stroke: #4a453c; stroke-width: 1.2; }
+.tv-arrow { fill: none; stroke: #4a453c; stroke-width: 1.2; }
+.tv-reading { fill: #1f1c17; stroke: none; }
+.tv-lock { fill: none; stroke: #6e6658; stroke-width: 1.1; stroke-linecap: round; }
+.tv-lock rect { fill: none; }
+.tv-group rect { fill: none; stroke: #6e6658; stroke-dasharray: 4 3; }
+.tv-group text { font-size: 11px; fill: #6e6658; }
+.tv-ontology rect { fill: none; stroke: #4a453c; stroke-width: 1.2; stroke-dasharray: none; }
+.tv-ontology text { font-weight: 600; font-size: 13px; fill: #1f1c17; }
+.tv-location { font-size: 12px; fill-opacity: 0.72; }
+.tv-selected rect { stroke: #1f5c5c; stroke-width: 2.5; }
+/* The second selector is for a leg of a shared tree, which carries its own id
+   and so is chosen as itself rather than through a group around it. */
+.tv-selected path, path.tv-selected { stroke: #1f5c5c; stroke-width: 2.2; }
+.tv-unresolved rect { stroke-dasharray: 5 3; }
+.tv-external rect { stroke-dasharray: 2 2; }
+.tv-open-packages { cursor: pointer; }
+.tv-open-packages circle { fill: #ffffff; stroke: #1f5c5c; stroke-width: 1.2; }
+.tv-open-packages path { fill: none; stroke: #1f5c5c; stroke-width: 1.4; stroke-linecap: round; pointer-events: none; }
+.tv-open-packages:hover circle { fill: #1f5c5c; }
+.tv-open-packages:hover path { stroke: #ffffff; }
+</style>
+
+<g class="tv-edge" data-edge="rel:doencas::Disease-&gt;doencas::DiseaseType:instantiation:instanceOf"><title>*pt-br* instanciaDe · *en* instanceOf</title><path d="M 313 51 L 313 69 L 313 95 L 240 95 L 240 120 L 240 138"/></g><g class="tv-edge" data-edge="rel:genoma::Gene-&gt;doencas::DiseaseType::associatedWithDisease"><title>*pt-br* associadoADoenca · *en* associatedWithDisease</title><path d="M 108 63 L 108 81 L 108 101 L 170 101 L 170 120 L 170 138"/></g><g class="tv-node" data-node="genoma::Gene"><title>*pt-br* Gene · *en* Gene</title><rect x="26" y="-4" width="108" height="67" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="80" y="11" text-anchor="middle">«kind»</text><text class="tv-name" x="80" y="28" text-anchor="middle">Gene</text><line x1="26" y1="38" x2="134" y2="38" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="34" y="54">symbol: string</text></g><g class="tv-node" data-node="doencas::DiseaseType"><title>*pt-br* TipoDeDoenca · *en* DiseaseType</title><rect x="140" y="138" width="130" height="84" rx="3" fill="#D3D3FC"/><text class="tv-stereotype" x="205" y="153" text-anchor="middle">«type»</text><text class="tv-name" x="205" y="170" text-anchor="middle">DiseaseType</text><line x1="140" y1="180" x2="270" y2="180" stroke="#4a453c" stroke-width="1"/><text class="tv-attribute" x="148" y="196">name: const string</text><text class="tv-attribute" x="148" y="213">icdCode: const string</text></g><g class="tv-node" data-node="doencas::Disease"><title>*pt-br* Doenca · *en* Disease</title><rect x="276" y="9" width="108" height="42" rx="3" fill="#FF99A3"/><text class="tv-stereotype" x="330" y="24" text-anchor="middle">«kind»</text><text class="tv-name" x="330" y="41" text-anchor="middle">Disease</text></g><g class="tv-labels"><text data-for="rel:genoma::Gene-&gt;doencas::DiseaseType::associatedWithDisease" x="134" y="105" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">associatedWithDisease</text><polygon class="tv-reading" points="201,101.5 194,104.9 194,98.1"/><text class="tv-end" data-for="rel:genoma::Gene-&gt;doencas::DiseaseType::associatedWithDisease" x="119.9" y="80" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">*</text><text class="tv-end" data-for="rel:genoma::Gene-&gt;doencas::DiseaseType::associatedWithDisease" x="181.9" y="129" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">*</text><text class="tv-edge-stereotype" data-for="rel:doencas::Disease-&gt;doencas::DiseaseType:instantiation:instanceOf" x="277" y="92" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">«instantiation»</text><text data-for="rel:doencas::Disease-&gt;doencas::DiseaseType:instantiation:instanceOf" x="281.5" y="105" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">instanceOf</text><polygon class="tv-reading" points="246.2,101.5 253.2,98.1 253.2,104.9"/><text class="tv-end" data-for="rel:doencas::Disease-&gt;doencas::DiseaseType:instantiation:instanceOf" x="330.3" y="68" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">1..*</text><text class="tv-end" data-for="rel:doencas::Disease-&gt;doencas::DiseaseType:instantiation:instanceOf" x="257.3" y="129" text-anchor="middle" paint-order="stroke" stroke="none" stroke-width="3" stroke-linejoin="round">1..*</text></g></svg>

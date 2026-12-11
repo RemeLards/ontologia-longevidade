@@ -1,6 +1,6 @@
 # Ontologia de Referência para a Longevidade Humana
 
-Rafael Fracalossi Freitas e Breno Uliana De Angelo. Modelo em OntoUML (Tonto), fundamentado
+Rafael Fracalossi Freitas e Breno Uliana de Angelo. Modelo em OntoUML (Tonto), fundamentado
 na UFO, exportado para gUFO/OWL.
 
 ## Requisitos
@@ -10,7 +10,7 @@ Feito no **Linux (Ubuntu 22.04)**; versões exatas na tabela seguinte.
 | Ferramenta | Para quê | Como instalar |
 |---|---|---|
 | VS Code + extensão **Tonto** (NEMO/UFES) | editar e validar o modelo; **necessária também para o script de export** | `code --install-extension nemo-ufes.tonto-vscode` |
-| Extensão **Tonto Visualizer** | diagrama OntoUML do modelo; **necessária para `scripts/diagrama.cjs`** (Figuras 1 a 5 do artigo; ou `TONTO_VIZ=<pasta da extensão>`) | `code --install-extension nemo-ufes.tonto-visualizer` |
+| Extensão **Tonto Visualizer** | diagrama OntoUML do modelo; **necessária para `scripts/diagrama.cjs`** (Figuras 1 a 12 do artigo; ou `TONTO_VIZ=<pasta da extensão>`) | `code --install-extension nemo-ufes.tonto-visualizer` |
 | Chrome ou Chromium (opcional) | PDF vetorial da figura (sem ele, só o SVG) | o do sistema, ou `CHROME=<executável>` |
 | Graphviz (opcional) | grafo de instâncias do artigo (`scripts/grafo_instancias.py`) | `sudo apt install graphviz` |
 | Node.js ≥ 20 | `scripts/exportar_gufo.mjs` | https://nodejs.org |
@@ -42,7 +42,7 @@ node scripts/exportar_gufo.mjs     # valida e gera ontologia-tonto/generated/lon
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/instanciar.py   # gera instancias/ (~20 min na 1ª vez: VEP e PubMed)
 .venv/bin/python scripts/consultar.py    # valida as instâncias e roda consultas/*.rq
-node scripts/diagrama.cjs                # 5 diagramas OntoUML (Tonto Visualizer) -> paper/figuras/*.{svg,pdf}
+node scripts/diagrama.cjs                # 12 diagramas OntoUML, um ou dois por pacote (Tonto Visualizer) -> paper/figuras/*.{svg,pdf}
 .venv/bin/python scripts/grafo_instancias.py   # grafo de instâncias (Graphviz) -> paper/figuras/instancias.*
 
 # apresentação (Beamer)
@@ -77,7 +77,7 @@ servidor da própria extensão; por isso ela precisa estar instalada, mesmo sem 
 | `instancias/` | indivíduos gerados (completo e amostra), `relatorio.md` com os números, `log/` com descartes e normalização |
 | `scripts/consultar.py`, `consultas/` | validação de cardinalidades e uma consulta SPARQL por QC (com variações) |
 | `paper/` | artigo em LaTeX (CEUR-WS, inglês) |
-| `ontologia-tonto/src/views/*.tontoview` | arrumação das vistas do diagrama no Tonto Visualizer; as cinco do artigo (núcleo, evidências, parte molecular, organismos, variantes) são usadas pelo `scripts/diagrama.cjs` |
+| `ontologia-tonto/src/views/*.tontoview` | arrumação das vistas do diagrama no Tonto Visualizer; as do artigo (`artigo.*`, uma ou duas por pacote) são usadas pelo `scripts/diagrama.cjs` |
 | `slides/` | apresentação em Beamer (`apresentacao.tex`, `notas.tex`); `vistas/*.json` guarda a arrumação dos diagramas por pacote |
 | `baixar_dados.sh`, `VERSOES.txt` | download das fontes e registro das versões baixadas (data, URL, tamanho, sha256) |
 | `AVALIACAO_MODELO.md` | estado do modelo, cobertura das QCs e o que falta |

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "workspace",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "pesquisa::InformationResource",
+      "biologia::ProcessOccurrence",
+      "biologia::Cell",
+      "biologia::AnatomicalStructure",
+      "doencas::DiseaseType",
+      "doencas::Disease",
+      "evidencias::EvidenceSubject",
+      "evidencias::AgeingEvidence",
+      "evidencias::StudyEvidence",
+      "evidencias::Significance",
+      "evidencias::LongevityAssociation",
+      "evidencias::CandidateGeneAssociation",
+      "evidencias::GenomeWideAssociation",
+      "evidencias::GenAgeReason",
+      "evidencias::CuratorAssessment",
+      "evidencias::LifespanEffect",
+      "evidencias::LifespanExperiment",
+      "evidencias::LifespanBackground",
+      "evidencias::GeneIntervention",
+      "evidencias::CompoundIntervention",
+      "evidencias::Compound",
+      "evidencias::SenescenceEffect",
+      "evidencias::SenescenceExperiment",
+      "evidencias::ChangeDirection",
+      "evidencias::AgeRelatedExpressionChange",
+      "evidencias::ProgeroidSyndromeAssociation",
+      "pesquisa::Study",
+      "genoma::GenomicElement",
+      "pesquisa::Cohort",
+      "organismos::Taxon",
+      "genoma::HumanGene",
+      "genoma::Variant",
+      "genoma::SNV",
+      "genoma::Indel",
+      "genoma::CodingVariant",
+      "genoma::NonsenseVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::MissenseVariant",
+      "genoma::SynonymousVariant",
+      "genoma::SpliceVariant",
+      "genoma::NoncodingVariant",
+      "genoma::HumanVariant",
+      "hallmarks::HallmarkCategory",
+      "hallmarks::AgeingHallmark",
+      "molecular::Transcript",
+      "molecular::Protein",
+      "molecular::ProteinIsoform",
+      "molecular::ProteinChain",
+      "molecular::PrimaryTranscript",
+      "molecular::RNAMolecule",
+      "molecular::ProteinMolecule",
+      "molecular::TranslatedProtein",
+      "molecular::CleavedProtein",
+      "molecular::Transcription",
+      "molecular::RNAProcessing",
+      "molecular::Splicing",
+      "molecular::Translation",
+      "molecular::ProteinProcessing",
+      "organismos::Organism",
+      "organismos::ModelOrganismGene",
+      "organismos::OrthologyPrediction",
+      "pesquisa::Organization",
+      "pesquisa::Ontology",
+      "pesquisa::Person",
+      "pesquisa::Population"
+    ]
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "orthogonal",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": false,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": false,
+    "showRoleNames": false,
+    "showColors": true,
+    "transparentBackground": true,
+    "showLegend": false,
+    "showPackageGroups": false,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 50,
+    "rankSpacing": 80,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "biologia::Pathway": {
+      "x": 26,
+      "y": 9
+    },
+    "anotacoes::PathwayParticipation": {
+      "x": 234,
+      "y": 9
+    },
+    "molecular::GeneProduct": {
+      "x": 26,
+      "y": 149
+    },
+    "pesquisa::Dataset": {
+      "x": 486,
+      "y": 149
+    },
+    "anotacoes::FunctionalAnnotation": {
+      "x": 234,
+      "y": 289
+    },
+    "biologia::BiologicalProcess": {
+      "x": 14,
+      "y": 289
+    },
+    "anotacoes::TissueExpression": {
+      "x": 675,
+      "y": 9
+    },
+    "biologia::Tissue": {
+      "x": 896,
+      "y": 9
+    },
+    "genoma::Gene": {
+      "x": 896,
+      "y": 149
+    },
+    "anotacoes::GeneExpression": {
+      "x": 681,
+      "y": 289
+    },
+    "biologia::CellType": {
+      "x": 486,
+      "y": 409
+    },
+    "pesquisa::Publication": {
+      "x": 256,
+      "y": 409
+    }
+  },
+  "edges": {}
+}

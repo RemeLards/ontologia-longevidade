@@ -1,0 +1,59 @@
+{
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "straight",
+    "fontFamily": "sans",
+    "fontSize": "large",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": false,
+    "showRoleNames": false,
+    "showColors": true,
+    "transparentBackground": true,
+    "showLegend": false,
+    "showPackageGroups": false,
+    "qualifyNames": false
+  },
+  "nodes": {
+    "package:hallmarks": {
+      "x": 324,
+      "y": 218
+    },
+    "package:anotacoes": {
+      "x": 324,
+      "y": 68
+    },
+    "package:evidencias": {
+      "x": 324,
+      "y": 368
+    },
+    "package:doencas": {
+      "x": 1046,
+      "y": 368
+    },
+    "package:molecular": {
+      "x": 804,
+      "y": 218
+    },
+    "package:organismos": {
+      "x": 324,
+      "y": 518
+    },
+    "package:pesquisa": {
+      "x": 85,
+      "y": 518
+    },
+    "package:genoma": {
+      "x": 1047,
+      "y": 518
+    },
+    "package:biologia": {
+      "x": 566,
+      "y": 368
+    }
+  }
+}

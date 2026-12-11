@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "content": {
+    "scope": "workspace",
+    "showExternalReferences": true,
+    "showDatatypes": true,
+    "showGensets": true,
+    "derivedMaterialMode": "both",
+    "hidden": [
+      "anotacoes::FunctionalAnnotation",
+      "pesquisa::Publication",
+      "biologia::CellType",
+      "anotacoes::GeneExpression",
+      "anotacoes::TissueExpression",
+      "anotacoes::PathwayParticipation",
+      "molecular::GeneProduct",
+      "biologia::BiologicalProcess",
+      "pesquisa::InformationResource",
+      "biologia::Tissue",
+      "biologia::Pathway",
+      "biologia::ProcessOccurrence",
+      "biologia::Cell",
+      "biologia::AnatomicalStructure",
+      "doencas::DiseaseType",
+      "doencas::Disease",
+      "evidencias::EvidenceSubject",
+      "evidencias::AgeingEvidence",
+      "evidencias::StudyEvidence",
+      "evidencias::Significance",
+      "evidencias::LongevityAssociation",
+      "evidencias::CandidateGeneAssociation",
+      "evidencias::GenomeWideAssociation",
+      "evidencias::GenAgeReason",
+      "evidencias::CuratorAssessment",
+      "evidencias::LifespanEffect",
+      "evidencias::LifespanExperiment",
+      "evidencias::LifespanBackground",
+      "evidencias::GeneIntervention",
+      "evidencias::CompoundIntervention",
+      "evidencias::Compound",
+      "evidencias::SenescenceEffect",
+      "evidencias::SenescenceExperiment",
+      "evidencias::ChangeDirection",
+      "evidencias::AgeRelatedExpressionChange",
+      "evidencias::ProgeroidSyndromeAssociation",
+      "pesquisa::Study",
+      "genoma::GenomicElement",
+      "pesquisa::Cohort",
+      "genoma::Variant",
+      "genoma::SNV",
+      "genoma::Indel",
+      "genoma::CodingVariant",
+      "genoma::NonsenseVariant",
+      "genoma::FrameshiftVariant",
+      "genoma::MissenseVariant",
+      "genoma::SynonymousVariant",
+      "genoma::SpliceVariant",
+      "genoma::NoncodingVariant",
+      "genoma::HumanVariant",
+      "hallmarks::HallmarkCategory",
+      "hallmarks::AgeingHallmark",
+      "molecular::Transcript",
+      "molecular::Protein",
+      "molecular::ProteinIsoform",
+      "molecular::ProteinChain",
+      "molecular::PrimaryTranscript",
+      "molecular::RNAMolecule",
+      "molecular::ProteinMolecule",
+      "molecular::TranslatedProtein",
+      "molecular::CleavedProtein",
+      "molecular::Transcription",
+      "molecular::RNAProcessing",
+      "molecular::Splicing",
+      "molecular::Translation",
+      "molecular::ProteinProcessing",
+      "pesquisa::Organization",
+      "pesquisa::Ontology",
+      "pesquisa::Person",
+      "pesquisa::Population"
+    ]
+  },
+  "display": {
+    "taxonomyOnly": false,
+    "partonomyOnly": false,
+    "routing": "orthogonal",
+    "fontFamily": "sans",
+    "fontSize": "medium",
+    "showAttributes": true,
+    "showCardinalities": true,
+    "showExactlyOne": false,
+    "showRelationNames": true,
+    "showRelationStereotypes": true,
+    "showEndDecorations": false,
+    "showRoleNames": false,
+    "showColors": true,
+    "transparentBackground": true,
+    "showLegend": false,
+    "showPackageGroups": false,
+    "qualifyNames": false
+  },
+  "layout": {
+    "direction": "DOWN",
+    "associationDistance": 100,
+    "nodeSpacing": 50,
+    "rankSpacing": 80,
+    "groupByPackage": false
+  },
+  "nodes": {
+    "organismos::Organism": {
+      "x": 26,
+      "y": 9
+    },
+    "organismos::Taxon": {
+      "x": 16,
+      "y": 128
+    },
+    "genoma::Gene": {
+      "x": 276,
+      "y": 136
+    },
+    "organismos::OrthologyPrediction": {
+      "x": 558,
+      "y": 136
+    },
+    "pesquisa::Dataset": {
+      "x": 586,
+      "y": 278
+    },
+    "genoma::HumanGene": {
+      "x": 178,
+      "y": 296
+    },
+    "organismos::ModelOrganismGene": {
+      "x": 368,
+      "y": 296
+    }
+  },
+  "edges": {}
+}

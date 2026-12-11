@@ -38,13 +38,27 @@ const legenda = process.argv.includes("--legenda");
 const reorganizar = process.argv.includes("--reorganizar");
 const pedidas = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 
-// figura (arquivo em paper/figuras) -> vista. As classes escondidas ficam na vista.
+// figura (arquivo em paper/figuras) -> vista. As classes escondidas ficam na vista. Uma
+// figura por pacote; genoma e evidencias têm duas. "pacotes" é o diagrama dos pacotes e
+// das dependências (use) entre eles, com os nomes traduzidos (o arquivo aparece embaixo).
+// semGensets e omitir: hierarquias e relações que outra figura já mostra.
 const FIGURAS = {
-  "modelo": "longevidade-humana.tontoview",                    // núcleo: genes, fatos, proveniência
-  "modelo-evidencias": "longevidade-humana.evidencias.tontoview",              // tipos de evidência de envelhecimento e hallmarks
-  "modelo-molecular": "longevidade-humana.molecular.tontoview",                // gene -> transcrito -> isoforma -> cadeia (eventos)
-  "modelo-organismos": "longevidade-humana.organismos.tontoview",              // ortólogos, doenças e tecidos
-  "modelo-variantes": "longevidade-humana.variantes.tontoview",                // subtipos de variante (alteração e consequência)
+  "pacotes": { vista: "artigo.pacotes.json", nomes: { pesquisa: "Research", genoma: "Genome", organismos: "Organisms",
+    molecular: "Molecular", biologia: "Biology", evidencias: "Evidence", hallmarks: "Hallmarks",
+    anotacoes: "Annotations", doencas: "Diseases" } },
+  "pacote-pesquisa": { vista: "artigo.pesquisa.tontoview" },
+  "pacote-genoma": { vista: "artigo.genoma.tontoview" },
+  "pacote-genoma-variantes": { vista: "artigo.genoma-variantes.tontoview" },
+  "pacote-organismos": { vista: "artigo.organismos.tontoview" },
+  "pacote-molecular": { vista: "artigo.molecular.tontoview" },
+  "pacote-biologia": { vista: "artigo.biologia.tontoview" },
+  "pacote-evidencias": { vista: "artigo.evidencias.tontoview" },
+  "pacote-evidencias-ligacoes": { vista: "artigo.evidencias-ligacoes.tontoview", 
+    semGensets: ["AgeingEvidenceKinds", "StudyDesigns", "AssociationDesigns", "LifespanExperimentTypes"].map((g) => "evidencias::" + g),
+    omitir: ["ofTaxon", "reports", "participatedIn"] },
+  "pacote-hallmarks": { vista: "artigo.hallmarks.tontoview" },
+  "pacote-anotacoes": { vista: "artigo.anotacoes.tontoview" },
+  "pacote-doencas": { vista: "artigo.doencas.tontoview" },
 };
 
 function acharExtensao() {
@@ -59,7 +73,7 @@ function carregar(pasta) {
   const arquivo = path.join(pasta, "out/extension.cjs");
   if (!fs.existsSync(arquivo)) throw new Error(`não achei ${arquivo}`);
   const nomes = ["ViewSession", "derive", "filterDerivedMaterial", "filterView", "sizeOf", "placeNewNodes",
-    "reconcile", "readViewFile", "lightTheme", "render2", "autoLayout"];
+    "reconcile", "readViewFile", "lightTheme", "render2", "autoLayout", "derivePackages"];
   const codigo = fs.readFileSync(arquivo, "utf8") +
     `\nmodule.exports.__diagrama = {${nomes.map((n) => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(", ")}};\n`;
   // A extensão importa "vscode", que só existe dentro do editor. Nada do que usamos
@@ -122,14 +136,26 @@ function acharChrome() {
   const chrome = acharChrome();
   if (!chrome) console.warn("sem Chrome/Chromium: os PDFs não serão gerados (defina CHROME=...)");
   fs.mkdirSync(saida, { recursive: true });
-  for (const [figura, arquivoVista] of Object.entries(FIGURAS)) {
+  for (const [figura, cfg] of Object.entries(FIGURAS)) {
     if (pedidas.length && !pedidas.includes(figura)) continue;
-    await desenhar(h, session, models, ws, chrome, figura, path.join(vistas, arquivoVista));
+    if (cfg.nomes) await desenharPacotes(h, session, copia, ws, chrome, figura, cfg);
+    else await desenhar(h, session, models, ws, chrome, figura, cfg);
   }
   fs.rmSync(ws, { recursive: true, force: true });
 })().catch((e) => { console.error(e.message ?? e); process.exit(1); });
 
-async function desenhar(h, session, models, ws, chrome, figura, vista) {
+async function desenharPacotes(h, session, copia, ws, chrome, figura, cfg) {
+  const view = h.derivePackages(await session.outline("file://" + copia));
+  for (const n of view.nodes) n.name = cfg.nomes[n.name] ?? n.name;
+  const salvo = JSON.parse(fs.readFileSync(path.join(vistas, cfg.vista), "utf8"));
+  const display = { ...salvo.display, transparentBackground: true };
+  const positions = Object.fromEntries(view.nodes.map((n) => [n.id, { ...salvo.nodes[n.id], ...h.sizeOf(n, display) }]));
+  const { svg } = h.render2({ view, positions, routes: {}, display, direction: "DOWN", theme: h.lightTheme });
+  gravar(svg, ws, chrome, figura, view);
+}
+
+async function desenhar(h, session, models, ws, chrome, figura, cfg) {
+  const vista = path.join(vistas, cfg.vista);
   const bruto = JSON.parse(fs.readFileSync(vista, "utf8"));
   const estado = h.readViewFile(bruto);
   // Para o papel: sem moldura do pacote, fundo transparente; legenda das cores opcional.
@@ -137,6 +163,9 @@ async function desenhar(h, session, models, ws, chrome, figura, vista) {
   const conteudo = estado.content;
   const completo = h.derive({ models, documentation: session.documentation(), options: { ...conteudo, derivedMaterialMode: "both" } });
   const view = h.filterView(h.filterDerivedMaterial(completo, conteudo.derivedMaterialMode), conteudo.hidden ?? []);
+  const fora = (id) => (cfg.semGensets ?? []).some((g) => id === `set:${g}`);
+  view.edges = view.edges.filter((e) => !(e.genset && fora(e.genset)) && !(cfg.omitir ?? []).includes(e.name));
+  view.gensets = view.gensets.filter((g) => !fora(g.id));
   const sizes = Object.fromEntries(view.nodes.map((n) => [n.id, h.sizeOf(n, estado.display)]));
   if (reorganizar) { estado.nodes = {}; estado.edges = {}; }
   const semLugar = view.nodes.filter((n) => !estado.nodes[n.id]).map((n) => n.id);
@@ -160,6 +189,10 @@ async function desenhar(h, session, models, ws, chrome, figura, vista) {
   }
   const { svg } = h.render2({ view, positions, routes, display: estado.display, direction: estado.layout.direction, theme: h.lightTheme });
 
+  gravar(svg, ws, chrome, figura, view);
+}
+
+function gravar(svg, ws, chrome, figura, view) {
   const arqSvg = path.join(saida, `${figura}.svg`);
   fs.writeFileSync(arqSvg, svg);
   console.log(`${path.relative(raiz, arqSvg)}: ${view.nodes.length} classes, ${view.edges.length} ligações`);
