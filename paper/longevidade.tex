@@ -666,8 +666,10 @@ and the others, up to the catalogue's limit of $10^{-5}$, as suggestive (528).
 \paragraph{Annotations, expression and orthology.} We keep GO process annotations with the
 qualifier \texttt{involved\_in} and drop negated ones. An annotation that names no isoform or
 chain goes to the canonical isoform or, in 14 proteins whose canonical isoform has no
-transcript in Ensembl, to another isoform. Expression values below one normalised count (nCPM) or transcript (nTPM) per million are dropped. Orthologues need the support of two resources, because the usual threshold of three would lose the link between FOXO3 and \emph{daf-16}, the best-known longevity gene of
-\emph{C.~elegans}. When an experiment reports no mean change in lifespan, we store the median.
+transcript in Ensembl, to another isoform. Expression values below one normalised count (nCPM) or transcript (nTPM) per million are dropped. HCOP gathers the orthologues predicted by several resources, and we
+keep a pair of genes when at least two of them agree. Requiring three would be stricter, but it would leave
+out pairs such as FOXO3 and \emph{daf-16}, a well-known longevity gene of \emph{C.~elegans}, which only two
+resources support. When an experiment reports no mean change in lifespan, we store the median.
 
 \paragraph{Manual mappings.} Seven small tables, kept in the repository, hold the manual
 decisions. Most of them normalise free text: populations, organisms, and the cell types and tissues of the Human Protein Atlas, and another maps the 23 mechanisms of Open Genes to the hallmarks. Of the 155 cell types, 33 have no exact term in the Cell Ontology and are mapped to a more general
