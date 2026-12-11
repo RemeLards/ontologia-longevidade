@@ -1,4 +1,4 @@
-# QC6 (resumo). Quantos genes cada hallmark explica, entre os genes do recorte que o
+# QC9 (resumo). Quantos genes cada hallmark explica, entre os genes do recorte que o
 # Open Genes avalia e entre os genes da QC2. Hallmark sem gene (ex.: dysbiosis)
 # aparece com 0. A última linha (?hallmark vazio) conta os genes avaliados pelo Open
 # Genes sem hallmark conhecido. O hallmark fica na evidência geral (AgeingEvidence):

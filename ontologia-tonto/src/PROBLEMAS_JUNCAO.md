@@ -1,5 +1,9 @@
 # Problemas de modelagem e implementação — `longevidade-humana.tonto`
 
+> **Numeração das QCs.** Este documento usa a numeração anterior a 2026-12-10. Para achar a
+> consulta atual em `consultas/`: 1 a 5 iguais; 7 → 6; 13 → 7; 14 → 8; 6 e 12 → 9; 11 → 10;
+> 10 → 11; 9 → 12; 8 → 13. A QC14 atual é nova (compostos que prolongam a vida em mais de um táxon).
+
 Revisado em 2026-11-26, com os dados reais (números na seção 4).
 
 As duas categorias de problema:

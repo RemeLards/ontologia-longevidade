@@ -1,0 +1,26 @@
+# QC9 (senescência). Quais genes da QC2 induzem ou inibem a senescência celular (CellAge), e a
+# evidência deles é explicada pelo hallmark "cellular senescence" (qc9.rq)?
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX hm:   <https://remelards.github.io/ontologia-longevidade/instancias/hallmark/>
+
+SELECT ?symbol
+       (GROUP_CONCAT(DISTINCT ?effect; separator=", ") AS ?senescenceEffects)
+       (GROUP_CONCAT(DISTINCT ?type; separator=", ") AS ?senescenceTypes)
+       (COUNT(DISTINCT ?s) AS ?cellAgeRecords)
+       ?hallmarkSenescence
+WHERE {
+  { SELECT DISTINCT ?g ?symbol WHERE {
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
+      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
+  ?s lh:SenescenceExperiment.concernsGene ?g ; lh:SenescenceExperiment.effect ?ef ;
+     lh:SenescenceExperiment.senescenceType ?type .
+  BIND(STRAFTER(STR(?ef), "SenescenceEffect.") AS ?effect)
+  BIND(EXISTS { ?ev lh:CuratorAssessment.aboutGene ?g ;
+                    lh:AgeingEvidence.explainedBy hm:CellularSenescence } AS ?hallmarkSenescence)
+}
+GROUP BY ?symbol ?hallmarkSenescence
+ORDER BY ?symbol

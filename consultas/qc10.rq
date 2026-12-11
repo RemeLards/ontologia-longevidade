@@ -1,24 +1,22 @@
-# QC10. Em que tecido cada gene da QC2 é mais expresso (HPA tissue consensus, nTPM)?
-# Recorte: nTPM >= 1. O tecido é um termo UBERON (tabelas/hpa_uberon.tsv).
+# QC10. Em que vias do Reactome (nível mais alto) participam os produtos dos genes da QC2?
+# Sobe na hierarquia por subpathwayOf* até a via sem pai (como qc3_hierarquia na GO).
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?symbol ?tissue ?uberonId ?nTPM (COUNT(DISTINCT ?t3) AS ?tissuesExpressed)
+SELECT ?topPathway ?reactomeId (COUNT(DISTINCT ?g) AS ?genesQC2)
+       (GROUP_CONCAT(DISTINCT ?symbol; separator=", ") AS ?genes)
 WHERE {
-  { SELECT ?g (MAX(?v) AS ?nTPM) WHERE {
   { SELECT DISTINCT ?g ?symbol WHERE {
       ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
          lh:LongevityAssociation.evaluatesElement ?g .
       ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
       FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
-      ?t lh:TissueExpression.expressesGene ?g ; lh:TissueExpression.nTPM ?v . }
-    GROUP BY ?g }
-  ?g lh:Gene.symbol ?symbol .
-  ?t2 lh:TissueExpression.expressesGene ?g ; lh:TissueExpression.nTPM ?nTPM ;
-      lh:TissueExpression.inTissue ?ti .
-  ?ti rdfs:label ?tissue ; lh:Tissue.uberonId ?uberonId .
-  ?t3 lh:TissueExpression.expressesGene ?g .
+  ?pp lh:PathwayParticipation.participant/(lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom ?g ;
+      lh:PathwayParticipation.inPathway ?p .
+  ?p lh:Pathway.subpathwayOf* ?top .
+  FILTER NOT EXISTS { ?top lh:Pathway.subpathwayOf ?acima }
+  ?top rdfs:label ?topPathway ; lh:Pathway.reactomeId ?reactomeId .
 }
-GROUP BY ?symbol ?tissue ?uberonId ?nTPM
-ORDER BY ?symbol
+GROUP BY ?topPathway ?reactomeId
+ORDER BY DESC(?genesQC2)

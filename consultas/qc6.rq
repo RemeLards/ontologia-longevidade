@@ -1,26 +1,34 @@
-# QC6. Quais hallmarks do envelhecimento (López-Otín et al. 2023) explicam a evidência
-# de envelhecimento dos genes da QC2 (LongevityMap ∩ GenAge)?
-# O hallmark vem da avaliação de curador do Open Genes (mecanismos do gene ->
-# tabelas/opengenes_hallmarks.tsv, PROBLEMAS_JUNCAO.md 3.3b). OPTIONAL: o hallmark nem
-# sempre é conhecido (gene fora do Open Genes ou sem mecanismo); esses genes aparecem
-# com ?hallmarks vazio. A coluna ?genAgeId é a avaliação da GenAge que põe o gene na QC2.
-PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
-PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+# QC6. Que experimentos em organismos modelo mudam o tempo de vida intervindo nos
+# genes da QC2, e qual o ortólogo do gene naquele organismo?
+# O Open Genes registra o experimento no gene humano (M6); o ortólogo vem do HCOP
+# (suporte >= 2), no mesmo organismo. Sem ortólogo no HCOP: ?orthologs vazio.
+# ?background separa o efeito no envelhecimento normal (Normal) do resgate de um
+# defeito (ShortLived) e da epistasia (LongLived) (evidencias.tonto, 2026-12-03).
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?symbol ?genAgeId
-       (GROUP_CONCAT(DISTINCT ?nome; separator=", ") AS ?hallmarks)
-       (GROUP_CONCAT(DISTINCT ?cat; separator=", ") AS ?categories)
+SELECT ?symbol ?organism ?effect ?background
+       (COUNT(DISTINCT ?x) AS ?experiments)
+       (MAX(?pct) AS ?maxMeanChangePercent)
+       (GROUP_CONCAT(DISTINCT ?orth; separator=", ") AS ?orthologs)
 WHERE {
-  ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
-     lh:LongevityAssociation.evaluatesElement ?g .
-  ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
-  ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge ;
-     lh:CuratorAssessment.sourceId ?genAgeId .
+  { SELECT DISTINCT ?g ?symbol WHERE {
+      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+         lh:LongevityAssociation.evaluatesElement ?g .
+      ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
+      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
+  ?x a lh:GeneIntervention ; lh:GeneIntervention.targetsGene ?g ;
+     lh:LifespanExperiment.inTaxon ?o ; lh:LifespanExperiment.effect ?ef ;
+     lh:GeneIntervention.background ?bg .
+  OPTIONAL { ?x lh:LifespanExperiment.meanChangePercent ?pct }
+  ?o lh:Taxon.name ?organism .
+  BIND(STRAFTER(STR(?ef), "LifespanEffect.") AS ?effect)
+  BIND(STRAFTER(STR(?bg), "LifespanBackground.") AS ?background)
   OPTIONAL {
-    ?o lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.explainedBy ?h .
-    ?h lh:AgeingHallmark.name ?nome ; lh:AgeingHallmark.hallmarkCategory ?c .
-    BIND(STRAFTER(STR(?c), "HallmarkCategory.") AS ?cat)
+    ?op lh:OrthologyPrediction.humanGene ?g ; lh:OrthologyPrediction.orthologGene ?mg .
+    ?mg lh:Gene.ofTaxon ?o ; lh:Gene.symbol ?orth .
   }
 }
-GROUP BY ?symbol ?genAgeId
-ORDER BY ?symbol
+GROUP BY ?symbol ?organism ?effect ?background
+ORDER BY ?symbol ?organism ?effect ?background

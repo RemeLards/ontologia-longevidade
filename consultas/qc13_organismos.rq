@@ -1,4 +1,4 @@
-# QC8 (ponte com a QC7). Por organismo: experimentos genéticos em genes da QC2 (Open
+# QC13 (ponte com a QC6). Por organismo: experimentos genéticos em genes da QC2 (Open
 # Genes) e experimentos com compostos (DrugAge), e quantos aumentam o tempo de vida.
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>

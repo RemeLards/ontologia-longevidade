@@ -1,4 +1,4 @@
-# QC13 (resumo). Para cada tipo de evidência: registros, genes envolvidos e genes da QC2.
+# QC7 (resumo). Para cada tipo de evidência: registros, genes envolvidos e genes da QC2.
 # StudyEvidence (relatada num estudo) x CuratorAssessment (juízo do curador da base).
 PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>

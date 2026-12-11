@@ -48,19 +48,20 @@
 //            <- GeneExpression -> CellType (HPA)
 //   QC5  qualquer relator -> recordedIn/annotatedIn/measuredIn/predictedIn -> Dataset
 //        (LongevityMap x GWAS: 29 rsIDs, 61 genes e 7 PMIDs em comum)
-//   QC6  Gene <- aboutGene <- CuratorAssessment -> explainedBy -> AgeingHallmark
+//   QC6  Gene <- targetsGene <- GeneIntervention -> inTaxon -> Taxon
+//        (+ OrthologyPrediction: o ortólogo do gene naquele organismo)
+//   QC7  Gene -> todos os tipos de AgeingEvidence que o envolvem (perfil de evidência)
+//   QC8  Gene <- transcribedFrom <- Transcript <- translatedFrom <- ProteinIsoform
+//        <- cleavedFrom <- ProteinChain (o que é anotado em cada nível)
+//   QC9  Gene <- aboutGene <- CuratorAssessment -> explainedBy -> AgeingHallmark
 //        (OPTIONAL no SPARQL: avaliação sem hallmark conhecido também aparece)
 //   Extensões de 2026-12-01 e 2026-12-02 (fora da proposta):
-//   QC7  Gene <- targetsGene <- GeneIntervention -> inTaxon -> Taxon
-//        (+ OrthologyPrediction: o ortólogo do gene naquele organismo)
-//   QC8  Compound <- testsCompound <- CompoundIntervention -> inTaxon -> Taxon
-//   QC9  Gene -> associatedWithDisease -> Disease
-//   QC10 Gene <- expressesGene <- TissueExpression -> inTissue -> Tissue
-//   QC11 Gene <- P2G <- GeneProduct <- PathwayParticipation -> Pathway
-//   QC12 Gene <- concernsGene <- SenescenceExperiment (efeito na senescência)
-//   QC13 Gene -> todos os tipos de AgeingEvidence que o envolvem (perfil de evidência)
-//   QC14 Gene <- transcribedFrom <- Transcript <- translatedFrom <- ProteinIsoform
-//        <- cleavedFrom <- ProteinChain (o que é anotado em cada nível)
+//   QC9  Gene <- concernsGene <- SenescenceExperiment (efeito na senescência)
+//   QC10 Gene <- P2G <- GeneProduct <- PathwayParticipation -> Pathway
+//   QC11 Gene <- expressesGene <- TissueExpression -> inTissue -> Tissue
+//   QC12 Gene -> associatedWithDisease -> Disease
+//   QC13 Compound <- testsCompound <- CompoundIntervention -> inTaxon -> Taxon
+//   QC14 como a QC13, contando os táxons por composto
 //   P2G (produto -> gene), no SPARQL:
 //        (lh:ProteinChain.cleavedFrom?)/(lh:ProteinIsoform.translatedFrom?)/lh:Transcript.transcribedFrom
 //
@@ -75,7 +76,7 @@
 /// @version 0.2.0
 /// @license https://opensource.org/licenses/MIT
 /// @creator Rafael Fracalossi Freitas
-/// @creator Breno Uliana De Angelo
+/// @creator Breno Uliana de Angelo
 ontology longevidadehumana bundles
     biologia from <pacotes/biologia.tonto>
     genoma from <pacotes/genoma.tonto>

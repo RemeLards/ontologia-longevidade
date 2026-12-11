@@ -1,5 +1,9 @@
 # Avaliação do modelo
 
+> **Numeração das QCs.** Este documento usa a numeração anterior a 2026-12-10. Para achar a
+> consulta atual em `consultas/`: 1 a 5 iguais; 7 → 6; 13 → 7; 14 → 8; 6 e 12 → 9; 11 → 10;
+> 10 → 11; 9 → 12; 8 → 13. A QC14 atual é nova (compostos que prolongam a vida em mais de um táxon).
+
 Modelo avaliado: `ontologia-tonto/src/longevidade-humana.tonto` (ontologia
 `longevidadehumana`), em 2026-11-26. Desde 2026-12-02 esse arquivo só tem o cabeçalho e a
 lista de pacotes; as declarações estão em `ontologia-tonto/src/pacotes/` (um arquivo por assunto).

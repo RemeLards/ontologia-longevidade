@@ -1,4 +1,4 @@
-# QC14 (detalhe). Cadeias e isoformas não canônicas dos genes do recorte que têm
+# QC8 (detalhe). Cadeias e isoformas não canônicas dos genes do recorte que têm
 # anotação GO própria (coluna 17 do GAF): o processo é atribuído à forma processada,
 # não ao gene (ex.: β-amiloide 42, cortada da APP).
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>

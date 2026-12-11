@@ -1,49 +1,78 @@
-symbol	senescenceEffects	senescenceTypes	cellAgeRecords	hallmarkSenescence
-AKT1	Induces	Oncogene-induced	1	false
-APEX1	Inhibits	Replicative	1	false
-ATM	Inhibits	Replicative	1	true
-ATR	Induces	Oncogene-induced	1	true
-BRCA1	Inhibits	Stress-induced	1	false
-CDKN1A	Induces	Oncogene-induced, Stress-induced, Replicative	3	true
-CDKN2A	Induces	Oncogene-induced, Stress-induced, Replicative	3	false
-CDKN2B	Induces	Replicative	1	true
-CLU	Inhibits	Stress-induced	1	false
-EGFR	Inhibits	Unclear	1	false
-ERBB2	Induces	Oncogene-induced	1	false
-ERCC1	Inhibits	Unclear	1	true
-ESR1	Inhibits	Oncogene-induced	1	false
-FGFR1	Induces	Stress-induced	1	false
-FOXO1	Induces	Unclear	1	false
-FOXO3	Inhibits	Unclear	1	false
-FOXO4	Induces	Oncogene-induced	1	false
-HIF1A	Inhibits	Stress-induced	1	false
-HMGB1	Inhibits	Unclear	1	false
-HRAS	Induces	Oncogene-induced	1	true
-HSPA1A	Inhibits	Unclear	1	false
-IGFBP3	Induces	Stress-induced	1	false
-IL6	Induces	Stress-induced, Oncogene-induced	2	false
-JAK2	Induces	Unclear	1	false
-KL	Inhibits	Replicative	1	false
-LMNA	Unclear	Unclear	1	true
-MDM2	Inhibits	Unclear	1	false
-MTOR	Inhibits	Stress-induced	1	false
-NBN	Inhibits	Stress-induced	1	false
-PARP1	Inhibits	Unclear	1	false
-PDPK1	Induces	Unclear	1	false
-PIK3CA	Unclear	Oncogene-induced	1	false
-PON1	Inhibits	Unclear	1	false
-PPARG	Induces	Replicative	1	false
-PPARGC1A	Inhibits	Stress-induced	1	false
-PRKDC	Inhibits	Stress-induced	1	false
-RECQL4	Inhibits	Unclear	1	false
-SERPINE1	Induces	Replicative	1	true
-SIRT1	Inhibits	Unclear	1	true
-SIRT3	Inhibits	Stress-induced	1	false
-SIRT6	Inhibits	Replicative	1	true
-SOD1	Inhibits	Unclear	1	false
-SOD2	Induces	Unclear	1	false
-TERF2	Inhibits	Replicative	1	true
-TERT	Inhibits	Replicative	1	true
-TP53	Induces	Oncogene-induced, Stress-induced, Replicative	3	true
-VEGFA	Inhibits	Replicative	1	false
-WRN	Inhibits	Oncogene-induced	1	true
+symbol	diseases	diseaseList
+LMNA	12	Emery-dreifuss muscular dystrophy [G71.0]; Lipodystrophy, familial partial [E88.1]; Restrictive dermopathy, lethal [Q82.8]; Muscular dystrophy, congenital, lmna-related [G71.2]; Progeria [E34.8]; Ventricular tachycardia, catecholaminergic polymorphic [I47.2]; Heart-hand syndrome, slovenian type [Q87.2]; Mandibuloacral dysplasia with lipodystrophy [Q87.5]; Cardiomyopathy, dilated, with hypergonadotropic hypogonadism [I42.0]; Muscular dystrophy, limb-girdle, autosomal dominant [G71.0]; Charcot-marie-tooth disease [G60.0]; Dilated cardiomyopathy [I42.0]
+TP53	12	Colorectal cancer [C15-C26]; Lymphoma, non-hodgkin, familial [C85]; Nasopharyngeal carcinoma [C11]; Glioma [C71]; Adrenocortical carcinoma, hereditary [C74.0]; Pancreatic cancer [C25]; Breast cancer [C50]; Osteogenic sarcoma [C41.9]; Basal cell carcinoma, susceptibility to, 7 [C44]; Papilloma of choroid plexus [D33.0]; Hepatocellular carcinoma [C22.2]; Li-fraumeni syndrome [C97]
+PIK3CA	11	Congenital lipomatous overgrowth, vascular malformations, and epidermal nevi [Q87.3]; Ovarian cancer [C56]; Colorectal cancer [C15-C26]; Gastric cancer [C16]; Keratosis, seborrheic [L82]; Cowden disease [Q87.8]; Nevus, epidermal [D23.4]; Breast cancer [C50]; Megalencephaly-capillary malformation-polymicrogyria syndrome [Q87.3]; Lung cancer [C34]; Hepatocellular carcinoma [C22.2]
+FGFR1	7	Encephalocraniocutaneous lipomatosis [E88.2]; Hypogonadotropic hypogonadism with or without anosmia [E23.0]; Jackson-weiss syndrome [Q87.8]; Trigonocephaly, isolated [Q75.0]; Osteoglophonic dysplasia [Q87.1]; Pfeiffer syndrome [Q87.0]; Hartsfield syndrome [Q87.8]
+PSEN1	7	Alzheimer disease 3 [G30.0]; Frontotemporal dementia [G31.0]; Pick disease of brain [G31.0]; Alzheimer disease 4 [G30.0]; Acne inversa [L70]; Alzheimer disease [G30.0]; Dilated cardiomyopathy [I42.0]
+AKT1	6	Ovarian cancer [C56]; Colorectal cancer [C15-C26]; Cowden disease [Q87.8]; Proteus syndrome [Q87.3]; Breast cancer [C50]; Schizophrenia [F20]
+ERCC6	6	De sanctis-cacchione syndrome [Q80-Q89]; Cerebrooculofacioskeletal syndrome [Q87.1]; Cockayne syndrome b [Q87.1]; Uv-sensitive syndrome [XVII]; Macular degeneration, age-related [H35.3]; Lung cancer [C34]
+HRAS	6	Melanocytic nevus syndrome, congenital [Q82.5]; Nevus, epidermal [D23.4]; Supravalvular aortic stenosis [Q25.3]; Schimmelpenning-feuerstein-mims syndrome [Q85.8]; Bladder cancer [C67]; Costello syndrome [Q87.8]
+APOE	5	Lipoprotein glomerulopathy [N07.8]; Alzheimer disease 2 [G30.0]; Major depressive disorder [F30-F39]; Sea-blue histiocyte disease [D76.3]; Macular degeneration, age-related [H35.3]
+BRCA1	5	Ovarian cancer [C56]; Breast-ovarian cancer, familial, susceptibility to [C50]; Breast cancer [C50]; Fanconi anemia [D61.0]; Pancreatic cancer, susceptibility to, 4 [C25]
+IL6	5	Inflammatory bowel disease [K00-K93]; Arteriovenous malformations of the brain [Q28.2]; Diabetes mellitus, noninsulin-dependent [E11]; Rheumatoid arthritis, systemic juvenile [M08.2]; Kaposi sarcoma, susceptibility to [D47.7]
+INSR	5	Hyperinsulinemia hypoglycemia [E16.1]; Diabetes mellitus, insulin-resistant, with acanthosis nigricans [E13]; Diabetes mellitus, noninsulin-dependent [E11]; Pineal hyperplasia, insulin-resistant diabetes mellitus, and somatic abnormalities [E13]; Donohue syndrome [E34.8]
+JAK2	5	Erythrocytosis, familial [D75.0]; Polycythemia vera [D45]; Thrombocythemia [D47.3]; Myelofibrosis [D47.4]; Leukemia, acute myeloid [C92.0]
+TERT	5	Pulmonary fibrosis and/or bone marrow failure, telomere-related [D61.0]; Dyskeratosis congenita [Q82.8]; Pulmonary fibrosis, idiopathic [J84.1]; Leukemia, acute myeloid [C92.0]; Melanoma, cutaneous malignant [C43]
+CDKN2A	4	Melanoma-pancreatic cancer syndrome [C43.9]; Melanoma-astrocytoma syndrome [D43]; Li-fraumeni syndrome [C97]; Melanoma, cutaneous malignant [C43]
+ESR1	4	Migraine with or without aura, susceptibility to, 1 [G43]; Breast cancer [C50]; Myocardial infarction, susceptibility to [I20-I25]; Estrogen resistance [E30]
+GH1	4	Isolated growth hormone deficiency, type ib [E23.0]; Isolated growth hormone deficiency, type ia [E23.0]; Isolated growth hormone deficiency, type ii [E23.0]; Kowarski syndrome [E23.0]
+GHR	4	Growth hormone insensitivity, partial [E34.3]; Laron syndrome [E34.3]; Growth hormone deficiency, isolated partial [E34.3]; Hypercholesterolemia, familial [E78.0]
+NBN	4	Leukemia, acute lymphoblastic [C91.0]; Aplastic anemia [D61.0]; Nijmegen breakage syndrome [Q87.8]; Breast cancer [C50]
+POLG	4	Sensory ataxic neuropathy, dysarthria, and ophthalmoparesis [G71.3]; Leigh syndrome [G31.8]; Progressive external ophthalmoplegia with mtdna deletions [H49.4]; Mitochondrial dna depletion syndrome [G71.3]
+PPARG	4	Obesity [E66.8]; Lipodystrophy, familial partial [E88.1]; Diabetes mellitus, noninsulin-dependent [E11]; Glioma [C71]
+PTPN11	4	Juvenile myelomonocytic leukemia [C93.3]; Noonan syndrome [Q87.1]; Metachondromatosis [Q78.4]; Leopard syndrome [Q87.1]
+EGFR	3	Neonatal inflammatory skin and bowel disease [P00-P96]; Lung cancer [C34]; Squamous cell carcinoma, head and neck [C44.4]
+ERBB2	3	Lung cancer [C34]; Glioma [C71]; Gastric cancer [C16]
+ERCC2	3	Cerebrooculofacioskeletal syndrome [Q87.1]; Xeroderma pigmentosum, complementation group d [Q82.1]; Trichothiodystrophy [XVII]
+ERCC4	3	Xfe progeroid syndrome [XVII]; Fanconi anemia [D61.0]; Xeroderma pigmentosum, complementation group f [Q82.1]
+INS	3	Maturity-onset diabetes of the young, type 10 [E13]; Diabetes mellitus, insulin-dependent, 2 [E10]; Diabetes mellitus, permanent neonatal [P70.2]
+MLH1	3	Colorectal cancer, hereditary nonpolyposis [D48.9]; Mismatch repair cancer syndrome [D80.8]; Muir-torre syndrome [L72.8]
+PIK3R1	3	Immunodeficiency 36 [D81.8]; Short syndrome [Q87.1]; Agammaglobulinemia [D80.0]
+RECQL4	3	Baller-gerold syndrome [Q75.0]; Rapadilino syndrome [Q87.1]; Rothmund-thomson syndrome [Q82.8]
+TERC	3	Pulmonary fibrosis, idiopathic [J84.1]; Dyskeratosis congenita [Q82.8]; Pulmonary fibrosis and/or bone marrow failure, telomere-related [D61.0]
+TNF	3	Asthma, susceptibility to [J45]; Migraine with or without aura, susceptibility to, 1 [G43]; Malaria, susceptibility to [B50.0]
+AGTR1	2	Renal tubular dysgenesis [Q63.8]; Hypertension, essential [I10]
+ATM	2	Breast cancer [C50]; Ataxia-telangiectasia [G11.3]
+ATR	2	Seckel syndrome [Q87.1]; Cutaneous telangiectasia and cancer syndrome, familial [C10.9]
+BAX	2	Leukemia, acute lymphoblastic [C91.0]; Colorectal cancer [C15-C26]
+ERCC3	2	Trichothiodystrophy [XVII]; Xeroderma pigmentosum, complementation group b [Q82.1]
+ERCC5	2	Cerebrooculofacioskeletal syndrome [Q87.1]; Xeroderma pigmentosum, complementation group g [Q87.1]
+ERCC8	2	Uv-sensitive syndrome [XVII]; Cockayne syndrome a [Q87.1]
+GCLC	2	Gamma-glutamylcysteine synthetase deficiency, hemolytic anemia due to [D55.1]; Myocardial infarction, susceptibility to [I20-I25]
+GSS	2	Glutathione synthetase deficiency of erythrocytes, hemolytic anemia due to [D55.1]; Glutathione synthetase deficiency [D55.1]
+POLD1	2	Mandibular hypoplasia, deafness, progeroid features, and lipodystrophy syndrome [E34.8]; Colorectal cancer, susceptibility to, 10 [D12.6]
+RAD51	2	Mirror movements [G25.8]; Breast cancer [C50]
+TGFB1	2	Camurati-engelmann disease [Q78.3]; Cystic fibrosis [E84.0]
+ADCY5	1	Dyskinesia, familial, with facial myokymia [G51.4]
+APOC3	1	Lissencephaly [Q04.3]
+BLM	1	Bloom syndrome [Q82.2]
+CAT	1	Acatalasemia [E80.3]
+CETP	1	Hyperalphalipoproteinemia 1 [E78.4]
+COQ7	1	Coenzyme q10 deficiency, primary [G31.8]
+ERCC1	1	Cerebrooculofacioskeletal syndrome [Q87.1]
+FAS	1	Autoimmune lymphoproliferative syndrome [D47.9]
+FOXO1	1	Rhabdomyosarcoma 2 [C49.9]
+GHRHR	1	Isolated growth hormone deficiency, type ib [E23.0]
+GPX4	1	Spondylometaphyseal dysplasia, sedaghatian type [Q77.8]
+IGF1	1	Insulin-like growth factor i deficiency [E34.3]
+IGF1R	1	Insulin-like growth factor i, resistance to [E34.3]
+IGF2	1	Growth restriction, severe, with distinctive facies [Q87.1]
+IRS1	1	Diabetes mellitus, noninsulin-dependent [E11]
+IRS2	1	Diabetes mellitus, noninsulin-dependent [E11]
+KL	1	Tumoral calcinosis, hyperphosphatemic, familial [M11.2]
+LEP	1	Leptin deficiency or dysfunction [E66.8]
+LEPR	1	Leptin receptor deficiency [E66.8]
+MTOR	1	Smith-kingsmore syndrome [XVII]
+NFKB1	1	Immunodeficiency, common variable [D83.0]
+NR3C1	1	Glucocorticoid resistance, generalized [E25.8]
+PCNA	1	Ataxia-telangiectasia-like disorder [G11.3]
+PON1	1	Microvascular complications of diabetes [E10-E14]
+PRKDC	1	Immunodeficiency 26 with or without neurologic abnormalities [D81.1]
+SERPINE1	1	Plasminogen activator inhibitor-1 deficiency [D68.8]
+SOD1	1	Amyotrophic lateral sclerosis [G12.2]
+SOD2	1	Microvascular complications of diabetes [E10-E14]
+UCP1	1	Obesity [E66.8]
+UCP3	1	Obesity [E66.8]
+VEGFA	1	Microvascular complications of diabetes [E10-E14]
+WRN	1	Werner syndrome [E34.8]
+XPA	1	Xeroderma pigmentosum, complementation group a [Q82.1]

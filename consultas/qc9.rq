@@ -1,18 +1,26 @@
-# QC9. A que doenças os genes da QC2 estão associados (Open Genes, com o código CID-10)?
-PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
-PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# QC9. Quais hallmarks do envelhecimento (López-Otín et al. 2023) explicam a evidência
+# de envelhecimento dos genes da QC2 (LongevityMap ∩ GenAge)?
+# O hallmark vem da avaliação de curador do Open Genes (mecanismos do gene ->
+# tabelas/opengenes_hallmarks.tsv, PROBLEMAS_JUNCAO.md 3.3b). OPTIONAL: o hallmark nem
+# sempre é conhecido (gene fora do Open Genes ou sem mecanismo); esses genes aparecem
+# com ?hallmarks vazio. A coluna ?genAgeId é a avaliação da GenAge que põe o gene na QC2.
+PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 
-SELECT ?symbol (COUNT(DISTINCT ?d) AS ?diseases)
-       (GROUP_CONCAT(DISTINCT CONCAT(?disease, " [", ?icd, "]"); separator="; ") AS ?diseaseList)
+SELECT ?symbol ?genAgeId
+       (GROUP_CONCAT(DISTINCT ?nome; separator=", ") AS ?hallmarks)
+       (GROUP_CONCAT(DISTINCT ?cat; separator=", ") AS ?categories)
 WHERE {
-  { SELECT DISTINCT ?g ?symbol WHERE {
-      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
-         lh:LongevityAssociation.evaluatesElement ?g .
-      ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
-      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
-  ?g lh:Gene.associatedWithDisease ?d .
-  ?d lh:DiseaseType.name ?disease ; lh:DiseaseType.icdCode ?icd .
+  ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
+     lh:LongevityAssociation.evaluatesElement ?g .
+  ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
+  ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge ;
+     lh:CuratorAssessment.sourceId ?genAgeId .
+  OPTIONAL {
+    ?o lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.explainedBy ?h .
+    ?h lh:AgeingHallmark.name ?nome ; lh:AgeingHallmark.hallmarkCategory ?c .
+    BIND(STRAFTER(STR(?c), "HallmarkCategory.") AS ?cat)
+  }
 }
-GROUP BY ?symbol
-ORDER BY DESC(?diseases) ?symbol
+GROUP BY ?symbol ?genAgeId
+ORDER BY ?symbol

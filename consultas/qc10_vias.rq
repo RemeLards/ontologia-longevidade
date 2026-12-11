@@ -1,4 +1,4 @@
-# QC11 (detalhe). Vias do Reactome (nível mais baixo, como anotadas) de cada gene da QC2.
+# QC10 (detalhe). Vias do Reactome (nível mais baixo, como anotadas) de cada gene da QC2.
 PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>

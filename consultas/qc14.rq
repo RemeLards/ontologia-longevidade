@@ -1,35 +1,19 @@
-# QC14. Do gene à proteína: quantos transcritos, isoformas e cadeias têm os genes da
-# QC2, e quantas anotações GO estão em cada nível?
-# Caminho: Gene <- transcribedFrom <- Transcript <- translatedFrom <- ProteinIsoform
-#          <- cleavedFrom <- ProteinChain (7.1; os eventos não são instanciados, M8).
-# Isoformas e cadeias de produtos que aparecem no GAF ou no Reactome; transcritos:
-# todos os do Ensembl para o gene.
-PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
-PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+# QC14. Que compostos prolongam o tempo de vida em mais de um táxon, e em quais?
+# DrugAge. Conta o táxon em que pelo menos um experimento teve efeito "Increases" (como
+# na QC13). Quando a fonte só dá o gênero, o táxon é o gênero.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
 
-SELECT ?symbol
-       (COUNT(DISTINCT ?t) AS ?transcripts)
-       (COUNT(DISTINCT ?tc) AS ?codingTranscripts)
-       (COUNT(DISTINCT ?i) AS ?isoforms)
-       (COUNT(DISTINCT ?c) AS ?chains)
-       (COUNT(DISTINCT ?anI) AS ?annotationsIsoform)
-       (COUNT(DISTINCT ?anNC) AS ?annotationsNonCanonicalIsoform)
-       (COUNT(DISTINCT ?anC) AS ?annotationsChain)
+SELECT ?compound
+       (COUNT(DISTINCT ?t) AS ?taxa)
+       (COUNT(DISTINCT ?x) AS ?experimentsIncreasing)
+       (GROUP_CONCAT(DISTINCT ?name; separator=", ") AS ?taxonNames)
 WHERE {
-  { SELECT DISTINCT ?g ?symbol WHERE {
-      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
-         lh:LongevityAssociation.evaluatesElement ?g .
-      ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
-      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
-  ?t lh:Transcript.transcribedFrom ?g .
-  OPTIONAL { ?t lh:Transcript.biotype "protein_coding" . BIND(?t AS ?tc) }
-  OPTIONAL {
-    ?i lh:ProteinIsoform.translatedFrom ?t .
-    OPTIONAL { ?anI lh:FunctionalAnnotation.annotatesProduct ?i .
-               OPTIONAL { ?i lh:ProteinIsoform.isCanonical false . BIND(?anI AS ?anNC) } }
-    OPTIONAL { ?c lh:ProteinChain.cleavedFrom ?i .
-               OPTIONAL { ?anC lh:FunctionalAnnotation.annotatesProduct ?c } }
-  }
+  ?x a lh:CompoundIntervention ; lh:CompoundIntervention.testsCompound ?c ;
+     lh:LifespanExperiment.effect lh:LifespanEffect.Increases ;
+     lh:LifespanExperiment.inTaxon ?t .
+  ?c lh:Compound.name ?compound .
+  ?t lh:Taxon.name ?name .
 }
-GROUP BY ?symbol
-ORDER BY DESC(?chains) DESC(?isoforms) ?symbol
+GROUP BY ?compound
+HAVING (COUNT(DISTINCT ?t) > 1)
+ORDER BY DESC(?taxa) DESC(?experimentsIncreasing) ?compound

@@ -21,7 +21,7 @@
     dcterms:title "Longevidade Humana"@pt-br, "Human Longevity"@en ;
     owl:versionInfo "0.2.0" ;
     dcterms:license <https://opensource.org/licenses/MIT> ;
-    dcterms:creator "Breno Uliana De Angelo", "Rafael Fracalossi Freitas" ;
+    dcterms:creator "Breno Uliana de Angelo", "Rafael Fracalossi Freitas" ;
     vann:preferredNamespacePrefix "longevidadehumana" ;
     vann:preferredNamespaceUri "https://remelards.github.io/ontologia-longevidade/longevidadehumana#" .
 

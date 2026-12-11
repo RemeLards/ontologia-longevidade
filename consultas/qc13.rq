@@ -1,36 +1,21 @@
-# QC13. Que tipos de evidência ligam cada gene da QC2 ao envelhecimento?
-# Perfil de evidência: quantos registros de cada subtipo de AgeingEvidence envolvem o
-# gene. Associações do GWAS contam pelo gene da variante (locatedIn); experimentos e
-# mudanças com a idade em organismo modelo são registrados no gene humano (M6).
-PREFIX lh:  <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
-PREFIX res: <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+# QC13. Que compostos prolongam o tempo de vida, em quais organismos e em quantos estudos?
+# DrugAge. Efeito "Increases": variação média (ou máxima) > 0 e não marcada como NS.
+PREFIX lh:   <https://remelards.github.io/ontologia-longevidade/longevidadehumana#>
+PREFIX res:  <https://remelards.github.io/ontologia-longevidade/instancias/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-SELECT ?symbol
-       (COUNT(DISTINCT IF(?t = lh:CandidateGeneAssociation, ?x, ?nada)) AS ?candidateGene)
-       (COUNT(DISTINCT IF(?t = lh:GenomeWideAssociation, ?x, ?nada)) AS ?genomeWide)
-       (COUNT(DISTINCT IF(?t = lh:GeneIntervention, ?x, ?nada)) AS ?lifespanExperiments)
-       (COUNT(DISTINCT IF(?t = lh:SenescenceExperiment, ?x, ?nada)) AS ?senescenceExperiments)
-       (COUNT(DISTINCT IF(?t = lh:AgeRelatedExpressionChange, ?x, ?nada)) AS ?ageRelatedChanges)
-       (COUNT(DISTINCT IF(?t = lh:ProgeroidSyndromeAssociation, ?x, ?nada)) AS ?progeroidSyndromes)
-       (COUNT(DISTINCT IF(?t = lh:CuratorAssessment, ?x, ?nada)) AS ?curatorAssessments)
-       (COUNT(DISTINCT ?t) AS ?evidenceTypes)
+SELECT ?compound
+       (COUNT(DISTINCT ?x) AS ?experimentsIncreasing)
+       (COUNT(DISTINCT ?s) AS ?studies)
+       (MAX(?pct) AS ?maxMeanChangePercent)
+       (GROUP_CONCAT(DISTINCT ?organism; separator=", ") AS ?organisms)
 WHERE {
-  { SELECT DISTINCT ?g ?symbol WHERE {
-      ?a lh:AgeingEvidence.recordedIn res:LongevityMap ;
-         lh:LongevityAssociation.evaluatesElement ?g .
-      ?g a lh:HumanGene ; lh:Gene.symbol ?symbol .
-      FILTER EXISTS { ?e lh:CuratorAssessment.aboutGene ?g ; lh:AgeingEvidence.recordedIn res:GenAge } } }
-  { ?x lh:LongevityAssociation.evaluatesElement ?g }
-  UNION { ?x lh:LongevityAssociation.evaluatesElement/lh:Variant.locatedIn ?g }
-  UNION { ?x lh:GeneIntervention.targetsGene ?g }
-  UNION { ?x lh:SenescenceExperiment.concernsGene ?g }
-  UNION { ?x lh:AgeRelatedExpressionChange.concernsGene ?g }
-  UNION { ?x lh:ProgeroidSyndromeAssociation.concernsGene ?g }
-  UNION { ?x lh:CuratorAssessment.aboutGene ?g }
-  ?x a ?t .
-  FILTER(?t IN (lh:CandidateGeneAssociation, lh:GenomeWideAssociation, lh:GeneIntervention,
-                lh:SenescenceExperiment, lh:AgeRelatedExpressionChange,
-                lh:ProgeroidSyndromeAssociation, lh:CuratorAssessment))
+  ?x a lh:CompoundIntervention ; lh:CompoundIntervention.testsCompound ?c ;
+     lh:LifespanExperiment.effect lh:LifespanEffect.Increases ;
+     lh:LifespanExperiment.inTaxon ?o ; lh:StudyEvidence.reportedIn ?s .
+  OPTIONAL { ?x lh:LifespanExperiment.meanChangePercent ?pct }
+  ?c lh:Compound.name ?compound .
+  ?o lh:Taxon.name ?organism .
 }
-GROUP BY ?symbol
-ORDER BY DESC(?evidenceTypes) ?symbol
+GROUP BY ?compound
+ORDER BY DESC(?studies) DESC(?experimentsIncreasing) ?compound
