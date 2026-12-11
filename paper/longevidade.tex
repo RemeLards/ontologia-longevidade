@@ -55,7 +55,7 @@
   presents a reference ontology of the claims about the genetics of human longevity, written in
   OntoUML and grounded in the Unified Foundational Ontology (UFO). Each piece of evidence is a relator that links a gene, variant or compound to the dataset in which it is recorded, and evidence that comes from a study is classified by the design of that study. Genes, transcripts and
   proteins are modelled separately, so a function reported for a protein is not attributed
-  directly to its gene. We exported the ontology to OWL through gUFO and populated it with a
+  directly to its gene. We exported the ontology to the Web Ontology Language (OWL) through gUFO and populated it with a
   reproducible Extract, Transform, Load (ETL) pipeline from sixteen downloaded resources and
   four web services, which gave 1.84 million triples. The full graph satisfies the constraints
   of the model in a closed-world check. We also used the HermiT reasoner to look for logical
@@ -191,7 +191,8 @@ compares the works on ageing closest to ours, chosen for their relevance, based 
 
 \begin{table}[!ht]
   \caption{Works on ageing compared by what they represent. A dash means that the work does not
-    cover the aspect or that its paper does not report it.}
+    cover the aspect or that its paper does not report it. BFO is the Basic Formal Ontology, IoT the
+    Internet of Things, and PMID the identifier of an article in PubMed.}
   \label{tab:related}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -205,7 +206,7 @@ compares the works on ageing closest to ours, chosen for their relevance, based 
     \addlinespace
     NESTORE~\cite{mastropietro2023nestore} & healthy ageing, for IoT & OWL ontology & -- & -- & -- \\
     \addlinespace
-    Age-Phenome KB~\cite{geifman2011apk} & phenotypes by age & OWL ontology and database & -- & -- & evidence records linked to publications \\
+    Age-Phenome Knowledge-base~\cite{geifman2011apk} & phenotypes by age & OWL ontology and database & -- & -- & evidence records linked to publications \\
     \addlinespace
     Callahan et al.~\cite{callahan2015aging} & ageing genes of \emph{C.~elegans} & linked data & -- & genes & score computed by rules from each source \\
     \addlinespace
@@ -257,8 +258,10 @@ internal reactions.
 \paragraph{Models of evidence.}
 Evidence has also been modelled in its own right. The Evidence and Conclusion Ontology (ECO)~\cite{nadendla2022eco} is a vocabulary of
 evidence types, from which we take the separation between experimental evidence and a curator's
-judgement. SEPIO~\cite{brush2016sepio} relates scientific claims to their lines of evidence and their
-provenance, in any domain. GEM~\cite{bouzinier2026gem}, a recent preprint, is closer to our subject:
+judgement. The Scientific Evidence and Provenance Information Ontology
+(SEPIO)~\cite{brush2016sepio} relates scientific claims to their lines of evidence and their
+provenance, in any domain. The semantic model of genetic evidence
+(GEM)~\cite{bouzinier2026gem}, a recent preprint, is closer to our subject:
 it describes genetic evidence by method, target, organism and credibility, among other dimensions,
 and was tried on six articles with clinical variant interpretation in mind. GEM starts from an
 article and annotates it in depth, whereas we start from databases that already hold thousands of
@@ -311,10 +314,10 @@ tissue in which a gene is expressed.
     Package & Classes & What it represents & Main sources \\
     \midrule
     Research & 9 & databases, studies, publications, cohorts and populations & LongevityMap, GWAS Catalog, PubMed \\
-    Genome & 14 & genes, variants and the kinds of variant & HGNC, LongevityMap, GWAS Catalog, Ensembl \\
-    Organisms & 4 & taxa, genes of model organisms and orthology & NCBI Taxonomy, HCOP \\
+    Genome & 14 & genes, variants and the kinds of variant & HUGO Gene Nomenclature Committee (HGNC), LongevityMap, GWAS Catalog, Ensembl \\
+    Organisms & 4 & taxa, genes of model organisms and orthology & Taxonomy of the National Center for Biotechnology Information (NCBI), HGNC Comparison of Orthology Predictions (HCOP) \\
     Molecular & 15 & the path from gene to protein & Ensembl, UniProt \\
-    Biology & 7 & processes, pathways, cell types and tissues & GO, Reactome, Cell Ontology, Uberon \\
+    Biology & 7 & processes, pathways, cell types and tissues & Gene Ontology (GO), Reactome, Cell Ontology, Uberon \\
     Evidence & 20 & claims that link something to ageing & LongevityMap, GWAS Catalog, GenAge, Open Genes, DrugAge, CellAge \\
     Hallmarks & 2 & hallmarks of ageing & López-Otín et al.~\cite{lopezotin2023hallmarks}, Open Genes \\
     Annotations & 4 & functions, pathways and expression & GO annotations, Reactome, Human Protein Atlas \\
@@ -358,7 +361,7 @@ members, but it has no instances, since the sources publish only aggregates.
 \texttt{Gene} and \texttt{Variant} are kinds, grouped by the category \texttt{GenomicElement} because a
 study may evaluate either (Figure~\ref{fig:genome}). A gene is a locus in the genome of a taxon. A
 \texttt{HumanGene} is identified by the HUGO Gene Nomenclature Committee (HGNC), and the genes of other species are in the package Organisms. A
-variant is identified by its dbSNP rsID when it has one, and otherwise by the label that the source gives
+variant is referred to by its identifier in dbSNP (rsID) when it has one, and otherwise by the label that the source gives
 it. The relation \texttt{locatedIn} follows from position. A variant may be in no gene, when it lies between genes, or in more than one, when genes overlap, and a gene may have no known variant. A \texttt{HumanVariant} is associated only with human genes, through the relation \texttt{locatedInHumanGene}, a restricted form of \texttt{locatedIn}.
 
 \begin{figure}[!ht]
@@ -963,8 +966,8 @@ The ontology, the pipeline, the queries and their results are at
 
 \begin{acknowledgments}
   %% TODO(autores): agradecimentos, se houver.
-  We thank the maintainers of HAGR, the GWAS Catalog, the Gene Ontology, the OBO
-  Foundry ontologies, HGNC, the Human Protein Atlas, Ensembl, UniProt, Open Genes and
+  We thank the maintainers of the Human Ageing Genomic Resources (HAGR), the GWAS Catalog, the Gene Ontology, the ontologies of the Open
+  Biological and Biomedical Ontology (OBO) Foundry, HGNC, the Human Protein Atlas, Ensembl, UniProt, Open Genes and
   Reactome for making their data openly available.
 \end{acknowledgments}
 
