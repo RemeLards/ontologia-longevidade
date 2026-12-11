@@ -5,6 +5,7 @@
 \sloppy
 
 \usepackage{listings}
+\usepackage[section]{placeins}
 
 \lstdefinelanguage{sparql}{
   morekeywords={PREFIX,SELECT,DISTINCT,WHERE,FILTER,EXISTS,NOT,OPTIONAL,UNION,GROUP,BY,ORDER,DESC,ASC,HAVING,COUNT,BIND,AS,VALUES,IN,IF,LIMIT,GROUP_CONCAT},
@@ -52,9 +53,7 @@
   entity and with what result. Existing ontologies of ageing do not cover such claims, and the
   knowledge graphs that collect them leave much of this context in free text. This paper
   presents a reference ontology of the claims about the genetics of human longevity, written in
-  OntoUML and grounded in the Unified Foundational Ontology (UFO). Each piece of evidence is a
-  relator, classified by the design of its study. It links a gene, variant or compound to the
-  dataset in which the evidence is recorded. Genes, transcripts and
+  OntoUML and grounded in the Unified Foundational Ontology (UFO). Each piece of evidence is a relator that links a gene, variant or compound to the dataset in which it is recorded, and evidence that comes from a study is classified by the design of that study. Genes, transcripts and
   proteins are modelled separately, so a function reported for a protein is not attributed
   directly to its gene. We exported the ontology to OWL through gUFO and populated it with a
   reproducible Extract, Transform, Load (ETL) pipeline from sixteen downloaded resources and
@@ -83,8 +82,7 @@
 Ageing is a progressive loss of physiological integrity that impairs function and makes an
 organism more vulnerable to death~\cite{lopezotin2013hallmarks}. It has many causes, which are now
 commonly organised into twelve hallmarks, among them genomic instability, telomere attrition and
-cellular senescence~\cite{lopezotin2023hallmarks}. Studies of ageing also measure different things.
-Lifespan is how long an organism lives, whereas healthspan is the part of that time spent in good
+cellular senescence~\cite{lopezotin2023hallmarks}. Studies of ageing also measure different things: lifespan is how long an organism lives, whereas healthspan is the part of that time spent in good
 health, a notion that is widely used but has no agreed measure~\cite{kaeberlein2018healthspan}. In
 human genetics, longevity usually means living much longer than most people of the same population,
 and it is studied by comparing long-lived people with younger ones, or through the age at death of
@@ -92,8 +90,7 @@ the participants' parents~\cite{melzer2020genetics}.
 
 Part of the variation in lifespan is inherited, although estimates of how much go from below 10\% to
 30\%~\cite{melzer2020genetics}, and geneticists look for it by comparing genomes. A gene is a region
-of DNA that is transcribed into RNA and, in many cases, translated into a protein. A variant is a
-place where the genomes of individuals differ. An association study tests whether a variant is more
+of DNA that is transcribed into RNA and, in many cases, translated into a protein. A variant is a place where the genomes of individuals differ, and association studies test whether a variant is more
 frequent in one group than in another, for example in centenarians than in younger people.
 Candidate-gene studies look at a few genes chosen beforehand, while genome-wide association studies
 (GWAS) test variants across the whole genome and therefore need a much stricter threshold, usually
@@ -105,21 +102,17 @@ Catalog~\cite{cerezo2025gwas} collects associations with any trait, and in many 
 longevity the trait is how long the participants' parents lived.
 LongevityMap~\cite{budovsky2013longevitymap} covers only studies of human longevity and also records
 negative results, which make up half of its associations. GenAge~\cite{tacutu2018hagr} includes a
-list of genes that its curators consider related to human ageing, often because of experiments in
-model organisms. Other databases record experiments. Open Genes~\cite{rafikova2024opengenes}
-includes interventions on genes that change the lifespan of animals,
+list of genes that its curators consider related to human ageing, often because of experiments in model organisms. Other databases record the experiments themselves: Open Genes~\cite{rafikova2024opengenes} includes interventions on genes that change the lifespan of animals,
 CellAge~\cite{avelar2020cellage} covers senescence in cultured cells, and
 DrugAge~\cite{barardo2017drugage} covers compounds given to model organisms.
 
-The gene FOXO3 shows why these differences matter. LongevityMap has five records on rs2802292, a
-variant in this gene. Four of them come from studies with cohorts of Americans of Japanese
+The gene FOXO3 shows why these differences matter. LongevityMap has five records on rs2802292, a variant in this gene, and four of them come from studies with cohorts of Americans of Japanese
 origin~\cite{willcox2008foxo3}, Han Chinese~\cite{li2009foxo,zeng2010foxo} and southern
 Italians~\cite{anselmi2009foxo3}, and report a significant association. The fifth, from a study with
 a Danish cohort, does not, although that study found an association for eight other variants of the
 same gene~\cite{soerensen2010foxo3}. In flies, increasing the activity of the orthologous gene in the
 fat body of adults can extend life~\cite{hwangbo2004dfoxo,giannakou2004dfoxo}, and in worms,
-mutations in the orthologous gene shorten the life of long-lived mutants~\cite{chen2015daf16}. GenAge,
-in turn, includes FOXO3 among its human genes. A geneticist who asks whether FOXO3 is a longevity gene
+mutations in the orthologous gene shorten the life of long-lived mutants~\cite{chen2015daf16}, while GenAge includes FOXO3 among its human genes. A geneticist who asks whether FOXO3 is a longevity gene
 would want to see all of this, and would not give the same weight to a cohort, a fly and a curator's
 opinion.
 
@@ -148,10 +141,10 @@ fact. The paper makes three contributions:
 \begin{enumerate}
   \item a conceptual model in OntoUML that classifies the evidence on ageing by study design
     and describes the path from gene to protein both for molecules and for the types of
-    molecule that databases list (Section~\ref{sec:model});
-  \item an implementation in OWL, generated with Tonto~\cite{coutinho2024tonto} and
+    molecule that databases list (Section~\ref{sec:model}).
+  \item an implementation in the Web Ontology Language (OWL), generated with Tonto~\cite{coutinho2024tonto} and
     gUFO~\cite{almeida2019gufo}, populated from public resources by a reproducible ETL pipeline
-    and validated under closed-world and open-world semantics (Section~\ref{sec:impl});
+    and validated under closed-world and open-world semantics (Section~\ref{sec:impl}).
   \item an evaluation with eight competency questions, answered in
     SPARQL~\cite{sparql11} over the populated ontology (Section~\ref{sec:eval}).
 \end{enumerate}
@@ -160,6 +153,7 @@ fact. The paper makes three contributions:
 \section{Background and Related Work}
 \label{sec:background}
 
+\FloatBarrier
 \subsection{UFO, OntoUML and gUFO}
 
 UFO is a foundational ontology developed to support conceptual modelling, and OntoUML is the UML
@@ -180,22 +174,20 @@ the event not happened is \emph{historically dependent} on it. Lastly, a \emph{h
 These distinctions apply directly to human genetics and ageing. Genes and variants have different
 identity criteria, so they are different kinds, and a human gene is a subkind of gene. Both can be
 evaluated by a study, and a category can group them for that reason. The people recruited for a study
-form a collective, the cohort. The study is an event, and its results depend on it historically. The
-association that it reports between a variant and longevity is a relator, which connects the variant to
+form a collective, the cohort. The study is an event on which its results depend historically, and the association that it reports between a variant and longevity is a relator, which connects the variant to
 the cohort and has its own $p$-value. A species, finally, is a type of organism: \emph{Mus musculus}
 has each mouse as an instance, and is itself an instance of the high-order type of taxa.
 
-We wrote the model in Tonto, a textual syntax for OntoUML that comes with a validator and exports
-to OWL~\cite{coutinho2024tonto}. The export relies on gUFO, a lightweight implementation of UFO in
+We wrote the model in Tonto, a textual syntax for OntoUML that comes with a validator and exports to OWL~\cite{coutinho2024tonto} through gUFO, a lightweight implementation of UFO in
 OWL~2~DL~\cite{almeida2019gufo}.
 
+\FloatBarrier
 \subsection{Related work}
 \label{sec:related}
 
 Our work lies between three lines of research: ontologies and knowledge graphs of ageing,
 ontological analyses of the genome, and models of scientific evidence. Table~\ref{tab:related}
-compares the works on ageing closest to ours, based on what their papers report. We chose them for
-their relevance.
+compares the works on ageing closest to ours, chosen for their relevance, based on what their papers report.
 
 \begin{table}[!ht]
   \caption{Works on ageing compared by what they represent. A dash means that the work does not
@@ -240,10 +232,8 @@ its records links an age to a phenotype and to the publication that supports the
 cover genes.
 
 \paragraph{Knowledge graphs of ageing.}
-Evidence on genes is the subject of several graphs. Callahan et al.~\cite{callahan2015aging}
-integrated GenAge, GenDR and WormBase as linked data and gave each \emph{C.~elegans} gene a score for
-its role in ageing. The score combines nine evaluation functions. One of them, for example, checks
-whether GenAge reports that the gene increases lifespan, and another whether its protein interacts with
+Several graphs deal with the evidence on genes. Callahan et al.~\cite{callahan2015aging} integrated GenAge, GenDR and WormBase as linked data and gave each \emph{C.~elegans} gene a score for
+its role in ageing. The score combines nine evaluation functions, one of which, for example, checks whether GenAge reports that the gene increases lifespan, and another whether its protein interacts with
 proteins annotated to ageing. The kinds of evidence are therefore criteria for computing the score, and
 the study behind each result is not described. Later graphs aim at scale, and
 HALD~\cite{wu2023hald} extracts 115,522 relations from PubMed abstracts.
@@ -260,12 +250,12 @@ García et al.~\cite{garcia2022human,garcia2023unpacking} used OntoUML to analys
 Schema of the Human Genome, and theirs is the work closest to ours in method. They concentrate on
 the \emph{pathways} view of the schema, with its biological entities, complexes and the events in
 which these take part, and leave the views on transcription, variation and the proteome to future
-work, along with the instantiation. The overlap is therefore partial. We model variants and the path
+work, along with the instantiation, so the overlap with ours is partial. We model variants and the path
 from gene to protein and populate them with public data, while a pathway is for us a term without
 internal reactions.
 
 \paragraph{Models of evidence.}
-Evidence has also been modelled in its own right. ECO~\cite{nadendla2022eco} is a vocabulary of
+Evidence has also been modelled in its own right. The Evidence and Conclusion Ontology (ECO)~\cite{nadendla2022eco} is a vocabulary of
 evidence types, from which we take the separation between experimental evidence and a curator's
 judgement. SEPIO~\cite{brush2016sepio} relates scientific claims to their lines of evidence and their
 provenance, in any domain. GEM~\cite{bouzinier2026gem}, a recent preprint, is closer to our subject:
@@ -275,46 +265,21 @@ article and annotates it in depth, whereas we start from databases that already 
 claims and bring them under one model.
 
 %% ===========================================================================
-\section{Scope and Competency Questions}
+\section{Scope}
 \label{sec:req}
 
 The ontology is meant for researchers who study the genetics of ageing and for developers who
 integrate its databases. Its subject is the evidence that links genes, variants and compounds to
 ageing, together with what is needed to interpret that evidence: where it was published, and the
-processes, pathways, cells, tissues and diseases in which the genes are involved. Data on individual
-patients are out of scope. The ontology describes how a gene gives rise to its products, through
+processes, pathways, cells, tissues and diseases in which the genes are involved. The ontology describes how a gene gives rise to its products, through
 transcription, RNA processing, translation and cleavage, and it relates the evidence to the hallmarks
-that may explain it. It does not describe the reactions inside a pathway.
-
-We set the scope with the competency questions (CQs) of Table~\ref{tab:cqs}. The first five are the
-core. They ask what the databases say about human longevity, where they coincide, and in which
-processes and cells the genes act. The other three go further into the genes of CQ2, those present in
-both LongevityMap and GenAge. Six more questions, on hallmarks, pathways, tissues, diseases and
-compounds, are answered briefly in Appendix~\ref{app:cqs}.
-
-\begin{table}[!ht]
-  \caption{Competency questions. ``These genes'' are the genes that answer CQ2.}
-  \label{tab:cqs}
-  \small
-  \begin{tabular}{l>{\raggedright\arraybackslash}p{12.9cm}}
-    \toprule
-    CQ1 & Which genes and variants are associated with human longevity in the selected resources? \\
-    CQ2 & Which genes are present in both LongevityMap and GenAge-Human? \\
-    CQ3 & Which GO biological processes are these genes related to? \\
-    CQ4 & Which cell types can be related to these processes, given the available data? \\
-    CQ5 & Which results and associations are shared between the sources? \\
-    \midrule
-    CQ6 & Which lifespan experiments in model organisms target these genes, and through which orthologue? \\
-    CQ7 & Which kinds of ageing evidence support each of these genes? \\
-    CQ8 & Which transcripts, isoforms and processed chains come from these genes, and which have GO annotations of their own? \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+that may explain it. Data on individual patients and the reactions inside a pathway are out of scope. The competency questions that guided these choices are in Section~\ref{sec:eval}, together with their answers.
 
 %% ===========================================================================
 \section{The Ontology}
 \label{sec:model}
 
+\FloatBarrier
 \subsection{Overview}
 \label{sec:overview}
 
@@ -330,8 +295,8 @@ tissue in which a gene is expressed.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.86\linewidth]{figuras/pacotes}
-  \caption{Packages of the ontology and their dependencies. Each box gives the name of the package and
+  \includegraphics[width=\linewidth]{figuras/pacotes}
+  \caption{Packages of the ontology and their dependencies. An arrow means that a package uses the one it points to, and each box gives the name of the package and
     the Tonto file that contains it.}
   \label{fig:packages}
 \end{figure}
@@ -358,56 +323,53 @@ tissue in which a gene is expressed.
   \end{tabular}
 \end{table}
 
-The next subsections describe one package each. In the figures, colours give the nature of the
-instances: objects are red, relators green, events yellow and high-order types blue, and the lighter
-tone marks classes that specialise or group others. An unwritten multiplicity is exactly one. Classes of
-other packages appear when a relation needs them.
+The next subsections describe one package each. Colours in the figures give the nature of the instances: objects are red, relators green, events yellow and high-order types blue, and the lighter
+tone marks classes that specialise or group others. Classes of other packages appear when a relation needs them, and an unwritten multiplicity is exactly one.
 
+\FloatBarrier
 \subsection{Research}
 \label{sec:research}
 
 This package separates the things that the word ``source'' can mean (Figure~\ref{fig:research}). A
 \texttt{Dataset} is a database that records claims, such as LongevityMap, and an \texttt{Ontology} is a
-vocabulary that a dataset uses, such as GO. Both are information resources maintained by an
+vocabulary that a dataset uses, such as the Gene Ontology (GO). Both are information resources maintained by an
 \texttt{Organization}, and since they have different identity criteria they are two kinds grouped by the
 category \texttt{InformationResource}. A \texttt{Study} is an event, the investigation that took place.
-A \texttt{Publication}, identified by its PMID, describes studies and can only exist after them, so it
+A \texttt{Publication}, identified by its PubMed identifier (PMID), describes studies and can only exist after them, so it
 depends on them historically. A review describes no study of its own, and for this reason the relation is
 optional on the side of the study.
 
-People enter as two collectives. A \texttt{Population} is a group such as ``Danish'', and a
+People enter as two collectives: a \texttt{Population} is a group such as ``Danish'', and a
 \texttt{Cohort} is the group of people recruited from one population for one study, so ``Italian'' in two
 studies means two cohorts of the same population. \texttt{Person} is in the model because collectives have
 members, but it has no instances, since the sources publish only aggregates.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.66\linewidth]{figuras/pacote-pesquisa}
+  \includegraphics[width=0.76\linewidth]{figuras/pacote-pesquisa}
   \caption{Package Research.}
   \label{fig:research}
 \end{figure}
 
+\FloatBarrier
 \subsection{Genome}
 \label{sec:genome}
 
 \texttt{Gene} and \texttt{Variant} are kinds, grouped by the category \texttt{GenomicElement} because a
 study may evaluate either (Figure~\ref{fig:genome}). A gene is a locus in the genome of a taxon. A
-\texttt{HumanGene} is identified by HGNC, and the genes of other species are in the package Organisms. A
+\texttt{HumanGene} is identified by the HUGO Gene Nomenclature Committee (HGNC), and the genes of other species are in the package Organisms. A
 variant is identified by its dbSNP rsID when it has one, and otherwise by the label that the source gives
-it. The relation \texttt{locatedIn} follows from position and is optional on both sides, because some
-variants lie between genes and some genes overlap. A \texttt{HumanVariant} can be located only in human
-genes, which the model states by specialising \texttt{locatedIn}.
+it. The relation \texttt{locatedIn} follows from position. A variant may be in no gene, when it lies between genes, or in more than one, when genes overlap, and a gene may have no known variant. A \texttt{HumanVariant} is associated only with human genes, through the relation \texttt{locatedInHumanGene}, a restricted form of \texttt{locatedIn}.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.56\linewidth]{figuras/pacote-genoma}
+  \includegraphics[width=0.66\linewidth]{figuras/pacote-genoma}
   \caption{Package Genome: genes and variants.}
   \label{fig:genome}
 \end{figure}
 
 Variants are classified by two independent criteria, which follow two branches of the Sequence
-Ontology~\cite{eilbeck2005so} (Figure~\ref{fig:variants}). The first is the alteration of the sequence: an
-\texttt{SNV} replaces one base, and an \texttt{Indel} inserts or deletes bases. The second is the most
+Ontology~\cite{eilbeck2005so} (Figure~\ref{fig:variants}). The first is the alteration of the sequence: an \texttt{SNV} (single-nucleotide variant) replaces one base, and an \texttt{Indel} inserts or deletes bases. The second is the most
 severe consequence. A \texttt{CodingVariant} lies in the coding sequence and may create a premature stop
 (\texttt{NonsenseVariant}), shift the reading frame (\texttt{FrameshiftVariant}), change an amino acid
 (\texttt{MissenseVariant}) or change none (\texttt{SynonymousVariant}). A \texttt{SpliceVariant} lies at
@@ -418,33 +380,33 @@ indel and not a kind of indel, and therefore it does not specialise \texttt{Inde
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.84\linewidth]{figuras/pacote-genoma-variantes}
+  \includegraphics[width=0.98\linewidth]{figuras/pacote-genoma-variantes}
   \caption{Package Genome: variants by alteration and by consequence. The generalisation set
     \texttt{CombinationNotPossible} states that no SNV is a frameshift.}
   \label{fig:variants}
 \end{figure}
 
+\FloatBarrier
 \subsection{Organisms}
 \label{sec:organisms}
 
 Much of the evidence on human genes comes from experiments in other species, and this package makes the
 link between them (Figure~\ref{fig:organisms}). A term of the NCBI Taxonomy, such as \emph{Mus musculus},
 is a species and not a mouse, so \texttt{Taxon} is a high-order type whose instances are types of
-\texttt{Organism}. No source lists the individual animals, and \texttt{Organism} has no instances. Every
-gene belongs to one taxon. A \texttt{ModelOrganismGene} is identified by the authority of its species, such
+\texttt{Organism}. No source lists the individual animals, so \texttt{Organism} has no instances. Every gene belongs to one taxon, and a \texttt{ModelOrganismGene} is identified by the authority of its species, such
 as WormBase or FlyBase.
 
-Orthology is a prediction made by computational resources, which may disagree. It is therefore a relator,
-\texttt{OrthologyPrediction}, which connects a human gene to a gene of another species, is recorded in a
+Orthology is a prediction made by computational resources, which may disagree, and is therefore a relator, \texttt{OrthologyPrediction}. It connects a human gene to a gene of another species, is recorded in a
 dataset and has the number of resources that support it.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.74\linewidth]{figuras/pacote-organismos}
+  \includegraphics[width=0.9\linewidth]{figuras/pacote-organismos}
   \caption{Package Organisms.}
   \label{fig:organisms}
 \end{figure}
 
+\FloatBarrier
 \subsection{Molecular}
 \label{sec:molecular}
 
@@ -453,8 +415,7 @@ two matters. The amyloid-beta precursor protein (APP) is cut into chains such as
 functions are not those of the whole protein, and the heat shock protein HSP70-1A is encoded by two genes,
 HSPA1A and HSPA1B. Linking each protein to one gene, and each annotation to the gene, would lose both facts.
 
-The package therefore has two levels (Figure~\ref{fig:molecular}). The upper one contains what databases
-list. A UniProt or Ensembl entry is not a molecule but a \emph{kind} of molecule: the instances of P05067-1
+The package therefore has two levels (Figure~\ref{fig:molecular}), and the upper one contains what databases list. A UniProt or Ensembl entry is not a molecule but a \emph{kind} of molecule: the instances of P05067-1
 are the APP molecules in cells. \texttt{Transcript} and \texttt{Protein} are thus high-order types, grouped
 as \texttt{GeneProduct}, and a protein is either a \texttt{ProteinIsoform} or a \texttt{ProteinChain} cut
 from one. Three relations connect them: \texttt{transcribedFrom} (from transcript to gene),
@@ -471,18 +432,17 @@ the transcripts of a gene, and a query can retrieve it.
 
 Only the upper level has instances, since no database lists individual molecules or events. The lower level
 gives it its meaning: a transcript is transcribed from a gene when some molecule of that type was produced
-from that gene through these events. The two levels also explain the cardinalities. One protein
-\emph{molecule} comes from one RNA molecule, but one \emph{isoform} may come from transcripts of two genes,
+from that gene through these events. The two levels also explain the cardinalities: one protein \emph{molecule} comes from one RNA molecule, but one \emph{isoform} may come from transcripts of two genes,
 as in HSP70-1A.
 
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.9\linewidth]{figuras/pacote-molecular}
-  \caption{Package Molecular. The types of gene product (blue) are the entries of databases; the molecules
-    (red) take part in the events (yellow).}
+  \caption{Package Molecular. The types of gene product (blue) are the entries of databases, and the molecules (red) take part in the events (yellow).}
   \label{fig:molecular}
 \end{figure}
 
+\FloatBarrier
 \subsection{Biology}
 \label{sec:biology}
 
@@ -503,6 +463,7 @@ The hierarchies of GO and Reactome are kept as relations between terms, \texttt{
   \label{fig:biology}
 \end{figure}
 
+\FloatBarrier
 \subsection{Evidence}
 \label{sec:evidence}
 
@@ -516,16 +477,16 @@ database that records it:
   \item \texttt{LongevityAssociation}: an observational association between genomic elements and a longevity
     trait in one or more human cohorts, with its significance and, for GWAS, its $p$-value. A negative
     result is a claim too, and is recorded as not significant. The association is either a
-    \texttt{CandidateGeneAssociation}, for genes chosen in advance, or a \texttt{GenomeWideAssociation};
+    \texttt{CandidateGeneAssociation}, for genes chosen in advance, or a \texttt{GenomeWideAssociation}.
   \item \texttt{LifespanExperiment}: an intervention in a model organism, on a gene
     (\texttt{GeneIntervention}) or with a compound (\texttt{CompoundIntervention}), with its effect on
     lifespan. A gene intervention also records the background of the animals, because extending the life of
     short-lived animals (a rescue) or shortening that of long-lived mutants (epistasis) is not an effect on
-    normal ageing;
+    normal ageing.
   \item \texttt{SenescenceExperiment}: the manipulation of a gene in cultured cells, which induces or
-    inhibits senescence;
+    inhibits senescence.
   \item \texttt{AgeRelatedExpressionChange}: a change with age in the expression or activity of a gene, in an
-    organism and a sample;
+    organism and a sample.
   \item \texttt{ProgeroidSyndromeAssociation}: a link between mutations in a gene and a syndrome of premature
     ageing.
 \end{itemize}
@@ -541,8 +502,7 @@ database that records it:
 What a claim is about varies with its kind, as Figure~\ref{fig:evidencelinks} shows. An association is about
 genes or variants, a DrugAge experiment about a compound, and a CellAge experiment about a gene. These
 subjects are grouped by the category \texttt{EvidenceSubject}, and each kind of evidence specialises the
-general relation \texttt{concerns} with its own target. The context also varies. An association is observed
-in cohorts, while a lifespan experiment or a change in expression refers to a taxon.
+general relation \texttt{concerns} with its own target. The context also varies, since an association is observed in cohorts, while a lifespan experiment or a change in expression refers to a taxon.
 
 \begin{figure}[!ht]
   \centering
@@ -552,6 +512,7 @@ in cohorts, while a lifespan experiment or a change in expression refers to a ta
   \label{fig:evidencelinks}
 \end{figure}
 
+\FloatBarrier
 \subsection{Hallmarks}
 \label{sec:hallmarks}
 
@@ -569,20 +530,12 @@ it does not say that a particular study demonstrated that mechanism.
 
 \begin{figure}[!ht]
   \centering
-  \begin{minipage}[b]{0.44\linewidth}
-    \centering
-    \includegraphics[width=0.86\linewidth]{figuras/pacote-hallmarks}
-    \caption{Package Hallmarks.}
-    \label{fig:hallmarks}
-  \end{minipage}\hfill
-  \begin{minipage}[b]{0.44\linewidth}
-    \centering
-    \includegraphics[width=0.88\linewidth]{figuras/pacote-doencas}
-    \caption{Package Diseases.}
-    \label{fig:diseases}
-  \end{minipage}
+  \includegraphics[width=0.4\linewidth]{figuras/pacote-hallmarks}
+  \caption{Package Hallmarks.}
+  \label{fig:hallmarks}
 \end{figure}
 
+\FloatBarrier
 \subsection{Annotations}
 \label{sec:annotations}
 
@@ -600,16 +553,25 @@ expressed in a cell type or a tissue. Like the claims about ageing, each of them
   \label{fig:annotations}
 \end{figure}
 
+\FloatBarrier
 \subsection{Diseases}
 \label{sec:diseases}
 
-A \texttt{DiseaseType} is a kind of disease, such as dilated cardiomyopathy, with its ICD code, and a
+A \texttt{DiseaseType} is a kind of disease, such as dilated cardiomyopathy, with its code in the International Classification of Diseases (ICD), and a
 \texttt{Disease} is the condition of one person, which no source lists (Figure~\ref{fig:diseases}). The link
-between a gene and a disease type is a plain relation and not a relator. Its only source, Open Genes, does not
+between a gene and a disease type is a plain relation and not a relator, because its only source, Open Genes, does not
 say whether the gene causes the disease, raises its risk or only marks it, so there would be nothing to record
 about the link.
 
-\subsection{Discussion of the model}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.42\linewidth]{figuras/pacote-doencas}
+  \caption{Package Diseases.}
+  \label{fig:diseases}
+\end{figure}
+
+\FloatBarrier
+\subsection{Modelling decisions}
 \label{sec:modeldiscussion}
 
 Some decisions concern more than one package. The first is that a fact with properties of its own is a relator,
@@ -619,8 +581,7 @@ graph.
 
 The second is to classify evidence by the design of the study. A classification by database would be simpler to
 fill in, but LongevityMap contains both candidate-gene and genome-wide studies, and a new source would need a
-new class even if its studies were of a known type. The present division covers our sources but not the whole
-domain. Mendelian randomisation, for instance, would be another design.
+new class even if its studies were of a known type. The present division covers our sources but not the whole domain, where Mendelian randomisation, for instance, would be another design.
 
 The third is to treat terms of external vocabularies as instances of high-order types. Relators can then point
 at a GO term or a species without importing the vocabulary as classes, and the model still says what the term
@@ -632,7 +593,7 @@ are handled by the ETL pipeline and do not change the model.
 Not every rule fits in the diagrams. Tonto expresses disjointness through generalisation sets, so we declared
 one with \texttt{SNV} and \texttt{FrameshiftVariant}, and it is exported to OWL as a disjointness axiom. Rules
 that combine several relations, such as requiring that the cohort of an association took part in the study that
-reports it, cannot be written this way. In OntoUML they would be constraints in OCL~\cite{guerson2014ocl}, which
+reports it, cannot be written this way. In OntoUML they would be constraints in the Object Constraint Language (OCL)~\cite{guerson2014ocl}, which
 we did not use, and we check them on the data with queries (Section~\ref{sec:validation}).
 Appendix~\ref{app:axioms} gives the central commitments of the model in first-order logic.
 
@@ -640,6 +601,7 @@ Appendix~\ref{app:axioms} gives the central commitments of the model in first-or
 \section{Implementation}
 \label{sec:impl}
 
+\FloatBarrier
 \subsection{From Tonto to OWL}
 
 The Tonto~0.9.4 validator reports no errors and no warnings. The gUFO export has 77
@@ -650,12 +612,13 @@ which the exporter leaves as ordinary object properties. The specialisations of
 \texttt{concerns} (A5 in Table~\ref{tab:axioms}) become \texttt{rdfs:subPropertyOf}, so the data store one link and
 the general one can be inferred.
 
+\FloatBarrier
 \subsection{ETL pipeline and instantiation}
 
 The instances are created by an ETL pipeline in Python, which reads sixteen downloaded resources and four web services
 (Table~\ref{tab:sources}), transforms their records
 into individuals of the model and writes them in Turtle. Large resources are
-restricted to the 999 genes of LongevityMap or GenAge; DrugAge and CellAge enter whole.
+restricted to the 999 genes of LongevityMap or GenAge, while DrugAge and CellAge enter whole.
 The versions and checksums of all downloads are recorded, and every discarded record is
 logged with its reason. The decisions below affect the results most.
 
@@ -668,29 +631,27 @@ logged with its reason. The decisions below affect the results most.
     \toprule
     Resource & Contribution \\
     \midrule
-    LongevityMap~\cite{budovsky2013longevitymap}, GWAS Catalog~\cite{cerezo2025gwas} & associations with longevity (550 and 708 records) \\
+    LongevityMap~\cite{budovsky2013longevitymap}, GWAS Catalog~\cite{cerezo2025gwas} & associations with longevity (548 and 708 records) \\
     GenAge-Human~\cite{tacutu2018hagr} & 307 curated ageing-related genes \\
     Open Genes~\cite{rafikova2024opengenes} & ageing mechanisms, lifespan experiments, age-related changes, progeroid syndromes, diseases \\
-    DrugAge~\cite{barardo2017drugage}, CellAge~\cite{avelar2020cellage} & lifespan experiments with compounds; senescence experiments \\
+    DrugAge~\cite{barardo2017drugage}, CellAge~\cite{avelar2020cellage} & lifespan experiments with compounds, senescence experiments \\
     HGNC~\cite{seal2023hgnc}, NCBI Taxonomy~\cite{schoch2020taxonomy} & identity of human genes and of taxa \\
-    Ensembl~\cite{dyer2025ensembl}, VEP~\cite{mclaren2016vep} & transcripts; class, consequence and position of variants \\
+    Ensembl~\cite{dyer2025ensembl}, Variant Effect Predictor~\cite{mclaren2016vep} & transcripts, and the class, consequence and position of variants \\
     UniProt~\cite{uniprot2025} & protein isoforms and processed chains \\
     Gene Ontology and annotations~\cite{ashburner2000go,go2026} & processes, their hierarchy and annotated products \\
-    Reactome~\cite{milacic2024reactome}, HCOP~\cite{eyre2007hcop} & pathways; orthologues in six model organisms \\
+    Reactome~\cite{milacic2024reactome}, HCOP~\cite{eyre2007hcop} & pathways, and orthologues in six model organisms \\
     Human Protein Atlas~\cite{karlsson2021hpa,uhlen2015hpa} & expression in 155 cell types and 51 tissues \\
     Cell Ontology~\cite{diehl2016cl}, Uberon~\cite{mungall2012uberon}, Sequence Ontology~\cite{eilbeck2005so} & terms for cell types, tissues and variant types \\
-    PubMed & titles of publications; PMIDs from DOIs \\
+    PubMed & titles of publications, and PMIDs from DOIs \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \paragraph{Gene identity.} Every human gene is resolved through HGNC: by identifier when
 the source gives one, then by current symbol, then by a previous symbol or alias if it is
-unique. Of the 879 gene names in LongevityMap, 90 are not current symbols; 28 of these are
-resolved, and 62, mostly placeholders for uncharacterised loci, are left out.
+unique. Of the 879 gene names in LongevityMap, 90 are not current symbols. We could resolve 28 of these, and the other 62, mostly placeholders for uncharacterised loci, are left out.
 
-\paragraph{Study design.} LongevityMap does not record the design of a study. A record
-counts as a genome-wide association when its article is in the GWAS Catalog, and as a
+\paragraph{Study design.} LongevityMap does not record the design of a study, so a record counts as a genome-wide association when its article is in the GWAS Catalog, and as a
 candidate-gene association otherwise (22 and 526 records).
 
 \paragraph{Longevity traits.} From the GWAS Catalog we keep the traits life span, parental
@@ -702,16 +663,11 @@ and the others, up to the catalogue's limit of $10^{-5}$, as suggestive (528).
 \paragraph{Annotations, expression and orthology.} We keep GO process annotations with the
 qualifier \texttt{involved\_in} and drop negated ones. An annotation that names no isoform or
 chain goes to the canonical isoform or, in 14 proteins whose canonical isoform has no
-transcript in Ensembl, to another isoform. Expression values below one unit (nCPM or nTPM)
-are dropped. Orthologues need the support of two resources; the usual threshold of three would
-lose the link between FOXO3 and \emph{daf-16}, the best-known longevity gene of
+transcript in Ensembl, to another isoform. Expression values below one normalised count (nCPM) or transcript (nTPM) per million are dropped. Orthologues need the support of two resources, because the usual threshold of three would lose the link between FOXO3 and \emph{daf-16}, the best-known longevity gene of
 \emph{C.~elegans}. When an experiment reports no mean change in lifespan, we store the median.
 
 \paragraph{Manual mappings.} Seven small tables, kept in the repository, hold the manual
-decisions. Most of them normalise free text: populations, organisms, and the cell types and
-tissues of the Human Protein Atlas. Another maps the 23 mechanisms of Open Genes to the
-hallmarks. Of
-the 155 cell types, 33 have no exact term in the Cell Ontology and are mapped to a more general
+decisions. Most of them normalise free text: populations, organisms, and the cell types and tissues of the Human Protein Atlas, and another maps the 23 mechanisms of Open Genes to the hallmarks. Of the 155 cell types, 33 have no exact term in the Cell Ontology and are mapped to a more general
 one. One table corrects six LongevityMap records that link an allele to the wrong gene, such as
 APOE~E4 to UBE4B.
 
@@ -722,8 +678,7 @@ The resulting graph has 1,839,010 triples and about 256,000 individuals
 of them therefore do not alter a coding sequence, and 888 lie in no gene, so the gene behind an
 association is often uncertain.
 
-Figure~\ref{fig:instances} shows a fragment around APOE. Two associations, from different
-sources and with different designs, evaluate the same variant. GenAge and Open Genes each
+Figure~\ref{fig:instances} shows a fragment around APOE, in which two associations, from different sources and with different designs, evaluate the same variant. GenAge and Open Genes each
 assess the gene, and only the Open Genes assessment is explained by a hallmark. A mouse
 experiment targets the gene, whose mouse orthologue is also shown, and a GO annotation reaches
 it through the protein isoform and the transcript.
@@ -757,12 +712,13 @@ it through the protein isoform and the transcript.
   \centering
   \includegraphics[width=\linewidth]{figuras/instancias}
   \caption{Fragment of the graph around the gene APOE, generated from the instance file.
-    Each box is an individual with its class, coloured as in Figure~\ref{fig:research}. Solid
+    Each box is an individual with its class, with the colours explained in Section~\ref{sec:overview}. Solid
     arrows are mediations, dashed arrows historical dependences and dotted arrows other
     relations. Other links of these individuals are omitted.}
   \label{fig:instances}
 \end{figure}
 
+\FloatBarrier
 \subsection{Validation}
 \label{sec:validation}
 
@@ -791,27 +747,48 @@ the APOE subset, a human variant located in a zebrafish gene and an SNV that is 
 inconsistencies. We did not run the
 reasoner on the full graph because of the time it would take. Each of the three subsets took between
 one and four minutes, and an earlier test with a sample of 294,000 triples had not finished after 25
-minutes, while the full graph has 1.84 million. This check is left for future work.
+minutes, while the full graph has 1.84 million, so this check is left for future work.
 
 %% ===========================================================================
-\section{Answering the Competency Questions}
+\section{Competency Questions}
 \label{sec:eval}
 
-We answered each question with one or more SPARQL queries, which run on the full graph with
-Oxigraph~\cite{oxigraph} in about 16 seconds or less. Only the queries for CQ1 and CQ2 are printed
-here, as examples. All of them are in the repository, with their results. In the listings,
-prefixes are omitted: \texttt{lh:} is the ontology, and \texttt{res:} and \texttt{var:} are
-individuals.
+We evaluate the ontology with the competency questions (CQs) of Table~\ref{tab:cqs}. The first five are
+the core: they ask what the databases say about human longevity, where they coincide, and in which
+processes and cells the genes act. The other three go further into the genes of CQ2, those present in
+both LongevityMap and GenAge.
 
+\begin{table}[!ht]
+  \caption{Competency questions. ``These genes'' are the genes that answer CQ2.}
+  \label{tab:cqs}
+  \small
+  \begin{tabular}{l>{\raggedright\arraybackslash}p{12.9cm}}
+    \toprule
+    CQ1 & Which genes and variants are associated with human longevity in the selected resources? \\
+    CQ2 & Which genes are present in both LongevityMap and GenAge-Human? \\
+    CQ3 & Which GO biological processes are these genes related to? \\
+    CQ4 & Which cell types can be related to these processes, given the available data? \\
+    CQ5 & Which results and associations are shared between the sources? \\
+    \midrule
+    CQ6 & Which lifespan experiments in model organisms target these genes, and through which orthologue? \\
+    CQ7 & Which kinds of ageing evidence support each of these genes? \\
+    CQ8 & Which transcripts, isoforms and processed chains come from these genes, and which have GO annotations of their own? \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We answered each question with one or more SPARQL queries, which run on the full graph with
+Oxigraph~\cite{oxigraph} in about 16 seconds or less. The queries for CQ1 and CQ2 are printed here as
+examples, and all of them are in the repository with their results. In the listings, prefixes are
+omitted: \texttt{lh:} is the ontology, and \texttt{res:} and \texttt{var:} are individuals.
+
+\FloatBarrier
 \subsection{Who claims what, and from which study (CQ1, CQ2, CQ5)}
 
 \paragraph{CQ1.} Significant associations involve 706 variants: 585 only in LongevityMap,
 115 only in the GWAS Catalog and 6 in both. They reach 453 genes, either evaluated directly
-(329) or through a variant located in the gene (379). Only 8 genes have significant evidence
-in both sources. The context of each claim can be retrieved as well. Listing~\ref{lst:claims} does
-this for rs429358, the variant that defines the $\varepsilon$4 allele of APOE. It returns 17
-genome-wide associations from the GWAS Catalog, 10 of them about the lifespan of the participants'
-\emph{parents}, and four records from LongevityMap, two of them from candidate-gene studies.
+(329) or through a variant located in the gene (379), and only 8 genes have significant evidence in both sources. The context of each claim can be retrieved as well, as Listing~\ref{lst:claims} does for rs429358, the variant that defines the $\varepsilon$4 allele of APOE. It returns 17
+genome-wide associations from the GWAS Catalog, 10 of them about how long the parents of the participants lived, and four records from LongevityMap, two of them from candidate-gene studies.
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[language=sparql,caption={CQ1: claims about the variant rs429358, by source, design, trait and population.},label={lst:claims}]
@@ -852,19 +829,33 @@ genome-wide significance in the catalogue. The two sources apply
 different criteria, and the graph keeps both claims. Sources also disagree internally: in
 LongevityMap, 62 variants have both significant and non-significant records.
 
-\subsection{How varied the evidence is (CQ6, CQ7)}
+\FloatBarrier
+\subsection{Where the genes act (CQ3, CQ4)}
+
+Processes and pathways are annotated to gene products, so these queries go from the product to the
+gene, through the chain, the isoform and the transcript. They also follow the GO hierarchy, which
+makes a difference: among the 999 genes in scope, 62 are annotated directly to DNA repair, and 95 to
+it or to one of its subprocesses.
+
+\paragraph{CQ3.} Counting only experimental and phylogenetic evidence codes, 124 of the 125
+genes have a process annotation. Shared themes include regulation of apoptosis (46 genes),
+DNA repair (33), response to insulin (20), response to oxidative stress (18) and telomere
+maintenance (17).
+
+\paragraph{CQ4.} Two routes lead to cell types. GO annotations say where a process was \emph{observed}, and they reach 72 cell types but only 44 of the genes. The most frequent type, an endothelial cell of the umbilical vein, is common in laboratory work. The Human Protein Atlas says where the genes are \emph{expressed}: the
+36 CQ2 genes in DNA repair (any evidence code) are most often highly expressed in
+proliferating cells, such as progenitors of blood cells.
+
+\FloatBarrier
+\subsection{Further into the shared genes (CQ6, CQ7, CQ8)}
 
 \paragraph{CQ6.} Lifespan experiments target 84 of the 125 genes, with 1,088 experiments,
-mostly in \emph{D.~melanogaster} (499), \emph{C.~elegans} (355) and mice (224). For 42
-genes the experiments point in both directions. The background explains part of this:
-of the 21 experiments in which interventions on \emph{daf-2}, the nematode orthologue of
+mostly in \emph{D.~melanogaster} (499), \emph{C.~elegans} (355) and mice (224). For 42 genes the experiments point in both directions, which the background partly explains: of the 21 experiments in which interventions on \emph{daf-2}, the nematode orthologue of
 IGF1R, shorten life, 13 are epistasis in animals that were already long-lived.
 
 \paragraph{CQ7.} Table~\ref{tab:evidence} counts the records of each kind of evidence and the
 genes they reach. By construction, every CQ2 gene has a
-LongevityMap record and a curator assessment; 119 of the 125 have at least three kinds of
-evidence, or 97 if non-significant associations are left out. Ten genes, among them FOXO3, TP53, LMNA, WRN and SOD2, have six of the seven kinds
-that can concern a gene. Six (APOC3, APTX, CETP, EGF, GRB2 and H2AX) have only two.
+LongevityMap record and a curator assessment. Of the 125, 119 have at least three kinds of evidence, or 97 if non-significant associations are left out. Ten genes, among them FOXO3, TP53, LMNA, WRN and SOD2, have six of the seven kinds that can concern a gene, while six (APOC3, APTX, CETP, EGF, GRB2 and H2AX) have only two.
 
 \begin{table}[!ht]
   \caption{Records and genes per kind of evidence (CQ7). Associations also reach a gene
@@ -887,29 +878,18 @@ that can concern a gene. Six (APOC3, APTX, CETP, EGF, GRB2 and H2AX) have only t
   \end{tabular}
 \end{table}
 
-\subsection{Where the genes and their products act (CQ3, CQ4, CQ8)}
-
-Processes and pathways are annotated to gene products, so these queries go from the product to the
-gene, through the chain, the isoform and the transcript. They also follow the GO hierarchy, which
-makes a difference: among the 999 genes in scope, 62 are annotated directly to DNA repair, and 95 to
-it or to one of its subprocesses.
-
-\paragraph{CQ3.} Counting only experimental and phylogenetic evidence codes, 124 of the 125
-genes have a process annotation. Shared themes include regulation of apoptosis (46 genes),
-DNA repair (33), response to insulin (20), response to oxidative stress (18) and telomere
-maintenance (17).
-
-\paragraph{CQ4.} Two routes lead to cell types. GO
-annotations say where a process was \emph{observed}; they reach 72 cell types but only 44 of
-the genes, and the most frequent type, an endothelial cell of the umbilical vein, is common
-in laboratory work. The Human Protein Atlas says where the genes are \emph{expressed}: the
-36 CQ2 genes in DNA repair (any evidence code) are most often highly expressed in
-proliferating cells, such as progenitors of blood cells.
-
-\paragraph{CQ8.} The CQ2 genes have a median of 28 transcripts; 67 have more than one protein
-isoform, and 60 have at least one processed chain. In the whole graph, 477 annotations
+\paragraph{CQ8.} The CQ2 genes have a median of 28 transcripts, 67 of them have more than one protein isoform, and 60 have at least one processed chain. In the whole graph, 477 annotations
 concern a chain and not the full protein, 74 of them amyloid-beta~42. If annotations were
 linked directly to genes, these functions would be attributed to APP as a whole.
+
+\FloatBarrier
+\subsection{Other questions (CQ9 to CQ14)}
+
+Six more questions are answered in Appendix~\ref{app:cqs}, where Table~\ref{tab:cqsextra} gives each question
+with its answer. CQ9 asks which hallmarks explain the evidence on the CQ2 genes, CQ10 to CQ12 ask in which
+pathways, tissues and diseases these genes appear, and CQ13 and CQ14 ask which compounds extend lifespan and
+which of them do so in more than one taxon. Of the 125 genes, for example, 103 have at least one hallmark, and 90
+compounds extend lifespan in more than one taxon.
 
 %% ===========================================================================
 \section{Discussion}
@@ -922,14 +902,13 @@ the study, the publication and the dataset. Asking what a database entry is an i
 to the two levels of gene products, which CQ8 requires. The analysis also exposed errors in
 the sources, such as alleles linked to the wrong gene, and gaps: LongevityMap does not say
 which variant belongs to which gene in records with several genes. One cost is that 16 of the 77
-classes have no instances, because no source lists molecules, cells, people or molecular events; they are kept because they define the
+classes have no instances, because no source lists molecules, cells, people or molecular events, but they are kept because they define the
 meaning of the instantiated ones.
 
 \paragraph{Limitations of the model.}
 \emph{Longevity} is not one trait. Of the 708 GWAS associations, 442 include parental
 longevity among their traits. The attribute \texttt{trait} keeps the traits apart, but the
-model does not analyse them ontologically; the work on ageing in BFO~\cite{toyoshima2022aging}
-is a starting point. The molecules, cells, organisms and
+model does not analyse them ontologically, for which the work on ageing in BFO~\cite{toyoshima2022aging} is a starting point. The molecules, cells, organisms and
 molecular events have no instances, so this part of the model is checked only for consistency
 and not against data. Finally, the model records the design and the source of a claim, but it
 does not grade its strength, as the credibility ratings of GEM~\cite{bouzinier2026gem} do.
@@ -937,7 +916,7 @@ does not grade its strength, as the credibility ratings of GEM~\cite{bouzinier20
 \paragraph{Limitations of the data.}
 Hallmarks come only from Open Genes, by way of our mapping, and are attached to its
 assessments, not to individual studies. Open Genes also records experiments against the human
-gene even when the manipulated gene is an orthologue; we recover the orthologue from HCOP.
+gene even when the manipulated gene is an orthologue, which we recover from HCOP.
 Our rule for study design counts a candidate-gene analysis published in a GWAS article as
 genome-wide. Only 4.0\% of the GO annotations in scope state a cell type, which limits
 the first route of CQ4. GenAge is selective, so absence from it does not mean that a
@@ -947,8 +926,7 @@ the graph. Finally, DrugAge identifies compounds only by name, so synonyms would
 different compounds.
 
 \paragraph{Limitations of the evaluation.}
-The competency questions were written and answered by the authors, who are students of
-genetics and biotechnology. Nobody outside the project has assessed the model yet. The comparison in Table~\ref{tab:related} rests on the published
+The competency questions were written and answered by the authors, and nobody outside the project has assessed the model yet. The comparison in Table~\ref{tab:related} rests on the published
 papers, not on tests of the systems.
 
 %% ===========================================================================
@@ -974,8 +952,7 @@ without taking them out of the process~\cite{gao2024agents}. Systems of this kin
 hypotheses that were then confirmed in the laboratory~\cite{gottweis2026coscientist}, and
 EvoAge~\cite{ahuja2026evoage} has an agent that answers questions and tests hypotheses on its graph. Our
 ontology would add the explicit structure of the claims: the system could translate a researcher's
-question into SPARQL and support its answer with the source, the study design and the result of each
-claim. It could also look for what is missing. Of the 125 genes shared by LongevityMap and GenAge, for
+question into SPARQL and support its answer with the source, the study design and the result of each claim, and it could also look for what is missing. Of the 125 genes shared by LongevityMap and GenAge, for
 example, 41 have no lifespan experiment in the graph. The system could combine this gap with the other
 evidence on each gene, its orthologues and its pathways to suggest which gene to test next and in which
 organism, and a researcher would then judge the proposal.
@@ -1001,14 +978,13 @@ publication's content.
 
 \bibliography{referencias}
 
+\clearpage
 \appendix
 
 \section{Further Competency Questions}
 \label{app:cqs}
 
-Table~\ref{tab:cqsextra} answers six further questions over the same graph. They cover the parts of the
-model that the main questions use less: hallmarks, pathways, tissues, diseases and compounds. The
-queries and the full results are in the repository.
+Table~\ref{tab:cqsextra} answers six further questions over the same graph, about hallmarks, pathways, tissues, diseases and compounds. The queries and the full results are in the repository.
 
 \begin{table}[!ht]
   \caption{Further competency questions and their answers. ``These genes'' are the 125 genes that answer
@@ -1045,6 +1021,7 @@ queries and the full results are in the repository.
   \end{tabular}
 \end{table}
 
+\clearpage
 \section{Central Commitments of the Model}
 \label{app:axioms}
 
@@ -1056,8 +1033,7 @@ in words.
     universally quantified and $\exists!$ reads ``there is exactly one''. A1 to A10 are
     part of the OntoUML model. R1 and R2 are domain rules that its diagrams do not
     express, checked on the data (Section~\ref{sec:validation}). D1 states the intended
-    meaning of \texttt{transcribedFrom}; it involves molecules and events that no source
-    lists, so the data cannot test it.}
+    meaning of \texttt{transcribedFrom}, which involves molecules and events that no source lists, so the data cannot test it.}
   \label{tab:axioms}
   \small
   \begin{tabular}{l>{\raggedright\arraybackslash}p{13.1cm}}

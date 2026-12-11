@@ -151,7 +151,8 @@ async function desenharPacotes(h, session, copia, ws, chrome, figura, cfg) {
   const display = { ...salvo.display, transparentBackground: true };
   const positions = Object.fromEntries(view.nodes.map((n) => [n.id, { ...salvo.nodes[n.id], ...h.sizeOf(n, display) }]));
   const { svg } = h.render2({ view, positions, routes: {}, display, direction: "DOWN", theme: h.lightTheme });
-  gravar(svg, ws, chrome, figura, view);
+  // sem «use» em cada seta: a legenda do artigo explica o que a seta quer dizer
+  gravar(svg.replace(/<text\b[^>]*>(?:<tspan\b[^>]*>)?«use»(?:<\/tspan>)?<\/text>/g, ""), ws, chrome, figura, view);
 }
 
 async function desenhar(h, session, models, ws, chrome, figura, cfg) {

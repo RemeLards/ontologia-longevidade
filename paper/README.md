@@ -16,7 +16,7 @@
   - Figura 2 `pacote-pesquisa`, 3 `pacote-genoma`, 4 `pacote-genoma-variantes`,
     5 `pacote-organismos`, 6 `pacote-molecular`, 7 `pacote-biologia`;
   - Figura 8 `pacote-evidencias` (hierarquia), 9 `pacote-evidencias-ligacoes` (o que cada
-    tipo de evidência liga), 10 `pacote-hallmarks`, 11 `pacote-doencas`, 12 `pacote-anotacoes`.
+    tipo de evidência liga), 10 `pacote-hallmarks`, 11 `pacote-anotacoes`, 12 `pacote-doencas`.
 
   Os nomes dos pacotes estão em inglês só no artigo; os arquivos Tonto continuam em
   português. Para mudar uma figura, arrume a vista no VS Code (**Tonto: Open Diagram**,

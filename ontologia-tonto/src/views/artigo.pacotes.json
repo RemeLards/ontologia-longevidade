@@ -20,40 +20,40 @@
   },
   "nodes": {
     "package:hallmarks": {
-      "x": 324,
-      "y": 218
+      "x": 300,
+      "y": 172
     },
     "package:anotacoes": {
-      "x": 324,
-      "y": 68
+      "x": 300,
+      "y": 60
     },
     "package:evidencias": {
-      "x": 324,
-      "y": 368
+      "x": 300,
+      "y": 284
     },
     "package:doencas": {
-      "x": 1046,
-      "y": 368
+      "x": 900,
+      "y": 284
     },
     "package:molecular": {
-      "x": 804,
-      "y": 218
+      "x": 700,
+      "y": 172
     },
     "package:organismos": {
-      "x": 324,
-      "y": 518
+      "x": 300,
+      "y": 396
     },
     "package:pesquisa": {
-      "x": 85,
-      "y": 518
+      "x": 100,
+      "y": 396
     },
     "package:genoma": {
-      "x": 1047,
-      "y": 518
+      "x": 900,
+      "y": 396
     },
     "package:biologia": {
-      "x": 566,
-      "y": 368
+      "x": 500,
+      "y": 284
     }
   }
 }

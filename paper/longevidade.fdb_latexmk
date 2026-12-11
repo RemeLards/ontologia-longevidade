@@ -1,12 +1,12 @@
 # Fdb version 3
-["bibtex longevidade"] 1796948371 "longevidade.aux" "longevidade.bbl" "longevidade" 1796948372
+["bibtex longevidade"] 1796965193 "longevidade.aux" "longevidade.bbl" "longevidade" 1796965194
   "./elsarticle-num-names.bst" 1796094686 28896 7a30bf729a4503bf3d6be1e1e9480509 ""
-  "longevidade.aux" 1796948372 35134 c3e0ed74f528e2774599ab1bd873fe6a "pdflatex"
+  "longevidade.aux" 1796965194 35146 2d9b11038d90f7c5392f80c330372c79 "pdflatex"
   "referencias.bib" 1796947787 22929 5135281923554a852d3340977f526676 ""
   (generated)
   "longevidade.bbl"
   "longevidade.blg"
-["pdflatex"] 1796948371 "longevidade.tex" "longevidade.pdf" "longevidade" 1796948372
+["pdflatex"] 1796965193 "longevidade.tex" "longevidade.pdf" "longevidade" 1796965194
   "/etc/texmf/web2c/texmf.cnf" 1769365832 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_75t36g.enc" 1598215928 3022 10a3376a8bb3e451b08862d68ba20e28 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_hh5cao.enc" 1598215928 2894 e073d1a049f41a9deda4d66376a80a85 ""
@@ -158,6 +158,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty" 1636758526 7996 a8fb260d598dcaf305a7ae7b9c3e3229 ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty" 1622581934 2671 4de6781a30211fe0ea4c672e4a2a8166 ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty" 1636758526 4009 187ea2dc3194cd5a76cd99a8d7a6c4d0 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty" 1575499774 7133 b94bbacbee6e4fdccdc7f810b2aec370 ""
   "/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty" 1580250785 17914 4c28a13fc3d975e6e81c9bea1d697276 ""
   "/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def" 1623096352 50811 89daf3d3acfa78236f65a897220042b5 ""
   "/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def" 1623096352 49890 0bb76a5b745d92e86aed6f3f93e334f0 ""
@@ -216,6 +217,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/pdfx/l8u-penc.def" 1544134469 173899 c019d28cc75c9b7ff01d114ccb8449bd ""
   "/usr/share/texlive/texmf-dist/tex/latex/pdfx/pdfa.xmp" 1544134469 16698 20710d2986efbe933f27bcaccba16f92 ""
   "/usr/share/texlive/texmf-dist/tex/latex/pdfx/pdfx.sty" 1552341685 109591 fbc1db3d28e53e6589d1cf9c8bf1eb1d ""
+  "/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty" 1137110565 4087 636308456f60d2b31cbf97867db5708d ""
   "/usr/share/texlive/texmf-dist/tex/latex/preprint/balance.sty" 1137110595 3366 d938ad2440edc1ea1c9042843580ec42 ""
   "/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty" 1576624809 9878 9e94e8fa600d95f9c7731bb21dfb67a4 ""
   "/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty" 1575674187 9715 b051d5b493d9fe5f4bc251462d039e5f ""
@@ -249,14 +251,14 @@
   "figuras/pacote-molecular.pdf" 1796947704 58606 8c13ca1ff3b7c3d047ecd9081a24c610 ""
   "figuras/pacote-organismos.pdf" 1796947704 40962 8f8bffa8b445bd4f12a9bbdfff8feefc ""
   "figuras/pacote-pesquisa.pdf" 1796947703 49848 c906c9b6e03e58b0ee1ffe3ae7558c25 ""
-  "figuras/pacotes.pdf" 1796947703 55309 be30391c09efb027513fd7c55a323678 ""
-  "longevidade.abs" 1796948372 1588 f1b1dcfae79bd4aabe21561f09ef7bfe "pdflatex"
-  "longevidade.aux" 1796948372 35134 c3e0ed74f528e2774599ab1bd873fe6a "pdflatex"
-  "longevidade.bbl" 1796948371 31525 d1b15237b62944ccace20b109891c503 "bibtex longevidade"
-  "longevidade.out" 1796948372 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "longevidade.tex" 1796948370 66161 2931b88325a966eea6fed7cf491f1a39 ""
-  "longevidade.xmpdata" 1796948372 569 4185c2909c7323732979b28a7edbfa6c "pdflatex"
-  "pdfa.xmpi" 1796948372 6803 8c34557d3a5a7f1f6cc023bcea9ccbce "pdflatex"
+  "figuras/pacotes.pdf" 1796965164 47146 489981f14d4b6cc6bc42e296d7dfa8d8 ""
+  "longevidade.abs" 1796965194 1616 87174a6d729f65bd13c519a9392622ee "pdflatex"
+  "longevidade.aux" 1796965194 35146 2d9b11038d90f7c5392f80c330372c79 "pdflatex"
+  "longevidade.bbl" 1796965193 31525 d1b15237b62944ccace20b109891c503 "bibtex longevidade"
+  "longevidade.out" 1796965194 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "longevidade.tex" 1796965192 67327 a97624d37f96bc40215fa80426f2e961 ""
+  "longevidade.xmpdata" 1796965194 569 4185c2909c7323732979b28a7edbfa6c "pdflatex"
+  "pdfa.xmpi" 1796965194 6803 a91a0f81dc6b0561c43e9bd24a8ad4df "pdflatex"
   (generated)
   "longevidade.abs"
   "longevidade.aux"
