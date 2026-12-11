@@ -667,8 +667,8 @@ and the others, up to the catalogue's limit of $10^{-5}$, as suggestive (528).
 qualifier \texttt{involved\_in} and drop negated ones. An annotation that names no isoform or
 chain goes to the canonical isoform or, in 14 proteins whose canonical isoform has no
 transcript in Ensembl, to another isoform. Expression values below one normalised count (nCPM) or transcript (nTPM) per million are dropped. HCOP gathers the orthologues predicted by several resources, and we
-keep a pair of genes when at least two of them agree. Requiring three would be stricter, but it would leave
-out pairs such as FOXO3 and \emph{daf-16}, a well-known longevity gene of \emph{C.~elegans}, which only two
+keep a pair of genes when at least two of them agree. This excludes predictions made by a
+single resource and still includes pairs such as FOXO3 and \emph{daf-16}, a well-known longevity gene of \emph{C.~elegans}, which only two
 resources support. When an experiment reports no mean change in lifespan, we store the median.
 
 \paragraph{Manual mappings.} Seven small tables, kept in the repository, hold the manual
