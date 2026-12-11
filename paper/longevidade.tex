@@ -412,8 +412,8 @@ dataset and has the number of resources that support it.
 
 GO annotations and Reactome pathways describe proteins and RNAs, not genes, and the distance between the
 two matters. The amyloid-beta precursor protein (APP) is cut into chains such as amyloid-beta~42, whose
-functions are not those of the whole protein, and the heat shock protein HSP70-1A is encoded by two genes,
-HSPA1A and HSPA1B. Linking each protein to one gene, and each annotation to the gene, would lose both facts.
+functions are not those of the whole protein, and the heat shock protein HSP70-1A is encoded by two
+paralogues, HSPA1A and HSPA1B, which are genes that arose by duplication and still give the same protein. Linking each protein to one gene, and each annotation to the gene, would lose both facts.
 
 The package therefore has two levels (Figure~\ref{fig:molecular}), and the upper one contains what databases list. A UniProt or Ensembl entry is not a molecule but a \emph{kind} of molecule: the instances of P05067-1
 are the APP molecules in cells. \texttt{Transcript} and \texttt{Protein} are thus high-order types, grouped
